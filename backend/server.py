@@ -2907,6 +2907,7 @@ CHANGELOG = [
             "Full-screen Lobby Mode turns a spare TV into a cinema lobby display: slow poster zooms over a blurred backdrop of the poster, with a \"Now Showing\" banner (title, year, rating); Esc or X leaves",
             "Lobby playlists: open Lobby Mode from the new sidebar item (or the enlarged poster) and pick All titles, Favourites, the current view, any collection or any genre, with shuffle and speed choices",
             "Updates now download quietly in the background: a small \"Restart to update\" notice appears when ready, or the update installs next time you close the app",
+            "News banners: occasional announcements from Obsidian Cinema now appear as a slim strip at the top of the app, with an optional link and a close button",
             "Tidier Settings: Library Visual Effects now sits under Appearance, and App Updates sits under License, with no gaps between cards",
         ],
     },
@@ -2997,6 +2998,114 @@ CHANGELOG = [
         ],
     },
 ]
+
+
+# ── In-app News Banners ──
+
+BANNER_TONES = ("announce", "celebrate", "update", "warning")
+BANNER_TARGETS = ("all", "pro", "free", "older", "emails")
+
+
+def _ver_tuple(v: str):
+    try:
+        return tuple(int(x) for x in str(v).lstrip("v").split(".")[:3])
+    except ValueError:
+        return (0, 0, 0)
+
+
+class BannerIn(BaseModel):
+    title: str = Field(min_length=1, max_length=80)
+    message: str = Field(default="", max_length=240)
+    tone: str = "announce"
+    button_label: str = Field(default="", max_length=30)
+    button_url: str = Field(default="", max_length=500)
+    target: str = "all"
+    target_version: str = ""
+    target_emails: List[str] = []
+    starts_at: Optional[str] = None
+    ends_at: Optional[str] = None
+    dismissible: bool = True
+    active: bool = True
+
+    @model_validator(mode="after")
+    def _check(self):
+        if self.tone not in BANNER_TONES:
+            raise ValueError("Invalid tone")
+        if self.target not in BANNER_TARGETS:
+            raise ValueError("Invalid target")
+        if self.button_url and not self.button_url.startswith("https://"):
+            raise ValueError("Button link must start with https://")
+        if self.target == "older" and not re.fullmatch(r"\d+\.\d+\.\d+", self.target_version.strip()):
+            raise ValueError("Enter a version like 1.7.5")
+        self.target_emails = sorted({e.strip().lower() for e in self.target_emails if e.strip()})
+        if self.target == "emails" and not self.target_emails:
+            raise ValueError("Add at least one licence email")
+        return self
+
+
+@api_router.get("/admin/banners")
+async def admin_list_banners(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    banners = await db.news_banners.find({}, {"_id": 0}).sort("created_at", -1).to_list(200)
+    return {"banners": banners}
+
+
+@api_router.post("/admin/banners")
+async def admin_create_banner(body: BannerIn, request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    doc = {**body.model_dump(), "id": str(uuid.uuid4()), "created_at": datetime.now(timezone.utc).isoformat()}
+    await db.news_banners.insert_one(dict(doc))
+    return doc
+
+
+@api_router.put("/admin/banners/{banner_id}")
+async def admin_update_banner(banner_id: str, body: BannerIn, request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    res = await db.news_banners.update_one({"id": banner_id}, {"$set": body.model_dump()})
+    if not res.matched_count:
+        raise HTTPException(status_code=404, detail="Banner not found")
+    return await db.news_banners.find_one({"id": banner_id}, {"_id": 0})
+
+
+@api_router.delete("/admin/banners/{banner_id}")
+async def admin_delete_banner(banner_id: str, request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    await db.news_banners.delete_one({"id": banner_id})
+    return {"ok": True}
+
+
+class BannerQuery(BaseModel):
+    machine_id: str = ""
+    version: str = ""
+    is_pro: bool = False
+    license_key: Optional[str] = None
+
+
+@api_router.post("/banners/active")
+async def active_banners(q: BannerQuery):
+    """Desktop app asks which banners apply to it."""
+    now = datetime.now(timezone.utc).isoformat()
+    email = None
+    if q.license_key:
+        lic = await db.license_keys.find_one({"license_key": q.license_key}, {"_id": 0, "email": 1})
+        email = (lic or {}).get("email", "").lower() or None
+    out = []
+    async for b in db.news_banners.find({"active": True}, {"_id": 0}).sort("created_at", -1):
+        if b.get("starts_at") and b["starts_at"] > now:
+            continue
+        if b.get("ends_at") and b["ends_at"] < now:
+            continue
+        t = b.get("target", "all")
+        if t == "pro" and not q.is_pro:
+            continue
+        if t == "free" and q.is_pro:
+            continue
+        if t == "older" and _ver_tuple(q.version) >= _ver_tuple(b.get("target_version", "0.0.0")):
+            continue
+        if t == "emails" and (not email or email not in b.get("target_emails", [])):
+            continue
+        out.append({k: b.get(k) for k in ("id", "title", "message", "tone", "button_label", "button_url", "dismissible")})
+    return {"banners": out}
 
 
 @api_router.get("/changelog")

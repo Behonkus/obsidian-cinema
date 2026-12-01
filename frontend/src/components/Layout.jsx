@@ -46,6 +46,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useLicense } from "@/context/LicenseContext";
 import { toast } from "sonner";
 import StatusBar from "@/components/StatusBar";
+import { NewsBanner } from "@/components/NewsBanner";
 
 function BackupStatus() {
   const [lastBackup, setLastBackup] = useState(null);
@@ -557,6 +558,7 @@ export default function Layout() {
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="min-h-screen"
       >
+        <NewsBanner />
         <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-sm text-muted-foreground" data-testid="page-loading">Loading…</div>}>
           <Outlet context={{ sidebarCollapsed }} />
         </Suspense>

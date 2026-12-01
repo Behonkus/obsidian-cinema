@@ -455,3 +455,33 @@ code {
 .oc-lobby-banner { animation: ocBannerIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both; }
 @keyframes ocBannerIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .oc-lobby-poster { animation: none; } }
+
+/* ── News banner ── */
+.oc-banner {
+  border-color: rgb(var(--b1) / 0.45);
+  background:
+    linear-gradient(100deg, rgb(var(--b1) / 0.38) 0%, rgb(var(--b2) / 0.16) 45%, rgb(12 12 14 / 0.7) 100%);
+  box-shadow: 0 8px 30px -10px rgb(var(--b1) / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.oc-banner-icon {
+  background: linear-gradient(135deg, rgb(var(--b1)), rgb(var(--b2)));
+  box-shadow: 0 0 18px rgb(var(--b1) / 0.7);
+  animation: ocBannerPulse 2.8s ease-in-out infinite;
+}
+.oc-banner-btn {
+  background: linear-gradient(135deg, rgb(var(--b1)), rgb(var(--b2)));
+  box-shadow: 0 4px 14px -4px rgb(var(--b1) / 0.8);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.oc-banner-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+.oc-banner-shine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.10) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: ocBannerShine 6s ease-in-out 1s infinite;
+}
+.oc-banner-enter { animation: ocBannerDrop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ocBannerShine { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes ocBannerPulse { 0%, 100% { box-shadow: 0 0 12px rgb(var(--b1) / 0.5); } 50% { box-shadow: 0 0 22px rgb(var(--b1) / 0.9); } }
+@keyframes ocBannerDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .oc-banner-icon, .oc-banner-shine, .oc-banner-enter { animation: none; } }

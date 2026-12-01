@@ -158,7 +158,7 @@ box("Open Obsidian Cinema normally. Avoid \u201cRun as administrator\u201d: Wind
 h2("Updates")
 p("The app checks for updates automatically and downloads them quietly in the background. When one is ready, a small "
   "<b>Restart to update</b> notice appears \u2014 or just keep going and it installs next time you close the app. You can also check at any time "
-  "in <b>Settings \u203a App Updates \u203a Check for Updates</b>. After an update, a <b>What\u2019s New</b> window lists the changes.")
+  "in <b>Settings \u203a App Updates \u203a Check for Updates</b>. After an update, a <b>What\u2019s New</b> window lists the changes. Occasional announcements appear as a slim <b>news banner</b> at the top of the app; click the X to hide one.")
 
 h1("Getting a free TMDB API key")
 p("The Movie Database (TMDB) provides the posters, plots, cast, genres and ratings shown in your library. A personal key "

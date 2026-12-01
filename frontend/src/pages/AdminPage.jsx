@@ -16,6 +16,7 @@ import {
 import { toast } from "sonner";
 import axios from "axios";
 
+import BannersAdmin from "@/components/admin/BannersAdmin";
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export default function AdminPage() {
@@ -127,12 +128,13 @@ export default function AdminPage() {
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="grid grid-cols-5 w-full max-w-2xl">
+        <TabsList className="grid grid-cols-6 w-full max-w-3xl">
           <TabsTrigger value="overview" data-testid="admin-tab-overview">Overview</TabsTrigger>
           <TabsTrigger value="users" data-testid="admin-tab-users">Users</TabsTrigger>
           <TabsTrigger value="licenses" data-testid="admin-tab-licenses">Licenses</TabsTrigger>
           <TabsTrigger value="usage" data-testid="admin-tab-usage">Usage</TabsTrigger>
           <TabsTrigger value="gift" data-testid="admin-tab-gift">Gift Key</TabsTrigger>
+          <TabsTrigger value="banners" data-testid="admin-tab-banners">Banners</TabsTrigger>
         </TabsList>
 
         {/* ── Overview Tab ── */}
@@ -521,6 +523,8 @@ export default function AdminPage() {
 
 
         {/* ── Gift Key Tab ── */}
+        <TabsContent value="banners"><BannersAdmin /></TabsContent>
+
         <TabsContent value="gift" className="space-y-4">
           <Card>
             <CardHeader className="pb-2 pt-4 px-5">

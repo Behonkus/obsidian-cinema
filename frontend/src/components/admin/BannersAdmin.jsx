@@ -1,0 +1,124 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { toast } from "sonner";
+import { Megaphone, Trash2, Pencil, Eye, EyeOff } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
+import { BannerStrip, BANNER_TONES } from "@/components/BannerStrip";
+import packageJson from "../../../package.json";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const TARGETS = [
+  { id: "all", label: "Everyone" }, { id: "pro", label: "Pro users" }, { id: "free", label: "Free users" },
+  { id: "older", label: "Older than a version" }, { id: "emails", label: "Chosen licence emails" },
+];
+const EMPTY = { title: "", message: "", tone: "announce", button_label: "", button_url: "", target: "all", target_version: packageJson.version, target_emails: [], starts_at: "", ends_at: "", dismissible: true, active: true };
+const toLocal = (iso) => (iso ? new Date(iso).toISOString().slice(0, 16) : "");
+const toIso = (local) => (local ? new Date(local).toISOString() : null);
+const errText = (e) => { const d = e?.response?.data?.detail; return Array.isArray(d) ? d.map(x => x.msg.replace(/^Value error, /, "")).join("; ") : d || "Something went wrong"; };
+
+export const targetSummary = (b) => (b.target === "older" ? `Older than v${b.target_version}` : b.target === "emails" ? `${b.target_emails.length} licence email(s)` : TARGETS.find(t => t.id === b.target)?.label);
+
+const Chips = ({ options, value, onPick, prefix }) => (
+  <div className="flex flex-wrap gap-1.5">
+    {options.map(o => (
+      <button key={o.id} type="button" onClick={() => onPick(o.id)} aria-pressed={value === o.id} data-testid={`${prefix}-${o.id}`}
+        className={'h-8 px-3 rounded-full border text-xs font-medium transition-colors ' + (value === o.id ? 'bg-primary border-primary text-primary-foreground' : 'border-border text-muted-foreground hover:text-foreground')}>
+        {o.label}
+      </button>
+    ))}
+  </div>
+);
+
+const Field = ({ label, children }) => <div className="space-y-1.5"><p className="text-xs font-medium text-muted-foreground">{label}</p>{children}</div>;
+
+const BannerForm = ({ form, set }) => (
+  <div className="grid gap-4 md:grid-cols-2">
+    <Field label="Headline"><Input value={form.title} maxLength={80} onChange={e => set({ title: e.target.value })} placeholder="Lobby Mode is here" data-testid="banner-title-input" /></Field>
+    <Field label="Message (optional)"><Input value={form.message} maxLength={240} onChange={e => set({ message: e.target.value })} placeholder="Turn a spare TV into a cinema lobby display" data-testid="banner-message-input" /></Field>
+    <Field label="Style"><Chips options={Object.entries(BANNER_TONES).map(([id, t]) => ({ id, label: t.label }))} value={form.tone} onPick={tone => set({ tone })} prefix="banner-tone" /></Field>
+    <Field label="Who sees it"><Chips options={TARGETS} value={form.target} onPick={target => set({ target })} prefix="banner-target" /></Field>
+    {form.target === "older" && <Field label="Show to versions older than"><Input value={form.target_version} onChange={e => set({ target_version: e.target.value })} placeholder="1.7.5" data-testid="banner-version-input" /></Field>}
+    {form.target === "emails" && (
+      <Field label="Licence emails (one per line or comma separated)">
+        <Textarea rows={3} value={form.target_emails.join("\n")} onChange={e => set({ target_emails: e.target.value.split(/[\n,]+/).map(s => s.trim()) })} data-testid="banner-emails-input" />
+      </Field>
+    )}
+    <Field label="Button text (optional)"><Input value={form.button_label} maxLength={30} onChange={e => set({ button_label: e.target.value })} placeholder="Learn more" data-testid="banner-button-label-input" /></Field>
+    <Field label="Button link (https://…)"><Input value={form.button_url} onChange={e => set({ button_url: e.target.value })} placeholder="https://www.obsidiancinema.com" data-testid="banner-button-url-input" /></Field>
+    <Field label="Starts (optional)"><Input type="datetime-local" value={form.starts_at} onChange={e => set({ starts_at: e.target.value })} data-testid="banner-starts-input" /></Field>
+    <Field label="Ends (optional)"><Input type="datetime-local" value={form.ends_at} onChange={e => set({ ends_at: e.target.value })} data-testid="banner-ends-input" /></Field>
+    <label className="flex items-center gap-2 text-sm"><Switch checked={form.dismissible} onCheckedChange={dismissible => set({ dismissible })} data-testid="banner-dismissible-switch" /> Users can close it</label>
+  </div>
+);
+
+const BannerRow = ({ b, onEdit, onToggle, onDelete }) => (
+  <div className="flex items-center gap-3 p-3 rounded-lg border border-border" data-testid={`banner-row-${b.id}`}>
+    <div className="flex-1 min-w-0">
+      <p className="text-sm font-medium truncate">{b.title}</p>
+      <p className="text-xs text-muted-foreground">{targetSummary(b)}{b.ends_at ? ` · until ${new Date(b.ends_at).toLocaleString()}` : ""}</p>
+    </div>
+    <Badge variant={b.active ? "default" : "secondary"}>{b.active ? "Live" : "Paused"}</Badge>
+    <Button size="icon" variant="ghost" onClick={onToggle} title={b.active ? "Pause" : "Go live"} data-testid={`banner-toggle-${b.id}`}>{b.active ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}</Button>
+    <Button size="icon" variant="ghost" onClick={onEdit} title="Edit" data-testid={`banner-edit-${b.id}`}><Pencil className="w-4 h-4" /></Button>
+    <Button size="icon" variant="ghost" onClick={onDelete} title="Delete" data-testid={`banner-delete-${b.id}`}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+  </div>
+);
+
+export default function BannersAdmin() {
+  const [banners, setBanners] = useState([]);
+  const [form, setForm] = useState(EMPTY);
+  const [editId, setEditId] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const set = (patch) => setForm(f => ({ ...f, ...patch }));
+  const load = () => axios.get(`${API}/admin/banners`, { withCredentials: true }).then(r => setBanners(r.data.banners)).catch(() => {});
+  useEffect(() => { load(); }, []);
+
+  const payload = (f) => ({ ...f, starts_at: toIso(f.starts_at), ends_at: toIso(f.ends_at), target_emails: f.target_emails.filter(Boolean) });
+  const save = async () => {
+    setSaving(true);
+    try {
+      if (editId) await axios.put(`${API}/admin/banners/${editId}`, payload(form), { withCredentials: true });
+      else await axios.post(`${API}/admin/banners`, payload(form), { withCredentials: true });
+      toast.success(editId ? "Banner updated" : "Banner is live");
+      setForm(EMPTY); setEditId(null); load();
+    } catch (e) { toast.error(errText(e)); }
+    setSaving(false);
+  };
+  const edit = (b) => { setEditId(b.id); setForm({ ...EMPTY, ...b, starts_at: toLocal(b.starts_at), ends_at: toLocal(b.ends_at) }); };
+  const toggle = (b) => axios.put(`${API}/admin/banners/${b.id}`, { ...b, active: !b.active }, { withCredentials: true }).then(load).catch(e => toast.error(errText(e)));
+  const remove = (b) => window.confirm(`Delete "${b.title}"?`) && axios.delete(`${API}/admin/banners/${b.id}`, { withCredentials: true }).then(load);
+
+  return (
+    <div className="space-y-4" data-testid="banners-admin">
+      <Card>
+        <CardHeader className="pb-2 pt-4 px-5">
+          <CardTitle className="text-base font-[Outfit] flex items-center gap-2"><Megaphone className="w-4 h-4 text-primary" /> {editId ? "Edit banner" : "New in-app banner"}</CardTitle>
+          <p className="text-xs text-muted-foreground">Shows at the top of the desktop app (v1.7.5 and newer). Apps check every few hours and on start.</p>
+        </CardHeader>
+        <CardContent className="px-5 pb-5 space-y-5">
+          <BannerForm form={form} set={set} />
+          <div className="space-y-1.5">
+            <p className="text-xs font-medium text-muted-foreground">Preview</p>
+            <div className="rounded-xl bg-[#0b0b0d] p-4"><BannerStrip banner={{ ...form, title: form.title || "Your headline" }} onButton={() => {}} onDismiss={() => {}} testId="banner-preview" /></div>
+          </div>
+          <div className="flex gap-2 justify-end">
+            {editId && <Button variant="outline" onClick={() => { setEditId(null); setForm(EMPTY); }} data-testid="banner-cancel-btn">Cancel</Button>}
+            <Button onClick={save} disabled={saving || !form.title.trim()} data-testid="banner-save-btn">{editId ? "Save changes" : "Publish banner"}</Button>
+          </div>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader className="pb-2 pt-4 px-5"><CardTitle className="text-base font-[Outfit]">Banners ({banners.length})</CardTitle></CardHeader>
+        <CardContent className="px-5 pb-5 space-y-2">
+          {banners.length === 0 && <p className="text-sm text-muted-foreground" data-testid="banners-empty">No banners yet.</p>}
+          {banners.map(b => <BannerRow key={b.id} b={b} onEdit={() => edit(b)} onToggle={() => toggle(b)} onDelete={() => remove(b)} />)}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
