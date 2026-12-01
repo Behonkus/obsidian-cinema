@@ -17,7 +17,7 @@ const TARGETS = [
   { id: "older", label: "Older than a version" }, { id: "emails", label: "Chosen licence emails" },
 ];
 const EMPTY = { title: "", message: "", tone: "announce", button_label: "", button_url: "", target: "all", target_version: packageJson.version, target_emails: [], starts_at: "", ends_at: "", dismissible: true, active: true };
-const toLocal = (iso) => (iso ? new Date(iso).toISOString().slice(0, 16) : "");
+const toLocal = (iso) => { if (!iso) return ""; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 const toIso = (local) => (local ? new Date(local).toISOString() : null);
 const errText = (e) => { const d = e?.response?.data?.detail; return Array.isArray(d) ? d.map(x => x.msg.replace(/^Value error, /, "")).join("; ") : d || "Something went wrong"; };
 
@@ -91,7 +91,7 @@ export default function BannersAdmin() {
   };
   const edit = (b) => { setEditId(b.id); setForm({ ...EMPTY, ...b, starts_at: toLocal(b.starts_at), ends_at: toLocal(b.ends_at) }); };
   const toggle = (b) => axios.put(`${API}/admin/banners/${b.id}`, { ...b, active: !b.active }, { withCredentials: true }).then(load).catch(e => toast.error(errText(e)));
-  const remove = (b) => window.confirm(`Delete "${b.title}"?`) && axios.delete(`${API}/admin/banners/${b.id}`, { withCredentials: true }).then(load);
+  const remove = (b) => window.confirm(`Delete "${b.title}"?`) && axios.delete(`${API}/admin/banners/${b.id}`, { withCredentials: true }).then(load).catch(e => toast.error(errText(e)));
 
   return (
     <div className="space-y-4" data-testid="banners-admin">

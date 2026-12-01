@@ -3007,10 +3007,18 @@ BANNER_TARGETS = ("all", "pro", "free", "older", "emails")
 
 
 def _ver_tuple(v: str):
+    m = re.match(r"v?(\d+)\.(\d+)\.(\d+)", str(v).strip())
+    return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
+
+
+def _iso_utc(value: Optional[str], name: str) -> Optional[str]:
+    if not value:
+        return None
     try:
-        return tuple(int(x) for x in str(v).lstrip("v").split(".")[:3])
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
-        return (0, 0, 0)
+        raise ValueError(f"{name} is not a valid date")
+    return (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(timezone.utc).isoformat()
 
 
 class BannerIn(BaseModel):
@@ -3029,6 +3037,13 @@ class BannerIn(BaseModel):
 
     @model_validator(mode="after")
     def _check(self):
+        self.title = self.title.strip()
+        if not self.title:
+            raise ValueError("Headline is required")
+        self.starts_at = _iso_utc(self.starts_at, "Start")
+        self.ends_at = _iso_utc(self.ends_at, "End")
+        if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
+            raise ValueError("End must be after start")
         if self.tone not in BANNER_TONES:
             raise ValueError("Invalid tone")
         if self.target not in BANNER_TARGETS:
@@ -3038,6 +3053,9 @@ class BannerIn(BaseModel):
         if self.target == "older" and not re.fullmatch(r"\d+\.\d+\.\d+", self.target_version.strip()):
             raise ValueError("Enter a version like 1.7.5")
         self.target_emails = sorted({e.strip().lower() for e in self.target_emails if e.strip()})
+        bad = [e for e in self.target_emails if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", e)]
+        if bad:
+            raise ValueError(f"Not a valid email: {bad[0]}")
         if self.target == "emails" and not self.target_emails:
             raise ValueError("Add at least one licence email")
         return self
@@ -3070,7 +3088,9 @@ async def admin_update_banner(banner_id: str, body: BannerIn, request: Request, 
 @api_router.delete("/admin/banners/{banner_id}")
 async def admin_delete_banner(banner_id: str, request: Request, session_token: Optional[str] = Cookie(default=None)):
     await require_admin(request, session_token)
-    await db.news_banners.delete_one({"id": banner_id})
+    res = await db.news_banners.delete_one({"id": banner_id})
+    if not res.deleted_count:
+        raise HTTPException(status_code=404, detail="Banner not found")
     return {"ok": True}
 
 

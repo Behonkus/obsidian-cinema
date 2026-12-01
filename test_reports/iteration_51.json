@@ -1,0 +1,40 @@
+{
+  "summary": "Tested In-app News Banners. Backend: 13/13 pytest pass (admin auth 401 on all 4 routes, validation 422 for title/https/version/emails/tone/target, CRUD with create->list->update->404 on missing->delete, targeting all/pro/free/older(numeric compare, 1.10.0 > 1.8.0)/emails via licence email/paused/future/expired/window, response field whitelist). Frontend admin Banners tab: tab loads, Save is disabled when the headline is empty, live preview updates title/message/tone/button/dismiss, version input pre-filled 1.7.5, emails textarea, http:// error toast, publish -> row Live, toggle -> Paused, edit loads form (Save changes) and persists, delete with confirm removes the row. No news-banner on the web dashboard. No page errors. Desktop Electron mode not simulated.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST/PUT /api/admin/banners", "issue": "A whitespace-only title ('   ') is accepted because min_length counts spaces. Strip it before validating."},
+      {"endpoint": "POST/PUT /api/admin/banners", "issue": "starts_at/ends_at are not checked as ISO datetimes. 'garbage' was accepted; because dates are compared as strings, a bad ends_at keeps the banner live forever. Parse with datetime.fromisoformat, return 422 on bad values, and compare datetimes instead of strings."},
+      {"endpoint": "POST/PUT /api/admin/banners", "issue": "Target emails are lowercased and de-duplicated but not checked as email addresses. ends_at earlier than starts_at is not rejected."},
+      {"endpoint": "DELETE /api/admin/banners/{id}", "issue": "Returns 200 {ok:true} for an id that does not exist. It should return 404, as PUT does."},
+      {"endpoint": "_ver_tuple", "issue": "A pre-release version such as '1.7.5-beta' fails to parse and becomes (0,0,0), so that client is treated as older than every version."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BannersAdmin toLocal/toIso", "issue": "Time zone bug: toLocal uses toISOString().slice(0,16), which gives UTC wall time, but toIso parses the value as local time. In any non-UTC time zone, editing a banner moves starts_at/ends_at by the UTC offset on every save, and the form shows the wrong times. Not visible in the UTC test browser; found by reading the code. Fix: build the local string from getFullYear/getMonth/getDate/getHours/getMinutes (or subtract getTimezoneOffset first).", "selector": "[data-testid=banner-starts-input],[data-testid=banner-ends-input]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Admin > Banners", "issues": ["Starts/Ends use the browser's native datetime-local picker instead of a shadcn Calendar/Popover, which looks inconsistent with the dark UI.", "remove() ignores errors from DELETE: there is no .catch and no toast."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_news_banners.py", "/app/test_reports/pytest/pytest_banners.xml"],
+  "action_items": [
+    "Fix the datetime-local time zone round trip in BannersAdmin.jsx (toLocal).",
+    "Validate starts_at/ends_at as ISO datetimes (and ends after starts) and compare them as datetimes in active_banners.",
+    "Strip the title before checking min_length.",
+    "Optional: return 404 when deleting a missing banner, validate email format, add an error toast to delete, use a shadcn date-time picker."
+  ],
+  "critical_code_review_comments": [
+    "BannersAdmin toLocal() mixes UTC and local time (see ui_bugs).",
+    "Schedule check compares ISO strings with mixed formats ('.000Z' from JS vs '+00:00' from Python); this works only by accident and breaks on bad input.",
+    "toggle() PUTs the whole banner document including id/created_at; Pydantic drops the extra fields, so this is harmless."
+  ],
+  "updated_files": ["/app/backend/tests/test_news_banners.py"],
+  "success_rate": {"backend": "100% (13/13); 5 minor validation gaps", "frontend": "100% of admin flows; 1 time zone bug found in code review"},
+  "seed_data_creation": "None left behind. All TEST_ banners were deleted, and GET /api/admin/banners returns [].",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: REACT_APP_BACKEND_URL=... pytest tests/test_news_banners.py -p no:xdist. Admin token is test_admin_session_token. Desktop NewsBanner in Electron mode was not tested (needs the electronAPI mock harness at /app/scripts/guide_screenshots.py)."
+}
