@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, RefreshCw, Sparkles } from "lucide-react";
+import { Download, RefreshCw, Sparkles, ExternalLink, AlertTriangle } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { Progress } from "./ui/progress";
@@ -8,6 +8,7 @@ import { fetchChangelog, notesToList, releasesBetween, SEEN_KEY, WHATS_NEW_DONE_
 import packageJson from "../../package.json";
 
 const DISMISS_KEY = "obsidian_cinema_update_prompt_dismissed";
+const RELEASES_URL = "https://github.com/Behonkus/obsidian-cinema/releases/latest";
 let startupChecked = false;
 
 const isElectron = () => typeof window !== "undefined" && window.electronAPI?.isElectron?.();
@@ -26,6 +27,7 @@ export default function UpdatePrompt() {
   const [releases, setReleases] = useState([]);
   const [phase, setPhase] = useState("available");
   const [progress, setProgress] = useState(0);
+  const [errorMsg, setErrorMsg] = useState("");
   const [whatsNewDone, setWhatsNewDone] = useState(false);
 
   useEffect(() => {
@@ -48,6 +50,7 @@ export default function UpdatePrompt() {
       if (status === "available" && data) { setPhase("available"); show(data); }
       else if (status === "downloading") { setPhase("downloading"); setProgress(data?.percent || 0); }
       else if (status === "downloaded") setPhase("downloaded");
+      else if (status === "error") setPhase((p) => { if (p === "downloading") setErrorMsg(data?.message || ""); return p === "downloading" ? "error" : p; });
     });
     api.getUpdateStatus().then((s) => {
       if (!s?.updateAvailable) return;
@@ -71,6 +74,13 @@ export default function UpdatePrompt() {
     setOpen(false);
   };
 
+  const startDownload = async () => {
+    setPhase("downloading");
+    const res = await window.electronAPI.downloadUpdate().catch((e) => ({ status: "error", message: e?.message }));
+    if (res?.status === "error") { setErrorMsg(res.message || ""); setPhase("error"); }
+  };
+  const openDownloadPage = () => window.electronAPI.openExternal(RELEASES_URL);
+
   if (!info) return null;
 
   return (
@@ -91,16 +101,27 @@ export default function UpdatePrompt() {
             <p className="text-xs text-muted-foreground text-right">{Math.round(progress)}%</p>
           </div>
         )}
+        {phase === "error" && (
+          <div className="flex gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200" data-testid="update-prompt-error">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
+            <p>The update couldn't download automatically. Download v{info.version} from the release page instead, then run the installer — your library and settings are kept.{errorMsg ? <span className="block opacity-60 mt-1">{errorMsg}</span> : null}</p>
+          </div>
+        )}
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={later} data-testid="update-prompt-later-btn">Later</Button>
           {phase === "available" && (
-            <Button onClick={() => { setPhase("downloading"); window.electronAPI.downloadUpdate(); }} data-testid="update-prompt-download-btn">
+            <Button onClick={startDownload} data-testid="update-prompt-download-btn">
               <Download className="w-4 h-4 mr-2" /> Download update
             </Button>
           )}
           {phase === "downloading" && (
             <Button disabled data-testid="update-prompt-downloading-btn">
               <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> Downloading…
+            </Button>
+          )}
+          {phase === "error" && (
+            <Button onClick={openDownloadPage} data-testid="update-prompt-open-download-btn">
+              <ExternalLink className="w-4 h-4 mr-2" /> Open download page
             </Button>
           )}
           {phase === "downloaded" && (

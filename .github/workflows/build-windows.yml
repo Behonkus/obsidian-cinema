@@ -78,14 +78,17 @@ jobs:
           powershell Compress-Archive -Path "*.exe" -DestinationPath "Obsidian-Cinema-Setup-v${{ steps.version.outputs.VERSION }}.zip"
         shell: cmd
 
-      - name: Create GitHub Release with zip and latest.yml only
-        uses: softprops/action-gh-release@v1
+      - name: Create GitHub Release (installer + blockmap for auto-update, zip for website)
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.VERSION }}
           name: Obsidian Cinema v${{ steps.version.outputs.VERSION }}
           files: |
             frontend/dist/Obsidian-Cinema-Setup-v${{ steps.version.outputs.VERSION }}.zip
+            frontend/dist/*.exe
+            frontend/dist/*.exe.blockmap
             frontend/dist/latest.yml
+          fail_on_unmatched_files: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -194,3 +194,9 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Lobby Mode (1.7.5): components/LobbyView.jsx — button in SlideshowControls enters requestFullscreen + starts slideshow; blurred dimmed poster backdrop, Ken Burns zoom (speed+1s), "Now Showing" banner (title, year, rating); Esc/X/fullscreen exit stops slideshow and returns to enlarged view. CSS .oc-lobby*. Changelog/guide/marketing/gift email updated.
 - Fix: Library Visual Effects card removed from web Settings (desktop-only now); web shows TMDB card at half width.
 - Lobby playlists (1.7.5): components/LobbyPicker.jsx (Current view / All / Favourites / each collection / each genre, unique posters, shuffle, speed) opened from sidebar "Lobby Mode" (/?lobby=1, nav-lobby-mode) or the enlarged-poster Lobby button (adds Current view). Start → PosterLightbox autoLobby (fullscreen; Esc closes fully). Speeds now 6/10/15, default 10 (SlideshowControls SPEEDS/getSlideshowSpeed). Docs/changelog/email updated.
+
+## 2026-12 — Auto-update fix (1.7.5 rebuild)
+- ROOT CAUSE: GitHub releases v1.7.0–1.7.5 only had latest.yml + .zip; latest.yml points to Obsidian-Cinema-Setup-X.exe which was never uploaded → in-app "Download update" 404'd and spun forever.
+- Fix: build-windows.yml now uploads *.exe + *.exe.blockmap (softprops v2, overwrites); package.json nsis.artifactName "Obsidian-Cinema-Setup-${version}.${ext}" so names match latest.yml.
+- UpdatePrompt: download errors now show a message + "Open download page" (github releases/latest).
+- User must Save to GitHub to rebuild v1.7.5; then all 1.7.0+ users can auto-update.

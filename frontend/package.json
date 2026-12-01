@@ -101,7 +101,8 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Obsidian-Cinema-Setup-${version}.${ext}"
     },
     "publish": {
       "provider": "github",
