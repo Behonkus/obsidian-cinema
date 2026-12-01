@@ -2906,6 +2906,7 @@ CHANGELOG = [
             "Slideshow mode in the enlarged poster view: posters change every 6, 10 or 15 seconds (10 by default) like a cinema lobby display, in library order or shuffled; controls fade away until you move the mouse (Space to play or pause)",
             "Full-screen Lobby Mode turns a spare TV into a cinema lobby display: slow poster zooms over a blurred backdrop of the poster, with a \"Now Showing\" banner (title, year, rating); Esc or X leaves",
             "Lobby playlists: open Lobby Mode from the new sidebar item (or the enlarged poster) and pick All titles, Favourites, the current view, any collection or any genre, with shuffle and speed choices",
+            "Updates now download quietly in the background: a small \"Restart to update\" notice appears when ready, or the update installs next time you close the app",
             "Tidier Settings: Library Visual Effects now sits under Appearance, and App Updates sits under License, with no gaps between cards",
         ],
     },

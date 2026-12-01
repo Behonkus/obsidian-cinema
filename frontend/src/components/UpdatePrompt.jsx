@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Download, RefreshCw, Sparkles, ExternalLink, AlertTriangle } from "lucide-react";
+import { RefreshCw, Sparkles, ExternalLink, AlertTriangle, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { Progress } from "./ui/progress";
 import { ReleaseHighlights } from "./ReleaseHighlights";
 import { fetchChangelog, notesToList, releasesBetween, SEEN_KEY, WHATS_NEW_DONE_EVENT } from "@/lib/changelog";
 import packageJson from "../../package.json";
@@ -20,14 +19,15 @@ const buildReleases = async (current, info) => {
   return [{ version: info.version, highlights: notes.length ? notes : ["Bug fixes and improvements"] }];
 };
 
+// Updates download quietly; a small notice offers "Restart to update" once ready (else installs on close)
 export default function UpdatePrompt() {
-  const [open, setOpen] = useState(false);
   const [info, setInfo] = useState(null);
   const [current, setCurrent] = useState("");
   const [releases, setReleases] = useState([]);
-  const [phase, setPhase] = useState("available");
-  const [progress, setProgress] = useState(0);
+  const [phase, setPhase] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [whatsNewDone, setWhatsNewDone] = useState(false);
 
   useEffect(() => {
@@ -42,21 +42,22 @@ export default function UpdatePrompt() {
     if (!isElectron()) return;
     const api = window.electronAPI;
     api.getAppVersion().then(setCurrent);
-    const show = (data) => {
-      setInfo(data);
-      if (sessionStorage.getItem(DISMISS_KEY) !== data.version) setOpen(true);
+    const ready = (data) => {
+      if (data) setInfo((i) => ({ ...i, ...data }));
+      setPhase("downloaded");
+      setDismissed(sessionStorage.getItem(DISMISS_KEY) === (data?.version || ""));
     };
     const unsubscribe = api.onUpdateStatus(({ status, data }) => {
-      if (status === "available" && data) { setPhase("available"); show(data); }
-      else if (status === "downloading") { setPhase("downloading"); setProgress(data?.percent || 0); }
-      else if (status === "downloaded") setPhase("downloaded");
+      if (status === "available" && data) { setInfo(data); setPhase("downloading"); }
+      else if (status === "downloading") setPhase("downloading");
+      else if (status === "downloaded") ready(data);
       else if (status === "error") setPhase((p) => { if (p === "downloading") setErrorMsg(data?.message || ""); return p === "downloading" ? "error" : p; });
     });
     api.getUpdateStatus().then((s) => {
       if (!s?.updateAvailable) return;
-      setPhase(s.isDownloaded ? "downloaded" : s.isDownloading ? "downloading" : "available");
-      setProgress(s.downloadProgress || 0);
-      show(s.updateAvailable);
+      setInfo(s.updateAvailable);
+      if (s.isDownloaded) ready(s.updateAvailable);
+      else setPhase("downloading");
     });
     if (!startupChecked) {
       startupChecked = true;
@@ -66,71 +67,64 @@ export default function UpdatePrompt() {
   }, []);
 
   useEffect(() => {
-    if (info && current) buildReleases(current, info).then(setReleases);
+    if (info?.version && current) buildReleases(current, info).then(setReleases);
   }, [info, current]);
 
-  const later = () => {
-    if (info) sessionStorage.setItem(DISMISS_KEY, info.version);
-    setOpen(false);
-  };
+  if (!info || !whatsNewDone) return null;
 
-  const startDownload = async () => {
-    setPhase("downloading");
-    const res = await window.electronAPI.downloadUpdate().catch((e) => ({ status: "error", message: e?.message }));
-    if (res?.status === "error") { setErrorMsg(res.message || ""); setPhase("error"); }
-  };
-  const openDownloadPage = () => window.electronAPI.openExternal(RELEASES_URL);
+  const later = () => { sessionStorage.setItem(DISMISS_KEY, info.version); setDismissed(true); setNotesOpen(false); };
+  const restart = () => window.electronAPI.installUpdate();
 
-  if (!info) return null;
+  if (phase === "error") return <UpdateErrorDialog info={info} current={current} errorMsg={errorMsg} onClose={() => setPhase("idle")} />;
+  if (phase !== "downloaded") return null;
 
   return (
-    <Dialog open={open && whatsNewDone} onOpenChange={(o) => (o ? setOpen(true) : later())}>
-      <DialogContent className="sm:max-w-lg" data-testid="update-prompt-dialog">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2" data-testid="update-prompt-title">
-            <Sparkles className="w-5 h-5 text-primary" /> A new version is available
-          </DialogTitle>
-          <DialogDescription data-testid="update-prompt-versions">
-            v{info.version} is ready{current ? ` — you're on v${current}` : ""}. Here's what's new:
-          </DialogDescription>
-        </DialogHeader>
-        <ReleaseHighlights releases={releases} testId="update-prompt-highlights" />
-        {phase === "downloading" && (
-          <div className="space-y-1" data-testid="update-prompt-progress">
-            <Progress value={progress} className="h-2" />
-            <p className="text-xs text-muted-foreground text-right">{Math.round(progress)}%</p>
+    <>
+      {!dismissed && (
+        <div className="fixed bottom-10 right-5 z-[60] w-80 rounded-xl border border-border bg-card/95 backdrop-blur-xl shadow-2xl p-4 animate-in slide-in-from-bottom-4 fade-in duration-300" data-testid="update-ready-notice">
+          <button type="button" onClick={later} className="absolute top-2 right-2 p-1 rounded text-muted-foreground hover:text-foreground" aria-label="Later" data-testid="update-ready-dismiss">
+            <X className="w-4 h-4" />
+          </button>
+          <p className="text-sm font-semibold flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> v{info.version} is ready</p>
+          <p className="text-xs text-muted-foreground mt-1">Restart now to update, or it installs next time you close the app.</p>
+          <div className="flex gap-2 mt-3">
+            <Button size="sm" onClick={restart} data-testid="update-ready-restart-btn"><RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Restart to update</Button>
+            <Button size="sm" variant="ghost" onClick={() => setNotesOpen(true)} data-testid="update-ready-notes-btn">What's new</Button>
           </div>
-        )}
-        {phase === "error" && (
-          <div className="flex gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200" data-testid="update-prompt-error">
-            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
-            <p>The update couldn't download automatically. Download v{info.version} from the release page instead, then run the installer — your library and settings are kept.{errorMsg ? <span className="block opacity-60 mt-1">{errorMsg}</span> : null}</p>
-          </div>
-        )}
-        <DialogFooter className="gap-2">
-          <Button variant="outline" onClick={later} data-testid="update-prompt-later-btn">Later</Button>
-          {phase === "available" && (
-            <Button onClick={startDownload} data-testid="update-prompt-download-btn">
-              <Download className="w-4 h-4 mr-2" /> Download update
-            </Button>
-          )}
-          {phase === "downloading" && (
-            <Button disabled data-testid="update-prompt-downloading-btn">
-              <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> Downloading…
-            </Button>
-          )}
-          {phase === "error" && (
-            <Button onClick={openDownloadPage} data-testid="update-prompt-open-download-btn">
-              <ExternalLink className="w-4 h-4 mr-2" /> Open download page
-            </Button>
-          )}
-          {phase === "downloaded" && (
-            <Button onClick={() => window.electronAPI.installUpdate()} data-testid="update-prompt-install-btn">
-              <RefreshCw className="w-4 h-4 mr-2" /> Restart & update
-            </Button>
-          )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </div>
+      )}
+      <Dialog open={notesOpen} onOpenChange={setNotesOpen}>
+        <DialogContent className="sm:max-w-lg" data-testid="update-prompt-dialog">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2" data-testid="update-prompt-title"><Sparkles className="w-5 h-5 text-primary" /> v{info.version} is ready</DialogTitle>
+            <DialogDescription data-testid="update-prompt-versions">{current ? `You're on v${current}. ` : ""}Here's what's new:</DialogDescription>
+          </DialogHeader>
+          <ReleaseHighlights releases={releases} testId="update-prompt-highlights" />
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={later} data-testid="update-prompt-later-btn">Later</Button>
+            <Button onClick={restart} data-testid="update-prompt-install-btn"><RefreshCw className="w-4 h-4 mr-2" /> Restart to update</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
+
+const UpdateErrorDialog = ({ info, current, errorMsg, onClose }) => (
+  <Dialog open onOpenChange={(o) => !o && onClose()}>
+    <DialogContent className="sm:max-w-lg" data-testid="update-prompt-dialog">
+      <DialogHeader>
+        <DialogTitle className="flex items-center gap-2"><Sparkles className="w-5 h-5 text-primary" /> v{info.version} is available</DialogTitle>
+        <DialogDescription>{current ? `You're on v${current}.` : ""}</DialogDescription>
+      </DialogHeader>
+      <div className="flex gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200" data-testid="update-prompt-error">
+        <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
+        <p>The update couldn't download automatically. Download v{info.version} from the release page instead, then run the installer — your library and settings are kept.{errorMsg ? <span className="block opacity-60 mt-1">{errorMsg}</span> : null}</p>
+      </div>
+      <DialogFooter className="gap-2">
+        <Button variant="outline" onClick={onClose} data-testid="update-prompt-later-btn">Later</Button>
+        <Button onClick={() => window.electronAPI.openExternal(RELEASES_URL)} data-testid="update-prompt-open-download-btn"><ExternalLink className="w-4 h-4 mr-2" /> Open download page</Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+);

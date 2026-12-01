@@ -251,8 +251,8 @@ ipcMain.handle('library:write', (event, data) => {
 // ============ AUTO-UPDATER CONFIGURATION ============
 
 // Configure auto-updater
-autoUpdater.autoDownload = false; // Don't auto-download, let user decide
-autoUpdater.autoInstallOnAppQuit = false; // Don't auto-install — let user click "Restart & Install"
+autoUpdater.autoDownload = true; // Download quietly in the background
+autoUpdater.autoInstallOnAppQuit = true; // Install on next close if the user doesn't restart now
 
 // Set GH_TOKEN if available (prevents rate limiting, enables private repos)
 if (process.env.GH_TOKEN) {

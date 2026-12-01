@@ -156,7 +156,8 @@ shot("01-installer", "First launch: the welcome guide on an empty library.")
 box("Open Obsidian Cinema normally. Avoid \u201cRun as administrator\u201d: Windows hides mapped network drives from "
     "programs run as administrator, so your NAS drives may not appear.", "warn")
 h2("Updates")
-p("The app checks for updates automatically and tells you when a new version is ready. You can also check at any time "
+p("The app checks for updates automatically and downloads them quietly in the background. When one is ready, a small "
+  "<b>Restart to update</b> notice appears \u2014 or just keep going and it installs next time you close the app. You can also check at any time "
   "in <b>Settings \u203a App Updates \u203a Check for Updates</b>. After an update, a <b>What\u2019s New</b> window lists the changes.")
 
 h1("Getting a free TMDB API key")

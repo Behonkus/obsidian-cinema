@@ -200,3 +200,5 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Fix: build-windows.yml now uploads *.exe + *.exe.blockmap (softprops v2, overwrites); package.json nsis.artifactName "Obsidian-Cinema-Setup-${version}.${ext}" so names match latest.yml.
 - UpdatePrompt: download errors now show a message + "Open download page" (github releases/latest).
 - User must Save to GitHub to rebuild v1.7.5; then all 1.7.0+ users can auto-update.
+- Background updates (1.7.5): electron autoDownload=true, autoInstallOnAppQuit=true; UpdatePrompt rewritten — silent download, bottom-right "vX is ready · Restart to update / What's new" notice (update-ready-notice), error dialog with Open download page. Changelog + guide updated.
+- Email blast: DECLINED — managed email is transactional-only (no bulk announcements to user lists).
