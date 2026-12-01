@@ -3004,6 +3004,7 @@ CHANGELOG = [
 
 BANNER_TONES = ("announce", "celebrate", "update", "warning")
 BANNER_TARGETS = ("all", "pro", "free", "older", "emails")
+BANNER_EVENTS = ("seen", "clicked", "closed")
 
 
 def _ver_tuple(v: str):
@@ -3065,6 +3066,12 @@ class BannerIn(BaseModel):
 async def admin_list_banners(request: Request, session_token: Optional[str] = Cookie(default=None)):
     await require_admin(request, session_token)
     banners = await db.news_banners.find({}, {"_id": 0}).sort("created_at", -1).to_list(200)
+    counts = {}
+    async for row in db.banner_events.aggregate([{"$group": {"_id": {"b": "$banner_id", "e": "$event"}, "n": {"$sum": 1}}}]):
+        counts.setdefault(row["_id"]["b"], {})[row["_id"]["e"]] = row["n"]
+    for b in banners:
+        c = counts.get(b["id"], {})
+        b["stats"] = {e: c.get(e, 0) for e in BANNER_EVENTS}
     return {"banners": banners}
 
 
@@ -3091,6 +3098,24 @@ async def admin_delete_banner(banner_id: str, request: Request, session_token: O
     res = await db.news_banners.delete_one({"id": banner_id})
     if not res.deleted_count:
         raise HTTPException(status_code=404, detail="Banner not found")
+    await db.banner_events.delete_many({"banner_id": banner_id})
+    return {"ok": True}
+
+
+class BannerEvent(BaseModel):
+    machine_id: str = Field(min_length=1, max_length=200)
+    event: str
+
+
+@api_router.post("/banners/{banner_id}/event")
+async def banner_event(banner_id: str, body: BannerEvent):
+    """Records that one computer saw, clicked or closed a banner (counted once each)."""
+    if body.event not in BANNER_EVENTS:
+        raise HTTPException(status_code=422, detail="Invalid event")
+    if not await db.news_banners.find_one({"id": banner_id}, {"_id": 1}):
+        raise HTTPException(status_code=404, detail="Banner not found")
+    key = {"banner_id": banner_id, "machine_id": body.machine_id, "event": body.event}
+    await db.banner_events.update_one(key, {"$setOnInsert": {**key, "at": datetime.now(timezone.utc).isoformat()}}, upsert=True)
     return {"ok": True}
 
 

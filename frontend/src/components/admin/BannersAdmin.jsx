@@ -56,12 +56,30 @@ const BannerForm = ({ form, set }) => (
   </div>
 );
 
+const pct = (n, d) => (d ? `${Math.round((n / d) * 100)}%` : "–");
+
+const Stat = ({ label, value, sub, testId }) => (
+  <div className="text-center min-w-[84px]" data-testid={testId}>
+    <p className="text-sm font-semibold tabular-nums">{value.toLocaleString()}</p>
+    <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}{sub ? ` · ${sub}` : ""}</p>
+  </div>
+);
+
+const BannerStats = ({ stats = { seen: 0, clicked: 0, closed: 0 }, id }) => (
+  <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg bg-secondary/40 border border-border" title="Unique computers">
+    <Stat label="Seen" value={stats.seen} testId={`banner-stat-seen-${id}`} />
+    <Stat label="Clicked" value={stats.clicked} sub={pct(stats.clicked, stats.seen)} testId={`banner-stat-clicked-${id}`} />
+    <Stat label="Closed" value={stats.closed} sub={pct(stats.closed, stats.seen)} testId={`banner-stat-closed-${id}`} />
+  </div>
+);
+
 const BannerRow = ({ b, onEdit, onToggle, onDelete }) => (
   <div className="flex items-center gap-3 p-3 rounded-lg border border-border" data-testid={`banner-row-${b.id}`}>
     <div className="flex-1 min-w-0">
       <p className="text-sm font-medium truncate">{b.title}</p>
       <p className="text-xs text-muted-foreground">{targetSummary(b)}{b.ends_at ? ` · until ${new Date(b.ends_at).toLocaleString()}` : ""}</p>
     </div>
+    <BannerStats stats={b.stats} id={b.id} />
     <Badge variant={b.active ? "default" : "secondary"}>{b.active ? "Live" : "Paused"}</Badge>
     <Button size="icon" variant="ghost" onClick={onToggle} title={b.active ? "Pause" : "Go live"} data-testid={`banner-toggle-${b.id}`}>{b.active ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}</Button>
     <Button size="icon" variant="ghost" onClick={onEdit} title="Edit" data-testid={`banner-edit-${b.id}`}><Pencil className="w-4 h-4" /></Button>

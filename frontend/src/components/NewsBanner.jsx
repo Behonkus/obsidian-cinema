@@ -8,7 +8,9 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const DISMISSED_KEY = "obsidian_cinema_dismissed_banners";
 const REFRESH_MS = 3 * 60 * 60 * 1000;
 
-const getDismissed = () => { try { return JSON.parse(localStorage.getItem(DISMISSED_KEY)) || []; } catch { return []; } };
+const SENT_KEY = "obsidian_cinema_banner_events_sent";
+const readList = (k) => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+const getDismissed = () => readList(DISMISSED_KEY);
 
 // Admin-sent news banner shown at the top of the desktop app
 export const NewsBanner = () => {
@@ -27,14 +29,31 @@ export const NewsBanner = () => {
   }, [isDesktopApp, machineId, isPro, license?.license_key]);
 
   const banner = banners.find(b => !dismissed.includes(b.id));
+  const track = (event) => machineId && banner && axios.post(`${API}/banners/${banner.id}/event`, { machine_id: machineId, event }).catch(() => {});
+
+  useEffect(() => {
+    if (!banner || !machineId) return;
+    const key = `${banner.id}:seen`;
+    const sent = readList(SENT_KEY);
+    if (sent.includes(key)) return;
+    track('seen');
+    localStorage.setItem(SENT_KEY, JSON.stringify([...sent, key].slice(-200)));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [banner?.id, machineId]);
+
   if (!banner) return null;
 
   const dismiss = () => {
     const next = [...dismissed, banner.id].slice(-100);
     localStorage.setItem(DISMISSED_KEY, JSON.stringify(next));
     setDismissed(next);
+    track('closed');
   };
-  const open = () => (window.electronAPI?.openExternal ? window.electronAPI.openExternal(banner.button_url) : window.open(banner.button_url, "_blank", "noopener"));
+  const open = () => {
+    track('clicked');
+    if (window.electronAPI?.openExternal) window.electronAPI.openExternal(banner.button_url);
+    else window.open(banner.button_url, "_blank", "noopener");
+  };
 
   return (
     <div className="oc-banner-enter px-6 pt-4" data-testid="news-banner-wrap">
