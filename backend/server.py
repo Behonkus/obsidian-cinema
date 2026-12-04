@@ -156,6 +156,8 @@ class TMDBSearchResult(BaseModel):
 # Referral Configuration
 REFERRAL_DISCOUNT = 0  # Referral discount currently disabled
 PRO_TIER_DISCOUNTED_PRICE = PRO_TIER_PRICE  # No discount active
+# Public upgrade offers (code -> percent off), used by banner links like /upgrade?offer=UPGRADE20
+UPGRADE_OFFERS = {"UPGRADE20": 20}
 
 def generate_referral_code() -> str:
     """Generate a unique referral code like CINEMA-ABC123."""
@@ -228,6 +230,7 @@ class UserResponse(BaseModel):
 class CheckoutRequest(BaseModel):
     origin_url: str
     referral_code: Optional[str] = None  # Optional referral code for discount
+    offer_code: Optional[str] = None
 
 # Auth Helper Functions
 async def get_current_user(
@@ -2089,6 +2092,12 @@ async def create_checkout_session(checkout_request: CheckoutRequest, request: Re
             referrer_id = referrer["user_id"]
             logging.info(f"Applying referral discount. Code: {referral_code}, Referrer: {referrer_id}")
     
+    offer_code = (checkout_request.offer_code or "").strip().upper()
+    if offer_code in UPGRADE_OFFERS:
+        final_price = min(final_price, _offer_price(offer_code))
+    else:
+        offer_code = None
+
     # Initialize Stripe with live key
     stripe.api_key = STRIPE_API_KEY
     
@@ -2098,6 +2107,8 @@ async def create_checkout_session(checkout_request: CheckoutRequest, request: Re
         "product": "obsidian_cinema_pro",
         "type": "one_time"
     }
+    if offer_code:
+        metadata["offer_code"] = offer_code
     if referrer_id:
         metadata["referrer_id"] = referrer_id
         metadata["referral_code"] = checkout_request.referral_code.strip().upper()
@@ -2358,6 +2369,19 @@ async def get_pricing():
             ]
         }
     }
+
+def _offer_price(code: str) -> int:
+    return round(PRO_TIER_PRICE * (100 - UPGRADE_OFFERS[code]) / 100)
+
+
+@api_router.get("/offers/{code}")
+async def get_offer(code: str):
+    code = code.strip().upper()
+    if code not in UPGRADE_OFFERS:
+        return {"valid": False}
+    return {"valid": True, "code": code, "percent": UPGRADE_OFFERS[code],
+            "price": PRO_TIER_PRICE / 100, "final_price": _offer_price(code) / 100}
+
 
 @api_router.get("/referral/validate/{code}")
 async def validate_referral_code(code: str):
@@ -2897,6 +2921,14 @@ async def admin_get_stats(request: Request, session_token: Optional[str] = Cooki
 # ── Changelog (shown in the desktop update pop-up and What's New screen) ──
 
 CHANGELOG = [
+    {
+        "version": "1.7.6",
+        "date": "2026-12",
+        "highlights": [
+            "Fixes and improvements: quieter background updates, in-app news banners, and Free plan limit fixes",
+            "Free libraries over 500 titles keep everything, but Lobby Mode, Cast & Director Insights and automatic detail fetching pause until you upgrade",
+        ],
+    },
     {
         "version": "1.7.5",
         "date": "2026-06",

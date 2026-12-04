@@ -1,4 +1,4 @@
-# Obsidian Cinema — Marketing Materials (Updated v1.7.5)
+# Obsidian Cinema — Marketing Materials (Updated v1.7.6)
 
 ---
 
@@ -90,7 +90,7 @@ Obsidian Cinema scans your local and network drives, automatically fetches movie
 
 ### Key Facts
 - **Platform:** Windows (Electron-based desktop app)
-- **Version:** 1.7.5
+- **Version:** 1.7.6
 - **Price:** Free (500 of your own files, 3 collections) / Pro $25 one-time (no library limit)
 - **Data Source:** TMDB for posters, metadata, and cast data
 - **AI Engine:** GPT-4o for personalized movie recommendations

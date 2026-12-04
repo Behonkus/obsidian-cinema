@@ -16,6 +16,16 @@ const TARGETS = [
   { id: "all", label: "Everyone" }, { id: "pro", label: "Pro users" }, { id: "free", label: "Free users" },
   { id: "older", label: "Older than a version" }, { id: "emails", label: "Chosen licence emails" },
 ];
+const OFFER_TEMPLATE = () => ({
+  ...EMPTY,
+  title: "20% off Obsidian Cinema Pro",
+  message: "Organize your whole collection with no limits, plus Lobby Mode and Cast & Director Insights",
+  tone: "celebrate",
+  button_label: "Claim 20% off",
+  button_url: `${window.location.origin}/upgrade?offer=UPGRADE20`,
+  target: "free",
+});
+
 const EMPTY = { title: "", message: "", tone: "announce", button_label: "", button_url: "", target: "all", target_version: packageJson.version, target_emails: [], starts_at: "", ends_at: "", dismissible: true, active: true };
 const toLocal = (iso) => { if (!iso) return ""; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 const toIso = (local) => (local ? new Date(local).toISOString() : null);
@@ -116,7 +126,14 @@ export default function BannersAdmin() {
       <Card>
         <CardHeader className="pb-2 pt-4 px-5">
           <CardTitle className="text-base font-[Outfit] flex items-center gap-2"><Megaphone className="w-4 h-4 text-primary" /> {editId ? "Edit banner" : "New in-app banner"}</CardTitle>
-          <p className="text-xs text-muted-foreground">Shows at the top of the desktop app (v1.7.5 and newer). Apps check every few hours and on start.</p>
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <p className="text-xs text-muted-foreground">Shows at the top of the desktop app (v1.7.5 and newer). Apps check every few hours and on start.</p>
+            {!editId && (
+              <Button size="sm" variant="outline" onClick={() => setForm(OFFER_TEMPLATE())} data-testid="banner-offer-template-btn">
+                Use 20%-off Pro offer template
+              </Button>
+            )}
+          </div>
         </CardHeader>
         <CardContent className="px-5 pb-5 space-y-5">
           <BannerForm form={form} set={set} />

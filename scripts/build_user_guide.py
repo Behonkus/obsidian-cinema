@@ -14,7 +14,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 Table, TableStyle, Image, KeepTogether, NextPageTemplate)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.7.5"
+VERSION = "1.7.6"
 OUT = "/app/frontend/public/Obsidian-Cinema-User-Guide.pdf"
 SHOTS = "/app/docs/guide_screenshots"
 
@@ -146,6 +146,8 @@ table([["", "Free", "Pro (one-time $25)"],
        ["Library size", "Organize up to 500 of your own files", "No limit on library size"],
        ["Collections", "Up to 3", "Unlimited"],
        ["All other features", "Included", "Included, plus priority support"]], [40, 62, 68])
+p("If a Free library ends up with more than 500 titles (for example after a Pro licence ends), you keep every title, but you can\u2019t add more, "
+  "and Lobby Mode, Cast &amp; Director Insights and automatic detail fetching pause until you upgrade.")
 
 h1("Installing Obsidian Cinema")
 steps(["Download the installer from the Obsidian Cinema website (Download for Windows).",

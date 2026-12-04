@@ -1954,10 +1954,19 @@ export default function LocalLibraryPage() {
     if (qf !== quickFilter) setQuickFilter(qf);
   }, [searchParams]);
 
+  // Lobby Mode is paused for Free libraries over the limit
+  function openLobby(view) {
+    if (isFreeTierUser() && movies.length > FREE_TIER_MOVIE_LIMIT) {
+      toast.error(`Lobby Mode is paused: your library is over the Free plan's ${FREE_TIER_MOVIE_LIMIT} titles. Upgrade to Pro to use it.`);
+      return;
+    }
+    setLobbyPick({ view });
+  }
+
   // ?lobby=1 (sidebar) opens the Lobby Mode playlist picker
   useEffect(() => {
     if (!searchParams.get('lobby')) return;
-    setLobbyPick({ view: null });
+    openLobby(null);
     const next = new URLSearchParams(searchParams);
     next.delete('lobby');
     setSearchParams(next, { replace: true });
@@ -1980,6 +1989,8 @@ export default function LocalLibraryPage() {
   const bgTriedRef = useRef(new Set());
   const bgStopRef = useRef(false);
   const [autoEnrich, setAutoEnrich] = useState(() => localStorage.getItem(AUTO_ENRICH_KEY) !== 'off');
+  // Free libraries over the limit keep their titles but background auto-fetch pauses
+  const autoEnrichOn = autoEnrich && !(isFreeTierUser() && movies.length > FREE_TIER_MOVIE_LIMIT);
   const [bgEnrich, setBgEnrich] = useState(null);
   // Missing details, or a film fetched before AKA titles / director photos existed
   const needsBg = (m) => m.tmdb_id && m.details_unavailable !== m.tmdb_id && !bgTriedRef.current.has(m.id) && (!m.metadata_updated_at || (m.media_type !== 'tv' && !isSeries(m) && m.aka === undefined));
@@ -2010,10 +2021,10 @@ export default function LocalLibraryPage() {
     setBgEnrich(null);
   };
   useEffect(() => {
-    if (!autoEnrich || !tmdbApiKey || fetchingPosters || fetchingCast || bgEnrich || bgPending === 0) return;
+    if (!autoEnrichOn || !tmdbApiKey || fetchingPosters || fetchingCast || bgEnrich || bgPending === 0) return;
     const t = setTimeout(runBackgroundEnrich, 10000);
     return () => clearTimeout(t);
-  }, [autoEnrich, tmdbApiKey, fetchingPosters, fetchingCast, bgEnrich, bgPending]);
+  }, [autoEnrichOn, tmdbApiKey, fetchingPosters, fetchingCast, bgEnrich, bgPending]);
   useEffect(() => () => { bgStopRef.current = true; }, []);
   const libraryReady = movies.length > 0;
 
@@ -2058,14 +2069,14 @@ export default function LocalLibraryPage() {
   const fixList = quickFilter === 'no-rating' || quickFilter === 'no-year' || quickFilter === 'no-genre' ? filteredMovies : null;
   // Background: quietly fill gaps in small batches while auto-fill is on
   useEffect(() => {
-    if (!libraryReady || !autoEnrich || fixRun || fetchingPosters || fetchingCast) return;
+    if (!libraryReady || !autoEnrichOn || fixRun || fetchingPosters || fetchingCast) return;
     const t = setTimeout(() => {
       const batch = movies.filter(m => needsAutoFix(m) && !fixTriedRef.current.has(m.id)).slice(0, 100);
       if (batch.length) runFixMissing(batch, false);
     }, 25000);
     return () => clearTimeout(t);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [libraryReady, autoEnrich, fixRun, fetchingPosters, fetchingCast, movies.length]);
+  }, [libraryReady, autoEnrichOn, fixRun, fetchingPosters, fetchingCast, movies.length]);
   // Files the user never wants renamed (by path), kept across restarts
   const [renameIgnored, setRenameIgnored] = useState(() => {
     try { return JSON.parse(localStorage.getItem(RENAME_IGNORED_KEY) || '[]'); } catch { return []; }
@@ -2108,12 +2119,12 @@ export default function LocalLibraryPage() {
     if (failed.length) toast.error('Could not rename: ' + failed.slice(0, 3).join('; '));
   };
   useEffect(() => {
-    if (!libraryReady || !autoEnrich || !tmdbApiKey || fetchingPosters || fetchingCast || autoMatchQueueRef.current.size === 0) return;
+    if (!libraryReady || !autoEnrichOn || !tmdbApiKey || fetchingPosters || fetchingCast || autoMatchQueueRef.current.size === 0) return;
     const ids = new Set(autoMatchQueueRef.current);
     autoMatchQueueRef.current.clear();
     saveAutoMatchQueue();
     fetchAllPosters(ids);
-  }, [autoMatchTick, autoEnrich, tmdbApiKey, fetchingPosters, fetchingCast, libraryReady]);
+  }, [autoMatchTick, autoEnrichOn, tmdbApiKey, fetchingPosters, fetchingCast, libraryReady]);
   const toggleAutoEnrich = () => {
     const next = !autoEnrich;
     setAutoEnrich(next);
@@ -2158,7 +2169,7 @@ export default function LocalLibraryPage() {
       <ImportTypeDialog open={showFilesType} onOpenChange={setShowFilesType} onPick={onFilesTypePicked} dropCount={dropCount} />
       {selectedMovie && posterPopId === selectedMovie.id && (
         <PosterLightbox movies={filteredMovies} startMovie={selectedMovie} onClose={() => setPosterPopId(null)}
-          onLobby={() => { setPosterPopId(null); setLobbyPick({ view: filteredMovies }); }} />
+          onLobby={() => { setPosterPopId(null); openLobby(filteredMovies); }} />
       )}
       <LobbyPicker open={!!lobbyPick} onOpenChange={(o) => !o && setLobbyPick(null)} movies={movies} favorites={favorites}
         collections={collections} currentView={lobbyPick?.view} onStart={(cfg) => { setLobbyPick(null); setLobbyRun(cfg); }} />
@@ -2455,7 +2466,7 @@ export default function LocalLibraryPage() {
               <p className="text-sm font-medium text-red-400">Library exceeds Free Tier limit</p>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Your library has {movies.length.toLocaleString()} movies but the free tier allows {FREE_TIER_MOVIE_LIMIT}. 
-                You cannot add new movies or scan new directories until you upgrade to Pro.
+                You cannot add new titles, and Lobby Mode, Cast &amp; Director Insights and automatic detail fetching are paused until you upgrade to Pro.
               </p>
             </div>
             <Button

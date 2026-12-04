@@ -3,6 +3,7 @@ import { TypeStats, totalLibraryMinutes } from "@/components/TypeStats";
 import { normalizeLibraryGenres } from "@/lib/tmdbMatcher";
 import { readLibrary } from "@/lib/libraryStore";
 import { DirectorInsights } from "@/components/DirectorInsights";
+import { InsightsLocked, isOverFreeLimit } from "@/components/InsightsLocked";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
 import { isFilmCard, isActingCredit, computeDirectorStats } from "@/lib/peopleStats";
 import { motion } from "framer-motion";
@@ -892,8 +893,10 @@ export default function StatsPage() {
         <div className="flex flex-col"><SuggestForMe movies={movies} /></div>
       </div>
 
+      {isOverFreeLimit(movies.length) && <InsightsLocked count={movies.length} />}
+
       {/* Cast Stats */}
-      {stats.moviesWithCast > 0 && (
+      {!isOverFreeLimit(movies.length) && stats.moviesWithCast > 0 && (
         <>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
             <div className="flex items-center gap-2 pt-2">
@@ -917,7 +920,7 @@ export default function StatsPage() {
       )}
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="space-y-3">
-        <DirectorInsights stats={directorStats} onPick={setPerson} />
+        {!isOverFreeLimit(movies.length) && <DirectorInsights stats={directorStats} onPick={setPerson} />}
         <FilmographyDialog person={person} movies={movies} onClose={() => setPerson(null)} />
       </motion.div>
     </div>

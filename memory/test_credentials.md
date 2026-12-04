@@ -10,3 +10,6 @@
 - License keys: TEST-REVOKE-0001, TEST-DELETE-0002 (email tester@example.com)
 - Gift key created via /api/admin/licenses/gift for giftee@example.com
 - usage_tracking record machine_id=test-machine-abc linked to TEST-REVOKE-0001
+
+## Free web user (preview)
+- Session token: `test_free_session_token` (user_id user_free_test, free.tester@example.com, tier free). Re-seed: `python3 /app/memory/seed_free_user.py`

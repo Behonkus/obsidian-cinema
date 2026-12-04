@@ -45,7 +45,8 @@ export default function AuthCallback() {
             // Update auth context directly so ProtectedRoute works immediately
             setUser(response.data);
 
-            navigate("/", { 
+            // A pending upgrade offer (from a banner link) returns the user to checkout
+            navigate(localStorage.getItem("obsidian_cinema_pending_offer") ? "/upgrade" : "/", { 
               state: { user: response.data },
               replace: true 
             });

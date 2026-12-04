@@ -34,6 +34,7 @@ import { toast } from "sonner";
 import axios from "axios";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const OFFER_KEY = "obsidian_cinema_pending_offer";
 
 // Free tier feature list
 const FREE_FEATURES = [
@@ -327,6 +328,18 @@ export default function UpgradePage() {
   const [referralValid, setReferralValid] = useState(null);
   const [isValidating, setIsValidating] = useState(false);
   const [appliedDiscount, setAppliedDiscount] = useState(null);
+  const [offer, setOffer] = useState(null);
+
+  // ?offer=CODE (e.g. from an in-app banner) — remembered across sign-in
+  useEffect(() => {
+    const fromUrl = searchParams.get("offer");
+    if (fromUrl) localStorage.setItem(OFFER_KEY, fromUrl.toUpperCase());
+    const code = localStorage.getItem(OFFER_KEY);
+    if (!code) return;
+    axios.get(`${API}/offers/${encodeURIComponent(code)}`).then(r => {
+      if (r.data.valid) setOffer(r.data); else localStorage.removeItem(OFFER_KEY);
+    }).catch(() => {});
+  }, [searchParams]);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -367,6 +380,7 @@ export default function UpgradePage() {
 
       if (response.data.payment_status === "paid") {
         setPaymentSuccess(true);
+        localStorage.removeItem(OFFER_KEY);
         toast.success("Welcome to Pro! Your upgrade is complete.");
         // Try to reload user data and fetch license key
         try { await loadData(); } catch {}
@@ -438,6 +452,7 @@ export default function UpgradePage() {
       if (appliedDiscount?.valid) {
         payload.referral_code = referralCode.trim();
       }
+      if (offer) payload.offer_code = offer.code;
       
       const response = await axios.post(`${API}/stripe/create-checkout-session`, payload, { 
         withCredentials: true 
@@ -665,7 +680,8 @@ export default function UpgradePage() {
     );
   }
 
-  const displayPrice = pricing?.pro_tier?.price || 20;
+  const basePrice = pricing?.pro_tier?.price || 20;
+  const displayPrice = offer ? offer.final_price : basePrice;
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-8" data-testid="upgrade-page">
@@ -789,10 +805,15 @@ export default function UpgradePage() {
                 </CardTitle>
                 <CardDescription>No limits on your collection, forever</CardDescription>
                 <div className="mt-4">
-                  {appliedDiscount?.valid ? (
+                  {offer && (
+                    <Badge className="mb-2 bg-gradient-to-r from-pink-500 to-amber-500 text-white border-0" data-testid="upgrade-offer-badge">
+                      {offer.percent}% off — special offer
+                    </Badge>
+                  )}
+                  {appliedDiscount?.valid || offer ? (
                     <div className="flex items-baseline gap-2">
                       <span className="text-4xl font-bold text-amber-400">${displayPrice}</span>
-                      <span className="text-xl text-muted-foreground line-through">${pricing?.pro_tier?.price}</span>
+                      <span className="text-xl text-muted-foreground line-through" data-testid="upgrade-original-price">${basePrice}</span>
                       <span className="text-muted-foreground">one-time</span>
                     </div>
                   ) : (
@@ -826,7 +847,7 @@ export default function UpgradePage() {
                   ) : (
                     <>
                       <Crown className="w-4 h-4 mr-2" />
-                      Upgrade to Pro {appliedDiscount?.valid && `- Save $${appliedDiscount.discount}!`}
+                      Upgrade to Pro {offer ? `- Save ${offer.percent}%!` : appliedDiscount?.valid && `- Save $${appliedDiscount.discount}!`}
                     </>
                   )}
                 </Button>
