@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useCountdown } from "@/hooks/useCountdown";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
@@ -329,6 +330,11 @@ export default function UpgradePage() {
   const [isValidating, setIsValidating] = useState(false);
   const [appliedDiscount, setAppliedDiscount] = useState(null);
   const [offer, setOffer] = useState(null);
+  const [offerEnded, setOfferEnded] = useState(false);
+  const offerLeft = useCountdown(offer?.ends_at);
+  useEffect(() => {
+    if (offerLeft === "") { setOffer(null); setOfferEnded(true); localStorage.removeItem(OFFER_KEY); }
+  }, [offerLeft]);
 
   // ?offer=CODE (e.g. from an in-app banner) — remembered across sign-in
   useEffect(() => {
@@ -337,7 +343,8 @@ export default function UpgradePage() {
     const code = localStorage.getItem(OFFER_KEY);
     if (!code) return;
     axios.get(`${API}/offers/${encodeURIComponent(code)}`).then(r => {
-      if (r.data.valid) setOffer(r.data); else localStorage.removeItem(OFFER_KEY);
+      if (r.data.valid) setOffer(r.data);
+      else { localStorage.removeItem(OFFER_KEY); if (r.data.ended) setOfferEnded(true); }
     }).catch(() => {});
   }, [searchParams]);
 
@@ -806,9 +813,17 @@ export default function UpgradePage() {
                 <CardDescription>No limits on your collection, forever</CardDescription>
                 <div className="mt-4">
                   {offer && (
-                    <Badge className="mb-2 bg-gradient-to-r from-pink-500 to-amber-500 text-white border-0" data-testid="upgrade-offer-badge">
-                      {offer.percent}% off — special offer
-                    </Badge>
+                    <div className="mb-2 flex items-center gap-2 flex-wrap">
+                      <Badge className="bg-gradient-to-r from-pink-500 to-amber-500 text-white border-0" data-testid="upgrade-offer-badge">
+                        {offer.percent}% off — special offer
+                      </Badge>
+                      {offerLeft && (
+                        <span className="text-xs font-semibold text-pink-300 tabular-nums" data-testid="upgrade-offer-countdown">Ends in {offerLeft}</span>
+                      )}
+                    </div>
+                  )}
+                  {offerEnded && (
+                    <p className="mb-2 text-xs text-muted-foreground" data-testid="upgrade-offer-ended">This offer has ended — Pro is available at the regular price.</p>
                   )}
                   {appliedDiscount?.valid || offer ? (
                     <div className="flex items-baseline gap-2">

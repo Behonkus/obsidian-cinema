@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { Megaphone, Trash2, Pencil, Eye, EyeOff } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { OffersCard } from "@/components/admin/OffersCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -123,6 +124,7 @@ export default function BannersAdmin() {
 
   return (
     <div className="space-y-4" data-testid="banners-admin">
+      <OffersCard />
       <Card>
         <CardHeader className="pb-2 pt-4 px-5">
           <CardTitle className="text-base font-[Outfit] flex items-center gap-2"><Megaphone className="w-4 h-4 text-primary" /> {editId ? "Edit banner" : "New in-app banner"}</CardTitle>

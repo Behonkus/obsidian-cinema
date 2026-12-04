@@ -485,3 +485,6 @@ code {
 @keyframes ocBannerPulse { 0%, 100% { box-shadow: 0 0 12px rgb(var(--b1) / 0.5); } 50% { box-shadow: 0 0 22px rgb(var(--b1) / 0.9); } }
 @keyframes ocBannerDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .oc-banner-icon, .oc-banner-shine, .oc-banner-enter { animation: none; } }
+.oc-banner-countdown { animation: ocCountdownPulse 2s ease-in-out infinite; }
+@keyframes ocCountdownPulse { 0%, 100% { border-color: rgb(255 255 255 / 0.15); } 50% { border-color: rgb(var(--b2) / 0.8); } }
+@media (prefers-reduced-motion: reduce) { .oc-banner-countdown { animation: none; } }

@@ -157,7 +157,7 @@ class TMDBSearchResult(BaseModel):
 REFERRAL_DISCOUNT = 0  # Referral discount currently disabled
 PRO_TIER_DISCOUNTED_PRICE = PRO_TIER_PRICE  # No discount active
 # Public upgrade offers (code -> percent off), used by banner links like /upgrade?offer=UPGRADE20
-UPGRADE_OFFERS = {"UPGRADE20": 20}
+UPGRADE_OFFERS = {"UPGRADE20": 20}  # defaults; admin can change percent / end date in db.offers
 
 def generate_referral_code() -> str:
     """Generate a unique referral code like CINEMA-ABC123."""
@@ -2093,8 +2093,9 @@ async def create_checkout_session(checkout_request: CheckoutRequest, request: Re
             logging.info(f"Applying referral discount. Code: {referral_code}, Referrer: {referrer_id}")
     
     offer_code = (checkout_request.offer_code or "").strip().upper()
-    if offer_code in UPGRADE_OFFERS:
-        final_price = min(final_price, _offer_price(offer_code))
+    offer = await _get_offer(offer_code) if offer_code else None
+    if offer and _offer_live(offer):
+        final_price = min(final_price, _offer_price(offer["percent"]))
     else:
         offer_code = None
 
@@ -2370,17 +2371,64 @@ async def get_pricing():
         }
     }
 
-def _offer_price(code: str) -> int:
-    return round(PRO_TIER_PRICE * (100 - UPGRADE_OFFERS[code]) / 100)
+def _offer_price(percent: int) -> int:
+    return round(PRO_TIER_PRICE * (100 - percent) / 100)
+
+
+async def _get_offer(code: str) -> Optional[dict]:
+    code = code.strip().upper()
+    doc = await db.offers.find_one({"code": code}, {"_id": 0})
+    if doc:
+        return doc
+    if code in UPGRADE_OFFERS:
+        return {"code": code, "percent": UPGRADE_OFFERS[code], "ends_at": None, "active": True}
+    return None
+
+
+def _offer_live(offer: dict) -> bool:
+    return offer.get("active", True) and not (offer.get("ends_at") and offer["ends_at"] <= datetime.now(timezone.utc).isoformat())
 
 
 @api_router.get("/offers/{code}")
 async def get_offer(code: str):
+    offer = await _get_offer(code)
+    if not offer:
+        return {"valid": False}
+    if not _offer_live(offer):
+        return {"valid": False, "ended": True, "code": offer["code"]}
+    return {"valid": True, "code": offer["code"], "percent": offer["percent"], "ends_at": offer.get("ends_at"),
+            "price": PRO_TIER_PRICE / 100, "final_price": _offer_price(offer["percent"]) / 100}
+
+
+class OfferIn(BaseModel):
+    percent: int = Field(ge=1, le=90)
+    ends_at: Optional[str] = None
+    active: bool = True
+
+    @model_validator(mode="after")
+    def _check(self):
+        self.ends_at = _iso_utc(self.ends_at, "End")
+        return self
+
+
+@api_router.get("/admin/offers")
+async def admin_list_offers(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    offers = [await _get_offer(c) for c in UPGRADE_OFFERS]
+    for o in offers:
+        o["live"] = _offer_live(o)
+        o["final_price"] = _offer_price(o["percent"]) / 100
+    return {"offers": offers, "price": PRO_TIER_PRICE / 100}
+
+
+@api_router.put("/admin/offers/{code}")
+async def admin_update_offer(code: str, body: OfferIn, request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
     code = code.strip().upper()
     if code not in UPGRADE_OFFERS:
-        return {"valid": False}
-    return {"valid": True, "code": code, "percent": UPGRADE_OFFERS[code],
-            "price": PRO_TIER_PRICE / 100, "final_price": _offer_price(code) / 100}
+        raise HTTPException(status_code=404, detail="Offer not found")
+    await db.offers.update_one({"code": code}, {"$set": {"code": code, **body.model_dump()}}, upsert=True)
+    return await _get_offer(code)
 
 
 @api_router.get("/referral/validate/{code}")
@@ -3182,7 +3230,14 @@ async def active_banners(q: BannerQuery):
             continue
         if t == "emails" and (not email or email not in b.get("target_emails", [])):
             continue
-        out.append({k: b.get(k) for k in ("id", "title", "message", "tone", "button_label", "button_url", "dismissible")})
+        item = {k: b.get(k) for k in ("id", "title", "message", "tone", "button_label", "button_url", "dismissible")}
+        m = re.search(r"[?&]offer=([A-Za-z0-9_-]+)", b.get("button_url") or "")
+        if m:
+            offer = await _get_offer(m.group(1))
+            if offer and not _offer_live(offer):
+                continue  # offer banners disappear once the offer ends
+            item["offer_ends_at"] = (offer or {}).get("ends_at")
+        out.append(item)
     return {"banners": out}
 
 

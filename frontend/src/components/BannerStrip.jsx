@@ -1,4 +1,5 @@
-import { Megaphone, PartyPopper, Rocket, AlertTriangle, X, ArrowRight } from "lucide-react";
+import { Megaphone, PartyPopper, Rocket, AlertTriangle, X, ArrowRight, Clock } from "lucide-react";
+import { useCountdown } from "@/hooks/useCountdown";
 
 export const BANNER_TONES = {
   announce: { label: "Announcement", icon: Megaphone, rgb: "225 29 72", rgb2: "244 114 182" },
@@ -11,6 +12,8 @@ export const BANNER_TONES = {
 export const BannerStrip = ({ banner, onButton, onDismiss, testId = "news-banner" }) => {
   const tone = BANNER_TONES[banner.tone] || BANNER_TONES.announce;
   const Icon = tone.icon;
+  const left = useCountdown(banner.offer_ends_at);
+  if (left === "") return null;
   return (
     <div className="oc-banner relative overflow-hidden rounded-xl border backdrop-blur-xl"
       style={{ '--b1': tone.rgb, '--b2': tone.rgb2 }} data-testid={testId} data-tone={banner.tone}>
@@ -23,6 +26,11 @@ export const BannerStrip = ({ banner, onButton, onDismiss, testId = "news-banner
           <span className="font-semibold text-white" data-testid={`${testId}-title`}>{banner.title}</span>
           {banner.message && <span className="text-white/70" data-testid={`${testId}-message`}> — {banner.message}</span>}
         </p>
+        {left && (
+          <span className="oc-banner-countdown shrink-0 flex items-center gap-1 h-7 px-2.5 rounded-full bg-black/30 border border-white/15 text-[11px] font-semibold text-white tabular-nums" data-testid={`${testId}-countdown`}>
+            <Clock className="w-3 h-3" /> Ends in {left}
+          </span>
+        )}
         {banner.button_label && banner.button_url && (
           <button type="button" onClick={onButton}
             className="oc-banner-btn shrink-0 flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold text-white"
