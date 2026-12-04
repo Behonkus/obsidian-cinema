@@ -3237,6 +3237,12 @@ async def active_banners(q: BannerQuery):
             if offer and not _offer_live(offer):
                 continue  # offer banners disappear once the offer ends
             item["offer_ends_at"] = (offer or {}).get("ends_at")
+            ends = item["offer_ends_at"]
+            if ends and ends <= (datetime.now(timezone.utc) + timedelta(hours=24)).isoformat():
+                # Final 24 hours: switch to the "Last day!" warning style (same id, so closed banners stay closed)
+                item["tone"] = "warning"
+                item["title"] = item["title"] if item["title"].lower().startswith("last day") else f"Last day! {item['title']}"
+                item["last_day"] = True
         out.append(item)
     return {"banners": out}
 
