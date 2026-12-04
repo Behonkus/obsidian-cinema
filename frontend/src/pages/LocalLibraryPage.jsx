@@ -1419,9 +1419,18 @@ export default function LocalLibraryPage() {
       const knownPaths = allLibraryPaths(movies);
 
       const now = Date.now();
-      const newMovies = allScanned
+      let newMovies = allScanned
         .filter(f => !knownPaths.has(f.file_path))
         .map(f => withParsedName({ ...f, added_at: now }));
+      // Free tier limit applies to rescans too
+      let skippedForLimit = 0;
+      if (isFreeTierUser() && newMovies.length > 0) {
+        const slotsLeft = Math.max(0, FREE_TIER_MOVIE_LIMIT - movies.length);
+        if (newMovies.length > slotsLeft) {
+          skippedForLimit = newMovies.length - slotsLeft;
+          newMovies = newMovies.slice(0, slotsLeft);
+        }
+      }
 
       const removedPaths = [...existingPaths].filter(p => !scannedPaths.has(p) && !unreadable.some(u => p === u || inDir(p, u)));
 
@@ -1448,6 +1457,7 @@ export default function LocalLibraryPage() {
       const parts = [];
       if (newMovies.length > 0) parts.push(`${newMovies.length} added`);
       if (removedPaths.length > 0) parts.push(`${removedPaths.length} removed`);
+      if (skippedForLimit > 0) toast.warning(`Free tier organizes up to ${FREE_TIER_MOVIE_LIMIT} of your own files — ${skippedForLimit.toLocaleString()} new file${skippedForLimit === 1 ? '' : 's'} not added. Upgrade to Pro to remove the limit!`);
       if (parts.length === 0) {
         toast.info('All directories are up to date — no changes found');
       } else {
@@ -1558,6 +1568,10 @@ export default function LocalLibraryPage() {
 
   const restoreMovie = (movieId) => {
     const movie = trashedMovies.find(m => m.id === movieId);
+    if (movie && isFreeTierUser() && movies.length >= FREE_TIER_MOVIE_LIMIT) {
+      toast.error(`Free tier organizes up to ${FREE_TIER_MOVIE_LIMIT} of your own files. Upgrade to Pro to remove the limit!`);
+      return;
+    }
     if (movie) {
       const { deleted_at, ...cleanMovie } = movie;
       setMovies(prev => [...prev, cleanMovie]);
@@ -1567,9 +1581,21 @@ export default function LocalLibraryPage() {
   };
 
   const restoreAllMovies = () => {
-    const restored = trashedMovies.map(({ deleted_at, ...m }) => m);
+    let restored = trashedMovies.map(({ deleted_at, ...m }) => m);
+    if (isFreeTierUser()) {
+      const slotsLeft = Math.max(0, FREE_TIER_MOVIE_LIMIT - movies.length);
+      if (slotsLeft === 0) {
+        toast.error(`Free tier organizes up to ${FREE_TIER_MOVIE_LIMIT} of your own files. Upgrade to Pro to remove the limit!`);
+        return;
+      }
+      if (restored.length > slotsLeft) {
+        toast.warning(`Free tier limit: only restoring ${slotsLeft} of ${restored.length} titles.`);
+        restored = restored.slice(0, slotsLeft);
+      }
+    }
+    const restoredIds = new Set(restored.map(m => m.id));
     setMovies(prev => [...prev, ...restored]);
-    setTrashedMovies([]);
+    setTrashedMovies(prev => prev.filter(m => !restoredIds.has(m.id)));
     toast.success(`${restored.length} movies restored to library`);
   };
 

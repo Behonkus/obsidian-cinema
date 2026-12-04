@@ -490,6 +490,9 @@ export default function AdminPage() {
                                 <Badge variant={r.is_pro ? "default" : "secondary"} className={r.is_pro ? "bg-amber-500/20 text-amber-400 border-amber-500/30 text-[10px]" : "text-[10px]"}>
                                   {r.is_pro ? 'Pro' : 'Free'}
                                 </Badge>
+                                {!r.is_pro && (r.movie_count || 0) > 500 && (
+                                  <Badge className="ml-1 bg-red-500/15 text-red-400 border-red-500/30 text-[10px]" title="Free install with more than 500 titles" data-testid={`usage-over-limit-${i}`}>Over limit</Badge>
+                                )}
                               </td>
                               <td className="p-2 text-xs text-muted-foreground">v{r.version || '?'}</td>
                               <td className="p-2 text-xs font-medium">{(r.movie_count || 0).toLocaleString()}</td>

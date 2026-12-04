@@ -2907,6 +2907,7 @@ CHANGELOG = [
             "Full-screen Lobby Mode turns a spare TV into a cinema lobby display: slow poster zooms over a blurred backdrop of the poster, with a \"Now Showing\" banner (title, year, rating); Esc or X leaves",
             "Lobby playlists: open Lobby Mode from the new sidebar item (or the enlarged poster) and pick All titles, Favourites, the current view, any collection or any genre, with shuffle and speed choices",
             "Updates now download quietly in the background: a small \"Restart to update\" notice appears when ready, or the update installs next time you close the app",
+            "Free plan: Update Library and Restore from Recently Deleted now respect the 500-title limit, the same as Add Folder",
             "News banners: occasional announcements from Obsidian Cinema now appear as a slim strip at the top of the app, with an optional link and a close button",
             "Tidier Settings: Library Visual Effects now sits under Appearance, and App Updates sits under License, with no gaps between cards",
         ],
