@@ -216,3 +216,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 
 ## 2026-12 — v1.7.7: Punctuation-tolerant search
 - tmdbMatcher.punctuationVariants(title) (apostrophe removed/space, dash space/joined, & <-> and, plain-words) + searchWithVariants(title, run). findBestMatch appends variants after normal searches (only run when no good match). Poster/match search box and Quick fetch button in LocalLibraryPage use searchWithVariants; Wikidata title fallback (fixMissing.js) retries variants. Version 1.7.7, changelog/guide/marketing/gift email updated.
+- Retry unmatched (1.7.7): Tools menu item retry-unmatched-btn (count = titles without tmdb_id, only with TMDB key) runs runFixMissing on them (TMDB findBestMatch w/ punctuation variants + Wikidata); result toast 'Matched N more · M still unmatched'.

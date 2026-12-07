@@ -2975,6 +2975,7 @@ CHANGELOG = [
         "highlights": [
             "Smarter title search: when a title with an apostrophe, dash or \"&\" finds nothing, the app automatically retries without them (Ocean's \u2192 Oceans, Spider-Man \u2192 Spider Man, & \u2194 and)",
             "Works everywhere titles are looked up: automatic matching, Enrich details, the online fallback source and the poster/match search box",
+            "New Tools \u203a Retry unmatched titles: one click searches again for every title that never found a match, using the smarter search",
         ],
     },
     {

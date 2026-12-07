@@ -1928,9 +1928,10 @@ export default function LocalLibraryPage() {
   // Scanned folders plus folders typed through Add Files
   const libraryCounts = useMemo(() => {
     const dirCounts = {};
-    let missingPoster = 0, needsReview = 0, needsDetails = 0;
+    let missingPoster = 0, needsReview = 0, needsDetails = 0, unmatched = 0;
     movies.forEach(m => {
       if (!m.poster_path) missingPoster++;
+      if (!m.tmdb_id) unmatched++;
       if (m.needs_review) needsReview++;
       if (m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id) needsDetails++;
     });
@@ -1941,7 +1942,7 @@ export default function LocalLibraryPage() {
       const c = categoryOf(m);
       catCounts[c] = (catCounts[c] || 0) + 1;
     });
-    return { dirCounts, catCounts, missingPoster, needsReview, needsDetails };
+    return { dirCounts, catCounts, missingPoster, needsReview, needsDetails, unmatched };
   }, [movies, typedDirs, categoryOf]);
 
   const displayedMovies = filteredMovies.slice(0, visibleCount);
@@ -2070,6 +2071,24 @@ export default function LocalLibraryPage() {
       setFixRun(null);
     }
   };
+  // Re-run matching (with punctuation-tolerant search) for every title that never found a TMDB match
+  const retryReportRef = useRef(null);
+  const retryUnmatched = () => {
+    const list = movies.filter(m => !m.tmdb_id);
+    if (!list.length || fixRun) return;
+    retryReportRef.current = list.length;
+    toast.info(`Retrying ${list.length.toLocaleString()} unmatched title${list.length === 1 ? '' : 's'}…`);
+    runFixMissing(list, false);
+  };
+  useEffect(() => {
+    if (fixRun || retryReportRef.current == null) return;
+    const before = retryReportRef.current;
+    retryReportRef.current = null;
+    const left = movies.filter(m => !m.tmdb_id).length;
+    const found = Math.max(0, before - left);
+    toast.success(found ? `Matched ${found.toLocaleString()} more title${found === 1 ? '' : 's'}` + (left ? ` · ${left.toLocaleString()} still unmatched` : '') : `No new matches found · ${left.toLocaleString()} still unmatched`);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fixRun]);
   const fixList = quickFilter === 'no-rating' || quickFilter === 'no-year' || quickFilter === 'no-genre' ? filteredMovies : null;
   // Background: quietly fill gaps in small batches while auto-fill is on
   useEffect(() => {
@@ -2242,6 +2261,8 @@ export default function LocalLibraryPage() {
               fixCount={fixList ? fixList.length : null}
               fixRun={fixRun}
               onFix={() => runFixMissing(fixList, true)}
+              unmatched={tmdbApiKey ? libraryCounts.unmatched : 0}
+              onRetryUnmatched={retryUnmatched}
               showAutoFill={!!tmdbApiKey && movies.length > 0}
               autoEnrich={autoEnrich}
               bgEnrich={bgEnrich}

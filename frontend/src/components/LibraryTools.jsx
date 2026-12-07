@@ -1,6 +1,6 @@
 import {
   Wrench, ChevronDown, CheckSquare, FilePlus2, FileDown, Image, Sparkles, Wand2, Pause,
-  AlertTriangle, Layers, FileEdit, Loader2, BookOpen,
+  AlertTriangle, Layers, FileEdit, Loader2, BookOpen, SearchCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { openUserGuide } from "@/lib/userGuide";
@@ -52,6 +52,7 @@ export const LibraryTools = (p) => {
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground flex items-center justify-between">Metadata <HelpLink chapter="updating" label="Metadata tools" /></DropdownMenuLabel>
         <Item icon={p.fetchingPosters ? Loader2 : Image} spin={p.fetchingPosters} label={p.fetchingPosters ? 'Fetching posters…' : 'Fetch posters'} hint="Find posters for titles that don't have one" count={p.missingPoster} onSelect={p.onFetchPosters} disabled={p.fetchingPosters} testid="fetch-posters-btn" />
         {p.needsDetails > 0 && <Item icon={Sparkles} label={p.fetchingCast ? 'Enriching… ' + p.castProgress + '%' : 'Enrich details'} hint="Add cast, director, runtime and ratings" count={p.needsDetails} onSelect={p.onEnrich} disabled={p.fetchingCast || p.fetchingPosters} testid="enrich-metadata-btn" />}
+        {p.unmatched > 0 && <Item icon={p.fixRun ? Loader2 : SearchCheck} spin={!!p.fixRun} label={p.fixRun ? 'Matching ' + p.fixRun.done + '/' + p.fixRun.total : 'Retry unmatched titles'} hint="Search again for titles with no match, trying spellings without ' - &" count={p.unmatched} onSelect={p.onRetryUnmatched} disabled={!!p.fixRun} testid="retry-unmatched-btn" />}
         {p.fixCount != null && <Item icon={Wand2} label={p.fixRun ? 'Fixing ' + p.fixRun.done + '/' + p.fixRun.total : 'Fix missing info'} hint="Fill gaps from TMDB and Wikidata" count={p.fixCount} onSelect={p.onFix} disabled={!!p.fixRun || p.fixCount === 0} testid="fix-missing-btn" />}
         {p.showAutoFill && (
           <Item
