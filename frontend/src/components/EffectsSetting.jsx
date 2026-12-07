@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref } from "@/lib/effects";
 import { GlowPreview } from "@/components/GlowPreview";
+import { SHELF_MODES, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 
 const OPTIONS = [
   { id: 'auto', label: 'Auto', hint: `Full effects, lighter above ${LITE_THRESHOLD.toLocaleString()} titles` },
@@ -79,6 +80,25 @@ const GlowSlider = () => {
   );
 };
 
+const ShelfModePicker = () => {
+  const [mode, setMode] = useState(getShelfMode);
+  const pick = (m) => { setMode(m); setShelfMode(m); };
+  return (
+    <div className="pt-3 space-y-1" data-testid="shelf-mode-setting">
+      <span className="text-xs font-medium text-foreground">"Just added" titles</span>
+      <div className="flex rounded-full border border-border p-0.5 bg-secondary/40 w-fit">
+        {SHELF_MODES.map(o => (
+          <button key={o.id} type="button" onClick={() => pick(o.id)} data-testid={`shelf-mode-${o.id}`}
+            className={'px-3 h-7 rounded-full text-xs font-medium transition-colors ' + (mode === o.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <p className="text-[11px] text-muted-foreground">Your 24 newest titles as DVD and Blu-ray cases: on a shelf above the library, in a drawer on the right edge, or not at all.</p>
+    </div>
+  );
+};
+
 export const EffectsSetting = () => {
   const [pref, setPref] = useState(getEffectsPref);
   const pick = (id) => { setEffectsPref(id); setPref(id); };
@@ -107,6 +127,7 @@ export const EffectsSetting = () => {
         </div>
         <p className="text-[11px] text-muted-foreground" data-testid="effects-hint">{hint}</p>
         <GlowSlider />
+        <ShelfModePicker />
       </CardContent>
     </Card>
   );

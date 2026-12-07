@@ -1,8 +1,17 @@
-import { useState } from "react";
-import { ChevronDown, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronDown, Sparkles, X, PanelTop, PanelRight } from "lucide-react";
 import { thumbUrl } from "@/lib/tmdbMatcher";
 
 const FOLD_KEY = "obsidian_cinema_just_added_folded";
+const MODE_KEY = "obsidian_cinema_just_added_mode";
+const SEEN_KEY = "obsidian_cinema_just_added_seen";
+export const SHELF_MODES = [
+  { id: "shelf", label: "Top of library" },
+  { id: "drawer", label: "Side drawer" },
+  { id: "off", label: "Hidden" },
+];
+export const getShelfMode = () => localStorage.getItem(MODE_KEY) || "shelf";
+export const setShelfMode = (m) => localStorage.setItem(MODE_KEY, m);
 const isHD = (m) => /\b(2160p|4k|uhd|1080p|blu-?ray|bdremux|remux)\b/i.test(m.file_name || "");
 
 // One case on the shelf: a spine that slides out to show its cover on hover
@@ -28,7 +37,7 @@ const CaseSpine = ({ movie, onOpen }) => {
   );
 };
 
-export const JustAddedShelf = ({ items, onOpen }) => {
+export const JustAddedShelf = ({ items, onOpen, onMode }) => {
   const [folded, setFolded] = useState(() => localStorage.getItem(FOLD_KEY) === "1");
   const toggle = () => { setFolded(!folded); localStorage.setItem(FOLD_KEY, folded ? "0" : "1"); };
   if (!items.length) return null;
@@ -39,6 +48,9 @@ export const JustAddedShelf = ({ items, onOpen }) => {
         <span className="text-xs font-normal text-muted-foreground">{items.length}</span>
         <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${folded ? "-rotate-90" : ""}`} />
       </button>
+      <button type="button" onClick={() => onMode("drawer")} className="float-right -mt-7 flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors" data-testid="just-added-to-drawer">
+        <PanelRight className="w-3.5 h-3.5" /> Move to side drawer
+      </button>
       {!folded && (
         <div className="oc-shelf" data-testid="just-added-row">
           <div className="oc-shelf-row">
@@ -48,5 +60,68 @@ export const JustAddedShelf = ({ items, onOpen }) => {
         </div>
       )}
     </section>
+  );
+};
+
+// A case lying on its side in the drawer stack; hover lifts it out to show the cover
+const LyingCase = ({ movie, onOpen, index }) => {
+  const bluray = isHD(movie);
+  const poster = movie.poster_path ? thumbUrl(movie.poster_path, "w185") : null;
+  return (
+    <button type="button" onClick={() => onOpen(movie)} style={{ animationDelay: `${index * 35}ms` }}
+      className={`oc-lying group ${bluray ? "oc-case-bluray" : "oc-case-dvd"}`} title={movie.title} data-testid={`drawer-case-${movie.id}`}>
+      {poster && <img src={poster} alt="" aria-hidden="true" className="oc-lying-art" />}
+      <span className="oc-lying-band">{bluray ? "BLU-RAY" : "DVD"}</span>
+      {poster && <img src={poster} alt="" className="oc-lying-cover" />}
+      <span className="oc-lying-title">{movie.title}</span>
+      {movie.year && <span className="oc-lying-year">{movie.year}</span>}
+    </button>
+  );
+};
+
+// Right-edge tab + sliding drawer holding the newest titles as a stack of cases
+export const JustAddedDrawer = ({ items, onOpen, onMode }) => {
+  const [open, setOpen] = useState(false);
+  const [seen, setSeen] = useState(() => Number(localStorage.getItem(SEEN_KEY)) || 0);
+  const hasNew = items.some(m => (m.added_at || 0) > seen);
+  const show = () => {
+    setOpen(true);
+    const now = Date.now();
+    setSeen(now);
+    localStorage.setItem(SEEN_KEY, String(now));
+  };
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); } };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [open]);
+  if (!items.length) return null;
+  const pick = (m) => { setOpen(false); onOpen(m); };
+  return (
+    <>
+      <button type="button" onClick={show} className={`oc-drawer-tab ${open ? "oc-drawer-tab-hidden" : ""}`} data-testid="just-added-tab" aria-label="Open Just added drawer">
+        <span className="oc-drawer-tab-stack" aria-hidden="true"><i /><i /><i /></span>
+        <span className="oc-drawer-tab-label">Just added</span>
+        {hasNew && <span className="oc-drawer-dot" data-testid="just-added-new-dot" />}
+      </button>
+      {open && <div className="oc-drawer-scrim" onClick={() => setOpen(false)} data-testid="just-added-scrim" />}
+      <aside className={`oc-drawer ${open ? "oc-drawer-open" : ""}`} aria-hidden={!open} data-testid="just-added-drawer">
+        <header className="oc-drawer-head">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.25em] text-primary/90">New arrivals</p>
+            <h3 className="text-lg font-bold font-[Outfit] flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> Just added <span className="text-xs font-normal text-muted-foreground">{items.length}</span></h3>
+          </div>
+          <div className="flex items-center gap-1">
+            <button type="button" onClick={() => { setOpen(false); onMode("shelf"); }} title="Show as a shelf at the top of the library" className="oc-drawer-icon" data-testid="just-added-to-shelf"><PanelTop className="w-4 h-4" /></button>
+            <button type="button" onClick={() => setOpen(false)} title="Close" className="oc-drawer-icon" data-testid="just-added-close"><X className="w-4 h-4" /></button>
+          </div>
+        </header>
+        <div className="oc-drawer-stack">
+          {open && items.map((m, i) => <LyingCase key={m.id} movie={m} onOpen={pick} index={i} />)}
+        </div>
+        <div className="oc-drawer-base" aria-hidden="true" />
+      </aside>
+    </>
   );
 };

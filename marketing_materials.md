@@ -43,7 +43,7 @@ Obsidian Cinema sits between a file manager and a full media server. Point it at
 - **Effortless updates (new in 1.7.6)** — new versions download quietly in the background; a small "Restart to update" notice appears when ready, or the update installs next time you close the app.
 - **Smarter matching (new in 1.7.7)** — titles with apostrophes, dashes or "&" (Ocean's Eleven, Spider-Man, Fast & Furious) are automatically retried in every spelling, so far more of your collection finds its posters and details.
 - **A library that updates itself (new in 1.7.7)** — drop new files into your folders and they appear automatically; the app also checks your folders each time it opens.
-- **"Just added" shelf (new in 1.7.7)** — your newest arrivals stand on a shelf as DVD and Blu-ray case spines; hover to slide out the cover.
+- **"Just added" shelf (new in 1.7.7)** — your newest arrivals stand on a shelf above the library as DVD and Blu-ray case spines; hover to slide out the cover (or tuck them into a side drawer).
 - **AI-powered recommendations** — personalized movie suggestions based on your viewing and browsing activity, powered by GPT-4o.
 - **One-click playback** in your default media player (VLC, MPC, Windows Media Player — your choice).
 - **Favorites** — star movies with an animated confetti burst. Persists across sessions and survives updates.

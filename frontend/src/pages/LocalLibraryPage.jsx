@@ -98,7 +98,7 @@ import { FolderX } from "lucide-react";
 import { PosterBackdrop } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
-import { JustAddedShelf } from "@/components/JustAddedShelf";
+import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
 import { Expand } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -1521,9 +1521,9 @@ export default function LocalLibraryPage() {
   }, [movies.length > 0, directories.length]);
   useEffect(() => {
     if (movies.length === 0 || !window.electronAPI?.watchFolders || !getAutoUpdateLibrary()) return undefined;
-    window.electronAPI.watchFolders(directories).catch(() => {});
+    Promise.resolve(window.electronAPI.watchFolders(directories)).catch(() => {});
     const off = window.electronAPI.onLibraryChanged?.(() => rescanRef.current({ quiet: true }));
-    return () => { if (off) off(); window.electronAPI.watchFolders([]).catch(() => {}); };
+    return () => { if (typeof off === 'function') off(); Promise.resolve(window.electronAPI.watchFolders([])).catch(() => {}); };
   }, [movies.length > 0, directories]);
 
   const offlineGuard = (path) => {
@@ -1988,7 +1988,9 @@ export default function LocalLibraryPage() {
 
   const displayedMovies = filteredMovies.slice(0, visibleCount);
   // "Just added" shelf: the 24 newest titles, only on the plain All view
-  const showShelf = !quickFilter && !searchQuery && !selectedGenre && !activeCategory && !activeDirectory && !personIds && !selectMode;
+  const [shelfMode, setShelfModeState] = useState(getShelfMode);
+  const changeShelfMode = (m) => { setShelfMode(m); setShelfModeState(m); };
+  const showShelf = shelfMode !== 'off' && !quickFilter && !searchQuery && !selectedGenre && !activeCategory && !activeDirectory && !personIds && !selectMode;
   const justAdded = useMemo(() => (showShelf ? sortNewestAdded(filteredMovies.filter(m => m.added_at)).slice(0, 24) : []),
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [filteredMovies, showShelf]);
@@ -2688,7 +2690,8 @@ export default function LocalLibraryPage() {
           addFolderButton={<LocalDirectoryBrowser onMoviesFound={handleMoviesFound} label="Add your first folder" testId="welcome-add-folder-btn" />}
         />
       ) : (<>
-        {showShelf && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} />}
+        {showShelf && shelfMode === 'shelf' && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
+        {showShelf && shelfMode === 'drawer' && <JustAddedDrawer items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
         {quickFilter === 'offline' ? (
         <div className="space-y-8" data-testid="offline-groups">
           <p className="text-xs text-muted-foreground flex items-center gap-1">Titles on drives that aren't connected right now, grouped by drive. <HelpLink chapter="drives" label="Offline drives" /></p>
