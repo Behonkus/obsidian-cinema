@@ -21,6 +21,7 @@ import {
   BarChart3,
   Key,
   ImageOff,
+  SearchX,
   StarOff,
   CalendarOff,
   Clock,
@@ -156,6 +157,7 @@ function SidebarWidgets() {
         noRating: movies.filter(m => !m.rating).length,
         noYear: movies.filter(m => !m.year).length,
         noGenre: movies.filter(m => !m.genres || m.genres.length === 0).length,
+        noMatch: movies.filter(m => !m.tmdb_id).length,
         recentCount: recentIds.size,
         recentIds: recentIds,
         favCount: favList.length,
@@ -219,6 +221,7 @@ function SidebarWidgets() {
           {qfBtn("No Rating", <StarOff className="w-3.5 h-3.5" />, "no-rating", stats.noRating)}
           {qfBtn("No Year", <CalendarOff className="w-3.5 h-3.5" />, "no-year", stats.noYear)}
           {qfBtn("No Genre", <TagsIcon className="w-3.5 h-3.5" />, "no-genre", stats.noGenre)}
+          {qfBtn("No Match", <SearchX className="w-3.5 h-3.5" />, "no-match", stats.noMatch)}
           {qfBtn("Recently Added", <Clock className="w-3.5 h-3.5" />, "recent", stats.recentCount)}
           {offline.titles > 0 && qfBtn("Offline Drives", <HardDrive className="w-3.5 h-3.5 text-amber-400" />, "offline", offline.titles)}
         </div>

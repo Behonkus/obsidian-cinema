@@ -98,6 +98,7 @@ import { FolderX } from "lucide-react";
 import { PosterBackdrop } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
+import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
 import { Expand } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
@@ -115,6 +116,9 @@ import { DirectoryDropdowns, DIR_CATEGORIES, DIR_CATEGORIES_KEY, dirCategory, in
 import { MoreVertical as MoreIcon, CheckSquare as SelectIcon, FolderInput as MoveIcon, CircleCheck as SelectedIcon, Circle as UnselectedIcon, Undo2 as UndoIcon } from "lucide-react";
 import { PartsPlayDialog, PartsList, MultiPartSuggestDialog, MergePickerDialog } from "@/components/MultiPartDialogs";
 
+// Start-up auto scan runs once per app session, not every time the library page opens
+const autoScanState = { started: false };
+const FOLDER_TIP_KEY = 'obsidian_cinema_folder_tip_shown';
 const FREE_TIER_MOVIE_LIMIT = 500;
 const FREE_TIER_COLLECTION_LIMIT = 3;
 
@@ -1258,6 +1262,16 @@ export default function LocalLibraryPage() {
     setMovies(prev => { const known = allLibraryPaths(prev); return [...prev, ...uniqueNewMovies.filter(m => !known.has(m.file_path))]; });
     queueAutoMatch(uniqueNewMovies);
     toast.success(`Added ${uniqueNewMovies.length} new ${uniqueNewMovies.length === 1 ? 'file' : 'files'} to library`);
+    // One-time tip: from now on, just drop files into these folders
+    if (fresh.length && !localStorage.getItem(FOLDER_TIP_KEY)) {
+      localStorage.setItem(FOLDER_TIP_KEY, '1');
+      setTimeout(() => toast.info('Tip: just drop new files into your library folders', {
+        description: getAutoUpdateLibrary()
+          ? 'They appear here automatically. Name them like "Movie Title (2019).mkv" or "Show Name S01E02.mkv" for the best matches.'
+          : 'Then click Update Library. Name them like "Movie Title (2019).mkv" or "Show Name S01E02.mkv" for the best matches.',
+        duration: 15000,
+      }), 1500);
+    }
   };
 
   const handleAddFiles = () => {
@@ -1390,8 +1404,11 @@ export default function LocalLibraryPage() {
 
   const [isRescanning, setIsRescanning] = useState(false);
 
-  const rescanAllDirectories = async () => {
-    if (!isElectron() || !window.electronAPI?.scanForVideos || directories.length === 0) return;
+  const rescanningRef = useRef(false);
+  // quiet: automatic scans (app start, folder changes) only speak up when something changed
+  const rescanAllDirectories = async ({ quiet = false } = {}) => {
+    if (!isElectron() || !window.electronAPI?.scanForVideos || directories.length === 0 || rescanningRef.current) return;
+    rescanningRef.current = true;
     setIsRescanning(true);
     try {
       let allScanned = [];
@@ -1401,6 +1418,11 @@ export default function LocalLibraryPage() {
         try {
           if (window.electronAPI.rescanFolder) {
             const res = await window.electronAPI.rescanFolder(dir, skippedFolders);
+            // Automatic scans never empty a folder: no files at all usually means the drive isn't really there
+            if (quiet && !(res.videos || []).length && movies.some(m => partsOf(m).some(pt => pt.file_path && inDir(pt.file_path, dir)))) {
+              issues.push({ path: dir, code: 'EMPTY' });
+              continue;
+            }
             allScanned = allScanned.concat(res.videos || []);
             (res.failed || []).forEach(f => issues.push(typeof f === 'string' ? { path: f, code: 'ERR' } : f));
           } else {
@@ -1463,15 +1485,15 @@ export default function LocalLibraryPage() {
       if (removedPaths.length > 0) parts.push(`${removedPaths.length} removed`);
       if (skippedForLimit > 0) toast.warning(`Free tier organizes up to ${FREE_TIER_MOVIE_LIMIT} of your own files — ${skippedForLimit.toLocaleString()} new file${skippedForLimit === 1 ? '' : 's'} not added. Upgrade to Pro to remove the limit!`);
       if (parts.length === 0) {
-        toast.info('All directories are up to date — no changes found');
+        if (!quiet) toast.info('All directories are up to date — no changes found');
       } else {
-        toast.success(`Library updated: ${parts.join(', ')}`);
+        toast.success(`${quiet ? 'Library updated automatically' : 'Library updated'}: ${parts.join(', ')}`);
       }
       checkDrives();
       const known = allLibraryPaths(movies);
       const detailed = issues.map(i => ({ ...i, kept: [...known].filter(p => p === i.path || inDir(p, i.path)).length, root: directories.includes(i.path) }));
       setScanIssues(detailed);
-      if (detailed.length > 0) {
+      if (detailed.length > 0 && !quiet) {
         const n = detailed.length;
         toast.warning(`${n} ${n === 1 ? 'folder' : 'folders'} couldn't be opened — any titles in them were kept.`, {
           duration: 12000,
@@ -1480,11 +1502,28 @@ export default function LocalLibraryPage() {
       }
     } catch (err) {
       console.error('Rescan all failed:', err);
-      toast.error('Failed to update library');
+      if (!quiet) toast.error('Failed to update library');
     } finally {
+      rescanningRef.current = false;
       setIsRescanning(false);
     }
   };
+
+  // Automatic library updates: a quiet scan on start, then live folder watching
+  const rescanRef = useRef(rescanAllDirectories);
+  rescanRef.current = rescanAllDirectories;
+  useEffect(() => {
+    if (movies.length === 0 || autoScanState.started || !getAutoUpdateLibrary() || directories.length === 0) return;
+    autoScanState.started = true;
+    const t = setTimeout(() => rescanRef.current({ quiet: true }), 3000);
+    return () => clearTimeout(t);
+  }, [movies.length > 0, directories.length]);
+  useEffect(() => {
+    if (movies.length === 0 || !window.electronAPI?.watchFolders || !getAutoUpdateLibrary()) return undefined;
+    window.electronAPI.watchFolders(directories).catch(() => {});
+    const off = window.electronAPI.onLibraryChanged?.(() => rescanRef.current({ quiet: true }));
+    return () => { if (off) off(); window.electronAPI.watchFolders([]).catch(() => {}); };
+  }, [movies.length > 0, directories]);
 
   const offlineGuard = (path) => {
     const r = rootOf(path);
@@ -1797,6 +1836,7 @@ export default function LocalLibraryPage() {
       if (quickFilter === 'no-genre' && movie.genres && movie.genres.length > 0) return false;
       if (quickFilter === 'favorites' && !favoriteSet.has(movie.id)) return false;
       if (quickFilter === 'needs-review' && !movie.needs_review) return false;
+      if (quickFilter === 'no-match' && movie.tmdb_id) return false;
       if (quickFilter === 'recent' && !recentIds.has(movie.id)) return false;
       if (quickFilter === 'offline' && !isOfflineTitle(movie)) return false;
       // Genre filter
@@ -2236,7 +2276,7 @@ export default function LocalLibraryPage() {
           <>
             <LocalDirectoryBrowser onMoviesFound={handleMoviesFound} />
             {directories.length > 0 && (
-              <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={rescanAllDirectories} disabled={isRescanning} data-testid="update-library-btn" title="Rescan all directories for changes">
+              <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => rescanAllDirectories()} disabled={isRescanning} data-testid="update-library-btn" title="Rescan all directories for changes">
                 <RefreshCw className={`w-4 h-4 ${isRescanning ? 'animate-spin' : ''}`} />
                 <span className="text-xs">{isRescanning ? 'Scanning...' : 'Update Library'}</span>
               </Button>

@@ -237,6 +237,7 @@ shot("05-details", "The details window with poster, plot, cast, ratings and Play
 bullets(["<b>Play (Default Player)</b> opens the file in your default video player.",
          "Click any actor or the director to see their films in your library and films you don\u2019t have yet.",
          "<b>Reset Metadata</b> clears the match so the title can be matched again.",
+         "The sidebar quick filter <b>No Match</b> lists titles that haven\u2019t found a match yet; use <b>Tools \u203a Retry unmatched titles</b> to search for them again.",
          "Ratings show where they came from (TMDB, or IMDb via Wikidata when TMDB has no rating).",
          "Click the small pulsing button in the poster\u2019s lower corner to see the poster full size with its title and year. "
          "Use the arrows or \u2190 \u2192 keys to flip through the titles in your current view; close with X, Esc or a click outside.",
@@ -255,7 +256,11 @@ bullets(["In a TV Shows folder each show becomes one card. Open it to see season
 shot("06-tv-show", "A TV show\u2019s details window, scrolled to its seasons and episodes \u2013 each one can be played.")
 
 h1("Keeping your library up to date")
-p("Whenever you copy new films or episodes into a library folder, click <b>Update Library</b>. It rescans every library "
+box("<b>The easy way:</b> just copy new films or episodes into a folder you\u2019ve already added. Obsidian Cinema checks your "
+    "folders each time it opens and picks up new files the moment you drop them in \u2014 no need to add the folder again. "
+    "Name files like <b>Movie Title (2019).mkv</b> or <b>Show Name S01E02.mkv</b> for the best matches. "
+    "You can switch this off in <b>Settings \u203a Library Management \u203a Update library automatically</b>.", "tip")
+p("To check by hand at any time, click <b>Update Library</b>. It rescans every library "
   "folder, including subfolders, then:")
 bullets(["adds new video files and matches them with TMDB;",
          "removes titles whose files you deleted;",

@@ -147,6 +147,30 @@ ipcMain.handle('fs:scanForVideos', (event, dirPath, recursive) => {
 });
 
 // Rescan that also reports folders it couldn't read (offline drive, sleeping NAS, no access)
+// Watch library folders: tell the app when video files appear, change or disappear
+let folderWatchers = [];
+let watchTimer = null;
+ipcMain.handle('fs:watchFolders', (event, dirs) => {
+  folderWatchers.forEach(w => { try { w.close(); } catch (e) { /* already closed */ } });
+  folderWatchers = [];
+  let watching = 0;
+  (dirs || []).forEach(dir => {
+    try {
+      const w = fs.watch(dir, { recursive: true }, (_type, name) => {
+        if (name && !VIDEO_EXTENSIONS.includes(path.extname(String(name)).toLowerCase())) return;
+        clearTimeout(watchTimer);
+        watchTimer = setTimeout(() => {
+          if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('library:changed');
+        }, 4000);
+      });
+      w.on('error', () => { try { w.close(); } catch (e) { /* ignore */ } });
+      folderWatchers.push(w);
+      watching++;
+    } catch (e) { /* offline drive or no access: the start-up scan still covers it */ }
+  });
+  return { watching };
+});
+
 ipcMain.handle('fs:rescanFolder', (event, dirPath, skipList) => {
   const failed = [];
   const skip = new Set((skipList || []).map(p => String(p).replace(/[\\/]+$/, '').toLowerCase()));

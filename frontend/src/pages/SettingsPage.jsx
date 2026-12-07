@@ -3,6 +3,7 @@ import { openUserGuide } from "@/lib/userGuide";
 import { HelpLink } from "@/components/HelpLink";
 import { BookOpen } from "lucide-react";
 import { EffectsSetting } from "@/components/EffectsSetting";
+import { AutoUpdateLibrarySetting } from "@/components/AutoUpdateLibrarySetting";
 import { useNavigate } from "react-router-dom";
 import { useLicense } from "@/context/LicenseContext";
 import { motion } from "framer-motion";
@@ -1427,6 +1428,7 @@ export default function SettingsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="px-4 pb-3">
+              <AutoUpdateLibrarySetting />
               <div className="grid md:grid-cols-2 gap-3">
               {/* Recently Deleted */}
               <div className="p-3 rounded-lg border border-border bg-secondary/30 space-y-2">

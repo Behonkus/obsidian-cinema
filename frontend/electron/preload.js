@@ -32,6 +32,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
   listDirectory: (dirPath) => ipcRenderer.invoke('fs:listDirectory', dirPath),
   checkRoots: (roots) => ipcRenderer.invoke('fs:checkRoots', roots),
   rescanFolder: (dirPath, skipList) => ipcRenderer.invoke('fs:rescanFolder', dirPath, skipList),
+  watchFolders: (dirs) => ipcRenderer.invoke('fs:watchFolders', dirs),
+  onLibraryChanged: (callback) => {
+    const handler = () => callback();
+    ipcRenderer.on('library:changed', handler);
+    return () => ipcRenderer.removeListener('library:changed', handler);
+  },
   scanForVideos: (dirPath, recursive) => ipcRenderer.invoke('fs:scanForVideos', dirPath, recursive),
   pathExists: (checkPath) => ipcRenderer.invoke('fs:pathExists', checkPath),
   renameFile: (oldPath, newName) => ipcRenderer.invoke('fs:renameFile', oldPath, newName),

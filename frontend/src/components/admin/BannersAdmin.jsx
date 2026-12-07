@@ -27,6 +27,16 @@ const OFFER_TEMPLATE = () => ({
   target: "free",
 });
 
+const AUTO_UPDATE_TEMPLATE = () => ({
+  ...EMPTY,
+  title: "Adding movies just got easier",
+  message: "Drop new files into your library folders and they appear automatically. Name them like Movie Title (2019).mkv for the best matches",
+  tone: "update",
+  button_label: "See the guide",
+  button_url: `${window.location.origin}/Obsidian-Cinema-User-Guide.pdf`,
+  target: "all",
+});
+
 const EMPTY = { title: "", message: "", tone: "announce", button_label: "", button_url: "", target: "all", target_version: packageJson.version, target_emails: [], starts_at: "", ends_at: "", dismissible: true, active: true };
 const toLocal = (iso) => { if (!iso) return ""; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 const toIso = (local) => (local ? new Date(local).toISOString() : null);
@@ -133,6 +143,11 @@ export default function BannersAdmin() {
             {!editId && (
               <Button size="sm" variant="outline" onClick={() => setForm(OFFER_TEMPLATE())} data-testid="banner-offer-template-btn">
                 Use 20%-off Pro offer template
+              </Button>
+            )}
+            {!editId && (
+              <Button size="sm" variant="outline" onClick={() => setForm(AUTO_UPDATE_TEMPLATE())} data-testid="banner-autoupdate-template-btn">
+                Use "files appear automatically" template
               </Button>
             )}
           </div>
