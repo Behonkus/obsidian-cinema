@@ -940,6 +940,9 @@ export default function LocalLibraryPage() {
   };
 
   // Track movie activity (views and plays)
+  const hasBeenPlayed = (movieId) => {
+    try { return (JSON.parse(localStorage.getItem(ACTIVITY_KEY)) || {})[movieId]?.plays > 0; } catch (e) { return false; }
+  };
   const trackActivity = (movieId, type) => {
     try {
       var saved = localStorage.getItem(ACTIVITY_KEY);
@@ -2690,7 +2693,7 @@ export default function LocalLibraryPage() {
           addFolderButton={<LocalDirectoryBrowser onMoviesFound={handleMoviesFound} label="Add your first folder" testId="welcome-add-folder-btn" />}
         />
       ) : (<>
-        {showShelf && shelfMode === 'shelf' && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
+        {showShelf && shelfMode === 'shelf' && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} isPlayed={hasBeenPlayed} />}
         {showShelf && shelfMode === 'drawer' && <JustAddedDrawer items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
         {quickFilter === 'offline' ? (
         <div className="space-y-8" data-testid="offline-groups">

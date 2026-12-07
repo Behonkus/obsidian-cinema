@@ -2979,6 +2979,7 @@ CHANGELOG = [
             "Your library now updates itself: folders are checked each time the app opens, and new files appear the moment you drop them into a library folder (switch it off in Settings \u203a Library Management)",
             "New \"No Match\" quick filter in the sidebar shows titles that haven't found a match yet",
             "New \"Just added\" shelf: your 24 newest titles stand above the library as DVD and Blu-ray cases \u2014 hover one to slide out its cover, click to open it, fold the shelf away, or switch to a side drawer or hide it (Settings \u203a Library Visual Effects)",
+            "\"Pick something for me\" on the shelf: a light runs along the cases, then one slides out and opens \u2014 titles you haven't played yet come first",
             "The app now also checks for new versions every 6 hours while it stays open",
         ],
     },

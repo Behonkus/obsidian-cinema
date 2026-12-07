@@ -216,7 +216,7 @@ h1("Browsing the library")
 shot("04-library", "The Library page: header with counts, Add Folder / Update Library / Tools, and the library bar.")
 h2("The header")
 p("Your 24 newest titles stand on the <b>Just added</b> shelf at the top of the library as DVD and Blu-ray case spines. "
-  "Hover a case to slide out its cover, click it to open the title, or click the heading to fold the shelf away. "
+  "Hover a case to slide out its cover, click it to open the title, or click the heading to fold the shelf away. Can\u2019t decide? <b>Pick something for me</b> pulls a random case off the shelf, favouring titles you haven\u2019t played yet. "
   "Prefer it out of the way? Switch to a side drawer (a tab on the right edge) or hide it in <b>Settings \u203a Library Visual Effects \u203a \u201cJust added\u201d titles</b>.")
 p("Shows the category counts and three main buttons: <b>Add Folder</b>, <b>Update Library</b> and <b>Tools</b>. "
   "The Tools button shows an amber badge when something needs your attention.")
