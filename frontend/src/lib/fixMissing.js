@@ -1,4 +1,4 @@
-import { parseFilename, fetchDetails, fetchFullMetadata, normalizeGenres, runPool, titleSimilarity } from "@/lib/tmdbMatcher";
+import { parseFilename, fetchDetails, fetchFullMetadata, normalizeGenres, runPool, titleSimilarity, punctuationVariants } from "@/lib/tmdbMatcher";
 import { isMultiPart } from "@/lib/multiPart";
 
 const WDQS = 'https://query.wikidata.org/sparql';
@@ -110,13 +110,22 @@ async function wikidataByTitle(movie) {
   const title = parsed.title || movie.title;
   const year = movie.year || parsed.year;
   if (!title || !year) return null;
+  let titleForSearch = title;
   const search = async (cls, withYear) => {
-    const q = WD_API + '?action=query&list=search&format=json&origin=*&srlimit=7&srsearch=' + encodeURIComponent(title + (withYear ? ' ' + year : '') + ' haswbstatement:P31=' + cls);
+    const q = WD_API + '?action=query&list=search&format=json&origin=*&srlimit=7&srsearch=' + encodeURIComponent(titleForSearch + (withYear ? ' ' + year : '') + ' haswbstatement:P31=' + cls);
     const res = await fetch(q).then(r => r.json()).catch(() => null);
     return ((res && res.query && res.query.search) || []).map(h => h.title).filter(t => /^Q\d+$/.test(t));
   };
-  let ids = [...new Set([...(await search('Q11424', true)), ...(await search('Q5398426', true))])];
-  if (ids.length === 0) ids = [...new Set([...(await search('Q11424', false)), ...(await search('Q5398426', false))])];
+  const searchBoth = async (withYear) => [...new Set([...(await search('Q11424', withYear)), ...(await search('Q5398426', withYear))])];
+  let ids = await searchBoth(true);
+  if (ids.length === 0) ids = await searchBoth(false);
+  // Apostrophes, dashes and "&" can hide a match: retry with punctuation variants
+  for (const v of punctuationVariants(title)) {
+    if (ids.length) break;
+    titleForSearch = v;
+    ids = await searchBoth(true);
+    if (ids.length === 0) ids = await searchBoth(false);
+  }
   if (ids.length === 0) return null;
   const values = ids.map(id => 'wd:' + id).join(' ');
   const rows = await sparql(`SELECT ?id ?label ?pub ?genreLabel ?score ?byLabel ?when WHERE { VALUES ?item { ${values} } BIND(STR(?item) AS ?id) OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } ${FIELDS} }`).catch(() => []);

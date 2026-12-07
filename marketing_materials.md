@@ -1,4 +1,4 @@
-# Obsidian Cinema — Marketing Materials (Updated v1.7.6)
+# Obsidian Cinema — Marketing Materials (Updated v1.7.7)
 
 ---
 
@@ -41,6 +41,7 @@ Obsidian Cinema sits between a file manager and a full media server. Point it at
 - **Brighter poster glow (new in 1.7.4)** — hovering a poster washes the whole window in its colours, now more vivid and flowing behind a softly see-through sidebar. A new Poster glow slider in Settings lets you pick anything from Off to Vivid, with a live preview, and the glow can follow each poster's colours or your accent theme colour, with one-tap Cinema, Neon, Calm and Off presets.
 - **Poster pop-out (new in 1.7.5)** — tap the small corner button on a title's poster to see it big and sharp with its title and year, then flip through your library's posters with the arrow keys, or press Slideshow for a hands-free cinema lobby display (6, 10 or 15 seconds per poster, in order or shuffled). Full-screen Lobby Mode adds slow poster zooms, a blurred poster backdrop and a "Now Showing" banner, turning a spare TV into a cinema lobby display — launch it from the sidebar and play just your Favourites, one collection or one genre to match tonight's movie night.
 - **Effortless updates (new in 1.7.6)** — new versions download quietly in the background; a small "Restart to update" notice appears when ready, or the update installs next time you close the app.
+- **Smarter matching (new in 1.7.7)** — titles with apostrophes, dashes or "&" (Ocean's Eleven, Spider-Man, Fast & Furious) are automatically retried in every spelling, so far more of your collection finds its posters and details.
 - **AI-powered recommendations** — personalized movie suggestions based on your viewing and browsing activity, powered by GPT-4o.
 - **One-click playback** in your default media player (VLC, MPC, Windows Media Player — your choice).
 - **Favorites** — star movies with an animated confetti burst. Persists across sessions and survives updates.
@@ -91,7 +92,7 @@ Obsidian Cinema scans your local and network drives, automatically fetches movie
 
 ### Key Facts
 - **Platform:** Windows (Electron-based desktop app)
-- **Version:** 1.7.6
+- **Version:** 1.7.7
 - **Price:** Free (500 of your own files, 3 collections) / Pro $25 one-time (no library limit)
 - **Data Source:** TMDB for posters, metadata, and cast data
 - **AI Engine:** GPT-4o for personalized movie recommendations

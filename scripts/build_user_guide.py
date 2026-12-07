@@ -14,7 +14,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 Table, TableStyle, Image, KeepTogether, NextPageTemplate)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.7.6"
+VERSION = "1.7.7"
 OUT = "/app/frontend/public/Obsidian-Cinema-User-Guide.pdf"
 SHOTS = "/app/docs/guide_screenshots"
 
@@ -243,7 +243,8 @@ bullets(["<b>Play (Default Player)</b> opens the file in your default video play
          "Press <b>Slideshow</b> (or Space) to flip through posters automatically like a cinema lobby display. Choose 6, 10 (default) or 15 seconds per poster and turn on shuffle; the controls fade away until you move the mouse.",
          "<b>Lobby Mode</b> goes full screen with slow poster zooms over a blurred copy of the poster and a \u201cNow Showing\u201d banner \u2014 great on a spare TV. Open it from <b>Lobby Mode</b> in the sidebar or from the enlarged poster, then pick a playlist (All titles, Favourites, the current view, a collection or a genre), shuffle and speed. Press Esc or the X to leave."])
 box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matches</b>. It lists titles the app was unsure about so you can "
-    "pick the right match.", "tip")
+    "pick the right match. Titles with apostrophes, dashes or \u201c&amp;\u201d (Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) "
+    "are automatically retried without them, so you rarely need to retype a search.", "tip")
 
 h1("TV shows, seasons and multi-part titles")
 bullets(["In a TV Shows folder each show becomes one card. Open it to see seasons and episodes and play any of them.",

@@ -162,6 +162,36 @@ export async function tmdbGet(path, apiKey, params = {}, attempt = 0, meta = nul
   }
 }
 
+// Search fallbacks for titles whose apostrophes, dashes or ampersands trip up exact search:
+// "Ocean's Eleven" -> "Oceans Eleven" / "Ocean s Eleven", "Spider-Man" -> "Spider Man" / "SpiderMan",
+// "Fast & Furious" <-> "Fast and Furious". Never includes the title itself.
+export function punctuationVariants(title) {
+  const t = String(title || '').trim();
+  if (!t) return [];
+  const tidy = s => s.replace(/\s+/g, ' ').trim();
+  const apos = /['’‘`´]/g;
+  const dash = /\s*[-‐‑–—]\s*/g;
+  const out = [];
+  if (apos.test(t)) { out.push(tidy(t.replace(apos, ''))); out.push(tidy(t.replace(apos, ' '))); }
+  if (/[-‐‑–—]/.test(t)) { out.push(tidy(t.replace(dash, ' '))); out.push(tidy(t.replace(/(\w)[-‐‑]+(\w)/g, '$1$2'))); }
+  if (t.includes('&')) out.push(tidy(t.replace(/\s*&\s*/g, ' and ')));
+  else if (/\sand\s/i.test(t)) out.push(tidy(t.replace(/\s+and\s+/gi, ' & ')));
+  // Everything at once: plain words only
+  out.push(tidy(t.replace(apos, '').replace(/&/g, ' and ').replace(/[^\p{L}\p{N}]+/gu, ' ')));
+  return [...new Set(out)].filter(v => v && v.toLowerCase() !== t.toLowerCase());
+}
+
+// Run a search, then retry with punctuation variants until one returns results
+export async function searchWithVariants(title, run) {
+  const first = await run(title);
+  if (first && first.length) return first;
+  for (const v of punctuationVariants(title)) {
+    const res = await run(v);
+    if (res && res.length) return res;
+  }
+  return first || [];
+}
+
 function titleVariants(title) {
   const out = [title];
   const noSub = title.split(/\s+[-–:]\s+|:\s*/)[0];
@@ -206,6 +236,8 @@ export async function findBestMatch(movie, apiKey, opts = {}) {
   };
   const searches = [];
   baseTitles.forEach(t => titleVariants(t).forEach(v => searches.push(v)));
+  // Punctuation fallbacks go last, so they only run when the plain searches found nothing good
+  baseTitles.forEach(t => punctuationVariants(t).forEach(v => searches.push(v)));
   const uniqueSearches = [...new Set(searches)];
   const searchTv = async () => {
     for (const q of uniqueSearches) {

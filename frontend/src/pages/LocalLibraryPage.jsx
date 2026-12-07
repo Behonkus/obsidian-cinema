@@ -99,7 +99,7 @@ import { PosterBackdrop } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
 import { Expand } from "lucide-react";
-import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres } from "@/lib/tmdbMatcher";
+import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
 import { YearMismatchDialog } from "@/components/YearMismatchDialog";
@@ -872,11 +872,15 @@ export default function LocalLibraryPage() {
 
     setPosterSearching(true);
     try {
-      const query = encodeURIComponent(searchText.trim());
-      const [movieData, tvData] = await Promise.all([
-        fetch(TMDB_API + '/search/movie?api_key=' + tmdbApiKey + '&query=' + query).then(r => r.json()).catch(() => ({})),
-        fetch(TMDB_API + '/search/tv?api_key=' + tmdbApiKey + '&query=' + query).then(r => r.json()).catch(() => ({})),
-      ]);
+      let movieData = {}, tvData = {};
+      await searchWithVariants(searchText.trim(), async (text) => {
+        const query = encodeURIComponent(text);
+        [movieData, tvData] = await Promise.all([
+          fetch(TMDB_API + '/search/movie?api_key=' + tmdbApiKey + '&query=' + query).then(r => r.json()).catch(() => ({})),
+          fetch(TMDB_API + '/search/tv?api_key=' + tmdbApiKey + '&query=' + query).then(r => r.json()).catch(() => ({})),
+        ]);
+        return [...(movieData.results || []), ...(tvData.results || [])].filter(r => r.poster_path);
+      });
       const toResult = (r, type) => ({
         id: r.id,
         media_type: type,
@@ -3020,9 +3024,10 @@ export default function LocalLibraryPage() {
                     onClick={async () => {
                       if (!tmdbApiKey) { toast.error('Add your TMDB API key in Settings first'); return; }
                       try {
-                        const query = encodeURIComponent(selectedMovie.title);
-                        const resp = await fetch(TMDB_API + '/search/movie?api_key=' + tmdbApiKey + '&query=' + query);
-                        const data = await resp.json();
+                        const data = { results: await searchWithVariants(selectedMovie.title, async (text) => {
+                          const resp = await fetch(TMDB_API + '/search/movie?api_key=' + tmdbApiKey + '&query=' + encodeURIComponent(text));
+                          return ((await resp.json()) || {}).results || [];
+                        }) };
                         if (data.results && data.results.length > 0) {
                           const best = data.results[0];
                           const meta = {};

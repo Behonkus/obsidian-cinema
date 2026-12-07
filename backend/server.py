@@ -2970,6 +2970,14 @@ async def admin_get_stats(request: Request, session_token: Optional[str] = Cooki
 
 CHANGELOG = [
     {
+        "version": "1.7.7",
+        "date": "2026-12",
+        "highlights": [
+            "Smarter title search: when a title with an apostrophe, dash or \"&\" finds nothing, the app automatically retries without them (Ocean's \u2192 Oceans, Spider-Man \u2192 Spider Man, & \u2194 and)",
+            "Works everywhere titles are looked up: automatic matching, Enrich details, the online fallback source and the poster/match search box",
+        ],
+    },
+    {
         "version": "1.7.6",
         "date": "2026-12",
         "highlights": [
