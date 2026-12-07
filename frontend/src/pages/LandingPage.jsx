@@ -36,6 +36,7 @@ import { Button } from "@/components/ui/button";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { LandingFaq } from "@/components/LandingFaq";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
+import { LandingNewFeatures } from "@/components/LandingNewFeatures";
 
 const FEATURES = [
   {
@@ -343,6 +344,8 @@ export default function LandingPage() {
       <BeforeAfterSlider />
 
       {/* ── Features ── */}
+      <LandingNewFeatures />
+
       <section id="features" className="relative py-20 md:py-28 px-6">
         <div className="max-w-6xl mx-auto">
           <motion.div

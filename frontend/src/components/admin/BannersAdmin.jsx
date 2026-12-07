@@ -27,14 +27,26 @@ const OFFER_TEMPLATE = () => ({
   target: "free",
 });
 
+const RELEASES_URL = "https://github.com/Behonkus/obsidian-cinema/releases/latest";
 const AUTO_UPDATE_TEMPLATE = () => ({
   ...EMPTY,
-  title: "Adding movies just got easier",
-  message: "Drop new files into your library folders and they appear automatically. Name them like Movie Title (2019).mkv for the best matches",
+  title: "Your library can now update itself",
+  message: "Update to 1.7.7 and new files dropped into your folders appear on their own — no Update Library needed",
   tone: "update",
-  button_label: "See the guide",
-  button_url: `${window.location.origin}/Obsidian-Cinema-User-Guide.pdf`,
-  target: "all",
+  button_label: "Get 1.7.7",
+  button_url: RELEASES_URL,
+  target: "older",
+  target_version: "1.7.7",
+});
+const SHELF_TEMPLATE = () => ({
+  ...EMPTY,
+  title: "Meet the new \"Just added\" shelf",
+  message: "Your newest titles on a shelf of DVD and Blu-ray cases — plus a Pick something for me button. Update to 1.7.7 to try it",
+  tone: "celebrate",
+  button_label: "Get 1.7.7",
+  button_url: RELEASES_URL,
+  target: "older",
+  target_version: "1.7.7",
 });
 
 const EMPTY = { title: "", message: "", tone: "announce", button_label: "", button_url: "", target: "all", target_version: packageJson.version, target_emails: [], starts_at: "", ends_at: "", dismissible: true, active: true };
@@ -147,7 +159,12 @@ export default function BannersAdmin() {
             )}
             {!editId && (
               <Button size="sm" variant="outline" onClick={() => setForm(AUTO_UPDATE_TEMPLATE())} data-testid="banner-autoupdate-template-btn">
-                Use "files appear automatically" template
+                Use "library updates itself" template
+              </Button>
+            )}
+            {!editId && (
+              <Button size="sm" variant="outline" onClick={() => setForm(SHELF_TEMPLATE())} data-testid="banner-shelf-template-btn">
+                Use "Just added shelf" template
               </Button>
             )}
           </div>

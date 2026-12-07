@@ -2972,6 +2972,10 @@ CHANGELOG = [
     {
         "version": "1.7.7",
         "date": "2026-12",
+        "spotlight": [
+            {"title": "Your library updates itself", "text": "Just drop new files into your library folders \u2014 they appear on their own, no Update Library needed.", "image": "/promo/auto-update.jpg"},
+            {"title": "The new \"Just added\" shelf", "text": "Your newest titles stand on a shelf as DVD and Blu-ray cases. Hover to slide one out, or let it pick tonight's film.", "image": "/promo/shelf.jpg"},
+        ],
         "highlights": [
             "Smarter title search: when a title with an apostrophe, dash or \"&\" finds nothing, the app automatically retries without them (Ocean's \u2192 Oceans, Spider-Man \u2192 Spider Man, & \u2194 and)",
             "Works everywhere titles are looked up: automatic matching, Enrich details, the online fallback source and the poster/match search box",

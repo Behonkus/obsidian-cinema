@@ -551,3 +551,6 @@ code {
 .oc-case-picked { width: 128px; transform: translateY(-22px) scale(1.04); z-index: 3; box-shadow: 0 0 0 2px #f59e0b, 0 18px 40px -8px hsl(var(--primary) / 0.9); }
 .oc-case-picked .oc-case-cover { opacity: 1; }
 .oc-case-picked .oc-case-spine { opacity: 0; }
+.oc-spot { animation: ocLightIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.oc-promo-frame { position: relative; padding: 6px; border-radius: 18px; background: linear-gradient(140deg, hsl(var(--primary) / 0.55), rgb(255 255 255 / 0.06) 40%, rgb(245 158 11 / 0.35)); box-shadow: 0 30px 80px -30px hsl(var(--primary) / 0.7); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.oc-promo-frame:hover { transform: translateY(-4px) rotate(-0.3deg); }

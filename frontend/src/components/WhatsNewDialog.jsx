@@ -3,6 +3,7 @@ import { PartyPopper } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { ReleaseHighlights } from "./ReleaseHighlights";
+import { WhatsNewSpotlight } from "./WhatsNewSpotlight";
 import { compareVersions, fetchChangelog, releasesBetween, SEEN_KEY, WHATS_NEW_DONE_EVENT } from "@/lib/changelog";
 import packageJson from "../../package.json";
 
@@ -30,15 +31,17 @@ export default function WhatsNewDialog() {
     window.dispatchEvent(new Event(WHATS_NEW_DONE_EVENT));
   };
 
+  const spotlight = releases.find(r => r.spotlight?.length)?.spotlight;
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
-      <DialogContent className="sm:max-w-lg" data-testid="whats-new-dialog">
+      <DialogContent className={spotlight ? "sm:max-w-2xl max-h-[90vh] overflow-y-auto" : "sm:max-w-lg"} data-testid="whats-new-dialog">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2" data-testid="whats-new-title">
             <PartyPopper className="w-5 h-5 text-primary" /> What's new in v{CURRENT}
           </DialogTitle>
           <DialogDescription>You've been updated. Here's what changed:</DialogDescription>
         </DialogHeader>
+        {spotlight && <WhatsNewSpotlight items={spotlight} />}
         <ReleaseHighlights releases={releases} testId="whats-new-highlights" />
         <DialogFooter>
           <Button onClick={close} data-testid="whats-new-close-btn">Got it</Button>
