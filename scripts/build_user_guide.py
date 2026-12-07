@@ -215,6 +215,8 @@ p("Your choice sticks, even after Update Library. Choose <b>Back to folder\u2019
 h1("Browsing the library")
 shot("04-library", "The Library page: header with counts, Add Folder / Update Library / Tools, and the library bar.")
 h2("The header")
+p("Your 24 newest titles stand on the <b>Just added</b> shelf at the top of the library as DVD and Blu-ray case spines. "
+  "Hover a case to slide out its cover, click it to open the title, or click the heading to fold the shelf away.")
 p("Shows the category counts and three main buttons: <b>Add Folder</b>, <b>Update Library</b> and <b>Tools</b>. "
   "The Tools button shows an amber badge when something needs your attention.")
 h2("The library bar")

@@ -98,6 +98,7 @@ import { FolderX } from "lucide-react";
 import { PosterBackdrop } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
+import { JustAddedShelf } from "@/components/JustAddedShelf";
 import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
 import { Expand } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -1986,6 +1987,11 @@ export default function LocalLibraryPage() {
   }, [movies, typedDirs, categoryOf]);
 
   const displayedMovies = filteredMovies.slice(0, visibleCount);
+  // "Just added" shelf: the 24 newest titles, only on the plain All view
+  const showShelf = !quickFilter && !searchQuery && !selectedGenre && !activeCategory && !activeDirectory && !personIds && !selectMode;
+  const justAdded = useMemo(() => (showShelf ? sortNewestAdded(filteredMovies.filter(m => m.added_at)).slice(0, 24) : []),
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [filteredMovies, showShelf]);
   const hasMore = visibleCount < filteredMovies.length;
 
   // Reset visible count when filters change
@@ -2681,7 +2687,9 @@ export default function LocalLibraryPage() {
         <WelcomeGuide
           addFolderButton={<LocalDirectoryBrowser onMoviesFound={handleMoviesFound} label="Add your first folder" testId="welcome-add-folder-btn" />}
         />
-      ) : quickFilter === 'offline' ? (
+      ) : (<>
+        {showShelf && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} />}
+        {quickFilter === 'offline' ? (
         <div className="space-y-8" data-testid="offline-groups">
           <p className="text-xs text-muted-foreground flex items-center gap-1">Titles on drives that aren't connected right now, grouped by drive. <HelpLink chapter="drives" label="Offline drives" /></p>
           {Object.keys(offlineByDrive).length === 0 && (
@@ -2746,6 +2754,7 @@ export default function LocalLibraryPage() {
         </div>
         )
       )}
+      </>)}
 
       {selectMode && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-xl shadow-2xl px-4 py-2" data-testid="select-bar">

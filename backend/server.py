@@ -2978,6 +2978,8 @@ CHANGELOG = [
             "New Tools \u203a Retry unmatched titles: one click searches again for every title that never found a match, using the smarter search",
             "Your library now updates itself: folders are checked each time the app opens, and new files appear the moment you drop them into a library folder (switch it off in Settings \u203a Library Management)",
             "New \"No Match\" quick filter in the sidebar shows titles that haven't found a match yet",
+            "New \"Just added\" shelf: your 24 newest titles stand on a shelf as DVD and Blu-ray cases \u2014 hover one to slide out its cover, click to open it, or fold the shelf away",
+            "The app now also checks for new versions every 6 hours while it stays open",
         ],
     },
     {

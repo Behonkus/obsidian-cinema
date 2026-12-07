@@ -7,6 +7,7 @@ import { fetchChangelog, notesToList, releasesBetween, SEEN_KEY, WHATS_NEW_DONE_
 import packageJson from "../../package.json";
 
 const DISMISS_KEY = "obsidian_cinema_update_prompt_dismissed";
+const RECHECK_MS = 6 * 60 * 60 * 1000;
 const RELEASES_URL = "https://github.com/Behonkus/obsidian-cinema/releases/latest";
 let startupChecked = false;
 
@@ -62,6 +63,10 @@ export default function UpdatePrompt() {
     if (!startupChecked) {
       startupChecked = true;
       setTimeout(() => api.checkForUpdates().catch(() => {}), 5000);
+      // Keep checking while the app stays open, so long sessions still get new versions
+      setInterval(() => {
+        api.getUpdateStatus().then((st) => { if (!st?.isDownloaded && !st?.isDownloading) api.checkForUpdates().catch(() => {}); }).catch(() => {});
+      }, RECHECK_MS);
     }
     return () => typeof unsubscribe === "function" && unsubscribe();
   }, []);
