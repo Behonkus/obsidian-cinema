@@ -17,15 +17,8 @@ import { Aisle } from "@/components/store/Aisle";
 import { NewReleasesWall, StaffPicks } from "@/components/store/StoreWalls";
 import { BoxViewer } from "@/components/store/BoxViewer";
 import { Checkout } from "@/components/store/Checkout";
-import { useStoreAmbience, playTone, CHIME, BEEP } from "@/components/store/useStoreAmbience";
-
-function Lights() {
-  return (
-    <div className="rv-lights" aria-hidden="true">
-      {[6, 30, 54, 78].map((l, i) => <span key={l} className={"rv-tube" + (i === 1 ? " flicker" : "")} style={{ left: l + '%' }} />)}
-    </div>
-  );
-}
+import { useStoreAmbience, playTone, CHIME, BEEP, BUZZ, SPOOK } from "@/components/store/useStoreAmbience";
+import { Lights } from "@/components/store/Lights";
 
 export default function VideoStorePage() {
   const navigate = useNavigate();
@@ -75,7 +68,7 @@ export default function VideoStorePage() {
 
   return (
     <div className="rv-root" data-testid="video-store">
-      <Lights />
+      <Lights horror={!!aisle && aisle.horror} onBuzz={() => playTone(audio, BUZZ, 'sawtooth', 0.03)} />
       <div className="rv-hum" />
       <div className="absolute top-3 left-4 right-4 z-30 flex items-center justify-between">
         <button type="button" onClick={() => inside && setView('map')} data-testid="store-header-logo"><StoreLogo size="md" className="!text-base" /></button>
@@ -92,7 +85,7 @@ export default function VideoStorePage() {
         {view === 'new' && <NewReleasesWall items={fresh} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {view === 'bin' && <PreviouslyViewedBin items={bin} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {view === 'staff' && <StaffPicks picks={picks} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
-        {aisle && <Aisle key={aisle.id} aisle={aisle} newIds={newIds} onPull={setPulled} onMap={() => setView('map')}
+        {aisle && <Aisle key={aisle.id} aisle={aisle} newIds={newIds} onPull={setPulled} onSpook={() => playTone(audio, SPOOK, 'triangle', 0.08)} onMap={() => setView('map')}
           onPrev={() => setView((view - 1 + aisles.length) % aisles.length)} onNext={() => setView((view + 1) % aisles.length)} />}
       </div>
       <AnimatePresence>

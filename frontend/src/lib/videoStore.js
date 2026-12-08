@@ -31,7 +31,7 @@ export function buildAisles(movies) {
   const big = aisles.filter((a) => a.name !== 'Everything Else').slice(0, 11);
   const rest = aisles.filter((a) => !big.includes(a)).flatMap((a) => a.items);
   if (rest.length) big.push({ name: 'Everything Else', items: rest });
-  return big.map((a, i) => ({ id: 'aisle-' + i, number: i + 1, name: a.name, items: [...a.items].sort(byTitle) }));
+  return big.map((a, i) => ({ id: 'aisle-' + i, number: i + 1, name: a.name, horror: /horror/i.test(a.name), items: [...a.items].sort(byTitle) }));
 }
 
 export const newReleases = (movies) => [...movies].filter((m) => m.added_at).sort((a, b) => b.added_at - a.added_at).slice(0, 18);

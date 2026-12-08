@@ -31,17 +31,19 @@ export function useStoreAmbience(on) {
 }
 
 // A short two-tone chime before PA announcements and a scanner beep at checkout
-export function playTone(ctxRef, notes) {
+export function playTone(ctxRef, notes, type = 'sine', vol = 0.12) {
   const ctx = ctxRef.current;
   if (!ctx) return;
   notes.forEach(([freq, at, len]) => {
     const o = ctx.createOscillator(); const g = ctx.createGain();
-    o.frequency.value = freq; o.type = 'sine';
+    o.frequency.value = freq; o.type = type;
     g.gain.setValueAtTime(0, ctx.currentTime + at);
-    g.gain.linearRampToValueAtTime(0.12, ctx.currentTime + at + 0.02);
+    g.gain.linearRampToValueAtTime(vol, ctx.currentTime + at + 0.02);
     g.gain.linearRampToValueAtTime(0, ctx.currentTime + at + len);
     o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + len + 0.05);
   });
 }
 export const CHIME = [[659, 0, 0.5], [523, 0.45, 0.7]];
 export const BEEP = [[1850, 0, 0.12]];
+export const BUZZ = [[120, 0, 0.08], [118, 0.12, 0.05], [122, 0.3, 0.1], [120, 0.6, 0.06]];
+export const SPOOK = [[98, 0, 1.6], [92.5, 0.4, 1.8], [138.6, 0.9, 1.4]];
