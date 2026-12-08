@@ -5,10 +5,11 @@ const BEAT = 60 / 112;
 const BARS = 6;
 const SINGERS = ['sing', 'dance', 'towel', 'sing', 'towel', 'dance', 'sing'];
 const CHANTS = ['FUNKY TOWEL!', 'Ooh! Ooh!', 'FUNKY TOWEL!', 'Get down, Joe!', 'FUNKY TOWEL!', 'FUNKY TOWEL!!!'];
+const ENCORE_CHANTS = ['ONE MORE TIME!', 'FUNKY TOWEL!', 'Louder, Joe!', 'FUNKY TOWEL!', 'Goodnight, Retro Video!', 'FUNKY TOWEL!!!'];
 const BASS = [82.4, 0, 82.4, 98, 0, 110, 0, 82.4, 0, 146.8, 0, 123.5, 110, 0, 98, 0];
 
 // An original funk groove made in the browser, with the roaches chanting along
-function playGroove(ctxRef) {
+function playGroove(ctxRef, chants) {
   const ctx = ctxRef && ctxRef.current;
   if (!ctx) return () => {};
   const out = ctx.createGain(); out.gain.value = 0.22; out.connect(ctx.destination);
@@ -38,7 +39,7 @@ function playGroove(ctxRef) {
   }
   let alive = true;
   const voices = () => (window.speechSynthesis ? window.speechSynthesis.getVoices() : []);
-  const timers = CHANTS.map((c, bar) => setTimeout(() => {
+  const timers = chants.map((c, bar) => setTimeout(() => {
     if (!alive || !window.speechSynthesis) return;
     const u = new SpeechSynthesisUtterance(c.replace(/!+/g, '!'));
     const v = voices(); if (v.length) u.voice = v[bar % v.length];
@@ -48,20 +49,62 @@ function playGroove(ctxRef) {
   return () => { alive = false; timers.forEach(clearTimeout); window.speechSynthesis && window.speechSynthesis.cancel(); try { out.disconnect(); } catch { /* already gone */ } };
 }
 
+// A crowd roar: filtered noise swell plus scattered claps and "encore!" shouts
+function crowdCheer(ctxRef) {
+  const ctx = ctxRef && ctxRef.current;
+  if (ctx) {
+    const len = 2.2, buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / d.length);
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 0.6;
+    const g = ctx.createGain(); g.gain.value = 0.35;
+    src.connect(bp).connect(g).connect(ctx.destination); src.start();
+    for (let k = 0; k < 18; k++) {
+      const c = ctx.createBufferSource(); c.buffer = buf; const cg = ctx.createGain(); const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 1800; cg.gain.value = 0.25;
+      c.connect(hp).connect(cg).connect(ctx.destination); const at = ctx.currentTime + Math.random() * 1.8; c.start(at, Math.random(), 0.04);
+    }
+    if (window.speechSynthesis) ['Encore!', 'Encore!'].forEach((w, i) => { const u = new SpeechSynthesisUtterance(w); u.pitch = 0.8 + i * 0.6; u.rate = 1.1; window.speechSynthesis.speak(u); });
+  }
+}
+
+// After the show: the crowd wants more
+const EncoreOffer = ({ onEncore }) => (
+  <div className="absolute left-0 right-0 bottom-full h-[230px] z-30 flex flex-col items-center justify-center gap-3" data-testid="store-encore-offer">
+    <div className="relative w-full h-12 pointer-events-none" aria-hidden="true">
+      {['ENCORE!', 'MORE!', 'ENCORE!', 'FUNKY TOWEL!', 'ENCORE!', 'WE LOVE YOU!'].map((t, i) => (
+        <span key={i} className="rv-crowd-shout rv-logo" style={{ left: 8 + i * 15 + '%', animationDelay: i * 0.35 + 's' }}>{t}</span>
+      ))}
+    </div>
+    <button type="button" onClick={onEncore} className="rv-encore-btn rv-logo" data-testid="store-encore-btn">ENCORE!</button>
+    <p className="text-[11px] text-white/70">The crowd goes wild. Bring them back for one more round?</p>
+  </div>
+);
+
 export function useRoachChoir(audio) {
   const [show, setShow] = useState(null);
   const stop = useRef(null);
   const live = useRef(false);
-  const start = useCallback(() => {
+  const [offer, setOffer] = useState(false);
+  const start = useCallback((encore = false) => {
     if (live.current) return;
     live.current = true;
-    stop.current = playGroove(audio);
-    setShow({ bar: 0, key: Date.now() });
+    setOffer(false);
+    stop.current && stop.current();
+    stop.current = playGroove(audio, encore ? ENCORE_CHANTS : CHANTS);
+    setShow({ bar: 0, key: Date.now(), encore });
   }, [audio]);
+  const encore = useCallback(() => { setOffer(false); crowdCheer(audio); setTimeout(() => { live.current = false; start(true); }, 900); }, [audio, start]);
   useEffect(() => {
     if (!show) return undefined;
     const t = setInterval(() => setShow((s) => (s && s.bar < BARS ? { ...s, bar: s.bar + 1 } : s)), 4 * BEAT * 1000);
-    const end = setTimeout(() => { live.current = false; setShow(null); }, (BARS * 4 * BEAT + 1.2) * 1000);
+    const end = setTimeout(() => {
+      const wasEncore = show && show.encore;
+      setShow(null);
+      if (wasEncore) { live.current = false; return; }
+      setOffer(true);
+      setTimeout(() => { setOffer((o) => { if (o) live.current = false; return false; }); }, 8000);
+    }, (BARS * 4 * BEAT + 1.2) * 1000);
     return () => { clearInterval(t); clearTimeout(end); };
   }, [show?.key]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stop.current && stop.current(), []);
@@ -69,19 +112,21 @@ export function useRoachChoir(audio) {
     let t = setTimeout(function next() { start(); t = setTimeout(next, 60000 + Math.random() * 30000); }, 8000);
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return { show, start };
+  return { show, offer, encore, start: () => start(false) };
 }
 
 // The choir row that rises from behind the New Release wall
-export const RoachChoir = ({ show }) => {
+export const RoachChoir = ({ show, offer, onEncore }) => {
+  if (offer) return <EncoreOffer onEncore={onEncore} />;
   if (!show) return null;
+  const chants = show.encore ? ENCORE_CHANTS : CHANTS;
   const ending = show.bar >= BARS;
   return (
     <>
       <div className="rv-disco" aria-hidden="true" data-testid="store-choir-lights" />
       <div className="absolute left-0 right-0 bottom-full h-[230px] overflow-hidden pointer-events-none z-30" data-testid="store-roach-choir">
-        <div className="rv-choir-marquee rv-logo">♪ LIVE ON THE NEW RELEASE WALL: THE ROACH CHOIR ♪</div>
-        {!ending && <p key={show.bar} className="rv-choir-chant rv-logo" data-testid="store-choir-chant">{CHANTS[show.bar]}</p>}
+        <div className="rv-choir-marquee rv-logo">{show.encore ? '♪ BY POPULAR DEMAND: ONE MORE ROUND! ♪' : '♪ LIVE ON THE NEW RELEASE WALL: THE ROACH CHOIR ♪'}</div>
+        {!ending && <p key={show.bar} className="rv-choir-chant rv-logo" data-testid="store-choir-chant">{chants[show.bar]}</p>}
         <div className={'rv-choir-row ' + (ending ? 'down' : 'up')} style={{ '--beat': BEAT + 's' }}>
           {SINGERS.map((p, i) => (
             <div key={i} className={'rv-choir-singer pose-' + p} style={{ animationDelay: (i % 2) * (BEAT / 2) + 's' }}>

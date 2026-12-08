@@ -255,3 +255,9 @@
   animation: rv-disco 3.2s linear infinite; }
 @keyframes rv-disco { 0% { filter: hue-rotate(0); transform: rotate(-12deg); } 50% { transform: rotate(12deg); } 100% { filter: hue-rotate(360deg); transform: rotate(-12deg); } }
 @media (prefers-reduced-motion: reduce) { .rv-choir-singer, .rv-disco { animation: none !important; } }
+.rv-encore-btn { pointer-events: auto; font-size: 38px; padding: 10px 38px; border-radius: 999px; color: #0b2d8f; background: linear-gradient(180deg, #fff36b, #ffd100 60%, #e6b800); border: 4px solid #fff;
+  box-shadow: 0 0 0 4px #c8102e, 0 0 40px rgba(255, 209, 0, .8), 0 12px 24px rgba(0, 0, 0, .5); animation: rv-encore 0.7s ease-in-out infinite alternate; cursor: pointer; }
+.rv-encore-btn:hover { filter: brightness(1.1); }
+@keyframes rv-encore { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.1) rotate(2deg); } }
+.rv-crowd-shout { position: absolute; top: 0; color: #fff; font-size: 18px; text-shadow: 2px 2px 0 #c8102e; animation: rv-shout 1.6s ease-out infinite; opacity: 0; white-space: nowrap; }
+@keyframes rv-shout { 0% { transform: translateY(20px) scale(.6); opacity: 0; } 25% { opacity: 1; transform: translateY(0) scale(1.1) rotate(-4deg); } 100% { transform: translateY(-24px) scale(1) rotate(3deg); opacity: 0; } }
