@@ -31,12 +31,12 @@ const RELEASES_URL = "https://github.com/Behonkus/obsidian-cinema/releases/lates
 const AUTO_UPDATE_TEMPLATE = () => ({
   ...EMPTY,
   title: "Your library can now update itself",
-  message: "Update to 1.7.7 and new files dropped into your folders appear on their own — no Update Library needed",
+  message: "Update to 1.7.8 and new files dropped into your folders appear on their own — no Update Library needed",
   tone: "update",
-  button_label: "Get 1.7.7",
+  button_label: "Get 1.7.8",
   button_url: RELEASES_URL,
   target: "older",
-  target_version: "1.7.7",
+  target_version: "1.7.8",
 });
 const MATCH_HELPER_TEMPLATE = () => ({
   ...EMPTY,
@@ -60,12 +60,12 @@ const THROWBACK_TEMPLATE = () => ({
 const SHELF_TEMPLATE = () => ({
   ...EMPTY,
   title: "Meet the new \"Just added\" shelf",
-  message: "Your newest titles on a shelf of DVD and Blu-ray cases — plus a Pick something for me button. Update to 1.7.7 to try it",
+  message: "Your newest titles on a shelf of DVD and Blu-ray cases — plus a Pick something for me button. Update to 1.7.8 to try it",
   tone: "celebrate",
-  button_label: "Get 1.7.7",
+  button_label: "Get 1.7.8",
   button_url: RELEASES_URL,
   target: "older",
-  target_version: "1.7.7",
+  target_version: "1.7.8",
 });
 
 const EMPTY = { title: "", message: "", tone: "announce", button_label: "", button_url: "", target: "all", target_version: packageJson.version, target_emails: [], starts_at: "", ends_at: "", dismissible: true, active: true };
