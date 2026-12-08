@@ -2012,6 +2012,17 @@ export default function LocalLibraryPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [filteredMovies, showShelf]);
   const hasMore = visibleCount < filteredMovies.length;
+  // Next 100 posters load on their own as you scroll near the bottom
+  const loadMoreRef = useRef(null);
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || !hasMore) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) setVisibleCount(prev => prev + 100);
+    }, { rootMargin: '900px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMore, visibleCount, showTrash]);
 
   // Reset visible count when filters change
   useEffect(() => {
@@ -2825,17 +2836,9 @@ export default function LocalLibraryPage() {
 
       {/* Load More */}
       {hasMore && !showTrash && (
-        <div className="flex flex-col items-center gap-2 py-4">
-          <p className="text-xs text-muted-foreground">
-            Showing {displayedMovies.length} of {filteredMovies.length} titles
-          </p>
-          <Button
-            variant="outline"
-            onClick={() => setVisibleCount(prev => prev + 100)}
-            data-testid="load-more-btn"
-          >
-            Load More
-          </Button>
+        <div ref={loadMoreRef} className="flex items-center justify-center gap-2 py-6 text-xs text-muted-foreground" data-testid="load-more-sentinel">
+          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          Showing {displayedMovies.length} of {filteredMovies.length} titles
         </div>
       )}
 

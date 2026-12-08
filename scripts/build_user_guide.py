@@ -214,6 +214,7 @@ p("Your choice sticks, even after Update Library. Choose <b>Back to folder\u2019
 
 h1("Browsing the library")
 shot("04-library", "The Library page: header with counts, Add Folder / Update Library / Tools, and the library bar.")
+p("Your whole collection loads when the app opens. To keep scrolling smooth with thousands of titles, posters appear 100 at a time and the next 100 load on their own as you scroll down. Search, filters, sorting and counts always cover the entire library.")
 h2("The header")
 p("Your 24 newest titles stand on the <b>Just added</b> shelf at the top of the library as DVD and Blu-ray case spines. "
   "Hover a case to slide out its cover, click it to open the title, or click the heading to fold the shelf away. Can\u2019t decide? <b>Pick something for me</b> pulls a random case off the shelf, favouring titles you haven\u2019t played yet. "

@@ -236,3 +236,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Tested: iteration_52 (71/71)
 - Backlog: full-library spine view (next release), "move custom entry back to No Match" (not chosen)
 - Admin › Banners: "Match Helper" template (New version style, targets versions older than 1.7.8, Get 1.7.8 → GitHub latest release) — verified via screenshot
+- Library: Load More button replaced by automatic loading on scroll (IntersectionObserver sentinel, 100 per step) — verified 100→200→300→350

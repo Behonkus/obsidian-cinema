@@ -2977,6 +2977,7 @@ CHANGELOG = [
             "Each title shows why it may not have matched, with a tip, and a pick list of likely matches found by trying many spellings, the folder name, and with or without the year",
             "Custom entries for titles that will never match: upload your own poster or use an auto-made one, and fill in title, year, genres, cast, runtime and synopsis",
             "Custom entries leave the No Match list, get their own sidebar filter and are never replaced by automatic matching",
+            "No more Load More button: the next 100 posters load on their own as you scroll",
         ],
     },
     {
