@@ -60,7 +60,10 @@ export default function VideoStorePage() {
     else toast.error('Could not find the file for this title');
     setRenting(null);
   };
-  const surprise = () => { if (movies.length) setRenting(movies[Math.floor(Math.random() * movies.length)]); };
+  const surprise = () => {
+    if (!movies.length) { toast.info('Gail looks at the empty shelves and shrugs. Add some titles to your library first.'); return; }
+    setRenting(movies[Math.floor(Math.random() * movies.length)]);
+  };
 
   return (
     <div className="rv-root" data-testid="video-store">
@@ -83,7 +86,7 @@ export default function VideoStorePage() {
       </div>
       <AnimatePresence>
         {pulled && <BoxViewer key="viewer" movie={pulled} newIds={newIds} onRent={rent} onClose={() => setPulled(null)} />}
-        {renting && <Checkout key="checkout" movie={renting} onPlay={play} onBack={() => setRenting(null)} />}
+        {renting && <Checkout key="checkout" movie={renting} newIds={newIds} onPlay={play} onBack={() => setRenting(null)} />}
       </AnimatePresence>
       {pa && (
         <div className="rv-pa absolute bottom-6 left-1/2 z-50 max-w-xl w-[90%] rounded-lg bg-black/80 border border-[var(--rv-yellow)]/60 px-4 py-3 flex items-start gap-3 shadow-2xl" data-testid="store-pa">

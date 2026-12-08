@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { RotateCw, Undo2, Star } from "lucide-react";
 import { posterSrc } from "@/components/store/VhsBox";
 import { StoreLogo } from "@/components/store/StoreLogo";
-import { priceTag, castNames, genreList } from "@/lib/videoStore";
+import { priceTag, castNames, genreList, hasRewindSticker } from "@/lib/videoStore";
 
 function Front({ movie, tag }) {
   const src = posterSrc(movie.poster_path, 'w500');
@@ -15,7 +15,7 @@ function Front({ movie, tag }) {
         <div className="rv-glare" />
       </div>
       <span className={"rv-price !text-xs !left-5 !bottom-6 " + tag.tone}>{tag.label} · {tag.price} · {tag.nights}</span>
-      <span className="rv-sticker-rewind !w-20 !h-20 !text-[11px] !bottom-16 !-right-3">BE KIND PLEASE REWIND</span>
+      {hasRewindSticker(movie) && <span className="rv-sticker-rewind !w-20 !h-20 !text-[11px] !bottom-16 !-right-3">BE KIND PLEASE REWIND</span>}
     </div>
   );
 }

@@ -1,0 +1,34 @@
+{
+  "summary": "Frontend-only E2E testing of the Rewind Video store mode (#/video-store) with /app/tests/video_store_harness.py (simulated Electron, 60 titles, /api/license/validate mocked for Pro). Covered: nav item, storefront for Pro, Free and an empty library, map, aisles (A-Z, signs, prev/next wrap, scroll on a 61-title aisle, Everything Else aisle with 12 aisles), price and rewind stickers, box viewer (flip by clicking the box and by button, put back, backdrop, Esc), checkout and receipt, play (openPath, toast, plays activity), New Releases wall with ALL OUT slots, Staff Picks (favourites s3, s7 first), map checkout spot, sound toggle saved across reload, header logo, Esc, Leave, and the PA announcement after 45s. Almost every item in the brief passes. One functional bug: the receipt shows the wrong price for NEW RELEASE titles. There are a few small issues besides that. No page errors (pageerror) were seen.",
+  "backend_issues": {"critical": [], "minor": [{"endpoint": "/api/auth/me", "issue": "Returns 401 on every load in desktop mode, which logs 'Failed to load resource 401' to the console. This also happens outside the store (not caused by this feature), but it means the console is not fully error-free."}]},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Checkout receipt (lib/videoStore.js receipt())", "issue": "receipt(m) calls priceTag(m) without newIds, so a NEW RELEASE title (box sticker says 'NEW RELEASE $3.99 · 2 NIGHTS') prints 'RENTAL · 5 NIGHTS $1.99' on the receipt, and the due date is 5 days out instead of 2. Seen when renting s59 from the New Releases wall. Fix: pass newIds into Checkout and receipt(m, newIds).", "selector": "[data-testid=store-receipt]", "priority": "MEDIUM"},
+      {"component": "Aisle A-Z sort (buildAisles byTitle)", "issue": "localeCompare without numeric:true does not sort numbers naturally: 'Test Feature 16' comes before 'Test Feature 8', and 'Rocky 10' would come before 'Rocky 2'. Use localeCompare(b, undefined, {numeric: true, sensitivity: 'base'}).", "selector": "[data-testid=store-shelves]", "priority": "LOW"},
+      {"component": "BoxViewer front", "issue": "The pulled box always shows the BE KIND PLEASE REWIND sticker, even when the same box on the shelf has none (hasRewindSticker is ignored). Small inconsistency.", "selector": "[data-testid=store-box-viewer]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Empty library", "issues": ["Staff Picks shows a blank page with no empty-state text (New Releases does have one: 'Kevin forgot to order').", "The map shows no aisles and no message.", "Clicking the Checkout spot on the map does nothing, with no feedback."]},
+      {"screen": "Staff Picks", "issues": ["Notes can repeat on the same wall: 'If you don't like it, the return slot is right there.' and 'Rented it 14 times...' each appear twice among 8 picks. Choosing notes by index instead of by hash would avoid this."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/video_store_harness.py"],
+  "action_items": [
+    "Pass newIds to Checkout and receipt() so NEW RELEASE rentals show $3.99 / 2 NIGHTS and the matching due date",
+    "Use a natural (numeric) A-Z sort for aisle titles",
+    "Optional: empty states for Staff Picks and the map when the library is empty; respect hasRewindSticker in BoxViewer; avoid repeated staff notes; clear the PA hide setTimeout on unmount"
+  ],
+  "critical_code_review_comments": [
+    "videoStore.receipt(): priceTag(m) is called without newIds, which causes the price mismatch above",
+    "VideoStorePage PA effect: the inner setTimeout(() => setPa(null), 9000) is never cleared. Leaving the store during an announcement sets state on an unmounted component (harmless in React 18, but untidy).",
+    "VideoStorePage: isStorePro() reads localStorage directly instead of the app's license context. It works with the harness, but check that it matches the rest of the app's Pro gating (for example, when a license is invalidated during the session).",
+    "surprise() does nothing silently when movies is empty"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "~96% (1 functional bug in about 25 checked behaviours)"},
+  "seed_data_creation": "None. Everything ran on the harness's sessionStorage library in fresh browser contexts.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use video_store_harness.init_script(pro, lib) and mock **/api/license/validate -> {valid:true}. IMPORTANT: after add_init_script, do page.goto(url) and then page.reload(). The tool has already loaded the base URL, so a hash-only goto does not re-run the init script. Results: Pro flows all pass. Free shows MEMBERS ONLY, and the upgrade button goes to #/activate. Empty library does not crash. A 75-title, 14-genre library gives 11 aisles plus Everything Else, with no genre in the Everything Else aisle. Scrolling works on the 61-title aisle. A title with no file_path shows the toast 'Could not find the file for this title'. The PA announcement appeared after ~46s. Retest the receipt price for NEW RELEASE (s59) after the fix."
+}

@@ -29,6 +29,7 @@ export const StoreMap = ({ aisles, onAisle, onNew, onStaff, onCounter, joke }) =
               <span className="text-[11px] text-white/60">{a.items.length} titles</span>
             </Spot>
           ))}
+          {!aisles.length && <p className="col-span-full text-white/70 py-10 text-center" data-testid="store-map-empty">The shelves are bare. Add folders to your library and the aisles fill up.</p>}
         </div>
         <div className="col-span-12 lg:col-span-3 grid gap-3 content-start">
           <Spot onClick={onStaff} testid="store-map-staff" className="h-28 bg-[#f6f1e3] text-[#14205a] p-3 rotate-[-1deg]">

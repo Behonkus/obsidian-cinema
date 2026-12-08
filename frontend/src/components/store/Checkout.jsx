@@ -5,8 +5,8 @@ import { STORE_NAME, receipt } from "@/lib/videoStore";
 const Line = ({ l, r }) => <div className="flex justify-between gap-4"><span>{l}</span><span>{r}</span></div>;
 
 // The checkout counter: print a receipt, then the film plays
-export const Checkout = ({ movie, onPlay, onBack }) => {
-  const r = receipt(movie);
+export const Checkout = ({ movie, newIds, onPlay, onBack }) => {
+  const r = receipt(movie, newIds);
   return (
     <motion.div className="absolute inset-0 z-40 flex items-center justify-center bg-black/75 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} data-testid="store-checkout">
       <div className="flex flex-col sm:flex-row items-center gap-10">

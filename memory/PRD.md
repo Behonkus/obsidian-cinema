@@ -236,3 +236,10 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Tested: iteration_52 (71/71)
 - Backlog: full-library spine view (next release), "move custom entry back to No Match" (not chosen)
 - Admin › Banners: "Match Helper" template (New version style, targets versions older than 1.7.8, Get 1.7.8 → GitHub latest release) — verified via screenshot
+
+## v1.7.8 — Rewind Video store mode (Pro) (2026-12)
+- Sidebar "Video Store" → #/video-store full-screen tribute 90s video store "REWIND VIDEO" (blue/yellow torn-ticket logo, ghost of old sign; no Blockbuster trademark used)
+- Storefront (Free: MEMBERS ONLY + upgrade), store map (genre aisles, New Releases wall w/ ALL OUT slots, Staff Picks w/ handwritten notes, Checkout surprise), genre aisles (2–3 shelves, A–Z natural sort, prev/next), rental case boxes w/ price + Be Kind Rewind stickers, pull-out & 3D flip, checkout receipt w/ due date + late-fee jokes → plays file, PA announcements every 45s, WebAudio hum (mute persisted)
+- Files: pages/VideoStorePage.jsx, components/store/*, lib/videoStore.js, App.js route, Layout nav; changelog + user guide
+- Tested: iteration_53 (all flows pass; receipt price, natural sort, sticker consistency, empty states fixed after)
+- Harness: /app/tests/video_store_harness.py (mock /api/license/validate for Pro; reload after hash goto)

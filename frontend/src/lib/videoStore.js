@@ -9,7 +9,7 @@ export const SOUND_KEY = 'obsidian_cinema_store_sound';
 const hash = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 const pick = (arr, seed) => arr[hash(seed) % arr.length];
 const genreName = (g) => (typeof g === 'object' && g ? g.name : g);
-const byTitle = (a, b) => String(a.title || '').localeCompare(String(b.title || ''));
+const byTitle = (a, b) => String(a.title || '').localeCompare(String(b.title || ''), undefined, { numeric: true, sensitivity: 'base' });
 
 export const isStorePro = () => localStorage.getItem('obsidian_cinema_is_pro') === 'true';
 
@@ -51,7 +51,7 @@ export function staffPicks(movies) {
   const favSet = new Set(favs.map(String));
   let list = movies.filter((m) => favSet.has(String(m.id)));
   if (list.length < 6) list = [...list, ...[...movies].filter((m) => !favSet.has(String(m.id)) && m.rating).sort((a, b) => (b.rating || 0) - (a.rating || 0))];
-  return list.slice(0, 8).map((m, i) => ({ movie: m, staff: STAFF[i % STAFF.length], note: pick(NOTES, m.id + 'note') }));
+  return list.slice(0, 8).map((m, i) => ({ movie: m, staff: STAFF[i % STAFF.length], note: NOTES[(hash('notes') + i) % NOTES.length] }));
 }
 
 // The sticker on the box
@@ -83,9 +83,9 @@ const LATE = [
   'LATE FEES ARE HOW KEVIN PAYS RENT',
   'RETURN BY MIDNIGHT. NOT 12:01. MIDNIGHT.',
 ];
-export function receipt(m) {
+export function receipt(m, newIds) {
   const now = new Date();
-  const tag = priceTag(m);
+  const tag = priceTag(m, newIds);
   const nights = parseInt(tag.nights, 10) || 3;
   const due = new Date(now.getTime() + nights * 86400000);
   return {

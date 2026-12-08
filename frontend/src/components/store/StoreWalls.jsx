@@ -19,7 +19,7 @@ function AllOut({ i }) {
 
 // The new releases wall, with the classic empty "ALL OUT" slots
 export const NewReleasesWall = ({ items, newIds, onPull, onMap }) => (
-  <div className="h-full overflow-y-auto px-8 pt-14 pb-10" data-testid="store-new-wall">
+  <div className="h-full overflow-y-auto px-8 pt-20 pb-10" data-testid="store-new-wall">
     <div className="flex items-center justify-between mb-6">
       <div className="rv-sign px-8 py-3"><p className="rv-logo text-[var(--rv-yellow)] text-xs tracking-[0.3em]">THE WALL</p><p className="rv-logo text-4xl">NEW RELEASES</p></div>
       <BackToMap onMap={onMap} />
@@ -38,7 +38,7 @@ export const NewReleasesWall = ({ items, newIds, onPull, onMap }) => (
 
 // Staff picks endcap with hand-written cards
 export const StaffPicks = ({ picks, newIds, onPull, onMap }) => (
-  <div className="h-full overflow-y-auto px-8 pt-14 pb-10" data-testid="store-staff-picks">
+  <div className="h-full overflow-y-auto px-8 pt-20 pb-10" data-testid="store-staff-picks">
     <div className="flex items-center justify-between mb-6">
       <div className="rv-sign px-8 py-3"><p className="rv-marker text-[var(--rv-yellow)] text-lg">we love these!</p><p className="rv-logo text-4xl">STAFF PICKS</p></div>
       <BackToMap onMap={onMap} />
@@ -53,6 +53,7 @@ export const StaffPicks = ({ picks, newIds, onPull, onMap }) => (
           </div>
         </div>
       ))}
+      {!picks.length && <p className="col-span-full text-white/70 py-10 text-center">The staff haven't picked anything yet. Rod is "still thinking."</p>}
     </div>
   </div>
 );
