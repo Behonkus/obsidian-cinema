@@ -119,16 +119,22 @@ export function playTitle(m) {
 export const castNames = (m) => (m.cast || []).slice(0, 4).map((c) => (typeof c === 'object' ? c.name : c)).filter(Boolean);
 export const genreList = (m) => (m.genres || []).map(genreName).filter(Boolean);
 
-// Theatre-style candy by the counter (made-up brands, purely decorative)
-export const CANDY = [
-  { name: 'CHOCO BRICKS', color: '#6b2f1a', accent: '#ffcf4a' },
-  { name: 'SOUR WORMZ', color: '#1f9d55', accent: '#fff36b' },
-  { name: 'RED REELS', color: '#c8102e', accent: '#ffffff' },
-  { name: 'MALT MOONS', color: '#2b2f8f', accent: '#f6c3ff' },
-  { name: 'GUMMY STARS', color: '#ff7a00', accent: '#fffbe0' },
-  { name: 'POP-A-LOT', color: '#ffd100', accent: '#c8102e' },
-];
-export const candyJoke = (c) => `You grab a box of ${c.name}. It's imaginary, it's free, and it's somehow already half eaten.`;
+// Over-the-top impulse candy at the counter (made-up brands, purely decorative, never priced)
+export const CANDY = {
+  sour_wormz: { name: 'Sour Wormz', w: 104, joke: 'Your face will do that thing. You know the thing.', pitch: 'Sour Wormz? They are... extra sour. Just saying.' },
+  choco_bricks: { name: 'Choco Bricks', w: 98, joke: 'Built to last. Structurally sound. Delicious.', pitch: 'Choco Bricks. King size. For a king. You.' },
+  malt_moons: { name: 'Malt Moons', w: 112, joke: 'Over the moon now. Under the couch later.', pitch: 'Malt Moons just came in. New flavor. Same moons.' },
+  red_reels: { name: 'Red Reels', w: 84, joke: 'Twisted licorice. Like the ending of every 90s thriller.', pitch: 'Red Reels go great with a thriller. Or a Tuesday.' },
+  giant_bar: { name: 'Mega Munch', w: 140, joke: 'Share size. Nobody in history has ever shared it.', pitch: 'Mega Munch. Share size. Don\'t share.' },
+  popcorn_tub: { name: 'Pop-A-Lot Mega Tub', w: 132, joke: 'Mega Tub. You will find kernels in your couch until 2031.', pitch: 'Movie without popcorn? In THIS store?' },
+  gumball: { name: 'Gumballs', w: 82, joke: 'You turn the crank. Nothing comes out. Classic.', pitch: 'Gumball machine works now. Mostly. Kick it twice.' },
+  lolli_jar: { name: 'Lolli-Pops', w: 100, joke: 'One lollipop for the road. And one for the other road.', pitch: 'Grab a Lolli-Pop. Kevin counts them. Do not tell Kevin.' },
+  clip_strip: { name: 'Gummy Stars', w: 48, joke: 'Gummy Stars. Five stars. Would chew again.', pitch: 'Those Gummy Stars are hanging right there. Looking at you.' },
+  soda_fridge: { name: 'Fizz Cola', w: 168, joke: 'Fizz Cola: 40% more fizz than is legally advisable.', pitch: 'Ice cold Fizz Cola. The fridge hums for you.' },
+};
+export const candyImg = (id) => `${process.env.PUBLIC_URL}/store/${id}.webp`;
+export const BURSTS = { sour_wormz: 'EXTRA SOUR!', choco_bricks: 'KING SIZE!', malt_moons: 'NEW!', red_reels: '30% MORE!', giant_bar: 'SHARE SIZE!', popcorn_tub: 'MEGA!', lolli_jar: 'SWIRLY!' };
+export const basketJoke = (n) => n < 3 ? null : n < 6 ? `That's ${n} imaginary snacks. Gail is impressed and slightly worried.` : n < 10 ? `${n} snacks. Kevin has started a tab. It is also imaginary.` : `${n} snacks?! The basket is legally a shopping cart now.`;
 
 // Return slot verdicts
 const VERDICTS = [

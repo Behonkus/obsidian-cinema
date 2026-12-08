@@ -1,6 +1,6 @@
 import { Star, Sparkles, ShoppingBag, Inbox, IdCard, Archive } from "lucide-react";
 import { StoreLogo } from "@/components/store/StoreLogo";
-import { CandyRack } from "@/components/store/CandyRack";
+import { CandyQueue } from "@/components/store/CandyRack";
 
 function Spot({ onClick, testid, className = "", children }) {
   return <button type="button" onClick={onClick} className={"rv-map-aisle rounded-lg text-left " + className} data-testid={testid}>{children}</button>;
@@ -47,7 +47,7 @@ export const StoreMap = ({ aisles, onAisle, onNew, onBin, binCount, onStaff, onC
               <span className="text-xs block mt-0.5">Surprise me: Gail picks a film</span>
             </Spot>
             <div className="flex items-center gap-1 text-[10px] text-white/60"><span className="h-1 flex-1 bg-[repeating-linear-gradient(90deg,#c9ced8_0_10px,transparent_10px_16px)]" />QUEUE HERE<span className="h-1 flex-1 bg-[repeating-linear-gradient(90deg,#c9ced8_0_10px,transparent_10px_16px)]" /></div>
-            <CandyRack compact />
+            <CandyQueue />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <Spot onClick={onReturn} testid="store-map-return" className="h-20 bg-black/40 border-2 border-dashed border-white/25 p-3 text-xs flex flex-col justify-between">

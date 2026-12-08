@@ -2984,7 +2984,7 @@ CHANGELOG = [
             "Walk the genre aisles or pick one from the store map, pull a case off the shelf, flip it over for the details, and check out to play it. Just for fun: nothing is ever bought or charged",
             "The ceiling lights now flicker, buzz and now and then burn out for a few seconds. And the Horror aisle... has a dead tube, glowing eyes in the box art, cases that shake or fall off the shelf, whispers, sudden blackouts and the occasional ghost. Enter at your own risk",
             "A row of old TVs above the New Release wall flicks through your films like in-store trailers (click one to pick it up), and a Previously Viewed bin collects titles you haven't touched in over a year",
-            "A yellow New Release back wall (with ALL OUT slots), Staff Picks, a checkout counter with candy and popcorn, a return slot that judges your rewinding, a membership card you can save, PA announcements and store sounds you can mute",
+            "A yellow New Release back wall (with ALL OUT slots), Staff Picks, a checkout counter crammed with over-the-top (imaginary, free) candy, a glowing soda fridge, a flickering neon SNACKS sign and a basket you can fill, a return slot that judges your rewinding, a membership card you can save, PA announcements and store sounds you can mute",
         ],
     },
     {
