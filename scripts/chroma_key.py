@@ -1,5 +1,5 @@
 # Chroma-key flat green/magenta backgrounds into transparent webp cutouts
-# usage: python3 chroma_key.py in.jpg out.webp [max_size]
+# usage: python3 chroma_key.py in.jpg out.webp [max_size] [--holes]  (--holes also clears enclosed background gaps)
 import sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -11,7 +11,7 @@ def dil(m, n=1):
     return m
 
 
-def key(src, dst, size=560):
+def key(src, dst, size=560, holes=False):
     im = Image.open(src).convert('RGB'); im.thumbnail((size, size))
     a = np.asarray(im).astype(float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
     c = a[2:8, 2:8].reshape(-1, 3).mean(0)
@@ -24,11 +24,13 @@ def key(src, dst, size=560):
         n = dil(reach) & hard
         if (n == reach).all(): break
         reach = n
+    if holes:
+        reach = reach | hard
     band = dil(reach, 3) & ~reach
     alpha = np.ones(hard.shape); alpha[reach] = 0
     soft = np.clip(1 - (spill - 15) / 60, 0, 1)
     alpha[band] = np.minimum(alpha[band], soft[band])
-    near = dil(reach, 4)
+    near = np.ones_like(reach) if holes else dil(reach, 4)
     if green:
         m = np.maximum(r, b); a[..., 1] = np.where(near & (g > m), m, g)
     else:
@@ -41,4 +43,4 @@ def key(src, dst, size=560):
 
 
 if __name__ == '__main__':
-    print(key(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 560))
+    print(key(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 560, '--holes' in sys.argv))

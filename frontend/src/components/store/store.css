@@ -212,8 +212,23 @@
 @media (prefers-reduced-motion: reduce) { .rv-wiggle, .rv-sway, .rv-neon, .rv-neon-dim, .rv-burst { animation: none !important; } }
 
 /* Cockroaches */
-.rv-roach { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: auto; cursor: pointer; will-change: transform; }
+.rv-roach { position: fixed; left: 0; top: 0; transform: translate(-200px, -200px); z-index: 70; pointer-events: auto; cursor: pointer; will-change: transform; }
 .rv-roach img { display: block; width: 100%; pointer-events: none; user-select: none; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); }
-.rv-roach.waving img { animation: rv-roach-wave .45s ease-in-out infinite alternate; transform-origin: 50% 100%; }
-@keyframes rv-roach-wave { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(6deg) translateY(-4px); } }
+.rv-roach.posed img { transform-origin: 50% 100%; }
+.rv-roach.pose-wave img { animation: rv-roach-wave .3s ease-in-out infinite alternate; }
+.rv-roach.pose-dance img { animation: rv-roach-dance .42s ease-in-out infinite alternate; }
+.rv-roach.pose-sing img { animation: rv-roach-sing 1.1s ease-in-out infinite; }
+.rv-roach.pose-towel img { animation: rv-roach-dance .3s ease-in-out infinite alternate; }
+@keyframes rv-roach-wave { from { transform: rotate(-4deg); } to { transform: rotate(5deg) translateY(-2px); } }
+@keyframes rv-roach-dance { from { transform: rotate(-10deg) translateY(0) scaleX(1); } to { transform: rotate(10deg) translateY(-8px) scaleX(-1); } }
+@keyframes rv-roach-sing { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(4deg) scale(1.05) translateY(-3px); } }
+.rv-notes { position: absolute; left: 70%; top: -6px; pointer-events: none; }
+.rv-notes span { position: absolute; color: #ffd100; font-size: 18px; text-shadow: 0 0 6px rgba(0, 0, 0, .6); animation: rv-note 1.8s ease-out infinite; opacity: 0; }
+.rv-notes span:nth-child(2) { animation-delay: .6s; left: 10px; color: #ff3fb0; }
+.rv-notes span:nth-child(3) { animation-delay: 1.2s; left: -6px; color: #7fd8ff; }
+@keyframes rv-note { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(18px, -46px) rotate(25deg); opacity: 0; } }
+.rv-peek { position: fixed; bottom: 0; z-index: 70; animation: rv-peek 3.4s ease-in-out both; pointer-events: none; }
+.rv-peek img { width: 100%; display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
+.rv-peek .rv-roach-say { bottom: 72%; }
+@keyframes rv-peek { 0% { transform: translateY(100%); } 18%, 30% { transform: translateY(18%); } 34% { transform: translateY(20%) rotate(-6deg); } 40%, 72% { transform: translateY(14%) rotate(5deg); } 100% { transform: translateY(100%); } }
 .rv-roach-say { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #0b2d8f; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); animation: rv-pitch .3s both; }
