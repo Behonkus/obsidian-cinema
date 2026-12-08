@@ -7,7 +7,7 @@ const Line = ({ l, r }) => <div className="flex justify-between gap-4"><span>{l}
 
 function Receipt({ movie, r }) {
   return (
-    <div className="rv-receipt w-[290px] pb-6">
+    <div className="rv-receipt w-[290px] pb-10">
       <div className="rv-receipt-print rv-mono text-[17px] leading-[1.15] px-5 pt-5" data-testid="store-receipt">
         <p className="text-center text-2xl">{STORE_NAME}</p>
         <p className="text-center">STORE #0451 · SAME CARPET SINCE '89</p>

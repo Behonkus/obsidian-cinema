@@ -1,0 +1,32 @@
+{
+  "summary": "Tested the Throwback Video Mode / RETRO VIDEO follow-up end to end, using a simulated Electron app (video_store_harness promo_lib, with license/validate routed to valid) plus the web landing page and admin. Everything requested passed. The library header toggle opens the store in one click and sets mode 'on'. The store-leave-btn ('Throwback Video Mode') goes back to '#/' in one click and sets 'off'. The nav item reads 'Throwback Video'. A new browser context with mode 'on' auto-opens #/video-store for Pro; with 'off' it does not, and a Free user with 'on' is not auto-opened. 'RETRO VIDEO' appears on the logo, receipt and membership card, and 'Rewind Video' appears nowhere in the HTML. No $ amounts appear on the storefront, map, aisle, New Release wall, box viewer or box back. The receipt's only $ amount is 'TOTAL $0.00'; it has 2 FREE lines and 'NOTHING CHARGED · EVER'. Also checked: store-free-note, store-checkout-free-note, counter sign with 4 sections, 6 candy boxes with toast jokes, PLAY IT NOW calling openPath, door hours cling with 'Nothing here costs a cent', 'COMING NEXT MONTH' standee, returns drop box, and the Free user lock (MEMBERS ONLY plus upgrade button to #/activate, no enter button). Map spots, yellow wall with NEW RELEASE headers, 4 stacked copies and ALL OUT at indexes 4/8/12/16 all work. Return slot works: it lists only played titles once something is played and falls back to 8 titles otherwise; drop animation, verdict, close button and Esc all work. Membership card works: the number and name persist across reloads and the PNG download (Retro-Video-Membership-Card.png, 62KB) works. Earlier flows still work: aisle prev/next, flip, put back, Esc order, sound toggle, staff picks, map checkout surprise. GET /api/changelog 1.7.8 spotlight and /promo/video-store.jpg are OK. The landing-new-features row and its image load. The admin banner-throwback-template-btn fills the title, Free users target and 'Get Pro'. I did not publish the banner, so no data was created.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Box viewer", "issues": ["The main CTA still says 'RENT IT'. The free note sits right under it, but given the 'users must not think they are charged' feedback, consider 'TAKE IT TO THE COUNTER' or 'PICK THIS ONE'."]},
+      {"screen": "Checkout receipt", "issues": ["The bottom line 'THANK YOU. COME AGAIN. PLEASE.' is partly cut off by the zig-zag torn edge at 1920x1080."]},
+      {"screen": "Box back", "issues": ["The barcode number uses the raw id, e.g. '0 7777777p0 4', so letters appear in it. Cosmetic only."]},
+      {"screen": "Store map", "issues": ["With 5 aisles, the left part of the carpet has a large empty area below the aisle tiles. Cosmetic only."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_changelog_throwback.py", "/app/test_reports/pytest/pytest_throwback.xml"],
+  "action_items": [
+    "Optional: rename the 'RENT IT' button so nothing suggests a charge",
+    "Optional: give the receipt more bottom padding so the last line is not clipped",
+    "Optional: entering the store as a Free user (MEMBERS ONLY page) still sets throwback mode 'on', so after upgrading they will be auto-opened into the store on the next start. Consider calling setThrowback(true) only when the user is Pro."
+  ],
+  "critical_code_review_comments": [
+    "VideoStorePage sets throwback 'on' on every mount, including for Free users and visits from the sidebar. This matches the intended behaviour, but see the Free-user note above.",
+    "The member number is generated with Math.random inside getMember; it persists correctly after the first call.",
+    "Admin banner start/end fields use the browser's native datetime-local picker (this was already there before this change)."
+  ],
+  "updated_files": ["/app/backend/tests/test_changelog_throwback.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None in DB. Browser localStorage only (member name TEST_Pat Example / TEST_Pat).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Load the harness with exec(open('/app/tests/video_store_harness.py').read(), H). A plain import picked up a stale cached module that had no promo_lib. Route **/api/license/validate to {valid:true}, then page.reload(). For the new-session test, use browser.new_context(storage_state=...). The member name shows in uppercase via CSS, so compare without case.",
+  "test_credentials": "Admin cookie session_token=test_admin_session_token worked."
+}

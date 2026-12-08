@@ -40,7 +40,7 @@ function Back({ movie, tag }) {
             <p className="font-bold">{tag.label} · {tag.nights} · YOUR OWN COPY</p>
             <p>Please rewind before returning. Unrewound tapes earn a disappointed look from Kevin. That is the only fee.</p>
           </div>
-          <div className="w-28"><div className="rv-barcode" /><p className="rv-mono text-xs text-center">0 {String(movie.id).slice(-9).padStart(9, '7')} 4</p></div>
+          <div className="w-28"><div className="rv-barcode" /><p className="rv-mono text-xs text-center">0 {String([...String(movie.id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1000000000, 7)).padStart(9, '0')} 4</p></div>
         </div>
       </div>
     </div>
@@ -63,7 +63,7 @@ export const BoxViewer = ({ movie, newIds, onRent, onClose }) => {
         <motion.div className="flex flex-col gap-3 w-56" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 }}>
           <p className="rv-logo text-2xl leading-tight" data-testid="store-viewer-title">{movie.title}</p>
           <p className="text-sm text-white/60">{flipped ? 'Reading the back of the box like it is 1996.' : 'Click the box to flip it over.'}</p>
-          <button type="button" onClick={() => onRent(movie)} className="rv-logo h-14 rounded-md bg-[var(--rv-yellow)] text-[var(--rv-blue-deep)] text-xl hover:scale-[1.03] transition-transform shadow-xl" data-testid="store-rent-btn">RENT IT</button>
+          <button type="button" onClick={() => onRent(movie)} className="rv-logo h-14 rounded-md bg-[var(--rv-yellow)] text-[var(--rv-blue-deep)] text-xl hover:scale-[1.03] transition-transform shadow-xl" data-testid="store-rent-btn">PICK THIS ONE</button>
           <p className="text-[11px] text-white/50 -mt-1 text-center" data-testid="store-free-note">Just for fun: nothing is bought or charged. This plays the film from your own library.</p>
           <button type="button" onClick={() => setFlipped((f) => !f)} className="h-11 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center gap-2 transition-colors" data-testid="store-flip-btn"><RotateCw className="w-4 h-4" />Flip box</button>
           <button type="button" onClick={onClose} className="h-11 rounded-md bg-white/5 hover:bg-white/15 flex items-center justify-center gap-2 transition-colors" data-testid="store-putback-btn"><Undo2 className="w-4 h-4" />Put it back</button>
