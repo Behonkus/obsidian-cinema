@@ -232,3 +232,26 @@
 .rv-peek .rv-roach-say { bottom: 72%; }
 @keyframes rv-peek { 0% { transform: translateY(100%); } 18%, 30% { transform: translateY(18%); } 34% { transform: translateY(20%) rotate(-6deg); } 40%, 72% { transform: translateY(14%) rotate(5deg); } 100% { transform: translateY(100%); } }
 .rv-roach-say { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #0b2d8f; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); animation: rv-pitch .3s both; }
+
+/* Roach choir */
+.rv-choir-row { position: absolute; left: 0; right: 0; bottom: -6px; display: flex; justify-content: space-around; align-items: flex-end; transition: transform .8s cubic-bezier(.2, 1.3, .4, 1); }
+.rv-choir-row.up { transform: translateY(0); animation: rv-choir-rise .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+.rv-choir-row.down { transform: translateY(105%); }
+@keyframes rv-choir-rise { from { transform: translateY(105%); } }
+.rv-choir-singer { width: 118px; transform-origin: 50% 100%; animation: rv-choir-bounce var(--beat, .54s) ease-in-out infinite alternate; }
+.rv-choir-singer img { width: 100%; display: block; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .55)); }
+.rv-choir-singer.pose-dance { animation-name: rv-choir-dance; }
+.rv-choir-singer.pose-towel { animation-name: rv-choir-towel; }
+@keyframes rv-choir-bounce { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-12px) rotate(4deg); } }
+@keyframes rv-choir-dance { from { transform: translateY(0) rotate(-12deg) scaleX(1); } to { transform: translateY(-18px) rotate(12deg) scaleX(-1); } }
+@keyframes rv-choir-towel { from { transform: translateY(-4px) rotate(-16deg); } to { transform: translateY(-14px) rotate(16deg); } }
+.rv-choir-chant { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); font-size: 44px; color: #fff36b; white-space: nowrap; z-index: 2;
+  text-shadow: 3px 3px 0 #c8102e, 0 0 24px rgba(255, 63, 176, .9); animation: rv-chant .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes rv-chant { from { transform: translateX(-50%) scale(.3) rotate(-8deg); opacity: 0; } }
+.rv-choir-marquee { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: #0b2d8f; color: #ffd100; border: 3px solid #ffd100; padding: 4px 16px; font-size: 13px; white-space: nowrap; border-radius: 4px; z-index: 2;
+  box-shadow: 0 0 0 3px #0b2d8f, 0 0 18px rgba(255, 209, 0, .6); animation: rv-pitch .4s both; }
+.rv-disco { position: fixed; inset: 0; pointer-events: none; z-index: 20; mix-blend-mode: screen; opacity: .9;
+  background: conic-gradient(from 0deg at 50% -10%, transparent 0 8deg, rgba(255, 63, 176, .5) 10deg 16deg, transparent 18deg 40deg, rgba(127, 216, 255, .5) 42deg 48deg, transparent 50deg 75deg, rgba(255, 209, 0, .5) 77deg 83deg, transparent 85deg 360deg);
+  animation: rv-disco 3.2s linear infinite; }
+@keyframes rv-disco { 0% { filter: hue-rotate(0); transform: rotate(-12deg); } 50% { transform: rotate(12deg); } 100% { filter: hue-rotate(360deg); transform: rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .rv-choir-singer, .rv-disco { animation: none !important; } }

@@ -2,6 +2,8 @@ import { Fragment } from "react";
 import { Map as MapIcon } from "lucide-react";
 import { VhsBox } from "@/components/store/VhsBox";
 import { TrailerTvs } from "@/components/store/TrailerTvs";
+import { RoachChoir, useRoachChoir } from "@/components/store/RoachChoir";
+import { Music } from "lucide-react";
 
 const BackToMap = ({ onMap }) => (
   <button type="button" onClick={onMap} className="h-10 px-4 rounded-full bg-black/30 hover:bg-black/50 flex items-center gap-1.5 text-sm transition-colors" data-testid="store-wall-map"><MapIcon className="w-4 h-4" />Store map</button>
@@ -19,14 +21,20 @@ function AllOut({ i }) {
 }
 
 // The new releases wall, with the classic empty "ALL OUT" slots
-export const NewReleasesWall = ({ items, newIds, onPull, onMap }) => (
+export const NewReleasesWall = ({ items, newIds, onPull, onMap, audio }) => {
+  const choir = useRoachChoir(audio);
+  return (
   <div className="h-full overflow-y-auto px-8 pt-20 pb-10" data-testid="store-new-wall">
     <div className="flex items-center justify-between mb-6">
       <div className="rv-sign px-8 py-3"><p className="rv-logo text-[var(--rv-yellow)] text-xs tracking-[0.3em]">THE BACK WALL</p><p className="rv-logo text-4xl">NEW RELEASE</p></div>
-      <BackToMap onMap={onMap} />
+      <div className="flex items-center gap-2">
+        <button type="button" onClick={choir.start} disabled={!!choir.show} className="h-10 px-4 rounded-full bg-[var(--rv-yellow)] text-[var(--rv-blue-deep)] rv-logo text-xs flex items-center gap-1.5 hover:scale-105 disabled:opacity-50 transition-transform" data-testid="store-choir-request-btn"><Music className="w-4 h-4" />Request the Roach Choir</button>
+        <BackToMap onMap={onMap} />
+      </div>
     </div>
     <TrailerTvs items={items} onPick={onPull} />
-    <div className="rv-wall-yellow rounded-xl p-6 pt-4 shadow-2xl border-b-[14px] border-[#d9c9a3]">
+    <div className="rv-wall-yellow relative rounded-xl p-6 pt-4 shadow-2xl border-b-[14px] border-[#d9c9a3]">
+      <RoachChoir show={choir.show} />
       <div className="flex justify-between mb-4 px-2">{[0, 1, 2].map((k) => <span key={k} className="rv-logo text-[var(--rv-blue)] text-xl">NEW RELEASE <span className="rv-ticket text-xs px-2 py-0.5 align-middle"><span>RV</span></span></span>)}</div>
       <div className="flex flex-wrap gap-x-7 gap-y-6 justify-center">
         {items.map((m, i) => (
@@ -41,7 +49,8 @@ export const NewReleasesWall = ({ items, newIds, onPull, onMap }) => (
       {!items.length && <p className="text-[var(--rv-blue-deep)] py-10 text-center">Nothing new this week. Kevin forgot to order.</p>}
     </div>
   </div>
-);
+  );
+};
 
 // Staff picks endcap with hand-written cards
 export const StaffPicks = ({ picks, newIds, onPull, onMap }) => (

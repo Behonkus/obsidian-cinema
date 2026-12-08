@@ -84,7 +84,7 @@ export default function VideoStorePage() {
       <div className="relative z-10 h-full">
         {view === 'front' && <StoreFront pro={pro} total={movies.length} peek={fresh.length ? fresh : movies} standee={standee} onEnter={() => setView('map')} onUpgrade={() => navigate('/activate')} />}
         {view === 'map' && <StoreMap aisles={aisles} onAisle={(a) => setView(aisles.indexOf(a))} onNew={() => setView('new')} onBin={() => setView('bin')} binCount={bin.length} onStaff={() => setView('staff')} onCounter={surprise} onReturn={() => setOverlay('return')} onMember={() => setOverlay('member')} joke={paAnnouncement(movies, 1)} />}
-        {view === 'new' && <NewReleasesWall items={fresh} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
+        {view === 'new' && <NewReleasesWall items={fresh} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} audio={audio} />}
         {view === 'bin' && <PreviouslyViewedBin items={bin} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {view === 'staff' && <StaffPicks picks={picks} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {aisle && <Aisle key={aisle.id} aisle={aisle} newIds={newIds} onPull={setPulled} onSpook={() => playTone(audio, SPOOK, 'triangle', 0.08)} onMap={() => setView('map')}
