@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import { Volume2, VolumeX, LogOut, Megaphone } from "lucide-react";
+import { Volume2, VolumeX, Megaphone } from "lucide-react";
 import { toast } from "sonner";
 import "@/components/store/store.css";
 import { readLibrary } from "@/lib/libraryStore";
 import { normalizeLibraryGenres } from "@/lib/tmdbMatcher";
-import { buildAisles, newReleases, staffPicks, paAnnouncement, playTitle, isStorePro, SOUND_KEY } from "@/lib/videoStore";
+import { buildAisles, newReleases, staffPicks, paAnnouncement, playTitle, isStorePro, SOUND_KEY, MODE_NAME, setThrowback } from "@/lib/videoStore";
+import { ReturnSlot } from "@/components/store/ReturnSlot";
+import { MembershipCard } from "@/components/store/MembershipCard";
 import { StoreLogo } from "@/components/store/StoreLogo";
 import { StoreFront } from "@/components/store/StoreFront";
 import { StoreMap } from "@/components/store/StoreMap";
@@ -37,6 +39,10 @@ export default function VideoStorePage() {
   const [renting, setRenting] = useState(null);
   const [sound, setSound] = useState(() => localStorage.getItem(SOUND_KEY) !== 'off');
   const [pa, setPa] = useState(null);
+  const [overlay, setOverlay] = useState(null);
+  const standee = useMemo(() => movies.length ? movies[Math.floor(Math.random() * movies.length)] : null, [movies]);
+  useEffect(() => { setThrowback(true); }, []);
+  const backToNormal = () => { setThrowback(false); navigate('/'); };
   const inside = view !== 'front';
   const audio = useStoreAmbience(inside && sound);
 
@@ -47,16 +53,16 @@ export default function VideoStorePage() {
     return () => clearInterval(t);
   }, [inside, movies, audio]);
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') { if (renting) setRenting(null); else if (pulled) setPulled(null); else if (inside) setView('map'); } };
+    const onKey = (e) => { if (e.key === 'Escape') { if (overlay) setOverlay(null); else if (renting) setRenting(null); else if (pulled) setPulled(null); else if (inside) setView('map'); } };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [renting, pulled, inside]);
+  }, [renting, pulled, inside, overlay]);
 
   const toggleSound = () => { const next = !sound; setSound(next); localStorage.setItem(SOUND_KEY, next ? 'on' : 'off'); };
   const aisle = typeof view === 'number' ? aisles[view] : null;
   const rent = (m) => { setPulled(null); setRenting(m); playTone(audio, BEEP); };
   const play = (m) => {
-    if (playTitle(m)) toast.success('Enjoy "' + m.title + '". Be kind, please rewind.');
+    if (playTitle(m)) toast.success('Now playing "' + m.title + '" from your library. Be kind, please rewind.');
     else toast.error('Could not find the file for this title');
     setRenting(null);
   };
@@ -73,12 +79,14 @@ export default function VideoStorePage() {
         <button type="button" onClick={() => inside && setView('map')} data-testid="store-header-logo"><StoreLogo size="md" className="!text-base" /></button>
         <div className="flex gap-2">
           {inside && <button type="button" onClick={toggleSound} className="h-9 px-3 rounded-full bg-black/40 hover:bg-black/60 flex items-center gap-1.5 text-xs transition-colors" data-testid="store-sound-toggle">{sound ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}{sound ? 'Store sounds on' : 'Muted'}</button>}
-          <button type="button" onClick={() => navigate('/')} className="h-9 px-3 rounded-full bg-black/40 hover:bg-black/60 flex items-center gap-1.5 text-xs transition-colors" data-testid="store-leave-btn"><LogOut className="w-4 h-4" />Leave store</button>
+          <button type="button" onClick={backToNormal} className="h-9 pl-3 pr-1.5 rounded-full bg-black/40 hover:bg-black/60 flex items-center gap-2 text-xs transition-colors" title="Back to the normal library" data-testid="store-leave-btn">
+            {MODE_NAME}<span className="w-9 h-5 rounded-full bg-[var(--rv-yellow)] relative"><span className="absolute right-0.5 top-0.5 w-4 h-4 rounded-full bg-[var(--rv-blue-deep)]" /></span>
+          </button>
         </div>
       </div>
       <div className="relative z-10 h-full">
-        {view === 'front' && <StoreFront pro={pro} total={movies.length} peek={fresh.length ? fresh : movies} onEnter={() => setView('map')} onUpgrade={() => navigate('/activate')} />}
-        {view === 'map' && <StoreMap aisles={aisles} onAisle={(a) => setView(aisles.indexOf(a))} onNew={() => setView('new')} onStaff={() => setView('staff')} onCounter={surprise} joke={paAnnouncement(movies, 1)} />}
+        {view === 'front' && <StoreFront pro={pro} total={movies.length} peek={fresh.length ? fresh : movies} standee={standee} onEnter={() => setView('map')} onUpgrade={() => navigate('/activate')} />}
+        {view === 'map' && <StoreMap aisles={aisles} onAisle={(a) => setView(aisles.indexOf(a))} onNew={() => setView('new')} onStaff={() => setView('staff')} onCounter={surprise} onReturn={() => setOverlay('return')} onMember={() => setOverlay('member')} joke={paAnnouncement(movies, 1)} />}
         {view === 'new' && <NewReleasesWall items={fresh} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {view === 'staff' && <StaffPicks picks={picks} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {aisle && <Aisle key={aisle.id} aisle={aisle} newIds={newIds} onPull={setPulled} onMap={() => setView('map')}
@@ -86,6 +94,8 @@ export default function VideoStorePage() {
       </div>
       <AnimatePresence>
         {pulled && <BoxViewer key="viewer" movie={pulled} newIds={newIds} onRent={rent} onClose={() => setPulled(null)} />}
+        {overlay === 'return' && <ReturnSlot key="return" movies={movies} onClose={() => setOverlay(null)} />}
+        {overlay === 'member' && <MembershipCard key="member" onClose={() => setOverlay(null)} />}
         {renting && <Checkout key="checkout" movie={renting} newIds={newIds} onPlay={play} onBack={() => setRenting(null)} />}
       </AnimatePresence>
       {pa && (

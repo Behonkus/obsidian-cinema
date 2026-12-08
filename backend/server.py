@@ -2972,13 +2972,17 @@ CHANGELOG = [
     {
         "version": "1.7.8",
         "date": "2026-12",
+        "spotlight": [
+            {"title": "Throwback Video Mode", "text": "One click turns your library into Retro Video, a 90s video store stocked with your own films. Walk the aisles, flip the boxes, grab some (imaginary) candy. Nothing is ever charged.", "image": "/promo/video-store.jpg"},
+        ],
         "highlights": [
             "New Tools \u203a Match Helper: go through your no-match titles one by one, or in a table of all of them",
             "Each title shows why it may not have matched, with a tip, and a pick list of likely matches found by trying many spellings, the folder name, and with or without the year",
             "Custom entries for titles that will never match: upload your own poster or use an auto-made one, and fill in title, year, genres, cast, runtime and synopsis",
             "Custom entries leave the No Match list, get their own sidebar filter and are never replaced by automatic matching",
-            "New (Pro): Rewind Video, a trip down the aisles of a 90s video store stocked with your own library. Walk genre aisles or pick one from the store map, pull a rental case off the shelf, flip it over for the details, and rent it at the checkout to play it",
-            "The store has a New Releases wall (with ALL OUT slots), hand-written Staff Picks, Be Kind Please Rewind stickers, a receipt with a due date, PA announcements, flickering lights and store sounds you can mute. Open it from Video Store in the sidebar",
+            "New (Pro): Throwback Video Mode turns your library into Retro Video, a 90s video store stocked with your own films. Switch it on and off with one click from the library header or Throwback Video in the sidebar",
+            "Walk the genre aisles or pick one from the store map, pull a case off the shelf, flip it over for the details, and check out to play it. Just for fun: nothing is ever bought or charged",
+            "A yellow New Release back wall (with ALL OUT slots), Staff Picks, a checkout counter with candy and popcorn, a return slot that judges your rewinding, a membership card you can save, PA announcements and store sounds you can mute",
         ],
     },
     {

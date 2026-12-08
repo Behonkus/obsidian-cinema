@@ -1,10 +1,15 @@
-// Rewind Video: data and jokes for the video store mode
+// Throwback Video Mode: data and jokes for the Retro Video store
 import { partsOf } from "@/lib/multiPart";
 
-export const STORE_NAME = "REWIND VIDEO";
+export const STORE_NAME = "RETRO VIDEO";
+export const MODE_NAME = "Throwback Video Mode";
+const MEMBER_KEY = 'obsidian_cinema_store_member';
 const FAVORITES_KEY = 'obsidian_cinema_favorites';
 const ACTIVITY_KEY = 'obsidian_cinema_activity';
 export const SOUND_KEY = 'obsidian_cinema_store_sound';
+export const THROWBACK_KEY = 'obsidian_cinema_throwback_mode';
+export const isThrowback = () => localStorage.getItem(THROWBACK_KEY) === 'on';
+export const setThrowback = (on) => localStorage.setItem(THROWBACK_KEY, on ? 'on' : 'off');
 
 const hash = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 const pick = (arr, seed) => arr[hash(seed) % arr.length];
@@ -54,23 +59,24 @@ export function staffPicks(movies) {
   return list.slice(0, 8).map((m, i) => ({ movie: m, staff: STAFF[i % STAFF.length], note: NOTES[(hash('notes') + i) % NOTES.length] }));
 }
 
-// The sticker on the box
+// The sticker on the box (no prices: everything here is the user's own copy)
 export function priceTag(m, newIds) {
-  if (newIds && newIds.has(m.id)) return { label: 'NEW RELEASE', price: '$3.99', nights: '2 NIGHTS', tone: 'new' };
-  if (m.year && m.year < 1990) return { label: 'CLASSIC', price: '99¢', nights: '7 NIGHTS', tone: 'classic' };
-  return { label: 'RENTAL', price: '$1.99', nights: '5 NIGHTS', tone: 'std' };
+  if (newIds && newIds.has(m.id)) return { label: 'NEW RELEASE', nights: '2 NIGHTS', tone: 'new' };
+  if (m.year && m.year < 1990) return { label: 'CLASSIC', nights: '7 NIGHTS', tone: 'classic' };
+  return { label: 'FAVORITES', nights: '5 NIGHTS', tone: 'std' };
 }
 export const hasRewindSticker = (m) => hash(m.id + 'rw') % 3 === 0;
 
 const PA = [
   (t) => `Attention shoppers: whoever returned "${t}" without rewinding it, please see the front desk.`,
-  () => 'Attention shoppers: the store closes at midnight. Late fees never close.',
+  () => 'Attention shoppers: the store closes at midnight. Your library never does.',
   (t) => `Good news, members: "${t}" is back in stock. All one copy of it.`,
   () => 'Reminder: please do not eat the display popcorn. It is from 1997.',
   () => 'Kevin, please come to the front desk. Kevin. The VCR is eating a tape again.',
   (t) => `Can't decide? Staff recommend "${t}". Staff also recommend not asking Rod.`,
   () => 'Attention shoppers: the Horror aisle lights are flickering on purpose. Probably.',
-  () => 'Membership cards are free. Your dignity, at the late-fee desk, is not.',
+  () => 'Membership cards are free at Member Services. Everything here is free. It is your own collection.',
+  () => 'Attention shoppers: candy at the counter is imaginary but emotionally satisfying.',
 ];
 export function paAnnouncement(movies, n) {
   const t = movies.length ? movies[hash('pa' + n) % movies.length].title : 'a movie';
@@ -78,9 +84,9 @@ export function paAnnouncement(movies, n) {
 }
 
 const LATE = [
-  'LATE FEE $1.99/DAY. WE WILL FIND YOU.',
-  'LATE FEE $1.99/DAY OR ONE (1) FIRSTBORN',
-  'LATE FEES ARE HOW KEVIN PAYS RENT',
+  'LATE FEE: ONE (1) DISAPPOINTED LOOK FROM KEVIN',
+  'LATE FEE: YOU MUST LISTEN TO ROD TALK ABOUT LASERDISC',
+  'LATE FEES ARE FICTIONAL. KEVIN IS NOT.',
   'RETURN BY MIDNIGHT. NOT 12:01. MIDNIGHT.',
 ];
 export function receipt(m, newIds) {
@@ -93,7 +99,7 @@ export function receipt(m, newIds) {
     date: now.toLocaleDateString(undefined, { month: '2-digit', day: '2-digit', year: '2-digit' }),
     time: now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }),
     due: due.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase(),
-    price: tag.price, nights: tag.nights, late: pick(LATE, m.id + now.getDate()),
+    nights: tag.nights, late: pick(LATE, m.id + now.getDate()),
   };
 }
 
@@ -112,3 +118,42 @@ export function playTitle(m) {
 
 export const castNames = (m) => (m.cast || []).slice(0, 4).map((c) => (typeof c === 'object' ? c.name : c)).filter(Boolean);
 export const genreList = (m) => (m.genres || []).map(genreName).filter(Boolean);
+
+// Theatre-style candy by the counter (made-up brands, purely decorative)
+export const CANDY = [
+  { name: 'CHOCO BRICKS', color: '#6b2f1a', accent: '#ffcf4a' },
+  { name: 'SOUR WORMZ', color: '#1f9d55', accent: '#fff36b' },
+  { name: 'RED REELS', color: '#c8102e', accent: '#ffffff' },
+  { name: 'MALT MOONS', color: '#2b2f8f', accent: '#f6c3ff' },
+  { name: 'GUMMY STARS', color: '#ff7a00', accent: '#fffbe0' },
+  { name: 'POP-A-LOT', color: '#ffd100', accent: '#c8102e' },
+];
+export const candyJoke = (c) => `You grab a box of ${c.name}. It's imaginary, it's free, and it's somehow already half eaten.`;
+
+// Return slot verdicts
+const VERDICTS = [
+  { ok: true, title: 'REWOUND!', text: 'Kevin holds the tape up to the light and nods slowly. You are a model member.' },
+  { ok: false, title: 'NOT REWOUND', text: 'Gail sighs loudly enough for the whole store to hear. No fee, just shame.' },
+  { ok: true, title: 'RETURNED EARLY', text: 'Returned two days early. Suspicious. Rod is writing it down.' },
+  { ok: false, title: 'WRONG BOX', text: 'The tape inside is a recording of a 1994 bowling final. It still counts.' },
+  { ok: true, title: 'PERFECT CONDITION', text: 'Tracking is crisp. The VCR at the counter purrs in approval.' },
+];
+export const returnVerdict = (m) => VERDICTS[hash(m.id + Date.now()) % VERDICTS.length];
+
+export function recentlyPlayed(movies) {
+  let a = {};
+  try { a = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || '{}'); } catch { a = {}; }
+  const played = movies.filter((m) => a[m.id] && a[m.id].plays > 0);
+  return (played.length ? played : movies).slice(0, 8);
+}
+
+// Membership card details, kept on this computer
+export function getMember() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(MEMBER_KEY) || '{}'); } catch { saved = {}; }
+  const number = saved.number || String(4000 + Math.floor(Math.random() * 5000)) + ' ' + String(100000 + Math.floor(Math.random() * 899999));
+  const since = saved.since || new Date().getFullYear();
+  if (!saved.number) localStorage.setItem(MEMBER_KEY, JSON.stringify({ ...saved, number, since }));
+  return { name: saved.name || '', number, since };
+}
+export const saveMemberName = (name) => localStorage.setItem(MEMBER_KEY, JSON.stringify({ ...getMember(), name }));

@@ -21,17 +21,22 @@ function AllOut({ i }) {
 export const NewReleasesWall = ({ items, newIds, onPull, onMap }) => (
   <div className="h-full overflow-y-auto px-8 pt-20 pb-10" data-testid="store-new-wall">
     <div className="flex items-center justify-between mb-6">
-      <div className="rv-sign px-8 py-3"><p className="rv-logo text-[var(--rv-yellow)] text-xs tracking-[0.3em]">THE WALL</p><p className="rv-logo text-4xl">NEW RELEASES</p></div>
+      <div className="rv-sign px-8 py-3"><p className="rv-logo text-[var(--rv-yellow)] text-xs tracking-[0.3em]">THE BACK WALL</p><p className="rv-logo text-4xl">NEW RELEASE</p></div>
       <BackToMap onMap={onMap} />
     </div>
-    <div className="rounded-xl bg-[var(--rv-red)]/90 p-6 flex flex-wrap gap-5 justify-center shadow-2xl border-4 border-[var(--rv-yellow)]">
-      {items.map((m, i) => (
-        <Fragment key={m.id}>
-          {i > 0 && i % 4 === 0 && <AllOut i={i} />}
-          <VhsBox movie={m} newIds={newIds} onPull={onPull} width={118} />
-        </Fragment>
-      ))}
-      {!items.length && <p className="text-white/80 py-10">Nothing new this week. Kevin forgot to order.</p>}
+    <div className="rv-wall-yellow rounded-xl p-6 pt-4 shadow-2xl border-b-[14px] border-[#d9c9a3]">
+      <div className="flex justify-between mb-4 px-2">{[0, 1, 2].map((k) => <span key={k} className="rv-logo text-[var(--rv-blue)] text-xl">NEW RELEASE <span className="rv-ticket text-xs px-2 py-0.5 align-middle"><span>RV</span></span></span>)}</div>
+      <div className="flex flex-wrap gap-x-7 gap-y-6 justify-center">
+        {items.map((m, i) => (
+          <Fragment key={m.id}>
+            {i > 0 && i % 4 === 0 && <AllOut i={i} />}
+            <div className={i < 4 ? 'rv-copies' : ''} title={i < 4 ? 'Several copies in stock' : undefined}>
+              <VhsBox movie={m} newIds={newIds} onPull={onPull} width={112} />
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      {!items.length && <p className="text-[var(--rv-blue-deep)] py-10 text-center">Nothing new this week. Kevin forgot to order.</p>}
     </div>
   </div>
 );

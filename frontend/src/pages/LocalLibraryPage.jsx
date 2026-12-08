@@ -2342,6 +2342,12 @@ export default function LocalLibraryPage() {
               onAddFiles={handleAddFiles}
               onPdf={() => setShowPdf(true)}
             />
+            {movies.length > 0 && (
+              <Button variant="outline" size="sm" className="h-9 rounded-full pl-4 pr-1.5 gap-2 border-[#ffd100]/50 hover:border-[#ffd100] transition-colors" onClick={() => navigate('/video-store')} title="Browse your library as a 90s video store" data-testid="throwback-mode-toggle">
+                <span className="text-xs">Throwback Video Mode</span>
+                <span className="w-9 h-5 rounded-full bg-secondary relative"><span className="absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-muted-foreground" /></span>
+              </Button>
+            )}
           </>
         }
       />

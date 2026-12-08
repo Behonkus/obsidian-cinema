@@ -22,7 +22,7 @@ export const VhsBox = memo(({ movie, newIds, onPull, width }) => {
           : <div className="w-full h-full flex items-center justify-center p-2 text-center rv-logo text-[11px] text-[var(--rv-yellow)] bg-[var(--rv-blue-deep)]">{movie.title}</div>}
         <div className="rv-glare" />
       </div>
-      <span className={"rv-price " + tag.tone}>{tag.label}<br />{tag.price} · {tag.nights}</span>
+      <span className={"rv-price " + tag.tone}>{tag.label}<br />{tag.nights}</span>
       {hasRewindSticker(movie) && <span className="rv-sticker-rewind">BE KIND PLEASE REWIND</span>}
     </button>
   );

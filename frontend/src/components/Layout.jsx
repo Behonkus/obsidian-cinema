@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { isSeries, setShowRoots, showRootsFrom } from "@/lib/multiPart";
 import { readLibrary } from "@/lib/libraryStore";
+import { isThrowback, isStorePro } from "@/lib/videoStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -300,6 +301,13 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   
   // Check if running in Electron
   const desktopMode = typeof window !== 'undefined' && window.electronAPI?.isElectron?.();
+  // Throwback Video Mode left on: reopen the store on start
+  useEffect(() => {
+    if (!desktopMode || sessionStorage.getItem('oc_throwback_checked')) return;
+    sessionStorage.setItem('oc_throwback_checked', '1');
+    if (isThrowback() && isStorePro()) navigate('/video-store');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Unified Pro check: web auth OR desktop license context
   const isProUser = isPro || isLicensePro;
@@ -312,7 +320,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         { path: "/stats", icon: BarChart3, label: "Stats" },
         { path: "/collections", icon: FolderHeart, label: "Collections" },
         { path: "/?lobby=1", icon: Tv, label: "Lobby Mode", lobby: true },
-        { path: "/video-store", icon: Store, label: "Video Store" },
+        { path: "/video-store", icon: Store, label: "Throwback Video" },
         { path: "/settings", icon: Settings, label: "Settings" },
       ]
     : [

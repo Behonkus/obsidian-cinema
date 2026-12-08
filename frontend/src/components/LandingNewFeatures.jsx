@@ -1,8 +1,17 @@
 import { motion } from "framer-motion";
-import { FolderSync, Library, Sparkles, Check } from "lucide-react";
+import { FolderSync, Library, Sparkles, Check, Store } from "lucide-react";
 import packageJson from "../../package.json";
 
 const FEATURES = [
+  {
+    icon: Store,
+    kicker: "Throwback Video Mode",
+    title: "Remember Friday night at the video store?",
+    text: "One click turns your library into Retro Video: genre aisles, a yellow New Release wall, Staff Picks, candy at the counter and that carpet. Pull a case off the shelf, flip it over, and check out to play it.",
+    points: ["Stocked with your own films, never anyone else's", "Just for fun: nothing is ever bought or charged", "One click back to your normal library"],
+    image: "/promo/video-store.jpg",
+    alt: "Retro Video store mode showing a yellow New Release wall of rental cases",
+  },
   {
     icon: FolderSync,
     kicker: "Auto-updating library",

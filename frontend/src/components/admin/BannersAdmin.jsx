@@ -48,6 +48,15 @@ const MATCH_HELPER_TEMPLATE = () => ({
   target: "older",
   target_version: "1.7.8",
 });
+const THROWBACK_TEMPLATE = () => ({
+  ...EMPTY,
+  title: "Remember Friday night at the video store?",
+  message: "Throwback Video Mode turns your library into a 90s video store. Grab a membership card with Pro and walk the aisles",
+  tone: "celebrate",
+  button_label: "Get Pro",
+  button_url: `${window.location.origin}/upgrade`,
+  target: "free",
+});
 const SHELF_TEMPLATE = () => ({
   ...EMPTY,
   title: "Meet the new \"Just added\" shelf",
@@ -180,6 +189,11 @@ export default function BannersAdmin() {
             {!editId && (
               <Button size="sm" variant="outline" onClick={() => setForm(MATCH_HELPER_TEMPLATE())} data-testid="banner-matchhelper-template-btn">
                 Use "Match Helper" template
+              </Button>
+            )}
+            {!editId && (
+              <Button size="sm" variant="outline" onClick={() => setForm(THROWBACK_TEMPLATE())} data-testid="banner-throwback-template-btn">
+                Use "Throwback Video" template
               </Button>
             )}
           </div>
