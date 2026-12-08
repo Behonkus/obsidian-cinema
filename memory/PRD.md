@@ -235,3 +235,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Files: lib/matchHelper.js, components/match/*, LocalLibraryPage (applyMatchTo, saveCustomEntry), LibraryTools, Layout, fixMissing, electron.js, preload.js; changelog 1.7.8, user guide, package.json 1.7.8
 - Tested: iteration_52 (71/71)
 - Backlog: full-library spine view (next release), "move custom entry back to No Match" (not chosen)
+- Admin › Banners: "Match Helper" template (New version style, targets versions older than 1.7.8, Get 1.7.8 → GitHub latest release) — verified via screenshot

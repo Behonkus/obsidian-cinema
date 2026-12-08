@@ -38,6 +38,16 @@ const AUTO_UPDATE_TEMPLATE = () => ({
   target: "older",
   target_version: "1.7.7",
 });
+const MATCH_HELPER_TEMPLATE = () => ({
+  ...EMPTY,
+  title: "Titles stuck on No Match? Meet Match Helper",
+  message: "1.7.8 shows why each title didn't match, offers a pick list of likely matches, and lets you make custom entries with your own poster",
+  tone: "update",
+  button_label: "Get 1.7.8",
+  button_url: RELEASES_URL,
+  target: "older",
+  target_version: "1.7.8",
+});
 const SHELF_TEMPLATE = () => ({
   ...EMPTY,
   title: "Meet the new \"Just added\" shelf",
@@ -165,6 +175,11 @@ export default function BannersAdmin() {
             {!editId && (
               <Button size="sm" variant="outline" onClick={() => setForm(SHELF_TEMPLATE())} data-testid="banner-shelf-template-btn">
                 Use "Just added shelf" template
+              </Button>
+            )}
+            {!editId && (
+              <Button size="sm" variant="outline" onClick={() => setForm(MATCH_HELPER_TEMPLATE())} data-testid="banner-matchhelper-template-btn">
+                Use "Match Helper" template
               </Button>
             )}
           </div>
