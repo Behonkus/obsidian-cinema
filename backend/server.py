@@ -2970,6 +2970,16 @@ async def admin_get_stats(request: Request, session_token: Optional[str] = Cooki
 
 CHANGELOG = [
     {
+        "version": "1.7.8",
+        "date": "2026-12",
+        "highlights": [
+            "New Tools \u203a Match Helper: go through your no-match titles one by one, or in a table of all of them",
+            "Each title shows why it may not have matched, with a tip, and a pick list of likely matches found by trying many spellings, the folder name, and with or without the year",
+            "Custom entries for titles that will never match: upload your own poster or use an auto-made one, and fill in title, year, genres, cast, runtime and synopsis",
+            "Custom entries leave the No Match list, get their own sidebar filter and are never replaced by automatic matching",
+        ],
+    },
+    {
         "version": "1.7.7",
         "date": "2026-12",
         "spotlight": [

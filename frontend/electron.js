@@ -199,6 +199,29 @@ ipcMain.handle('fs:renameFile', (event, oldPath, newName) => {
 // Backup to file system (avoids localStorage quota limits)
 const BACKUP_PATH = path.join(app.getPath('userData'), 'library_backup.json');
 
+// Custom posters are copied into the app's data folder
+ipcMain.handle('poster:save', (event, { id, sourcePath, dataUrl }) => {
+  try {
+    const dir = path.join(app.getPath('userData'), 'posters');
+    fs.mkdirSync(dir, { recursive: true });
+    const safeId = String(id).replace(/[^a-z0-9_-]/gi, '_');
+    let dest;
+    if (sourcePath) {
+      const ext = (path.extname(sourcePath) || '.jpg').toLowerCase();
+      dest = path.join(dir, `${safeId}-${Date.now()}${ext}`);
+      fs.copyFileSync(sourcePath, dest);
+    } else if (dataUrl) {
+      const m = String(dataUrl).match(/^data:image\/(\w+);base64,(.+)$/);
+      if (!m) return null;
+      dest = path.join(dir, `${safeId}-${Date.now()}.${m[1] === 'jpeg' ? 'jpg' : m[1]}`);
+      fs.writeFileSync(dest, Buffer.from(m[2], 'base64'));
+    } else return null;
+    return require('url').pathToFileURL(dest).href;
+  } catch (e) {
+    return null;
+  }
+});
+
 ipcMain.handle('fs:saveBackup', (event, data) => {
   try {
     fs.writeFileSync(BACKUP_PATH, data, 'utf-8');

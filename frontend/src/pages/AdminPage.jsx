@@ -641,7 +641,7 @@ ${gift.key}
 
 Here's how to activate it:
 
-If you haven't grabbed the latest Obsidian Cinema yet, download v1.7.7 here:
+If you haven't grabbed the latest Obsidian Cinema yet, download v1.7.8 here:
 https://www.obsidiancinema.com
 
 1. Download and Install the newest version of Obsidian Cinema

@@ -100,7 +100,9 @@ import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
 import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
-import { Expand } from "lucide-react";
+import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
+import { isUnmatched } from "@/lib/matchHelper";
+import { Expand, SearchCheck } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
@@ -762,25 +764,35 @@ export default function LocalLibraryPage() {
   };
 
   // Manually pick a TMDB result — re-matches the movie with full metadata
-  const applyManualMatch = async (result) => {
-    if (!selectedMovie) return;
-    const id = selectedMovie.id;
+  const applyMatchTo = async (movie, result) => {
+    const id = movie.id;
     const d = await fetchDetails(result.id, result.media_type, tmdbApiKey);
     // Without full details the card would keep the old director/cast under the new title: change nothing
-    if (!d) { toast.error('Could not load details from TMDB — please try again'); return; }
-    if (isMultiPart(selectedMovie)) {
+    if (!d) { toast.error('Could not load details from TMDB — please try again'); return false; }
+    if (isMultiPart(movie)) {
       d.parts = d.media_type === 'tv'
-        ? (await attachEpisodes(selectedMovie.parts, d.tmdb_id, tmdbApiKey)).parts
-        : selectedMovie.parts.map(p => ({ file_path: p.file_path, file_name: p.file_name }));
+        ? (await attachEpisodes(movie.parts, d.tmdb_id, tmdbApiKey)).parts
+        : movie.parts.map(p => ({ file_path: p.file_path, file_name: p.file_name }));
     }
     const data = { ...d, match_confidence: 1, match_method: 'manual', needs_review: false };
     if (!data.poster_path) data.poster_path = result.poster;
     setMovies(prev => prev.map(m => m.id === id ? applyCardUpdate(m, data) : m));
     setSelectedMovie(prev => prev && prev.id === id ? applyCardUpdate(prev, data) : prev);
+    toast.success('Matched to "' + (result.name || result.title || 'movie') + (result.year ? ' (' + result.year + ')' : '') + '"');
+    return true;
+  };
+  const applyManualMatch = async (result) => {
+    if (!selectedMovie || !(await applyMatchTo(selectedMovie, result))) return;
     setPosterMode(null);
     setPosterSearch('');
     setPosterResults([]);
-    toast.success('Matched to "' + (result.name || result.title || 'movie') + (result.year ? ' (' + result.year + ')' : '') + '"');
+  };
+  // Match Helper: titles that never matched, and the user's custom entries
+  const [showMatchHelper, setShowMatchHelper] = useState(false);
+  const saveCustomEntry = (movie, data) => {
+    setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...data } : m));
+    setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...data } : prev);
+    toast.success('Saved custom entry "' + data.title + '"');
   };
 
   // Look up a multi-part card as a TMDB TV series and attach episode names to each part
@@ -1840,7 +1852,8 @@ export default function LocalLibraryPage() {
       if (quickFilter === 'no-genre' && movie.genres && movie.genres.length > 0) return false;
       if (quickFilter === 'favorites' && !favoriteSet.has(movie.id)) return false;
       if (quickFilter === 'needs-review' && !movie.needs_review) return false;
-      if (quickFilter === 'no-match' && movie.tmdb_id) return false;
+      if (quickFilter === 'no-match' && !isUnmatched(movie)) return false;
+      if (quickFilter === 'custom' && !movie.custom_entry) return false;
       if (quickFilter === 'recent' && !recentIds.has(movie.id)) return false;
       if (quickFilter === 'offline' && !isOfflineTitle(movie)) return false;
       // Genre filter
@@ -1972,10 +1985,11 @@ export default function LocalLibraryPage() {
   // Scanned folders plus folders typed through Add Files
   const libraryCounts = useMemo(() => {
     const dirCounts = {};
-    let missingPoster = 0, needsReview = 0, needsDetails = 0, unmatched = 0;
+    let missingPoster = 0, needsReview = 0, needsDetails = 0, unmatched = 0, custom = 0;
     movies.forEach(m => {
       if (!m.poster_path) missingPoster++;
-      if (!m.tmdb_id) unmatched++;
+      if (isUnmatched(m)) unmatched++;
+      if (m.custom_entry) custom++;
       if (m.needs_review) needsReview++;
       if (m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id) needsDetails++;
     });
@@ -1986,7 +2000,7 @@ export default function LocalLibraryPage() {
       const c = categoryOf(m);
       catCounts[c] = (catCounts[c] || 0) + 1;
     });
-    return { dirCounts, catCounts, missingPoster, needsReview, needsDetails, unmatched };
+    return { dirCounts, catCounts, missingPoster, needsReview, needsDetails, unmatched, custom };
   }, [movies, typedDirs, categoryOf]);
 
   const displayedMovies = filteredMovies.slice(0, visibleCount);
@@ -2125,7 +2139,7 @@ export default function LocalLibraryPage() {
   // Re-run matching (with punctuation-tolerant search) for every title that never found a TMDB match
   const retryReportRef = useRef(null);
   const retryUnmatched = () => {
-    const list = movies.filter(m => !m.tmdb_id);
+    const list = movies.filter(isUnmatched);
     if (!list.length || fixRun) return;
     retryReportRef.current = list.length;
     toast.info(`Retrying ${list.length.toLocaleString()} unmatched title${list.length === 1 ? '' : 's'}…`);
@@ -2135,7 +2149,7 @@ export default function LocalLibraryPage() {
     if (fixRun || retryReportRef.current == null) return;
     const before = retryReportRef.current;
     retryReportRef.current = null;
-    const left = movies.filter(m => !m.tmdb_id).length;
+    const left = movies.filter(isUnmatched).length;
     const found = Math.max(0, before - left);
     toast.success(found ? `Matched ${found.toLocaleString()} more title${found === 1 ? '' : 's'}` + (left ? ` · ${left.toLocaleString()} still unmatched` : '') : `No new matches found · ${left.toLocaleString()} still unmatched`);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2254,6 +2268,10 @@ export default function LocalLibraryPage() {
       <FilmographyDialog person={person} movies={movies} onClose={() => setPerson(null)} onLeave={() => setSelectedMovie(null)} />
       <PartsPlayDialog movie={partsMovie} onClose={() => setPartsMovie(null)} onPlayPart={playPart} />
       <MergePickerDialog movie={mergeTarget} movies={movies} onClose={() => setMergeTarget(null)} onMerge={mergeManual} />
+      {showMatchHelper && (
+        <MatchHelperDialog unmatched={movies.filter(isUnmatched)} custom={movies.filter(m => m.custom_entry)} apiKey={tmdbApiKey}
+          onPick={applyMatchTo} onSaveCustom={saveCustomEntry} onClose={() => setShowMatchHelper(false)} />
+      )}
       {showMismatches && <YearMismatchDialog items={liveMismatches} onClose={() => setShowMismatches(false)} onRename={renameMismatches} onIgnore={ignoreMismatch} ignoredCount={renameIgnored.length} onResetIgnored={resetRenameIgnored} />}
       {showMultiPart && multipartGroups.length > 0 && (
         <MultiPartSuggestDialog open={showMultiPart} onOpenChange={setShowMultiPart} groups={multipartGroups} onMerge={mergeGroups} onDismiss={dismissMultipartGroup} />
@@ -2314,6 +2332,8 @@ export default function LocalLibraryPage() {
               onFix={() => runFixMissing(fixList, true)}
               unmatched={tmdbApiKey ? libraryCounts.unmatched : 0}
               onRetryUnmatched={retryUnmatched}
+              matchHelperCount={libraryCounts.unmatched + libraryCounts.custom}
+              onMatchHelper={() => setShowMatchHelper(true)}
               showAutoFill={!!tmdbApiKey && movies.length > 0}
               autoEnrich={autoEnrich}
               bgEnrich={bgEnrich}
@@ -2381,6 +2401,11 @@ export default function LocalLibraryPage() {
             <HardDrive className="w-3 h-3" />
             {offlineRoots.size} {offlineRoots.size === 1 ? 'drive' : 'drives'} offline · {offlineTitleCount}
             {quickFilter === 'offline' && <X className="w-3 h-3 ml-0.5" />}
+          </button>
+        )}
+        {(quickFilter === 'no-match' || quickFilter === 'custom') && (
+          <button type="button" onClick={() => setShowMatchHelper(true)} className="oc-chip-in h-7 px-2.5 rounded-full bg-primary/15 text-primary hover:bg-primary/25 text-[11px] flex items-center gap-1.5 transition-colors" data-testid="open-match-helper-chip">
+            <SearchCheck className="w-3 h-3" /> Open Match Helper
           </button>
         )}
         {quickFilter === 'needs-review' && (

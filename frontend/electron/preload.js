@@ -58,6 +58,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   closeWindow: () => ipcRenderer.invoke('window:close'),
   saveBackup: (data) => ipcRenderer.invoke('fs:saveBackup', data),
   loadBackup: () => ipcRenderer.invoke('fs:loadBackup'),
+  savePoster: (data) => ipcRenderer.invoke('poster:save', data),
 
   // Movie library file storage
   libraryReadSync: () => ipcRenderer.sendSync('library:readSync'),

@@ -12,7 +12,7 @@ export const missingFields = (m) => ({
 });
 export const hasGap = (m) => { const f = missingFields(m); return f.rating || f.year || f.genres; };
 // Background pass skips titles already checked in the last 30 days
-export const needsAutoFix = (m) => hasGap(m) && !(m.gap_checked_at && Date.now() - m.gap_checked_at < RECHECK_MS);
+export const needsAutoFix = (m) => !m.custom_entry && hasGap(m) && !(m.gap_checked_at && Date.now() - m.gap_checked_at < RECHECK_MS);
 
 // Wikidata genre labels ("science fiction film") -> library genres
 const WD_GENRES = [

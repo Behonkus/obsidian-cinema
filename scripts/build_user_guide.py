@@ -14,7 +14,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 Table, TableStyle, Image, KeepTogether, NextPageTemplate)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.7.7"
+VERSION = "1.7.8"
 OUT = "/app/frontend/public/Obsidian-Cinema-User-Guide.pdf"
 SHOTS = "/app/docs/guide_screenshots"
 
@@ -249,6 +249,12 @@ bullets(["<b>Play (Default Player)</b> opens the file in your default video play
 box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matches</b>. It lists titles the app was unsure about so you can "
     "pick the right match. Titles with apostrophes, dashes or \u201c&amp;\u201d (Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) "
     "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Retry unmatched titles</b>.", "tip")
+
+h2("Match Helper: fixing titles with no match")
+p("Open <b>Tools \u203a Match Helper</b> (or <b>Open Match Helper</b> while the No Match filter is on). It works through every title that found no match:")
+bullets(["<b>One by one</b>: each title shows why it may not have matched (no year in the name, looks like a TV episode, words run together, extra words, accents\u2026) with a tip, plus a pick list of likely matches found by trying many spellings, the folder name, and with or without the year. Click the right poster to match it, or edit the search and year and search again.",
+         "<b>All no-match titles</b>: a table of every title with its likely reason. Click <b>Find</b> to open it one by one.",
+         "<b>Make custom entry</b>: for home videos and films that will never match. Upload your own poster (or use the auto-made poster drawn from the title) and fill in title, year, genres, cast, runtime and synopsis. Custom entries leave the No Match list, appear under the <b>Custom Entries</b> sidebar filter and are never replaced by automatic matching."])
 
 h1("TV shows, seasons and multi-part titles")
 bullets(["In a TV Shows folder each show becomes one card. Open it to see seasons and episodes and play any of them.",

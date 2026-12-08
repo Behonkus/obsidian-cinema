@@ -1,0 +1,143 @@
+// Match Helper: explains why a title found no match and digs harder for possible matches
+import { parseFilename, punctuationVariants, scoreCandidate, tmdbGet, MATCH_THRESHOLD } from "@/lib/tmdbMatcher";
+
+const TMDB_IMG = 'https://image.tmdb.org/t/p/w342';
+const EPISODE = /\bS\d{1,2}[\s._-]?E\d{1,3}\b|\b\d{1,2}x\d{2}\b/i;
+const PART = /\b(cd|disc|disk|part|pt)[\s._-]?\d\b/i;
+const GENERIC_FOLDERS = new Set(['movies', 'movie', 'films', 'film', 'video', 'videos', 'tv', 'tv shows', 'shows', 'series', 'downloads', 'download', 'media', 'documentaries', 'docs', 'animation', 'animations', 'kids', 'new', 'misc', 'other', 'season', 'extras']);
+const ROMAN = { 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI' };
+
+export const isUnmatched = (m) => !m.tmdb_id && !m.custom_entry;
+
+const fileName = (m) => m.file_name || (m.parts && m.parts[0] && m.parts[0].file_name) || m.title || '';
+const filePath = (m) => m.file_path || (m.parts && m.parts[0] && m.parts[0].file_path) || '';
+
+export function folderTitle(m) {
+  const parts = String(filePath(m)).split(/[\\/]/).filter(Boolean);
+  const dir = parts.length > 1 ? parts[parts.length - 2] : '';
+  if (!dir || /^[a-z]:$/i.test(dir) || /^season\s*\d+/i.test(dir)) return null;
+  const parsed = parseFilename(dir + '.x');
+  const t = parsed.title.replace(EPISODE, '').trim();
+  if (t.length < 3 || GENERIC_FOLDERS.has(t.toLowerCase())) return null;
+  return { title: t, year: parsed.year };
+}
+
+// Plain-language reasons a title may have no match, with a tip for each
+export function noMatchReasons(m) {
+  const raw = fileName(m);
+  const parsed = parseFilename(raw);
+  const title = String(m.title || parsed.title || '');
+  const out = [];
+  if (EPISODE.test(raw)) out.push({ id: 'episode', text: 'Looks like a TV episode', tip: "Search the show's name and pick a Series result" });
+  if (!m.year && !parsed.year) out.push({ id: 'year', text: 'No year in the file name', tip: 'Adding the year, e.g. "Title (1999)", makes matching far more accurate' });
+  if (title.replace(/[^a-z]/gi, '').length <= 2) out.push({ id: 'short', text: 'Title is very short or only numbers', tip: 'Type the full film name in the search box' });
+  if (title.split(/\s+/).length >= 7) out.push({ id: 'long', text: 'Long name that may include extra words', tip: 'Remove words that are not part of the title' });
+  if (/[a-z][A-Z][a-z]/.test(title) && !/\s/.test(title)) out.push({ id: 'joined', text: 'Words run together', tip: 'Add spaces between the words' });
+  if (/[^\x00-\x7F]/.test(title)) out.push({ id: 'foreign', text: 'Uses accents or non-English letters', tip: 'Try the English title, or the original title without accents' });
+  if (PART.test(raw)) out.push({ id: 'part', text: 'Looks like one part of a multi-part film', tip: 'Search just the film name, then combine the parts' });
+  if (/www\.|\.com\b|\.org\b/i.test(raw)) out.push({ id: 'site', text: 'File name contains a website name', tip: 'Remove the website name from the search' });
+  if (!out.length) out.push({ id: 'unknown', text: 'Not found under this name', tip: 'It may be a home video, a rare film or listed under another title. Try another spelling, or make it a custom entry' });
+  return out;
+}
+
+const splitCamel = (t) => t.replace(/([a-z])([A-Z])/g, '$1 $2');
+const romanSwap = (t) => {
+  const m = t.match(/\s(\d)$/);
+  if (m && ROMAN[m[1]]) return t.replace(/\s\d$/, ' ' + ROMAN[m[1]]);
+  const r = Object.entries(ROMAN).find(([, v]) => new RegExp('\\s' + v + '$', 'i').test(t));
+  return r ? t.replace(new RegExp('\\s' + r[1] + '$', 'i'), ' ' + r[0]) : null;
+};
+
+// Every reasonable way to search for this title, best guesses first
+export function searchQueries(m) {
+  const parsed = parseFilename(fileName(m));
+  const clean = (t) => String(t || '').replace(EPISODE, ' ').replace(PART, ' ').replace(/\s+/g, ' ').replace(/[-–:\s]+$/, '').trim();
+  const bases = [clean(m.title), clean(parsed.title)];
+  const folder = folderTitle(m);
+  if (folder) bases.push(clean(folder.title));
+  const out = [];
+  bases.filter(Boolean).forEach((b) => {
+    out.push(b, splitCamel(b));
+    out.push(...punctuationVariants(b));
+    const sub = b.split(/\s+[-–:]\s+|:\s*/)[0];
+    if (sub && sub !== b) out.push(sub);
+    const swapped = romanSwap(b);
+    if (swapped) out.push(swapped);
+    if (/^(the|a|an)\s/i.test(b)) out.push(b.replace(/^(the|a|an)\s+/i, ''));
+    const words = b.split(/\s+/);
+    for (let n = words.length - 1; n >= Math.max(1, words.length - 3); n--) if (words.slice(0, n).join(' ').length > 2) out.push(words.slice(0, n).join(' '));
+  });
+  const seen = new Set();
+  return out.map((s) => s.trim()).filter((s) => s.length > 1 && !seen.has(s.toLowerCase()) && seen.add(s.toLowerCase())).slice(0, 10);
+}
+
+export const guessYear = (m) => m.year || parseFilename(fileName(m)).year || (folderTitle(m) || {}).year || null;
+
+const toResult = (r, type, score) => ({
+  id: r.id,
+  media_type: type,
+  name: type === 'tv' ? r.name : r.title,
+  title: type === 'tv' ? r.name + ' (Series)' : r.title,
+  year: (r.release_date || r.first_air_date || '').substring(0, 4),
+  poster: r.poster_path ? TMDB_IMG + r.poster_path : null,
+  overview: r.overview,
+  rating: r.vote_average,
+  score,
+});
+
+// Pick list of likely matches (movies and series), best first
+export async function findCandidates(m, apiKey, custom) {
+  const queries = custom && custom.query ? [custom.query, ...punctuationVariants(custom.query)] : searchQueries(m);
+  const year = custom ? custom.year || null : guessYear(m);
+  const scoreQuery = { titles: queries.slice(0, 4), year };
+  const found = new Map();
+  const add = (results, type) => (results || []).slice(0, 8).forEach((r) => {
+    const key = type + r.id;
+    if (!found.has(key)) found.set(key, toResult(r, type, scoreCandidate(r, scoreQuery)));
+  });
+  for (const q of queries) {
+    const calls = [tmdbGet('/search/movie', apiKey, { query: q, include_adult: 'false' }), tmdbGet('/search/tv', apiKey, { query: q, include_adult: 'false' })];
+    if (year) calls.push(tmdbGet('/search/movie', apiKey, { query: q, primary_release_year: year, include_adult: 'false' }));
+    const [mv, tv, my] = await Promise.all(calls);
+    add(my && my.results, 'movie');
+    add(mv && mv.results, 'movie');
+    add(tv && tv.results, 'tv');
+    if (found.size >= 24) break;
+  }
+  return [...found.values()].sort((a, b) => b.score - a.score).slice(0, 12);
+}
+
+export const scoreLabel = (s) => (s >= 0.85 ? 'Very likely' : s >= MATCH_THRESHOLD ? 'Possible' : 'Long shot');
+
+// A stylish poster drawn from the title, for custom entries without artwork
+export function makeAutoPoster(title, year) {
+  const c = document.createElement('canvas');
+  c.width = 500; c.height = 750;
+  const g = c.getContext('2d');
+  let h = 0;
+  for (const ch of String(title || '')) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  const bg = g.createLinearGradient(0, 0, 500, 750);
+  bg.addColorStop(0, `hsl(${h},45%,22%)`);
+  bg.addColorStop(1, `hsl(${(h + 40) % 360},55%,8%)`);
+  g.fillStyle = bg; g.fillRect(0, 0, 500, 750);
+  g.strokeStyle = `hsla(${h},70%,70%,0.35)`; g.lineWidth = 2; g.strokeRect(24, 24, 452, 702);
+  g.fillStyle = `hsla(${h},80%,75%,0.9)`; g.fillRect(60, 300, 60, 4);
+  g.fillStyle = '#f5f1e8'; g.font = 'bold 50px Georgia, serif'; g.textBaseline = 'top';
+  const words = String(title || 'Untitled').toUpperCase().split(/\s+/);
+  const lines = [];
+  words.forEach((w) => { const last = lines[lines.length - 1]; if (last && g.measureText(last + ' ' + w).width < 380) lines[lines.length - 1] = last + ' ' + w; else lines.push(w); });
+  lines.slice(0, 6).forEach((l, i) => g.fillText(l, 60, 330 + i * 60, 390));
+  if (year) { g.font = '28px Georgia, serif'; g.fillStyle = `hsla(${h},60%,80%,0.85)`; g.fillText(String(year), 60, 250); }
+  g.font = '16px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText('MY COLLECTION', 60, 680);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+
+// Keep custom posters in the app's own folder so they survive file moves
+export async function storePoster(id, src) {
+  const api = window.electronAPI;
+  if (api && api.savePoster) {
+    const saved = await api.savePoster({ id, ...src }).catch(() => null);
+    if (saved) return saved;
+  }
+  return src.dataUrl || (src.sourcePath ? 'file://' + src.sourcePath : null);
+}
