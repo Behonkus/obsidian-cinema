@@ -256,6 +256,13 @@ bullets(["<b>One by one</b>: each title shows why it may not have matched (no ye
          "<b>All no-match titles</b>: a table of every title with its likely reason. Click <b>Find</b> to open it one by one.",
          "<b>Make custom entry</b>: for home videos and films that will never match. Upload your own poster (or use the auto-made poster drawn from the title) and fill in title, year, genres, cast, runtime and synopsis. Custom entries leave the No Match list, appear under the <b>Custom Entries</b> sidebar filter and are never replaced by automatic matching."])
 
+h2("Rewind Video (video store mode)")
+p("A Pro feature. Pick <b>Video Store</b> in the sidebar for a fond, slightly silly trip back to a 90s neighbourhood video store, stocked with your own library.")
+bullets(["Click <b>Walk in</b>. The store map shows every genre aisle, the New Releases wall, Staff Picks and the checkout. Click a spot to go there, or use Prev/Next aisle to walk along.",
+         "Each aisle has three shelves of rental cases, A to Z. Scroll along with the yellow arrows. Click a case to pull it off the shelf, click it again to flip it over and read the back.",
+         "<b>Rent it</b> takes you to the checkout for a receipt with a due date (and a late-fee joke), then <b>Take it home</b> plays the film.",
+         "Checkout on the map lets the clerk pick a random film for you. Store sounds can be muted at the top; Esc steps back; <b>Leave store</b> returns to your library."])
+
 h1("TV shows, seasons and multi-part titles")
 bullets(["In a TV Shows folder each show becomes one card. Open it to see seasons and episodes and play any of them.",
          "Files named Part 1, Part 2 (or CD1, CD2) are combined into one card; Play asks which part to start.",

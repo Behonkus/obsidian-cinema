@@ -27,6 +27,7 @@ import LicenseActivationPage from "@/pages/LicenseActivationPage";
 import EulaPage from "@/pages/EulaPage";
 import LocalLibraryPage from "@/pages/LocalLibraryPage";
 const StatsPage = lazy(() => import("@/pages/StatsPage"));
+const VideoStorePage = lazy(() => import("@/pages/VideoStorePage"));
 const AdminPage = lazy(() => import("@/pages/AdminPage"));
 import LandingPage from "@/pages/LandingPage";
 import { RefreshCw } from "lucide-react";
@@ -159,6 +160,7 @@ function AppRouter() {
         <Route path="stats" element={desktopMode ? <StatsPage /> : <AccountDashboard />} />
         <Route path="directories" element={desktopMode ? <LocalLibraryPage /> : <AccountDashboard />} />
         <Route path="collections" element={desktopMode ? <CollectionsPage /> : <AccountDashboard />} />
+        <Route path="video-store" element={desktopMode ? <VideoStorePage /> : <AccountDashboard />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="admin" element={<AdminPage />} />
       </Route>

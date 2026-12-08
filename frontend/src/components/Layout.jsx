@@ -22,6 +22,7 @@ import {
   Key,
   ImageOff,
   SearchX,
+  Store,
   PenSquare,
   StarOff,
   CalendarOff,
@@ -311,6 +312,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         { path: "/stats", icon: BarChart3, label: "Stats" },
         { path: "/collections", icon: FolderHeart, label: "Collections" },
         { path: "/?lobby=1", icon: Tv, label: "Lobby Mode", lobby: true },
+        { path: "/video-store", icon: Store, label: "Video Store" },
         { path: "/settings", icon: Settings, label: "Settings" },
       ]
     : [
