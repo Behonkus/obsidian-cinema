@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { Map as MapIcon } from "lucide-react";
 import { VhsBox } from "@/components/store/VhsBox";
+import { TrailerTvs } from "@/components/store/TrailerTvs";
 
 const BackToMap = ({ onMap }) => (
   <button type="button" onClick={onMap} className="h-10 px-4 rounded-full bg-black/30 hover:bg-black/50 flex items-center gap-1.5 text-sm transition-colors" data-testid="store-wall-map"><MapIcon className="w-4 h-4" />Store map</button>
@@ -24,6 +25,7 @@ export const NewReleasesWall = ({ items, newIds, onPull, onMap }) => (
       <div className="rv-sign px-8 py-3"><p className="rv-logo text-[var(--rv-yellow)] text-xs tracking-[0.3em]">THE BACK WALL</p><p className="rv-logo text-4xl">NEW RELEASE</p></div>
       <BackToMap onMap={onMap} />
     </div>
+    <TrailerTvs items={items} onPick={onPull} />
     <div className="rv-wall-yellow rounded-xl p-6 pt-4 shadow-2xl border-b-[14px] border-[#d9c9a3]">
       <div className="flex justify-between mb-4 px-2">{[0, 1, 2].map((k) => <span key={k} className="rv-logo text-[var(--rv-blue)] text-xl">NEW RELEASE <span className="rv-ticket text-xs px-2 py-0.5 align-middle"><span>RV</span></span></span>)}</div>
       <div className="flex flex-wrap gap-x-7 gap-y-6 justify-center">

@@ -63,7 +63,7 @@ export function staffPicks(movies) {
 export function priceTag(m, newIds) {
   if (newIds && newIds.has(m.id)) return { label: 'NEW RELEASE', nights: '2 NIGHTS', tone: 'new' };
   if (m.year && m.year < 1990) return { label: 'CLASSIC', nights: '7 NIGHTS', tone: 'classic' };
-  return { label: 'FAVORITES', nights: '5 NIGHTS', tone: 'std' };
+  return { label: 'IN STOCK', nights: '5 NIGHTS', tone: 'std' };
 }
 export const hasRewindSticker = (m) => hash(m.id + 'rw') % 3 === 0;
 
@@ -157,3 +157,12 @@ export function getMember() {
   return { name: saved.name || '', number, since };
 }
 export const saveMemberName = (name) => localStorage.setItem(MEMBER_KEY, JSON.stringify({ ...getMember(), name }));
+
+// Previously Viewed bin: titles not played (or even opened) for a long time
+export function forgottenTitles(movies) {
+  let a = {};
+  try { a = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || '{}'); } catch { a = {}; }
+  const yearAgo = Date.now() - 365 * 86400000;
+  const last = (m) => (a[m.id] && a[m.id].lastView) || m.added_at || 0;
+  return movies.filter((m) => last(m) < yearAgo).sort((x, y) => last(x) - last(y)).slice(0, 30);
+}

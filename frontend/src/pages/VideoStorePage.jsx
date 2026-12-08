@@ -6,8 +6,9 @@ import { toast } from "sonner";
 import "@/components/store/store.css";
 import { readLibrary } from "@/lib/libraryStore";
 import { normalizeLibraryGenres } from "@/lib/tmdbMatcher";
-import { buildAisles, newReleases, staffPicks, paAnnouncement, playTitle, isStorePro, SOUND_KEY, MODE_NAME, setThrowback } from "@/lib/videoStore";
+import { forgottenTitles, buildAisles, newReleases, staffPicks, paAnnouncement, playTitle, isStorePro, SOUND_KEY, MODE_NAME, setThrowback } from "@/lib/videoStore";
 import { ReturnSlot } from "@/components/store/ReturnSlot";
+import { PreviouslyViewedBin } from "@/components/store/PreviouslyViewedBin";
 import { MembershipCard } from "@/components/store/MembershipCard";
 import { StoreLogo } from "@/components/store/StoreLogo";
 import { StoreFront } from "@/components/store/StoreFront";
@@ -33,6 +34,7 @@ export default function VideoStorePage() {
   const fresh = useMemo(() => newReleases(movies), [movies]);
   const newIds = useMemo(() => new Set(fresh.map((m) => m.id)), [fresh]);
   const picks = useMemo(() => staffPicks(movies), [movies]);
+  const bin = useMemo(() => forgottenTitles(movies), [movies]);
   const pro = isStorePro();
   const [view, setView] = useState('front');
   const [pulled, setPulled] = useState(null);
@@ -86,8 +88,9 @@ export default function VideoStorePage() {
       </div>
       <div className="relative z-10 h-full">
         {view === 'front' && <StoreFront pro={pro} total={movies.length} peek={fresh.length ? fresh : movies} standee={standee} onEnter={() => setView('map')} onUpgrade={() => navigate('/activate')} />}
-        {view === 'map' && <StoreMap aisles={aisles} onAisle={(a) => setView(aisles.indexOf(a))} onNew={() => setView('new')} onStaff={() => setView('staff')} onCounter={surprise} onReturn={() => setOverlay('return')} onMember={() => setOverlay('member')} joke={paAnnouncement(movies, 1)} />}
+        {view === 'map' && <StoreMap aisles={aisles} onAisle={(a) => setView(aisles.indexOf(a))} onNew={() => setView('new')} onBin={() => setView('bin')} binCount={bin.length} onStaff={() => setView('staff')} onCounter={surprise} onReturn={() => setOverlay('return')} onMember={() => setOverlay('member')} joke={paAnnouncement(movies, 1)} />}
         {view === 'new' && <NewReleasesWall items={fresh} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
+        {view === 'bin' && <PreviouslyViewedBin items={bin} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {view === 'staff' && <StaffPicks picks={picks} newIds={newIds} onPull={setPulled} onMap={() => setView('map')} />}
         {aisle && <Aisle key={aisle.id} aisle={aisle} newIds={newIds} onPull={setPulled} onMap={() => setView('map')}
           onPrev={() => setView((view - 1 + aisles.length) % aisles.length)} onNext={() => setView((view + 1) % aisles.length)} />}

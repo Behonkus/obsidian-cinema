@@ -126,3 +126,8 @@
 .rv-drop { animation: rv-drop .9s cubic-bezier(.5, 0, .7, .4) both; }
 @keyframes rv-drop { 0% { transform: translateY(0) rotate(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(160px) rotate(8deg) scale(.6); opacity: 0; } }
 .rv-copies { isolation: isolate; }
+.rv-crt-img { animation: rv-crt-in .6s ease-out both; }
+@keyframes rv-crt-in { 0% { opacity: 0; filter: brightness(3) contrast(.4); transform: scaleY(.02); } 40% { opacity: 1; transform: scaleY(1); } 100% { filter: none; } }
+.rv-static { background: repeating-radial-gradient(circle at 30% 40%, #777 0 1px, #222 1px 2px, #aaa 2px 3px); animation: rv-static .15s steps(2) infinite; }
+@keyframes rv-static { 50% { background-position: 3px 2px; } }
+.rv-bin { background: repeating-linear-gradient(90deg, rgba(220, 225, 235, .55) 0 3px, transparent 3px 22px), repeating-linear-gradient(0deg, rgba(220, 225, 235, .55) 0 3px, transparent 3px 22px); border: 6px solid #c9ced8; border-top-width: 10px; }

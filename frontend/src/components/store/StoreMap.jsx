@@ -1,4 +1,4 @@
-import { Star, Sparkles, ShoppingBag, Inbox, IdCard } from "lucide-react";
+import { Star, Sparkles, ShoppingBag, Inbox, IdCard, Archive } from "lucide-react";
 import { StoreLogo } from "@/components/store/StoreLogo";
 import { CandyRack } from "@/components/store/CandyRack";
 
@@ -7,7 +7,7 @@ function Spot({ onClick, testid, className = "", children }) {
 }
 
 // Top-down floor plan: click an aisle to walk into it
-export const StoreMap = ({ aisles, onAisle, onNew, onStaff, onCounter, onReturn, onMember, joke }) => (
+export const StoreMap = ({ aisles, onAisle, onNew, onBin, binCount, onStaff, onCounter, onReturn, onMember, joke }) => (
   <div className="h-full overflow-y-auto px-6 sm:px-10 pt-16 pb-10" data-testid="store-map">
     <div className="max-w-6xl mx-auto">
       <div className="flex items-end justify-between flex-wrap gap-3 mb-5">
@@ -30,6 +30,10 @@ export const StoreMap = ({ aisles, onAisle, onNew, onStaff, onCounter, onReturn,
               <span className="text-[11px] opacity-70">{a.items.length} titles</span>
             </Spot>
           ))}
+          <Spot onClick={onBin} testid="store-map-bin" className="col-span-full h-24 rv-bin rounded-b-2xl bg-black/30 p-3 flex items-center justify-between">
+            <span className="flex items-center gap-3"><Archive className="w-7 h-7 text-[var(--rv-yellow)]" /><span><span className="rv-logo text-lg block">PREVIOUSLY VIEWED BIN</span><span className="text-xs text-white/70">Titles you haven't touched in over a year</span></span></span>
+            <span className="bg-[var(--rv-red)] px-3 py-1 rv-logo text-sm rotate-[-3deg]">{binCount} INSIDE</span>
+          </Spot>
           {!aisles.length && <p className="col-span-full text-white/70 py-10 text-center" data-testid="store-map-empty">The shelves are bare. Add folders to your library and the aisles fill up.</p>}
         </div>
         <div className="col-span-12 lg:col-span-4 grid gap-3 content-start">

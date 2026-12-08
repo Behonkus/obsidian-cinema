@@ -263,6 +263,7 @@ bullets(["<b>Nothing is ever bought or charged.</b> \u201cRenting\u201d simply p
          "Each aisle has shelves of cases sorted A to Z; scroll with the yellow arrows. Click a case to pull it off the shelf, click it again to flip it over and read the back.",
          "<b>Pick this one</b> takes you to the checkout for a receipt (total $0.00) with a due date and a joke late fee, then <b>Play it now</b> plays the film.",
          "The <b>return slot</b> lets you drop a film you watched and tells you if you rewound it. <b>Member Services</b> shows a membership card with your name that you can save as a picture.",
+         "Old TVs above the New Release wall flick through your films like in-store trailers; click a TV to pick that film up. The <b>Previously Viewed bin</b> on the map holds titles you haven\u2019t played or opened in over a year.",
          "Store sounds can be muted at the top; Esc steps back."])
 
 h1("TV shows, seasons and multi-part titles")
