@@ -123,7 +123,7 @@ export const Roaches = () => {
       setList((l) => {
         if (l.length >= 4) return l;
         const id = () => nextId.current++;
-        if (roll < 0.08) {
+        if (roll < 0.08 && l.length === 0) {
           const points = [edgePoint(), candy || edgePoint(), edgePoint()];
           return [...l, ...[0, 1, 2, 3, 4].map((k) => ({ id: id(), points, delay: k * 380, speed: 190, size: 38, notes: k === 0, say: k === 0 ? "party at Joe's! follow me!" : null }))];
         }

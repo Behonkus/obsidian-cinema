@@ -1,0 +1,33 @@
+{
+  "summary": "Tested the 1.7.8 release prep from start to finish: the backend (pytest) and the RETRO VIDEO store in simulated Electron (video_store_harness promo_lib, with license/validate routed to valid), plus the landing page, admin banners and the user guide PDF. Almost everything requested PASSES. Store regression: storefront -> map (5 aisles) -> aisle next/prev -> pull box -> flip -> pick this one -> checkout -> PLAY IT NOW calls openPath (D:\\Movies\\Neon Pursuit.mkv) -> store-leave-btn returns to #/. There were no page errors; the only console errors were the expected 401s from /api/auth/me for an anonymous user. New Release wall: 4 CRT TVs; the titles cycled (CRT0 TEMPLE OF THE JADE MONKEY VIII -> STARLINE 9 VIII); clicking store-crt-1 opens the viewer. Previously Viewed bin: 30 boxes, and a box opens the viewer. Horror aisle: the spooky layer renders. Seen: ghost, whisper, eyes, blackout and fall (fall only in the 2nd, 74s run). Tube states seen: on/stutter/weak/out. Leaving the aisle cleans everything up. Checkout: the candy tower, fridge, basket and neon sign render. sour_wormz-10 sets the basket count to 1 and the receipt shows 'CANDY (IMAGINARY) x1'. The Gail pitch appears. Roaches appear with poses run/dance, clicking one works, and the peek was not seen in 16s. Roach Choir: first chant 'FUNKY TOWEL!' and the request button is disabled. ENCORE appears at 14.3s and gives the marquee 'BY POPULAR DEMAND: ONE MORE ROUND!' and chant 'ONE MORE TIME!'. The ovation shows 20 roses, 10 towels and 6 cheers, all images loaded; it then clears and the request button re-enables. The only $ amount in the store is the receipt's TOTAL $0.00. Changelog: newest is 1.7.8 with 2 spotlight items and 8 highlights; the promo images and all 17 /store/*.webp files return 200. Admin: the autoupdate, shelf and matchhelper templates have the 'Get 1.7.8' button; the throwback template is present ('Get Pro'). Landing: 'New in v1.7.8' heading and the video-store.jpg row image loads. The User Guide PDF returns 200 and mentions 1.7.8/Throwback/roach. Issues: (1) more than 4 roaches at once (6 seen) because of the conga line; (2) the Encore offer overlay covers the trailer TVs, so clicking a TV during the 8s offer triggers ENCORE.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Roaches.jsx spawn()", "issue": "The 'max 4 roaches' limit is broken. The conga branch adds 5 roaches whenever l.length < 4, so up to 8 can be on screen at once. 6 [data-testid=store-roach] were seen together at checkout.", "selector": "[data-testid=store-roach]", "priority": "MEDIUM"},
+      {"component": "RoachChoir.jsx EncoreOffer", "issue": "The store-encore-offer wrapper (absolute bottom-full h-[230px]) has no pointer-events-none and sits right over the store-crt-row TVs. For the 8s offer the TVs can't be clicked. A real mouse click in the middle of store-crt-1 hits store-encore-btn and starts the encore by accident.", "selector": "[data-testid=store-encore-offer]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "New Release wall during the choir", "issues": ["The choir area (bottom-full of the yellow wall) now overlaps the trailer TV row. The big 'FUNKY TOWEL!' chant and the singers cover the TVs. Consider moving the choir or the TVs so they don't overlap."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_release_178.py", "/app/backend/tests/test_changelog_throwback.py", "/app/backend/tests/test_news_banners.py", "/app/test_reports/pytest/pytest_iter55.xml"],
+  "action_items": [
+    "Roaches.jsx: only spawn the conga when l.length + 5 <= 4 (e.g. l.length === 0 with a smaller conga), or cap the list at 4 (slice) so no more than 4 are on screen at once",
+    "RoachChoir.jsx EncoreOffer: add pointer-events-none to the wrapper and pointer-events-auto to store-encore-btn, or move the offer off the CRT row",
+    "RoachChoir.jsx useRoachChoir: track and clear the encore 900ms, offer 8s and ovation 7s setTimeouts on unmount. Right now, clicking ENCORE and then leaving the wall still calls start(true) -> playGroove after unmount, so audio keeps playing off the wall.",
+    "Optional: the request button is enabled again during the 900ms gap between clicking ENCORE and the encore starting"
+  ],
+  "critical_code_review_comments": [
+    "Roaches.jsx: the Roach pose setTimeout and the say setTimeout are not cleared on unmount. These are harmless no-ops in React 18 but leak timers.",
+    "RoachChoir.jsx: the choir auto-starts 8s after entering the New Release wall, then every 60-90s. If a user clicks Request in that time the button is already disabled. Make sure this is intended.",
+    "SpookyLayer: the 'shake' event (rv-shake) was not seen once in ~120s across 2 Horror aisle runs (about a 3% chance if each event is equally likely). Worth a quick manual check; it was not in the requested list.",
+    "The Lights effect has an onBuzz closure from the first render (the eslint-disable on deps); fine as is, since playTone reads the audio ref."
+  ],
+  "updated_files": ["/app/backend/tests/test_release_178.py"],
+  "success_rate": {"backend": "100% (39/39)", "frontend": "95% (all requested checks pass; 2 medium bugs found)"},
+  "seed_data_creation": "None. Admin banner templates were only filled in, never published.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Load the harness with exec(open('/app/tests/video_store_harness.py').read(), H). Route **/api/license/validate to {valid:true}, add_init_script(H['init_script'](lib=H['promo_lib']())), reload, click throwback-mode-toggle, then store-enter-btn. Promo lib aisles: 1 Action (16), 2 Family, 3 Horror, 4 Science Fiction, 5 Romance (8 each). The bin shows 30. Pressing Escape with no overlay goes back to the map. The choir needs ~14s per round, an 8s encore window, then a ~7s ovation. Click store-choir-request-btn right away, because it auto-starts after 8s. Roach peek and the horror shake are random and were not observed."
+}

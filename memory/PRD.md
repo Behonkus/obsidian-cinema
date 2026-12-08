@@ -252,3 +252,10 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Roach Choir (components/store/RoachChoir.jsx): 7 roaches rise behind New Release wall every 60-90s (first after 8s) or on 'Request the Roach Choir'; synced bounce/dance/towel poses, chant bubbles (FUNKY TOWEL! etc.), marquee, disco beams; original WebAudio funk groove + speechSynthesis chanting when store sounds on. Self-tested via screenshots (2026-12).
 - Encore: after a choir show an ENCORE! button + crowd shouts for 8s; click → crowd cheer (noise roar, claps, spoken 'Encore!') then one encore round with its own chants/marquee; no encore after encore. Self-tested via screenshots (2026-12).
 - Standing ovation after encore (7s): bowing roach row, 'STANDING OVATION' marquee, 30 roses/towels (generated photoreal props prop_rose/prop_towel.webp) thrown in arcs onto the wall, staff cheer bubbles, crowd roar + whistles + spoken 'Bravo!'. Self-tested via screenshot (2026-12).
+
+## v1.7.8 release prep (2026-12)
+- Changelog 1.7.8 consolidated to 8 highlights + 2 spotlight cards (Throwback Video Mode /promo/video-store.jpg, The Roach Choir /promo/roach-choir.jpg)
+- Admin banner templates (auto-update, shelf, match helper) → "Get 1.7.8"/older than 1.7.8; gift email copy mentions 1.7.8 features; User Guide PDF regenerated (VERSION 1.7.8, store + choir sections); landing row copy updated
+- Prod build verified (yarn build OK, main 470kB gz); store assets are webp (~0.75MB total), store page lazy-loaded
+- Regression iteration_55: backend 39/39, frontend all pass; fixed conga exceeding roach cap and Encore overlay blocking TV clicks
+- package.json version 1.7.8 (installer must be built/published via GitHub workflow to reach users)

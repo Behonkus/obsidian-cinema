@@ -71,7 +71,7 @@ function crowdCheer(ctxRef, whistles) {
 
 // After the show: the crowd wants more
 const EncoreOffer = ({ onEncore }) => (
-  <div className="absolute left-0 right-0 bottom-full h-[230px] z-30 flex flex-col items-center justify-center gap-3" data-testid="store-encore-offer">
+  <div className="absolute left-0 right-0 bottom-full h-[230px] z-30 flex flex-col items-center justify-center gap-3 pointer-events-none" data-testid="store-encore-offer">
     <div className="relative w-full h-12 pointer-events-none" aria-hidden="true">
       {['ENCORE!', 'MORE!', 'ENCORE!', 'FUNKY TOWEL!', 'ENCORE!', 'WE LOVE YOU!'].map((t, i) => (
         <span key={i} className="rv-crowd-shout rv-logo" style={{ left: 8 + i * 15 + '%', animationDelay: i * 0.35 + 's' }}>{t}</span>
