@@ -261,3 +261,14 @@
 @keyframes rv-encore { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.1) rotate(2deg); } }
 .rv-crowd-shout { position: absolute; top: 0; color: #fff; font-size: 18px; text-shadow: 2px 2px 0 #c8102e; animation: rv-shout 1.6s ease-out infinite; opacity: 0; white-space: nowrap; }
 @keyframes rv-shout { 0% { transform: translateY(20px) scale(.6); opacity: 0; } 25% { opacity: 1; transform: translateY(0) scale(1.1) rotate(-4deg); } 100% { transform: translateY(-24px) scale(1) rotate(3deg); opacity: 0; } }
+.rv-throw { position: absolute; opacity: 0; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); animation: rv-throw 1.3s cubic-bezier(.25, .6, .4, 1) forwards, rv-throw-out .8s ease-in 6s forwards; }
+@keyframes rv-throw {
+  0% { opacity: 1; transform: translate(var(--sx), 520px) rotate(0) scale(.6); }
+  55% { transform: translate(calc(var(--sx) * .35), -90px) rotate(calc(var(--spin) * .7)) scale(1.05); }
+  85% { transform: translate(0, 8px) rotate(var(--spin)) scale(1); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(calc(var(--spin) + var(--rest))) scale(1); } }
+@keyframes rv-throw-out { to { opacity: 0; transform: translate(0, 40px) rotate(var(--rest)); } }
+.rv-bow { animation: rv-bow 1.4s ease-in-out infinite !important; }
+@keyframes rv-bow { 0%, 100% { transform: rotate(0) translateY(0); } 40%, 60% { transform: rotate(18deg) translateY(10px) scaleY(.92); } }
+.rv-cheer { background: #fff; color: #0b2d8f; border-radius: 16px; padding: 6px 14px; font-size: 15px; box-shadow: 0 6px 14px rgba(0, 0, 0, .4); opacity: 0; animation: rv-cheer .5s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+@keyframes rv-cheer { from { opacity: 0; transform: translateY(30px) scale(.6); } to { opacity: 1; transform: none; } }

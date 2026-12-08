@@ -28,13 +28,13 @@ export const NewReleasesWall = ({ items, newIds, onPull, onMap, audio }) => {
     <div className="flex items-center justify-between mb-6">
       <div className="rv-sign px-8 py-3"><p className="rv-logo text-[var(--rv-yellow)] text-xs tracking-[0.3em]">THE BACK WALL</p><p className="rv-logo text-4xl">NEW RELEASE</p></div>
       <div className="flex items-center gap-2">
-        <button type="button" onClick={choir.start} disabled={!!choir.show || choir.offer} className="h-10 px-4 rounded-full bg-[var(--rv-yellow)] text-[var(--rv-blue-deep)] rv-logo text-xs flex items-center gap-1.5 hover:scale-105 disabled:opacity-50 transition-transform" data-testid="store-choir-request-btn"><Music className="w-4 h-4" />Request the Roach Choir</button>
+        <button type="button" onClick={choir.start} disabled={!!choir.show || choir.offer || !!choir.ovation} className="h-10 px-4 rounded-full bg-[var(--rv-yellow)] text-[var(--rv-blue-deep)] rv-logo text-xs flex items-center gap-1.5 hover:scale-105 disabled:opacity-50 transition-transform" data-testid="store-choir-request-btn"><Music className="w-4 h-4" />Request the Roach Choir</button>
         <BackToMap onMap={onMap} />
       </div>
     </div>
     <TrailerTvs items={items} onPick={onPull} />
     <div className="rv-wall-yellow relative rounded-xl p-6 pt-4 shadow-2xl border-b-[14px] border-[#d9c9a3]">
-      <RoachChoir show={choir.show} offer={choir.offer} onEncore={choir.encore} />
+      <RoachChoir show={choir.show} offer={choir.offer} ovation={choir.ovation} onEncore={choir.encore} />
       <div className="flex justify-between mb-4 px-2">{[0, 1, 2].map((k) => <span key={k} className="rv-logo text-[var(--rv-blue)] text-xl">NEW RELEASE <span className="rv-ticket text-xs px-2 py-0.5 align-middle"><span>RV</span></span></span>)}</div>
       <div className="flex flex-wrap gap-x-7 gap-y-6 justify-center">
         {items.map((m, i) => (

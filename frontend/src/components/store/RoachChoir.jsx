@@ -50,7 +50,7 @@ function playGroove(ctxRef, chants) {
 }
 
 // A crowd roar: filtered noise swell plus scattered claps and "encore!" shouts
-function crowdCheer(ctxRef) {
+function crowdCheer(ctxRef, whistles) {
   const ctx = ctxRef && ctxRef.current;
   if (ctx) {
     const len = 2.2, buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0);
@@ -64,7 +64,8 @@ function crowdCheer(ctxRef) {
       hp.type = 'highpass'; hp.frequency.value = 1800; cg.gain.value = 0.25;
       c.connect(hp).connect(cg).connect(ctx.destination); const at = ctx.currentTime + Math.random() * 1.8; c.start(at, Math.random(), 0.04);
     }
-    if (window.speechSynthesis) ['Encore!', 'Encore!'].forEach((w, i) => { const u = new SpeechSynthesisUtterance(w); u.pitch = 0.8 + i * 0.6; u.rate = 1.1; window.speechSynthesis.speak(u); });
+    if (whistles) [0, 0.5, 1.1].forEach((t) => { const o = ctx.createOscillator(); const wg = ctx.createGain(); o.frequency.setValueAtTime(1400, ctx.currentTime + t); o.frequency.exponentialRampToValueAtTime(2600, ctx.currentTime + t + 0.25); o.frequency.exponentialRampToValueAtTime(1500, ctx.currentTime + t + 0.5); wg.gain.setValueAtTime(0.06, ctx.currentTime + t); wg.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.55); o.connect(wg).connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.6); });
+    if (window.speechSynthesis) (whistles ? ['Bravo!', 'Bravo!'] : ['Encore!', 'Encore!']).forEach((w, i) => { const u = new SpeechSynthesisUtterance(w); u.pitch = 0.8 + i * 0.6; u.rate = 1.1; window.speechSynthesis.speak(u); });
   }
 }
 
@@ -81,11 +82,40 @@ const EncoreOffer = ({ onEncore }) => (
   </div>
 );
 
+const prop = (n) => `${process.env.PUBLIC_URL}/store/prop_${n}.webp`;
+const CHEERS = ['Kevin: BRAVO! BRAVO!', 'Gail: *sniff* ...beautiful', "Rod: I've seen it four times", 'Big Mike: ENCORE! ...oh, we did that', 'Dana: Bring back the towel guy!', 'Tiffani: Best. Shift. Ever.'];
+const THROWS = Array.from({ length: 30 }, (_, i) => {
+  const r = (k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+  return { kind: i % 3 === 0 ? 'towel' : 'rose', left: 4 + r(1) * 90, top: 2 + r(2) * 55, sx: (r(3) - 0.5) * 900, delay: r(4) * 2.4, spin: (r(5) - 0.5) * 1080, size: i % 3 === 0 ? 70 : 92, rest: (r(6) - 0.5) * 70 };
+});
+
+// Standing ovation after the encore: staff and roaches throw roses and towels onto the wall
+const Ovation = () => (
+  <div className="absolute inset-0 pointer-events-none z-30" data-testid="store-ovation">
+    <div className="absolute left-0 right-0 bottom-full h-[230px] overflow-hidden">
+      <div className="rv-choir-marquee rv-logo">♪ STANDING OVATION! THANK YOU, RETRO VIDEO! ♪</div>
+      <div className="rv-choir-row up">
+        {SINGERS.map((p, i) => (
+          <div key={i} className="rv-choir-singer rv-bow" style={{ animationDelay: i * 0.08 + 's' }}><img src={img(i % 2 ? 'wave' : p)} alt="" draggable="false" /></div>
+        ))}
+      </div>
+    </div>
+    {THROWS.map((t, i) => (
+      <img key={i} src={prop(t.kind)} alt="" className="rv-throw" data-testid={`store-throw-${t.kind}`}
+        style={{ left: t.left + '%', top: t.top + '%', width: t.size, '--sx': t.sx + 'px', '--spin': t.spin + 'deg', '--rest': t.rest + 'deg', animationDelay: t.delay + 's, 6s' }} />
+    ))}
+    <div className="absolute inset-x-0 top-14 flex justify-center gap-3 flex-wrap px-6 z-10">
+      {CHEERS.map((c, i) => <span key={i} className="rv-cheer rv-marker" style={{ animationDelay: 0.3 + i * 0.45 + 's' }}>{c}</span>)}
+    </div>
+  </div>
+);
+
 export function useRoachChoir(audio) {
   const [show, setShow] = useState(null);
   const stop = useRef(null);
   const live = useRef(false);
   const [offer, setOffer] = useState(false);
+  const [ovation, setOvation] = useState(null);
   const start = useCallback((encore = false) => {
     if (live.current) return;
     live.current = true;
@@ -101,7 +131,7 @@ export function useRoachChoir(audio) {
     const end = setTimeout(() => {
       const wasEncore = show && show.encore;
       setShow(null);
-      if (wasEncore) { live.current = false; return; }
+      if (wasEncore) { setOvation(Date.now()); crowdCheer(audio, true); setTimeout(() => { setOvation(null); live.current = false; }, 7000); return; }
       setOffer(true);
       setTimeout(() => { setOffer((o) => { if (o) live.current = false; return false; }); }, 8000);
     }, (BARS * 4 * BEAT + 1.2) * 1000);
@@ -112,11 +142,12 @@ export function useRoachChoir(audio) {
     let t = setTimeout(function next() { start(); t = setTimeout(next, 60000 + Math.random() * 30000); }, 8000);
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return { show, offer, encore, start: () => start(false) };
+  return { show, offer, ovation, encore, start: () => start(false) };
 }
 
 // The choir row that rises from behind the New Release wall
-export const RoachChoir = ({ show, offer, onEncore }) => {
+export const RoachChoir = ({ show, offer, ovation, onEncore }) => {
+  if (ovation) return <Ovation key={ovation} />;
   if (offer) return <EncoreOffer onEncore={onEncore} />;
   if (!show) return null;
   const chants = show.encore ? ENCORE_CHANTS : CHANTS;
