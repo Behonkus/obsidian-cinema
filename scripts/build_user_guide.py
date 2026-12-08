@@ -265,6 +265,7 @@ bullets(["<b>Nothing is ever bought or charged.</b> \u201cRenting\u201d simply p
          "The <b>return slot</b> lets you drop a film you watched and tells you if you rewound it. <b>Member Services</b> shows a membership card with your name that you can save as a picture.",
          "Old TVs above the New Release wall flick through your films like in-store trailers; click a TV to pick that film up. The <b>Previously Viewed bin</b> on the map holds titles you haven\u2019t played or opened in over a year.",
          "The ceiling lights flicker and sometimes burn out for a moment. The Horror aisle is haunted: expect a dead tube, glowing eyes, falling cases, whispers, blackouts and the odd ghost. It\u2019s all just for fun and doesn\u2019t change your library.",
+         "Yes, there are cockroaches. They wander about (mostly near the candy) and sometimes stop to wave. Click one to shoo it away. They\u2019re harmless cartoons and switch off if your computer is set to reduce motion.",
          "Store sounds can be muted at the top; Esc steps back."])
 
 h1("TV shows, seasons and multi-part titles")

@@ -19,6 +19,7 @@ import { BoxViewer } from "@/components/store/BoxViewer";
 import { Checkout } from "@/components/store/Checkout";
 import { useStoreAmbience, playTone, CHIME, BEEP, BUZZ, SPOOK } from "@/components/store/useStoreAmbience";
 import { Lights } from "@/components/store/Lights";
+import { Roaches } from "@/components/store/Roaches";
 
 export default function VideoStorePage() {
   const navigate = useNavigate();
@@ -68,6 +69,7 @@ export default function VideoStorePage() {
 
   return (
     <div className="rv-root" data-testid="video-store">
+      <Roaches />
       <Lights horror={!!aisle && aisle.horror} onBuzz={() => playTone(audio, BUZZ, 'sawtooth', 0.03)} />
       <div className="rv-hum" />
       <div className="absolute top-3 left-4 right-4 z-30 flex items-center justify-between">

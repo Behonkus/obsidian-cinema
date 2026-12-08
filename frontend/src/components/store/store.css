@@ -23,15 +23,19 @@
 }
 .rv-ticket > * { transform: skewX(8deg); display: inline-block; }
 
-/* Royal blue carpet with a faint ticket confetti */
+/* Blue and grey berber loop carpet with yellow flecks */
 .rv-carpet {
-  background-color: #1238b0;
+  background-color: #34507f;
   background-image:
-    linear-gradient(20deg, transparent 44%, rgba(255, 209, 0, .35) 45% 49%, transparent 50%),
-    linear-gradient(-30deg, transparent 46%, rgba(255, 255, 255, .12) 47% 50%, transparent 51%),
-    radial-gradient(circle at 30% 70%, rgba(255, 209, 0, .3) 0 2px, transparent 3px),
-    radial-gradient(rgba(0, 0, 0, .18) 1px, transparent 1.5px);
-  background-size: 120px 80px, 90px 140px, 60px 60px, 4px 4px;
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.78  0 0 0 0 0.82  0 0 0 0 0.9  0 0 0 0.6 -0.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.08  0 0 0 0 0.2  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"),
+    radial-gradient(circle at 30% 40%, #ffd100 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 70% 80%, #f2c94c 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 50% 50%, #c4ccd8 0 0.9px, transparent 1.5px),
+    radial-gradient(ellipse 2.6px 2px at 50% 50%, rgba(196, 206, 222, .5) 55%, transparent 100%),
+    radial-gradient(ellipse 2.6px 2px at 50% 50%, rgba(14, 28, 66, .55) 55%, transparent 100%);
+  background-size: 180px 180px, 300px 300px, 47px 53px, 61px 37px, 19px 23px, 6px 5px, 6px 5px;
+  background-position: 0 0, 0 0, 0 0, 13px 7px, 5px 3px, 0 0, 3px 2.5px;
 }
 
 /* Fluorescent tubes */
@@ -206,3 +210,10 @@
 .rv-pitch { animation: rv-pitch .35s cubic-bezier(.2, .9, .3, 1.4) both; }
 @keyframes rv-pitch { from { transform: scale(.6) translateY(10px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rv-wiggle, .rv-sway, .rv-neon, .rv-neon-dim, .rv-burst { animation: none !important; } }
+
+/* Cockroaches */
+.rv-roach { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: auto; cursor: pointer; will-change: transform; }
+.rv-roach img { display: block; width: 100%; pointer-events: none; user-select: none; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); }
+.rv-roach.waving img { animation: rv-roach-wave .45s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes rv-roach-wave { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(6deg) translateY(-4px); } }
+.rv-roach-say { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #0b2d8f; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); animation: rv-pitch .3s both; }
