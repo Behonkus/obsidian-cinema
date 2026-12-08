@@ -10,7 +10,7 @@ function Reasons({ movie, weak }) {
   return (
     <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 space-y-2" data-testid="match-reasons">
       <p className="text-[11px] uppercase tracking-wider text-amber-300 flex items-center gap-1.5"><Lightbulb className="w-3.5 h-3.5" /> Why it may not match</p>
-      {weak && <p className="text-xs"><span className="font-medium">Close results found</span><span className="text-muted-foreground"> — none was sure enough to match on its own. Pick the right one below.</span></p>}
+      {weak && <p className="text-xs"><span className="font-medium">Possible matches found</span><span className="text-muted-foreground"> — automatic matching wasn't sure enough to choose one. Pick the right one below.</span></p>}
       {reasons.map((r) => (
         <p key={r.id} className="text-xs" data-testid={`match-reason-${r.id}`}><span className="font-medium">{r.text}</span><span className="text-muted-foreground"> — {r.tip}</span></p>
       ))}

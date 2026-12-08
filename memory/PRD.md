@@ -226,3 +226,12 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 ## Backlog
 - P1 (next release, user asked to wait): full-library Spine View as a view option (whole library as DVD/Blu-ray spines).
 - P1: Watched ticks, Resume next episode, Watched hours stat; Pick from any filter; Offer redemption count.
+
+## v1.7.8 — Match Helper & Custom Entries (2026-12)
+- Tools › Match Helper (also "Open Match Helper" chip on No Match / Custom Entries filters): one-by-one cards + table of all no-match titles
+- Per-title reasons + tips (no year, TV episode, joined words, long name, accents, multi-part, website name, unknown)
+- Smarter candidate search (no AI): many spellings, folder name, roman numerals, dropped trailing words, with/without year, movie + TV; pick list with Very likely / Possible / Long shot
+- Custom entries: upload poster (copied to userData/posters via `poster:save` IPC) or auto-made canvas poster; title/year/genres/cast/runtime/synopsis; `custom_entry: true` excluded from No Match, Retry unmatched and background auto-fix; new Custom Entries sidebar filter
+- Files: lib/matchHelper.js, components/match/*, LocalLibraryPage (applyMatchTo, saveCustomEntry), LibraryTools, Layout, fixMissing, electron.js, preload.js; changelog 1.7.8, user guide, package.json 1.7.8
+- Tested: iteration_52 (71/71)
+- Backlog: full-library spine view (next release), "move custom entry back to No Match" (not chosen)

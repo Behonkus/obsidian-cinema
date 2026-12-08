@@ -16,7 +16,7 @@ export function folderTitle(m) {
   const parts = String(filePath(m)).split(/[\\/]/).filter(Boolean);
   const dir = parts.length > 1 ? parts[parts.length - 2] : '';
   if (!dir || /^[a-z]:$/i.test(dir) || /^season\s*\d+/i.test(dir)) return null;
-  const parsed = parseFilename(dir + '.x');
+  const parsed = parseFilename(dir + '.mkv');
   const t = parsed.title.replace(EPISODE, '').trim();
   if (t.length < 3 || GENERIC_FOLDERS.has(t.toLowerCase())) return null;
   return { title: t, year: parsed.year };
@@ -29,7 +29,7 @@ export function noMatchReasons(m) {
   const title = String(m.title || parsed.title || '');
   const out = [];
   if (EPISODE.test(raw)) out.push({ id: 'episode', text: 'Looks like a TV episode', tip: "Search the show's name and pick a Series result" });
-  if (!m.year && !parsed.year) out.push({ id: 'year', text: 'No year in the file name', tip: 'Adding the year, e.g. "Title (1999)", makes matching far more accurate' });
+  if (!m.year && !parsed.year && !(folderTitle(m) || {}).year) out.push({ id: 'year', text: 'No year in the file name', tip: 'Adding the year, e.g. "Title (1999)", makes matching far more accurate' });
   if (title.replace(/[^a-z]/gi, '').length <= 2) out.push({ id: 'short', text: 'Title is very short or only numbers', tip: 'Type the full film name in the search box' });
   if (title.split(/\s+/).length >= 7) out.push({ id: 'long', text: 'Long name that may include extra words', tip: 'Remove words that are not part of the title' });
   if (/[a-z][A-Z][a-z]/.test(title) && !/\s/.test(title)) out.push({ id: 'joined', text: 'Words run together', tip: 'Add spaces between the words' });

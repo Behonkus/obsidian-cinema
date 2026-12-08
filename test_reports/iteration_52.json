@@ -1,0 +1,29 @@
+{
+  "summary": "Match Helper v1.7.8 tested end to end in a simulated Electron app (auto_match_harness plus a mocked api.themoviedb.org search and details). 71 of 71 checks pass, run twice: once before and once after one small fix. Covered: Tools > Match Helper count (unmatched + custom); dialog tabs and counts; one-by-one card (position, title, reasons joined/year/episode/unknown); candidate grid with Very likely/Possible labels for movie and TV results; custom query + year search (year field takes digits only); Skip/Prev (Prev disabled on the first card) and cached results; picking a candidate (toast 'Matched to \"The Dark Knight (2008)\"', the details endpoint is called, tmdb_id and match_method=manual are saved, the card moves to the next title, and the last pick wraps to a valid card); table view (rows, likely reason, filter, Find jumps to that card, custom button); custom entry editor (auto JPEG poster that changes with the title, upload through the hidden file input gives a PNG preview, 'Use auto-made poster' reverts, numeric runtime, save toast, entry leaves the no-match list and appears in custom-item-{id}, reopening shows the saved values and the uploaded poster); data saved to fakeLibFile (custom_entry true, title, year, genres array, cast [{name}], runtime, overview, poster_path data URL, auto_poster flag) and still there after reload; sidebar qf-no-match leaves out custom entries, qf-custom shows only custom entries, the open-match-helper-chip appears for both filters and opens the dialog; the Retry unmatched count leaves out custom entries; with no TMDB key the match-no-key message shows, there is no search box, custom entries still save and no TMDB calls are made. GET /api/changelog returns 1.7.8 as the newest release with the Match Helper highlights. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "matchHelper.folderTitle", "issue": "FIXED by tester: the code called parseFilename(dir + '.x'), but the extension regex only strips 2-4 character extensions. So a generic folder like 'Movies' became 'Movies x': it was shown as 'Folder: Movies x', passed the GENERIC_FOLDERS filter and was sent as a TMDB search query. Changed to dir + '.mkv'. Checked afterwards: the generic folder is hidden, and 'Blade Runner (1982)' gives Folder: Blade Runner with year 1982.", "selector": "match-card", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Match card reasons", "issues": ["'Close results found — none was sure enough to match on its own' shows whenever there are any candidates, even when the top one is labelled 'Very likely'. The wording contradicts the label.", "noMatchReasons only checks m.year and the file name for a year. A file inside a folder like 'Blade Runner (1982)\\movie.mkv' still shows 'No year in the file name' even though the year box is filled with 1982 from the folder."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/test_iter52_match_helper.py"],
+  "action_items": [
+    "Optional: show the 'Close results found' line only when the best candidate scores below MATCH_THRESHOLD",
+    "Optional: in noMatchReasons, skip the 'year' reason when folderTitle(m).year exists"
+  ],
+  "critical_code_review_comments": [
+    "LocalLibraryPage.jsx is about 3985 lines; consider pulling the match/custom-entry logic into a hook",
+    "In the browser the poster falls back to a base64 data URL stored inside the library JSON. Many uploads would bloat the file, so make sure electron savePoster always succeeds in production",
+    "CustomEntryDialog.pick: if openFileDialog returns an object without filePaths (and not canceled), the code returns silently without opening a fallback picker. Fine for real Electron."
+  ],
+  "updated_files": ["/app/frontend/src/lib/matchHelper.js", "/app/tests/test_iter52_match_helper.py"],
+  "success_rate": {"backend": "100% (changelog curl)", "frontend": "100% (71/71)"},
+  "seed_data_creation": "None in the database; all library data lived in a throwaway browser context's sessionStorage",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run: g={'page':page}; exec(open('/app/tests/test_iter52_match_helper.py').read(), g); await g['run_all'](). It uses auto_match_harness.init_script, overrides electronAPI.openFileDialog to return null so the hidden file input is used, and mocks TMDB search and details in the Tmdb class. The electron poster:save IPC can't be tested in a browser."
+}
