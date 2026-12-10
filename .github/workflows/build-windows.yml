@@ -78,11 +78,38 @@ jobs:
           powershell Compress-Archive -Path "*.exe" -DestinationPath "Obsidian-Cinema-Setup-v${{ steps.version.outputs.VERSION }}.zip"
         shell: cmd
 
-      - name: Create GitHub Release (installer + blockmap for auto-update, zip for website)
+      # Never touch a version users already have; replace an old draft of this version
+      - name: Check existing release for this version
+        id: existing
+        run: |
+          $tag = "v${{ steps.version.outputs.VERSION }}"
+          $info = gh release view $tag --json isDraft 2>$null
+          if ($LASTEXITCODE -eq 0 -and $info) {
+            $r = $info | ConvertFrom-Json
+            if ($r.isDraft) {
+              gh release delete $tag --yes
+              echo "Replacing previous draft of $tag"
+              echo "published=false" >> $env:GITHUB_OUTPUT
+            } else {
+              echo "::warning::$tag is already published to users. Bump the version in frontend/package.json to release new changes. Skipping release."
+              echo "published=true" >> $env:GITHUB_OUTPUT
+            }
+          } else {
+            echo "published=false" >> $env:GITHUB_OUTPUT
+          }
+          exit 0
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Private draft: only the repo owner sees it until "Publish release" is clicked on GitHub
+      - name: Create GitHub DRAFT Release (installer + blockmap for auto-update, zip for website)
+        if: steps.existing.outputs.published != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.VERSION }}
           name: Obsidian Cinema v${{ steps.version.outputs.VERSION }}
+          draft: true
           files: |
             frontend/dist/Obsidian-Cinema-Setup-v${{ steps.version.outputs.VERSION }}.zip
             frontend/dist/*.exe
