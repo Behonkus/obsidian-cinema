@@ -1,4 +1,4 @@
-import { ChevronDown, Film, Tv, Leaf, Sparkles, FolderOpen, Settings, Check } from "lucide-react";
+import { ChevronDown, Film, Tv, Leaf, Sparkles, FolderOpen, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -69,7 +69,7 @@ function CategoryDropdown({ cat, dirs, counts, catTotal, activeDirectory, active
       <DropdownMenuContent align="start" className="min-w-[220px] max-h-80 overflow-y-auto" data-testid={`dir-cat-menu-${cat.id}`}>
         {dirs.length === 0 && !total ? (
           <div className="px-2 py-2 text-xs text-muted-foreground max-w-[240px]">
-            No folders set as {cat.label} yet. Choose a type for each folder in Manage Directories (gear icon).
+            No folders set as {cat.label} yet. Choose a type for each folder with the Manage Folders button.
           </div>
         ) : (
           <>
@@ -94,7 +94,7 @@ function CategoryDropdown({ cat, dirs, counts, catTotal, activeDirectory, active
 }
 
 // "All" button + one colored dropdown per folder type + manage gear
-export function DirectoryDropdowns({ directories, categories, counts, catCounts, totalCount, activeDirectory, activeCategory, onPickDir, onPickCategory, onClearAll, onManage }) {
+export function DirectoryDropdowns({ directories, categories, counts, catCounts, totalCount, activeDirectory, activeCategory, onPickDir, onPickCategory, onClearAll }) {
   return (
     <div className="flex flex-wrap items-center gap-2" data-testid="directory-filter">
             <Button
@@ -123,9 +123,6 @@ export function DirectoryDropdowns({ directories, categories, counts, catCounts,
           onPickCategory={onPickCategory}
         />
       ))}
-      <Button variant="ghost" size="sm" className="h-7 w-7 rounded-full p-0 text-muted-foreground hover:text-foreground" onClick={onManage} title="Manage directories" data-testid="manage-dirs-btn">
-        <Settings className="w-3.5 h-3.5" />
-      </Button>
     </div>
   );
 }

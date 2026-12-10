@@ -2982,6 +2982,7 @@ CHANGELOG = [
             "If a search finds nothing because a Quick Filter is on, the library tells you how many titles match outside the filter and shows them in one click",
             "Tidier library header: the repeated count bubbles are gone (counts live on the library bar) and the folder count now sits beside the Local Library title",
             "Add folder has moved into the Tools menu, at the top next to Add files",
+            "The small gear for managing folders is now a clear Manage Folders button, lined up with Update Library and Tools",
         ],
     },
     {

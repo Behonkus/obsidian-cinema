@@ -103,7 +103,7 @@ import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
 import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
 import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
 import { isUnmatched } from "@/lib/matchHelper";
-import { Expand, SearchCheck } from "lucide-react";
+import { Expand, SearchCheck, FolderCog } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
@@ -2327,6 +2327,12 @@ export default function LocalLibraryPage() {
           <>
             <LocalDirectoryBrowser onMoviesFound={handleMoviesFound} openSignal={addFolderSignal} />
             {directories.length > 0 && (
+              <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => setShowDirManager(true)} data-testid="manage-dirs-btn" title="See your library folders, change their type, rescan or remove them">
+                <FolderCog className="w-4 h-4" />
+                <span className="text-xs">Manage Folders</span>
+              </Button>
+            )}
+            {directories.length > 0 && (
               <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => rescanAllDirectories()} disabled={isRescanning} data-testid="update-library-btn" title="Rescan all directories for changes">
                 <RefreshCw className={`w-4 h-4 ${isRescanning ? 'animate-spin' : ''}`} />
                 <span className="text-xs">{isRescanning ? 'Scanning...' : 'Update Library'}</span>
@@ -2403,7 +2409,6 @@ export default function LocalLibraryPage() {
               onPickDir={(d) => { setActiveCategory(null); setActiveDirectory(activeDirectory === d ? null : d); }}
               onPickCategory={(c) => { setActiveDirectory(null); setActiveCategory(activeCategory === c ? null : c); }}
               onClearAll={() => { setActiveDirectory(null); setActiveCategory(null); }}
-              onManage={() => setShowDirManager(true)}
             />
           </>
         )}
@@ -3674,7 +3679,7 @@ export default function LocalLibraryPage() {
       <AlertDialog open={showDirManager} onOpenChange={(open) => { if (!open) setShowDirManager(false); }}>
         <AlertDialogContent className="max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
           <AlertDialogHeader>
-            <AlertDialogTitle className="flex items-center gap-2">Manage Directories <HelpLink chapter="types" label="Folder types and drives" /></AlertDialogTitle>
+            <AlertDialogTitle className="flex items-center gap-2">Manage Folders <HelpLink chapter="types" label="Folder types and drives" /></AlertDialogTitle>
             <AlertDialogDescription>
               Reorder, rename, or remove directories. Drag order is saved. Your actual files and folders on disk are never modified.
             </AlertDialogDescription>

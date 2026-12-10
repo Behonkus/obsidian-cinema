@@ -205,7 +205,7 @@ p("Every library folder has a type: <b>Movies</b>, <b>TV Shows</b>, <b>Documenta
   "The type decides which category its titles appear in and how files are grouped (TV shows become one card per show).")
 bullets(["The coloured category buttons in the library bar filter by type; each opens a list of its folders.",
          "The header shows a count per category, e.g. \u201c18,000 Movies \u00b7 1,240 TV Shows \u00b7 6 folders\u201d.",
-         "Change a folder\u2019s type in <b>Manage Directories</b> (the gear icon next to the category buttons)."])
+         "Change a folder\u2019s type in <b>Manage Directories</b> (the <b>Manage Folders</b> button at the top of the Library, next to Update Library)."])
 h2("Moving a single title to another category")
 steps(["Hover a poster and click the <b>\u22ee</b> button in its top-right corner.",
        "Choose <b>Move to</b> Movies, TV Shows, Documentaries or Animations.",
