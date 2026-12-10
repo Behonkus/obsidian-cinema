@@ -20,7 +20,7 @@ var QF_LABELS = {
   'recent': 'Recently Added',
 };
 
-export default function StatusBar({ sidebarCollapsed }) {
+export default function StatusBar({ left, dragging }) {
   var { isPro: isLicensePro } = useLicense();
   var proStatus = isLicensePro;
   var [gridSize, setGridSize] = useState(localStorage.getItem('obsidian_cinema_grid_size') || 'medium');
@@ -73,7 +73,7 @@ export default function StatusBar({ sidebarCollapsed }) {
   return (
     <div
       className="fixed bottom-0 right-0 h-7 bg-neutral-800 border-t border-neutral-700 flex items-center justify-between px-3 z-40 text-[11px]"
-      style={{ left: sidebarCollapsed ? 80 : 256, transition: 'left 0.3s ease-in-out' }}
+      style={{ left, transition: dragging ? 'none' : 'left 0.3s ease-in-out' }}
       data-testid="status-bar"
     >
       {/* Left section */}

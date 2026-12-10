@@ -298,7 +298,7 @@ function FreeTierBadge() {
 }
 
 
-const Sidebar = ({ collapsed, setCollapsed }) => {
+const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onResetWidth }) => {
   const navigate = useNavigate();
   const { user, logout, isPro } = useAuth();
   const { isPro: isLicensePro } = useLicense();
@@ -335,11 +335,22 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   return (
     <motion.aside
       initial={false}
-      animate={{ width: collapsed ? 80 : 256 }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
+      animate={{ width: collapsed ? 80 : width }}
+      transition={{ duration: dragging ? 0 : 0.3, ease: "easeInOut" }}
       className="fixed left-0 top-0 h-full bg-background/60 backdrop-blur-2xl border-r border-border z-50 flex flex-col py-6"
       data-testid="sidebar"
     >
+      {!collapsed && (
+        <div
+          onPointerDown={onResizeStart}
+          onDoubleClick={onResetWidth}
+          title="Drag to resize the sidebar · double-click to reset"
+          className={'group absolute top-0 -right-1.5 h-full w-3 cursor-col-resize z-10 flex justify-center ' + (dragging ? 'oc-resizing' : '')}
+          data-testid="sidebar-resize-handle"
+        >
+          <span className={'w-0.5 h-full transition-colors ' + (dragging ? 'bg-primary' : 'bg-transparent group-hover:bg-primary/60')} />
+        </div>
+      )}
       {/* Logo */}
       <div className="px-4 mb-8 flex items-center justify-between">
         <AnimatePresence mode="wait">
@@ -557,17 +568,47 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   );
 };
 
+const SIDEBAR_WIDTH_KEY = 'obsidian_cinema_sidebar_width';
+const SIDEBAR_DEFAULT = 256, SIDEBAR_MIN = 200, SIDEBAR_MAX = 400;
+const clampWidth = (w) => Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, Math.round(w)));
+
+// Sidebar width you can drag, remembered between sessions
+function useSidebarWidth() {
+  const [width, setWidth] = useState(() => clampWidth(Number(localStorage.getItem(SIDEBAR_WIDTH_KEY)) || SIDEBAR_DEFAULT));
+  const [dragging, setDragging] = useState(false);
+  useEffect(() => { localStorage.setItem(SIDEBAR_WIDTH_KEY, String(width)); }, [width]);
+  const start = useCallback((e) => {
+    e.preventDefault();
+    setDragging(true);
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+    const move = (ev) => setWidth(clampWidth(ev.clientX));
+    const up = () => {
+      setDragging(false);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  }, []);
+  return { width, dragging, start, reset: () => setWidth(SIDEBAR_DEFAULT) };
+}
+
 export default function Layout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const sb = useSidebarWidth();
+  const sideW = sidebarCollapsed ? 80 : sb.width;
 
   return (
     <div className="min-h-screen bg-background pb-7">
-      <Sidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} />
+      <Sidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} width={sb.width} dragging={sb.dragging} onResizeStart={sb.start} onResetWidth={sb.reset} />
       
       <motion.main
         initial={false}
-        animate={{ marginLeft: sidebarCollapsed ? 80 : 256 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+        animate={{ marginLeft: sideW }}
+        transition={{ duration: sb.dragging ? 0 : 0.3, ease: "easeInOut" }}
         className="min-h-screen"
       >
         <NewsBanner />
@@ -576,7 +617,7 @@ export default function Layout() {
         </Suspense>
       </motion.main>
 
-      <StatusBar sidebarCollapsed={sidebarCollapsed} />
+      <StatusBar left={sideW} dragging={sb.dragging} />
     </div>
   );
 }

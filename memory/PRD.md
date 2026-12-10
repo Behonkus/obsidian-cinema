@@ -250,3 +250,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Active type badge: in compact slim row, colour-coded chip shows selected type or folder (active-type-badge), click clears
 - Genre badge: violet chip (active-genre-badge) in compact slim row when a genre is picked; click clears genre only
 - Clear All Filters pill (clear-all-filters-btn): shows when ≥2 of quick filter/type-folder/genre/search/collection/person active; resets all + URL params
+- Resizable sidebar: drag handle on right edge (sidebar-resize-handle), 200–400px, default 256, double-click resets, saved in localStorage obsidian_cinema_sidebar_width (UI pref only); main margin + StatusBar follow
