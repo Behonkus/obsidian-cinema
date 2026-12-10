@@ -2371,6 +2371,90 @@ export default function LocalLibraryPage() {
               onAddFiles={handleAddFiles}
               onPdf={() => setShowPdf(true)}
             />
+          {/* Genre Filter */}
+          {availableGenres.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant={selectedGenre ? "default" : "outline"} size="sm" className="gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="genre-dropdown">
+                  <Tag className="w-3.5 h-3.5" />
+                  <span className="text-xs">{selectedGenre || 'Genre'}</span>
+                  <ChevronDown className="w-3 h-3" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 max-h-80 overflow-y-auto">
+                <DropdownMenuLabel>Filter by Genre</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => setSelectedGenre(null)} className={!selectedGenre ? 'bg-accent' : ''}>
+                  All Genres
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                {availableGenres.map(([genre, count]) => (
+                  <DropdownMenuItem key={genre} onClick={() => setSelectedGenre(selectedGenre === genre ? null : genre)} className={selectedGenre === genre ? 'bg-accent' : ''}>
+                    <span className="flex-1">{genre}</span>
+                    <Badge variant="secondary" className="h-4 px-1 text-[10px] ml-2">{count}</Badge>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {/* Sort Options */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="sort-dropdown">
+                <ArrowUpDown className="w-3.5 h-3.5" />
+                <span className="text-xs">{SORT_OPTIONS[sortBy]?.label}</span>
+                <ChevronDown className="w-3 h-3" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuLabel>Sort By</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setSortBy('title-asc')} className={sortBy === 'title-asc' ? 'bg-accent' : ''}>
+                Title A → Z
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setSortBy('title-desc')} className={sortBy === 'title-desc' ? 'bg-accent' : ''}>
+                Title Z → A
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setSortBy('year-desc')} className={sortBy === 'year-desc' ? 'bg-accent' : ''}>
+                Year (Newest)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setSortBy('year-asc')} className={sortBy === 'year-asc' ? 'bg-accent' : ''}>
+                Year (Oldest)
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setSortBy('rating-desc')} className={sortBy === 'rating-desc' ? 'bg-accent' : ''}>
+                Rating (Highest)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setSortBy('rating-asc')} className={sortBy === 'rating-asc' ? 'bg-accent' : ''}>
+                Rating (Lowest)
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setSortBy('added-desc')} className={sortBy === 'added-desc' ? 'bg-accent' : ''}>
+                Recently Added
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setSortBy('added-asc')} className={sortBy === 'added-asc' ? 'bg-accent' : ''}>
+                First Added
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setSortBy('directory')} className={sortBy === 'directory' ? 'bg-accent' : ''}>
+                By Directory
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setSortBy('filename-asc')} className={sortBy === 'filename-asc' ? 'bg-accent' : ''}>
+                Filename A → Z
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setSortBy('filename-desc')} className={sortBy === 'filename-desc' ? 'bg-accent' : ''}>
+                Filename Z → A
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setSortBy('has-poster')} className={sortBy === 'has-poster' ? 'bg-accent' : ''}>
+                Has Poster First
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setSortBy('no-poster')} className={sortBy === 'no-poster' ? 'bg-accent' : ''}>
+                Missing Poster First
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           </>
         }
       />
@@ -2469,90 +2553,6 @@ export default function LocalLibraryPage() {
             </Button>
           </div>
         )}
-          {/* Genre Filter */}
-          {availableGenres.length > 0 && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant={selectedGenre ? "default" : "outline"} size="sm" className="gap-1.5 h-8 rounded-full" data-testid="genre-dropdown">
-                  <Tag className="w-3.5 h-3.5" />
-                  <span className="text-xs">{selectedGenre || 'Genre'}</span>
-                  <ChevronDown className="w-3 h-3" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 max-h-80 overflow-y-auto">
-                <DropdownMenuLabel>Filter by Genre</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setSelectedGenre(null)} className={!selectedGenre ? 'bg-accent' : ''}>
-                  All Genres
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                {availableGenres.map(([genre, count]) => (
-                  <DropdownMenuItem key={genre} onClick={() => setSelectedGenre(selectedGenre === genre ? null : genre)} className={selectedGenre === genre ? 'bg-accent' : ''}>
-                    <span className="flex-1">{genre}</span>
-                    <Badge variant="secondary" className="h-4 px-1 text-[10px] ml-2">{count}</Badge>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-          {/* Sort Options */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="gap-1.5 h-8 rounded-full" data-testid="sort-dropdown">
-                <ArrowUpDown className="w-3.5 h-3.5" />
-                <span className="text-xs">{SORT_OPTIONS[sortBy]?.label}</span>
-                <ChevronDown className="w-3 h-3" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-52">
-              <DropdownMenuLabel>Sort By</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setSortBy('title-asc')} className={sortBy === 'title-asc' ? 'bg-accent' : ''}>
-                Title A → Z
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortBy('title-desc')} className={sortBy === 'title-desc' ? 'bg-accent' : ''}>
-                Title Z → A
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setSortBy('year-desc')} className={sortBy === 'year-desc' ? 'bg-accent' : ''}>
-                Year (Newest)
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortBy('year-asc')} className={sortBy === 'year-asc' ? 'bg-accent' : ''}>
-                Year (Oldest)
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setSortBy('rating-desc')} className={sortBy === 'rating-desc' ? 'bg-accent' : ''}>
-                Rating (Highest)
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortBy('rating-asc')} className={sortBy === 'rating-asc' ? 'bg-accent' : ''}>
-                Rating (Lowest)
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setSortBy('added-desc')} className={sortBy === 'added-desc' ? 'bg-accent' : ''}>
-                Recently Added
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortBy('added-asc')} className={sortBy === 'added-asc' ? 'bg-accent' : ''}>
-                First Added
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setSortBy('directory')} className={sortBy === 'directory' ? 'bg-accent' : ''}>
-                By Directory
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortBy('filename-asc')} className={sortBy === 'filename-asc' ? 'bg-accent' : ''}>
-                Filename A → Z
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortBy('filename-desc')} className={sortBy === 'filename-desc' ? 'bg-accent' : ''}>
-                Filename Z → A
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setSortBy('has-poster')} className={sortBy === 'has-poster' ? 'bg-accent' : ''}>
-                Has Poster First
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortBy('no-poster')} className={sortBy === 'no-poster' ? 'bg-accent' : ''}>
-                Missing Poster First
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
       </div>
 
       {/* Poster Fetch Progress */}
