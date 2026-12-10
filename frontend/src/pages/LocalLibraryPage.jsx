@@ -2545,6 +2545,14 @@ export default function LocalLibraryPage() {
             </button>
           );
         })()}
+        {compactBar && selectedGenre && (
+          <button type="button" onClick={() => setSelectedGenre(null)} title={`Only showing ${selectedGenre}. Click to show every genre.`}
+            className="oc-chip-in group h-7 px-2.5 rounded-full border border-violet-400/40 bg-violet-400/10 text-violet-200 hover:bg-violet-400/20 text-[11px] flex items-center gap-1.5 transition-colors max-w-[12rem]" data-testid="active-genre-badge">
+            <Tag className="w-3 h-3 shrink-0" />
+            <span className="truncate" data-testid="active-genre-badge-label">{selectedGenre}</span>
+            <X className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0" />
+          </button>
+        )}
         <FilterReminder filter={quickFilter} searching={!!searchQuery} shown={filteredMovies.length} total={movies.length}
           onClear={clearQuickFilter} />
         {(quickFilter === 'no-match' || quickFilter === 'custom') && (
