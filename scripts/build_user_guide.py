@@ -213,7 +213,7 @@ steps(["Hover a poster and click the <b>\u22ee</b> button in its top-right corne
 p("Your choice sticks, even after Update Library. Choose <b>Back to folder\u2019s type</b> to undo it.")
 
 h1("Browsing the library")
-shot("04-library", "The Library page: header with counts, Add Folder / Update Library / Tools, and the library bar.")
+shot("04-library", "The Library page: title with folder count, Add Folder / Update Library / Tools, and the library bar.")
 p("Your whole collection loads when the app opens. To keep scrolling smooth with thousands of titles, posters appear 100 at a time and the next 100 load on their own as you scroll down. Search, filters, sorting and counts always cover the entire library.")
 p("When a sidebar <b>Quick Filter</b> is on (No Rating, Favorites, \u2026), the active filter shows a pulsing yellow dot and a small glowing reminder such as <b>\u201cNo Rating filter on\u201d</b> sits beside the search box. Searching while it is on only looks inside that filter. Click the reminder to switch the filter off and see your whole library. If a search finds nothing inside the filter but does find titles elsewhere, you\u2019ll see <b>\u201cFound 3 titles outside this filter \u2014 show them?\u201d</b>; click it to drop the filter and keep your search.")
 h2("The header")
