@@ -249,3 +249,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Compact on scroll: sticky header folds to one slim row after 160px scroll (back at <60px): title + type row hidden, Manage/Update/Tools icon-only, search+pills left, actions right (compactBar state, .oc-compact CSS). 171px → 59px at 1920
 - Active type badge: in compact slim row, colour-coded chip shows selected type or folder (active-type-badge), click clears
 - Genre badge: violet chip (active-genre-badge) in compact slim row when a genre is picked; click clears genre only
+- Clear All Filters pill (clear-all-filters-btn): shows when ≥2 of quick filter/type-folder/genre/search/collection/person active; resets all + URL params

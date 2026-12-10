@@ -1905,6 +1905,14 @@ export default function LocalLibraryPage() {
     const q = deferredSearch.toLowerCase();
     return movies.reduce((n, m) => n + (matchesSearch(m, q) ? 1 : 0), 0);
   }, [quickFilter, deferredSearch, filteredMovies.length, movies]);
+  const activeFilterCount = [quickFilter, activeCategory || activeDirectory, selectedGenre, searchQuery, activeCollection, personParam].filter(Boolean).length;
+  const clearAllFilters = () => {
+    const next = new URLSearchParams(searchParams);
+    ['qf', 'person', 'role', 'director', 'collection'].forEach(k => next.delete(k));
+    setSearchParams(next, { replace: true });
+    setQuickFilter(null); setActiveCategory(null); setActiveDirectory(null);
+    setSelectedGenre(null); setSearchQuery(''); setActiveCollection(null);
+  };
   const clearQuickFilter = () => { const next = new URLSearchParams(searchParams); next.delete('qf'); setSearchParams(next, { replace: true }); setQuickFilter(null); };
 
   const openMovieDetailCb = useCallback((m) => { setSelectedMovie(m); trackActivity(m.id, 'view'); }, []);
@@ -2555,6 +2563,12 @@ export default function LocalLibraryPage() {
         )}
         <FilterReminder filter={quickFilter} searching={!!searchQuery} shown={filteredMovies.length} total={movies.length}
           onClear={clearQuickFilter} />
+        {activeFilterCount >= 2 && (
+          <button type="button" onClick={clearAllFilters} title="Turn off every filter and search, and show your whole library"
+            className="oc-chip-in h-7 px-2.5 rounded-full bg-foreground/90 text-background hover:bg-foreground text-[11px] font-medium flex items-center gap-1.5 transition-colors" data-testid="clear-all-filters-btn">
+            <X className="w-3 h-3" /> Clear All Filters <span className="opacity-60 tabular-nums">{activeFilterCount}</span>
+          </button>
+        )}
         {(quickFilter === 'no-match' || quickFilter === 'custom') && (
           <button type="button" onClick={() => setShowMatchHelper(true)} className="oc-chip-in h-7 px-2.5 rounded-full bg-primary/15 text-primary hover:bg-primary/25 text-[11px] flex items-center gap-1.5 transition-colors" data-testid="open-match-helper-chip">
             <SearchCheck className="w-3 h-3" /> Open Match Helper

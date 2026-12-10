@@ -2984,6 +2984,7 @@ CHANGELOG = [
             "Add folder has moved into the Tools menu, at the top next to Add files",
             "The small gear for managing folders is now a clear Manage Folders button, lined up with Update Library and Tools",
             "The library header stays pinned while you scroll and folds into one slim row (search, filters, Tools, Genre, Sort) so more posters fit on screen",
+            "The slim row shows your picked type and genre as pills, and a Clear All Filters pill appears whenever two or more filters or a search are on",
         ],
     },
     {
