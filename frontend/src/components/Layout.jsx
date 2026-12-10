@@ -203,6 +203,12 @@ function SidebarWidgets() {
     >
       {icon}
       <span className="flex-1 text-left">{label}</span>
+      {activeQf === qf && (
+        <span className="relative flex w-1.5 h-1.5" title="This filter is on" data-testid={`qf-active-dot-${qf}`}>
+          <span className="absolute inset-0 rounded-full bg-amber-400 animate-ping [animation-duration:2s]" />
+          <span className="relative w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.9)]" />
+        </span>
+      )}
       {count > 0 && <span className="text-[10px] opacity-70">{count}</span>}
     </button>
   );

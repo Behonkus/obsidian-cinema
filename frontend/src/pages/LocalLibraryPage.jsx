@@ -101,6 +101,7 @@ import { LobbyPicker } from "@/components/LobbyPicker";
 import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
 import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
+import { FilterReminder } from "@/components/FilterReminder";
 import { isUnmatched } from "@/lib/matchHelper";
 import { Expand, SearchCheck } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -2414,6 +2415,8 @@ export default function LocalLibraryPage() {
             {quickFilter === 'offline' && <X className="w-3 h-3 ml-0.5" />}
           </button>
         )}
+        <FilterReminder filter={quickFilter} searching={!!searchQuery} shown={filteredMovies.length} total={movies.length}
+          onClear={() => { const next = new URLSearchParams(searchParams); next.delete('qf'); setSearchParams(next, { replace: true }); setQuickFilter(null); }} />
         {(quickFilter === 'no-match' || quickFilter === 'custom') && (
           <button type="button" onClick={() => setShowMatchHelper(true)} className="oc-chip-in h-7 px-2.5 rounded-full bg-primary/15 text-primary hover:bg-primary/25 text-[11px] flex items-center gap-1.5 transition-colors" data-testid="open-match-helper-chip">
             <SearchCheck className="w-3 h-3" /> Open Match Helper
