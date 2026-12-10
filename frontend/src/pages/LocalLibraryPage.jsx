@@ -2190,9 +2190,10 @@ export default function LocalLibraryPage() {
     if (!tmdbApiKey) { toast.error('Please add your TMDB API key in Settings first'); navigate('/settings'); return; }
     if (fillingAll) return;
     setFillingAll(true);
+    const settle = () => new Promise(r => setTimeout(r, 50));
     try {
-      if (moviesRef.current.some(m => !m.poster_path && !m.custom_entry)) await fetchAllPosters();
-      if (moviesRef.current.some(m => m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id)) await fetchAllCast();
+      if (moviesRef.current.some(m => !m.poster_path && !m.custom_entry)) { await fetchAllPosters(); await settle(); }
+      if (moviesRef.current.some(m => m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id)) { await fetchAllCast(); await settle(); }
       const gaps = moviesRef.current.filter(m => !m.custom_entry && hasGap(m));
       if (gaps.length) await runFixMissing(gaps, true);
     } finally {

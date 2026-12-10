@@ -14,7 +14,7 @@ function Item({ icon: Icon, label, hint, count, tone, onSelect, disabled, testid
       <Icon className={'w-4 h-4 mt-0.5 shrink-0 ' + (tone || 'opacity-70') + (spin ? ' animate-spin' : '')} />
       <div className="flex-1 min-w-0">
         <p className="text-sm leading-tight">{label}</p>
-        {hint && <p className="hidden group-data-[highlighted]:block text-[11px] text-muted-foreground leading-snug mt-0.5">{hint}</p>}
+        {hint && <p className="hidden group-data-[highlighted]:block text-[11px] text-muted-foreground group-data-[highlighted]:text-current group-data-[highlighted]:opacity-80 leading-snug mt-0.5">{hint}</p>}
       </div>
       {count > 0 && <span className={'text-[10px] font-semibold tabular-nums px-1.5 rounded-full ' + (tone ? 'bg-amber-500/15 text-amber-300' : 'bg-secondary')}>{count.toLocaleString()}</span>}
     </DropdownMenuItem>
@@ -53,7 +53,7 @@ export const LibraryTools = (p) => {
           </>
         )}
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground flex items-center justify-between">Metadata <HelpLink chapter="updating" label="Metadata tools" /></DropdownMenuLabel>
-        <Item icon={p.filling ? Loader2 : Wand2} spin={p.filling} label={p.fillLabel || 'Fill in missing info'}
+        <Item icon={p.filling ? Loader2 : Wand2} spin={p.filling} label={p.fillLabel || (p.missingInfo ? 'Fill in missing info' : 'All info filled in')}
           hint={`Posters, cast & details, ratings, years and genres in one go${p.missingSummary.posters ? ' · ' + p.missingSummary.posters + ' posters' : ''}${p.missingSummary.details ? ' · ' + p.missingSummary.details + ' details' : ''}`}
           count={p.missingInfo} onSelect={p.onFillMissing} disabled={p.filling || !p.missingInfo} testid="fill-missing-btn" />
         {p.matchHelperCount > 0 && <Item icon={ScanSearch} tone="text-primary" label="Match Helper" hint="Why titles found no match, likely matches, retry all, or custom entries" count={p.matchHelperCount} onSelect={p.onMatchHelper} testid="match-helper-btn" />}

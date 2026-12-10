@@ -254,3 +254,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Poster editor: new "Auto-make" tab (AutoPosterMaker.jsx) with preview, New colours shuffle (makeAutoPoster shift), Use this poster → storePoster + updateMoviePoster
 - Auto-poster styles: Classic/Neon/Minimal/Retro (POSTER_STYLES + DRAW in matchHelper.js), style pills in AutoPosterMaker, last style remembered (obsidian_cinema_auto_poster_style)
 - Fix: poster editor tabs (Search TMDB / Image URL / Local File / Auto-make) now a 2×2 grid so Auto-make no longer runs off the panel
+- Tools menu slimmed (iteration_53, 49/50 pass): "Fill in missing info" (posters→details→gaps, fillMissingAll w/ moviesRef + settle between steps), Retry all automatically moved into Match Helper (match-retry-all-btn), User Guide moved to sidebar (nav-user-guide), hints show only on highlight + title tooltip; "All info filled in" when nothing missing

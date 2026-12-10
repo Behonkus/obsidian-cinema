@@ -1,0 +1,31 @@
+{
+  "summary": "Tested the shorter Tools menu (v1.7.8) in a simulated Electron app using the auto_match_harness (EULA set to the current version), with mocked TMDB search and details plus a mocked Wikidata. 49 of 50 checks passed. The one failure was a wrong expected count in my own test, not an app bug: the correct count is 4. Passing checks: (1) the Tools menu no longer has fetch-posters-btn, enrich-metadata-btn, fix-missing-btn, retry-unmatched-btn or tools-user-guide. It has add-folder, add-files, fill-missing (badge 4: 2 titles with no poster, 1 matched title without details, 1 title missing rating and genres), match-helper (4), auto-enrich-toggle (only with a TMDB key), select-mode and pdf-export. (2) Hint lines are hidden by default and appear on mouse hover and on keyboard highlight (ArrowDown). Only the highlighted item shows its hint. The title tooltip is set. The open menu is about 360px tall. (3) Fill in missing info shows 'Fetching posters…', then 'Adding details… 0%', then 'Filling gaps 0/2', and the item is disabled while it runs. Afterwards np1 and np2 have tmdb_id, poster, metadata, rating and genres; dt1 has runtime, director and rating; gp1 has rating and genres. The cards show ratings, and all three toasts appear. With no TMDB key, clicking it shows the 'Please add your TMDB API key' toast and goes to #/settings. (4) In Match Helper, match-retry-all-btn appears with a key and unmatched titles and is missing without a key. It shows 'Retrying 0/2' then 'Retrying 1/2'. The toast says 'Matched 1 more title · 1 still unmatched', and a second run says 'No new matches found · 1 still unmatched'. The library file is updated. (5) nav-user-guide shows in the sidebar below the nav links. Clicking it does not crash. The harness's openGuide stub returns null, so the 'Couldn't open' toast that appeared is expected. (6) Regression: the attention badge and the 'Check uncertain matches' item still work, and Add folder still opens the naming tip. No page errors in any run.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LocalLibraryPage.fillMissingAll", "issue": "Out-of-date data between steps. The final flushUpdates() in fetchAllCast (and in fetchAllPosters) calls setMovies, but React has not re-rendered when `await fetchAllCast()` resolves. So `moviesRef.current` still holds the old movies when the gaps list is built. Titles that the details step just filled (rating and genres) get sent through runFixMissing again. Seen in the test: dt1 was in 'Filling gaps 0/2', TMDB movie/301 details were fetched twice, and the toast 'Filled 2 ratings, 2 genres' counted dt1, which was already filled. The same happens after the posters step when no details step runs. On a big library this doubles TMDB and Wikidata calls, inflates the gaps total and overstates the result toast. Fix: wait for the render before reading moviesRef after each step (for example `await new Promise(r => setTimeout(r, 0))`, or flushSync in the final flush), or merge pendingUpdatesRef and the step's results into the list before filtering.", "selector": "fill-missing-btn", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Tools menu: highlighted item", "issues": ["When an item is highlighted it gets the primary red background. The hint underneath stays text-muted-foreground (grey), so it is hard to read on red (for example the 'Posters, cast & details…' line under 'Fill in missing info'). Use group-data-[highlighted]:text-primary-foreground/80 for the hint."]},
+      {"screen": "Tools menu: Fill in missing info when nothing is missing", "issues": ["When the count is 0, the item is greyed out and disabled. A disabled item never gets highlighted, so its hint never shows and the user isn't told why. Consider a label such as 'Nothing missing' or 'All info filled in'."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/test_iter53_tools_menu.py"],
+  "action_items": [
+    "Fix the out-of-date moviesRef in fillMissingAll between steps (see ui_bugs) so the gaps step doesn't redo titles that were just filled, and the toast counts are correct",
+    "Optional: make the hint text readable when a menu item is highlighted on the primary background",
+    "Optional: give the disabled Fill in missing info item a label that says nothing is missing"
+  ],
+  "critical_code_review_comments": [
+    "fillMissingAll calls fetchAllPosters() and fetchAllCast(), which are defined inside the render, from the click-time render. fetchAllPosters reads the `movies` value from that render, not moviesRef. That is fine today because posters run first, but it is fragile.",
+    "Layout passes onClick={openUserGuide} directly, so openUserGuide receives the click event as `chapter`. It works only because of the typeof === 'string' check. Use onClick={() => openUserGuide()}.",
+    "LocalLibraryPage.jsx is still about 4000 lines (no refactor was asked for)."
+  ],
+  "updated_files": ["/app/tests/test_iter53_tools_menu.py"],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "98% (49/50; the one failure was a wrong expected count in the test)"},
+  "seed_data_creation": "None in the database. All library data was kept in sessionStorage inside throwaway browser contexts.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: g={'page':page}; exec(open('/app/tests/test_iter53_tools_menu.py').read(), g); await g['run_all'](). It uses auto_match_harness.init_script (the EULA version comes from package.json). TMDB is mocked in the Tmdb class: search/movie echoes the query unless it contains 'nohit', and details return a rating, genres, credits and runtime. Wikidata returns empty results. Expect fill-missing count 4, not 6 (un1 and un2 already have a poster, rating and genres). To check the out-of-date-data fix, assert that tm.details holds 'movie/301' only once and that the gaps label is 'Filling gaps x/1'."
+}
