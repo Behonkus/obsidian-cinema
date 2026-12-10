@@ -2377,7 +2377,7 @@ export default function LocalLibraryPage() {
 
       {/* Toolbar: search, type filters, genre and sort */}
       <div className="oc-toolbar sticky top-2 z-30 rounded-2xl border border-border/60 bg-background/70 backdrop-blur-xl shadow-lg shadow-black/20 px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2" data-testid="library-toolbar">
-        <div className="relative max-w-full w-[26rem] 2xl:w-[32rem] focus-within:w-[30rem] 2xl:focus-within:w-[36rem] transition-[width] duration-300">
+        <div className="relative flex-1 grow-[999] min-w-[14rem] max-w-[26rem] 2xl:max-w-[32rem] focus-within:max-w-[30rem] 2xl:focus-within:max-w-[36rem] transition-[max-width] duration-300">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             placeholder="Search titles, actors or years"
@@ -2397,7 +2397,7 @@ export default function LocalLibraryPage() {
           )}
         </div>
         {typedDirs.length > 0 && (
-          <>
+          <div className="basis-full order-last pt-2 border-t border-border/40" data-testid="library-type-row">
             <DirectoryDropdowns
               directories={typedDirs}
               categories={dirCategories}
@@ -2410,7 +2410,7 @@ export default function LocalLibraryPage() {
               onPickCategory={(c) => { setActiveDirectory(null); setActiveCategory(activeCategory === c ? null : c); }}
               onClearAll={() => { setActiveDirectory(null); setActiveCategory(null); }}
             />
-          </>
+          </div>
         )}
         <div className="flex-1" />
         {scanIssues.length > 0 && (

@@ -243,3 +243,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Add Folder button removed from library header; now Tools › "Add to library" group (Add folder…, Add files…) at top of menu; LocalDirectoryBrowser openSignal prop; first-run "Add your first folder" button kept
 - Toolbar gear removed; header row now: [Manage Folders] [Update Library ?] [Tools] (manage-dirs-btn in LocalLibraryPage header actions); dialog renamed "Manage Folders"
 - Library search bar doubled (26rem, 32rem on 2xl; grows on focus), placeholder "Search titles, actors or years"
+- Library toolbar: All/type dropdowns moved to their own second row (library-type-row, basis-full order-last); search flexes (14rem min → 26/32rem max) so row 1 stays on one line
