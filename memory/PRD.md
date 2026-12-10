@@ -253,3 +253,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Resizable sidebar: drag handle on right edge (sidebar-resize-handle), 200–400px, default 256, double-click resets, saved in localStorage obsidian_cinema_sidebar_width (UI pref only); main margin + StatusBar follow
 - Poster editor: new "Auto-make" tab (AutoPosterMaker.jsx) with preview, New colours shuffle (makeAutoPoster shift), Use this poster → storePoster + updateMoviePoster
 - Auto-poster styles: Classic/Neon/Minimal/Retro (POSTER_STYLES + DRAW in matchHelper.js), style pills in AutoPosterMaker, last style remembered (obsidian_cinema_auto_poster_style)
+- Fix: poster editor tabs (Search TMDB / Image URL / Local File / Auto-make) now a 2×2 grid so Auto-make no longer runs off the panel

@@ -3377,7 +3377,7 @@ export default function LocalLibraryPage() {
               {posterMode && (
                 <div className="space-y-3 p-3 border border-border rounded-lg bg-secondary/30" data-testid="poster-editor">
                   {/* Mode Tabs */}
-                  <div className="flex flex-wrap gap-1">
+                  <div className="grid grid-cols-2 gap-1" data-testid="poster-mode-tabs">
                     <Button
                       variant={posterMode === 'search' ? 'default' : 'ghost'}
                       size="sm"
