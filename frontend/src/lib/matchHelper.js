@@ -109,27 +109,90 @@ export async function findCandidates(m, apiKey, custom) {
 
 export const scoreLabel = (s) => (s >= 0.85 ? 'Very likely' : s >= MATCH_THRESHOLD ? 'Possible' : 'Long shot');
 
-// A stylish poster drawn from the title, for custom entries without artwork
-export function makeAutoPoster(title, year, shift = 0) {
+export const POSTER_STYLES = [
+  { id: 'classic', label: 'Classic' },
+  { id: 'neon', label: 'Neon' },
+  { id: 'minimal', label: 'Minimal' },
+  { id: 'retro', label: 'Retro' },
+];
+
+const wrapLines = (g, text, max) => {
+  const lines = [];
+  String(text || 'Untitled').split(/\s+/).forEach((w) => {
+    const last = lines[lines.length - 1];
+    if (last && g.measureText(last + ' ' + w).width < max) lines[lines.length - 1] = last + ' ' + w; else lines.push(w);
+  });
+  return lines.slice(0, 6);
+};
+
+const DRAW = {
+  classic(g, title, year, h) {
+    const bg = g.createLinearGradient(0, 0, 500, 750);
+    bg.addColorStop(0, `hsl(${h},45%,22%)`); bg.addColorStop(1, `hsl(${(h + 40) % 360},55%,8%)`);
+    g.fillStyle = bg; g.fillRect(0, 0, 500, 750);
+    g.strokeStyle = `hsla(${h},70%,70%,0.35)`; g.lineWidth = 2; g.strokeRect(24, 24, 452, 702);
+    g.fillStyle = `hsla(${h},80%,75%,0.9)`; g.fillRect(60, 300, 60, 4);
+    g.fillStyle = '#f5f1e8'; g.font = 'bold 50px Georgia, serif';
+    wrapLines(g, String(title || 'Untitled').toUpperCase(), 380).forEach((l, i) => g.fillText(l, 60, 330 + i * 60, 390));
+    if (year) { g.font = '28px Georgia, serif'; g.fillStyle = `hsla(${h},60%,80%,0.85)`; g.fillText(String(year), 60, 250); }
+    g.font = '16px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText('MY COLLECTION', 60, 680);
+  },
+  neon(g, title, year, h) {
+    g.fillStyle = '#07060b'; g.fillRect(0, 0, 500, 750);
+    const glow = g.createRadialGradient(250, 360, 20, 250, 360, 420);
+    glow.addColorStop(0, `hsla(${h},90%,45%,0.35)`); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, 500, 750);
+    const c1 = `hsl(${h},100%,65%)`, c2 = `hsl(${(h + 150) % 360},100%,65%)`;
+    g.shadowColor = c2; g.shadowBlur = 18; g.strokeStyle = c2; g.lineWidth = 4; g.strokeRect(36, 36, 428, 678);
+    g.textAlign = 'center'; g.font = 'bold 54px "Arial Black", Arial, sans-serif';
+    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 380);
+    const top = 375 - (lines.length * 62) / 2;
+    g.shadowColor = c1; g.shadowBlur = 28; g.fillStyle = '#fff';
+    lines.forEach((l, i) => g.fillText(l, 250, top + i * 62, 400));
+    g.shadowBlur = 14; g.fillStyle = c1; g.font = '600 26px Arial, sans-serif';
+    if (year) g.fillText(String(year), 250, top - 56);
+    g.shadowBlur = 0; g.font = '15px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillText('MY COLLECTION', 250, 670);
+  },
+  minimal(g, title, year, h) {
+    g.fillStyle = `hsl(${h},18%,92%)`; g.fillRect(0, 0, 500, 750);
+    g.fillStyle = `hsl(${h},55%,45%)`; g.beginPath(); g.arc(380, 190, 70, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#16151a'; g.font = '300 44px "Helvetica Neue", Arial, sans-serif';
+    wrapLines(g, title, 380).forEach((l, i) => g.fillText(l, 56, 470 + i * 52, 390));
+    g.fillStyle = 'rgba(22,21,26,0.25)'; g.fillRect(56, 445, 380, 1);
+    g.fillStyle = 'rgba(22,21,26,0.6)'; g.font = '18px "Helvetica Neue", Arial, sans-serif';
+    if (year) g.fillText(String(year), 56, 410);
+    g.fillText('My collection', 56, 690);
+  },
+  retro(g, title, year, h) {
+    const sky = g.createLinearGradient(0, 0, 0, 750);
+    sky.addColorStop(0, `hsl(${(h + 20) % 360},70%,18%)`); sky.addColorStop(0.55, `hsl(${(h + 330) % 360},75%,45%)`); sky.addColorStop(1, `hsl(${(h + 40) % 360},85%,60%)`);
+    g.fillStyle = sky; g.fillRect(0, 0, 500, 750);
+    g.save(); g.beginPath(); g.arc(250, 470, 150, Math.PI, 0); g.clip();
+    const sun = g.createLinearGradient(0, 320, 0, 470); sun.addColorStop(0, '#ffe27a'); sun.addColorStop(1, '#ff5f8a');
+    g.fillStyle = sun; g.fillRect(100, 320, 300, 150);
+    g.fillStyle = `hsl(${(h + 330) % 360},75%,40%)`; for (let y = 400; y < 470; y += 16) g.fillRect(100, y, 300, (y - 395) / 8);
+    g.restore();
+    g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 470, 500, 280);
+    g.textAlign = 'center'; g.font = 'italic bold 52px Georgia, serif'; g.fillStyle = '#fff6e0';
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowOffsetY = 4; g.shadowBlur = 0;
+    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 400);
+    lines.forEach((l, i) => g.fillText(l, 250, 520 + i * 58, 420));
+    g.shadowOffsetY = 0; g.font = 'bold 24px Arial, sans-serif'; g.fillStyle = '#ffe27a';
+    if (year) g.fillText(String(year), 250, 140);
+    g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText('MY COLLECTION', 250, 715);
+  },
+};
+
+// A stylish poster drawn from the title, for titles without artwork
+export function makeAutoPoster(title, year, shift = 0, style = 'classic') {
   const c = document.createElement('canvas');
   c.width = 500; c.height = 750;
   const g = c.getContext('2d');
   let h = 0;
   for (const ch of String(title || '')) h = (h * 31 + ch.charCodeAt(0)) % 360;
   h = (h + shift) % 360;
-  const bg = g.createLinearGradient(0, 0, 500, 750);
-  bg.addColorStop(0, `hsl(${h},45%,22%)`);
-  bg.addColorStop(1, `hsl(${(h + 40) % 360},55%,8%)`);
-  g.fillStyle = bg; g.fillRect(0, 0, 500, 750);
-  g.strokeStyle = `hsla(${h},70%,70%,0.35)`; g.lineWidth = 2; g.strokeRect(24, 24, 452, 702);
-  g.fillStyle = `hsla(${h},80%,75%,0.9)`; g.fillRect(60, 300, 60, 4);
-  g.fillStyle = '#f5f1e8'; g.font = 'bold 50px Georgia, serif'; g.textBaseline = 'top';
-  const words = String(title || 'Untitled').toUpperCase().split(/\s+/);
-  const lines = [];
-  words.forEach((w) => { const last = lines[lines.length - 1]; if (last && g.measureText(last + ' ' + w).width < 380) lines[lines.length - 1] = last + ' ' + w; else lines.push(w); });
-  lines.slice(0, 6).forEach((l, i) => g.fillText(l, 60, 330 + i * 60, 390));
-  if (year) { g.font = '28px Georgia, serif'; g.fillStyle = `hsla(${h},60%,80%,0.85)`; g.fillText(String(year), 60, 250); }
-  g.font = '16px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText('MY COLLECTION', 60, 680);
+  g.textBaseline = 'top';
+  (DRAW[style] || DRAW.classic)(g, title, year, h);
   return c.toDataURL('image/jpeg', 0.85);
 }
 
