@@ -799,6 +799,21 @@ export default function LocalLibraryPage() {
   // Match Helper: titles that never matched, and the user's custom entries
   const [showMatchHelper, setShowMatchHelper] = useState(false);
   const [addFolderSignal, setAddFolderSignal] = useState(0);
+  // Pinned header folds into one slim row once you scroll a little
+  const [compactBar, setCompactBar] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        setCompactBar(prev => (prev ? y > 60 : y > 160));
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
   const saveCustomEntry = (movie, data) => {
     setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...data } : m));
     setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...data } : prev);
@@ -2318,25 +2333,26 @@ export default function LocalLibraryPage() {
       )}
 
       {/* Title row and library bar stay pinned while scrolling */}
-      <div className="sticky top-0 z-30 -mx-6 px-6 pt-3 pb-3 space-y-4 bg-background/80 backdrop-blur-xl" data-testid="library-sticky-header">
+      <div className={'oc-sticky-head sticky top-0 z-30 -mx-6 px-6 bg-background/80 backdrop-blur-xl ' + (compactBar ? 'oc-compact flex items-center gap-3 py-2 border-b border-border/40 shadow-lg shadow-black/30' : 'pt-3 pb-3 space-y-4')} data-testid="library-sticky-header" data-compact={compactBar ? 'true' : 'false'}>
       <LibraryHeader
         catCounts={libraryCounts.catCounts}
         total={movies.length}
         folders={directories.length}
         fx={fx}
+        compact={compactBar}
         actions={
           <>
             <LocalDirectoryBrowser onMoviesFound={handleMoviesFound} openSignal={addFolderSignal} />
             {directories.length > 0 && (
               <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => setShowDirManager(true)} data-testid="manage-dirs-btn" title="See your library folders, change their type, rescan or remove them">
                 <FolderCog className="w-4 h-4" />
-                <span className="text-xs">Manage Folders</span>
+                <span className="text-xs oc-btn-label">Manage Folders</span>
               </Button>
             )}
             {directories.length > 0 && (
               <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => rescanAllDirectories()} disabled={isRescanning} data-testid="update-library-btn" title="Rescan all directories for changes">
                 <RefreshCw className={`w-4 h-4 ${isRescanning ? 'animate-spin' : ''}`} />
-                <span className="text-xs">{isRescanning ? 'Scanning...' : 'Update Library'}</span>
+                <span className="text-xs oc-btn-label">{isRescanning ? 'Scanning...' : 'Update Library'}</span>
               </Button>
             )}
             {directories.length > 0 && <HelpLink chapter="updating" label="Keeping your library up to date" className="-ml-1" />}

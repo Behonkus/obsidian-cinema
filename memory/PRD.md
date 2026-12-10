@@ -246,3 +246,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Library toolbar: All/type dropdowns moved to their own second row (library-type-row, basis-full order-last); search flexes (14rem min → 26/32rem max) so row 1 stays on one line
 - Genre + Sort dropdowns moved from sticky toolbar into header actions row after Tools (h-9 outline pills)
 - Sticky header: title row (Manage Folders/Update/Tools/Genre/Sort) + library bar wrapped in one sticky blurred container (library-sticky-header); toolbar no longer sticky on its own
+- Compact on scroll: sticky header folds to one slim row after 160px scroll (back at <60px): title + type row hidden, Manage/Update/Tools icon-only, search+pills left, actions right (compactBar state, .oc-compact CSS). 171px → 59px at 1920

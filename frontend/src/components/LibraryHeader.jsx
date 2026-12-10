@@ -1,8 +1,8 @@
 import { Film, FolderOpen } from "lucide-react";
 
-export const LibraryHeader = ({ folders, fx, actions }) => (
-  <div className="flex flex-wrap items-center justify-between gap-4">
-    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2.5 min-w-0">
+export const LibraryHeader = ({ folders, fx, actions, compact }) => (
+  <div className={compact ? "order-2 flex items-center gap-2 shrink-0" : "flex flex-wrap items-center justify-between gap-4"} data-testid="library-header">
+    <h1 className={compact ? "hidden" : "text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2.5 min-w-0"}>
       <span className="oc-title-icon relative flex items-center justify-center w-9 h-9 rounded-xl bg-primary/15 text-primary">
         <Film className="w-5 h-5" />
       </span>

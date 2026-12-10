@@ -2983,6 +2983,7 @@ CHANGELOG = [
             "Tidier library header: the repeated count bubbles are gone (counts live on the library bar) and the folder count now sits beside the Local Library title",
             "Add folder has moved into the Tools menu, at the top next to Add files",
             "The small gear for managing folders is now a clear Manage Folders button, lined up with Update Library and Tools",
+            "The library header stays pinned while you scroll and folds into one slim row (search, filters, Tools, Genre, Sort) so more posters fit on screen",
         ],
     },
     {

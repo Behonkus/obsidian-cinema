@@ -28,9 +28,9 @@ export const LibraryTools = (p) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="relative gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="library-tools-btn">
+        <Button variant="outline" size="sm" className="relative gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" title="Tools" data-testid="library-tools-btn">
           <Wrench className="w-4 h-4" />
-          <span className="text-xs">Tools</span>
+          <span className="text-xs oc-btn-label">Tools</span>
           <ChevronDown className="w-3 h-3 opacity-70" />
           {attention > 0 && (
             <span className="oc-attn absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-black text-[10px] font-bold flex items-center justify-center" data-testid="library-tools-badge">
