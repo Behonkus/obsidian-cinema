@@ -251,3 +251,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Genre badge: violet chip (active-genre-badge) in compact slim row when a genre is picked; click clears genre only
 - Clear All Filters pill (clear-all-filters-btn): shows when ≥2 of quick filter/type-folder/genre/search/collection/person active; resets all + URL params
 - Resizable sidebar: drag handle on right edge (sidebar-resize-handle), 200–400px, default 256, double-click resets, saved in localStorage obsidian_cinema_sidebar_width (UI pref only); main margin + StatusBar follow
+- Poster editor: new "Auto-make" tab (AutoPosterMaker.jsx) with preview, New colours shuffle (makeAutoPoster shift), Use this poster → storePoster + updateMoviePoster

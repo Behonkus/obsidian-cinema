@@ -110,12 +110,13 @@ export async function findCandidates(m, apiKey, custom) {
 export const scoreLabel = (s) => (s >= 0.85 ? 'Very likely' : s >= MATCH_THRESHOLD ? 'Possible' : 'Long shot');
 
 // A stylish poster drawn from the title, for custom entries without artwork
-export function makeAutoPoster(title, year) {
+export function makeAutoPoster(title, year, shift = 0) {
   const c = document.createElement('canvas');
   c.width = 500; c.height = 750;
   const g = c.getContext('2d');
   let h = 0;
   for (const ch of String(title || '')) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  h = (h + shift) % 360;
   const bg = g.createLinearGradient(0, 0, 500, 750);
   bg.addColorStop(0, `hsl(${h},45%,22%)`);
   bg.addColorStop(1, `hsl(${(h + 40) % 360},55%,8%)`);

@@ -2986,6 +2986,7 @@ CHANGELOG = [
             "The library header stays pinned while you scroll and folds into one slim row (search, filters, Tools, Genre, Sort) so more posters fit on screen",
             "The slim row shows your picked type and genre as pills, and a Clear All Filters pill appears whenever two or more filters or a search are on",
             "Resizable sidebar: drag its right edge to make it narrower or wider (double-click the edge to reset); your width is remembered",
+            "Auto-make posters on any title: next to Search TMDB, Image URL and Local File, draw a poster from the title and year, shuffle the colours and use it",
         ],
     },
     {

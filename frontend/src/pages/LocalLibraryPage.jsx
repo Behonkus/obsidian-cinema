@@ -102,7 +102,8 @@ import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/c
 import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
 import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
 import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
-import { isUnmatched } from "@/lib/matchHelper";
+import { isUnmatched, storePoster } from "@/lib/matchHelper";
+import { AutoPosterMaker } from "@/components/match/AutoPosterMaker";
 import { Expand, SearchCheck, FolderCog } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
@@ -3376,7 +3377,7 @@ export default function LocalLibraryPage() {
               {posterMode && (
                 <div className="space-y-3 p-3 border border-border rounded-lg bg-secondary/30" data-testid="poster-editor">
                   {/* Mode Tabs */}
-                  <div className="flex gap-1">
+                  <div className="flex flex-wrap gap-1">
                     <Button
                       variant={posterMode === 'search' ? 'default' : 'ghost'}
                       size="sm"
@@ -3403,7 +3404,21 @@ export default function LocalLibraryPage() {
                         <FolderOpen className="w-3 h-3 mr-1" /> Local File
                       </Button>
                     )}
+                    <Button
+                      variant={posterMode === 'auto' ? 'default' : 'ghost'}
+                      size="sm"
+                      onClick={() => setPosterMode('auto')}
+                      className="text-xs flex-1"
+                      data-testid="poster-auto-tab"
+                    >
+                      <Wand2 className="w-3 h-3 mr-1" /> Auto-make
+                    </Button>
                   </div>
+
+                  {posterMode === 'auto' && (
+                    <AutoPosterMaker title={selectedMovie.title} year={selectedMovie.year}
+                      onUse={async (dataUrl) => { const url = await storePoster(selectedMovie.id, { dataUrl }); updateMoviePoster(selectedMovie.id, url); toast.success('Poster created'); }} />
+                  )}
 
                   {/* TMDB Search */}
                   {posterMode === 'search' && (
