@@ -5,7 +5,7 @@ import { HelpLink } from "@/components/HelpLink";
 
 const STEPS = [
   { icon: Film, title: "Choose the type", text: "Tell us what's in the folder: Movies, TV Shows, Documentaries or Animations. TV shows become one card per show, with every season inside." },
-  { icon: FolderOpen, title: "Pick your folder", text: "Click Add Folder and choose a drive, type a path (e.g. E:\\TV Shows), or use \"Choose with Windows…\". Every subfolder is included." },
+  { icon: FolderOpen, title: "Pick your folder", text: "Open Tools › Add folder… (or the Add your first folder button) and choose a drive, type a path (e.g. E:\\TV Shows), or use \"Choose with Windows…\". Every subfolder is included." },
   { icon: ScanSearch, title: "Scan and watch posters appear", text: "Hit Scan. Your files are matched with TMDB and posters, cast and ratings fill in automatically." },
 ];
 

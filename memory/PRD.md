@@ -240,3 +240,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Quick Filter reminder: glowing amber chip in library toolbar ("No Rating filter on · 14 ×", "Searching only X" when searching), click clears filter; pulsing yellow dot beside active sidebar quick filter (FilterReminder.jsx, Layout qfBtn) — verified via screenshot script
 - Empty result hint: when search returns 0 inside a Quick Filter but matches exist elsewhere, OutsideFilterHint shows "Found N titles outside this filter — show them?" (clears filter, keeps search) — verified
 - Library header: removed category count chips (duplicated in toolbar); folder count now inline beside "Local Library" title (LibraryHeader.jsx)
+- Add Folder button removed from library header; now Tools › "Add to library" group (Add folder…, Add files…) at top of menu; LocalDirectoryBrowser openSignal prop; first-run "Add your first folder" button kept

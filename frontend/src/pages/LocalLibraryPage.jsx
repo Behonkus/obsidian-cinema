@@ -798,6 +798,7 @@ export default function LocalLibraryPage() {
   };
   // Match Helper: titles that never matched, and the user's custom entries
   const [showMatchHelper, setShowMatchHelper] = useState(false);
+  const [addFolderSignal, setAddFolderSignal] = useState(0);
   const saveCustomEntry = (movie, data) => {
     setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...data } : m));
     setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...data } : prev);
@@ -2324,7 +2325,7 @@ export default function LocalLibraryPage() {
         fx={fx}
         actions={
           <>
-            <LocalDirectoryBrowser onMoviesFound={handleMoviesFound} />
+            <LocalDirectoryBrowser onMoviesFound={handleMoviesFound} openSignal={addFolderSignal} />
             {directories.length > 0 && (
               <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => rescanAllDirectories()} disabled={isRescanning} data-testid="update-library-btn" title="Rescan all directories for changes">
                 <RefreshCw className={`w-4 h-4 ${isRescanning ? 'animate-spin' : ''}`} />
@@ -2333,6 +2334,7 @@ export default function LocalLibraryPage() {
             )}
             {directories.length > 0 && <HelpLink chapter="updating" label="Keeping your library up to date" className="-ml-1" />}
             <LibraryTools
+              onAddFolder={() => setAddFolderSignal(n => n + 1)}
               hasTitles={movies.length > 0}
               needsReview={libraryCounts.needsReview}
               reviewActive={quickFilter === 'needs-review'}

@@ -2981,6 +2981,7 @@ CHANGELOG = [
             "A small glowing reminder now shows when a Quick Filter is on (click it to see your whole library), and the active filter in the sidebar gets a pulsing yellow dot",
             "If a search finds nothing because a Quick Filter is on, the library tells you how many titles match outside the filter and shows them in one click",
             "Tidier library header: the repeated count bubbles are gone (counts live on the library bar) and the folder count now sits beside the Local Library title",
+            "Add folder has moved into the Tools menu, at the top next to Add files",
         ],
     },
     {

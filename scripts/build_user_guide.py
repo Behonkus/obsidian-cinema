@@ -175,11 +175,11 @@ p("Until a key is added, the library shows an \u201cAdd your TMDB API key\u201d 
 h1("Adding your collection")
 p("When your library is empty, the Library page shows a three-step welcome guide. There are three ways to add files:")
 table([["Method", "Best for", "Rescanned by Update Library?"],
-       ["<b>Add Folder</b> (top of the Library)", "Your movie or TV folders \u2013 one, or several at once", "Yes"],
+       ["<b>Tools \u203a Add folder\u2026</b>", "Your movie or TV folders \u2013 one, or several at once", "Yes"],
        ["<b>Drag and drop</b> a folder onto the window", "Quick adding from Windows Explorer", "Yes"],
        ["<b>Tools \u203a Add files\u2026</b> (or drop single files)", "A few loose files, e.g. one film in Downloads", "No"]], [62, 62, 46])
 h2("Add Folder, step by step")
-steps(["Click <b>Add Folder</b>.",
+steps(["Open <b>Tools</b> and choose <b>Add folder\u2026</b> (on a brand-new library, use the <b>Add your first folder</b> button).",
        "<b>Step 1 \u2013 choose what the folder contains</b>: Movies, TV Shows, Documentaries or Animations. "
        "The Scan button stays greyed out until you choose.",
        "<b>Step 2 \u2013 pick the folder</b>: click a drive and open folders, or type a path such as <font face='Mono'>E:\\TV Shows</font> "
@@ -213,14 +213,14 @@ steps(["Hover a poster and click the <b>\u22ee</b> button in its top-right corne
 p("Your choice sticks, even after Update Library. Choose <b>Back to folder\u2019s type</b> to undo it.")
 
 h1("Browsing the library")
-shot("04-library", "The Library page: title with folder count, Add Folder / Update Library / Tools, and the library bar.")
+shot("04-library", "The Library page: title with folder count, Update Library / Tools, and the library bar.")
 p("Your whole collection loads when the app opens. To keep scrolling smooth with thousands of titles, posters appear 100 at a time and the next 100 load on their own as you scroll down. Search, filters, sorting and counts always cover the entire library.")
 p("When a sidebar <b>Quick Filter</b> is on (No Rating, Favorites, \u2026), the active filter shows a pulsing yellow dot and a small glowing reminder such as <b>\u201cNo Rating filter on\u201d</b> sits beside the search box. Searching while it is on only looks inside that filter. Click the reminder to switch the filter off and see your whole library. If a search finds nothing inside the filter but does find titles elsewhere, you\u2019ll see <b>\u201cFound 3 titles outside this filter \u2014 show them?\u201d</b>; click it to drop the filter and keep your search.")
 h2("The header")
 p("Your 24 newest titles stand on the <b>Just added</b> shelf at the top of the library as DVD and Blu-ray case spines. "
   "Hover a case to slide out its cover, click it to open the title, or click the heading to fold the shelf away. Can\u2019t decide? <b>Pick something for me</b> pulls a random case off the shelf, favouring titles you haven\u2019t played yet. "
   "Prefer it out of the way? Switch to a side drawer (a tab on the right edge) or hide it in <b>Settings \u203a Library Visual Effects \u203a \u201cJust added\u201d titles</b>.")
-p("Shows the category counts and three main buttons: <b>Add Folder</b>, <b>Update Library</b> and <b>Tools</b>. "
+p("Shows how many library folders you have, plus two buttons: <b>Update Library</b> and <b>Tools</b>. <b>Tools</b> starts with <b>Add folder\u2026</b> and <b>Add files\u2026</b>. "
   "The Tools button shows an amber badge when something needs your attention.")
 h2("The library bar")
 bullets(["<b>Search</b> by title, year or actor.",
@@ -277,7 +277,7 @@ bullets(["adds new video files and matches them with TMDB;",
          "removes titles whose files you deleted;",
          "offers to merge new episodes into the shows you already have."])
 box("Files added with <b>Add files\u2026</b> are not inside a library folder, so Update Library does not look next to them. "
-    "If you added TV seasons one at a time, add the show\u2019s main folder once with <b>Add Folder</b>. Existing "
+    "If you added TV seasons one at a time, add the show\u2019s main folder once with <b>Tools \u203a Add folder</b>. Existing "
     "titles are not duplicated.", "warn")
 p("If a drive or NAS can\u2019t be reached during Update Library, its titles are kept and a message says which folder was "
   "skipped. Connect it and click Update Library again.")
@@ -292,7 +292,7 @@ table([["Tool", "What it does"],
        ["Export list as PDF", "Creates a printable list of the titles currently shown."]], [52, 118])
 
 h1("Drives, network storage and offline drives")
-bullets(["Add Folder lists every drive letter, including USB, external and mapped network drives.",
+bullets(["Add folder lists every drive letter, including USB, external and mapped network drives.",
          "Network shares can be typed directly, e.g. <font face='Mono'>\\\\NAS\\Media</font>.",
          "The app checks your drives when it opens, every minute and after Update Library."])
 h2("When a drive is disconnected")
@@ -343,7 +343,7 @@ p("Each license is linked to one PC. To move it to a new PC, deactivate it on th
 h1("Troubleshooting")
 def faq(q, a):
     story.append(KeepTogether([Paragraph(f"<b>{q}</b>", S["body"]), Paragraph(a, S["body"]), Spacer(1, 2)]))
-faq("Only some of my drives appear in Add Folder.",
+faq("Only some of my drives appear in Add folder.",
     "Update to version 1.7.3 or later, which lists every drive letter. Open the app normally rather than with \u201cRun as "
     "administrator\u201d, and make sure USB and network drives are connected. You can also type the path or use <b>Choose with Windows\u2026</b>.")
 faq("Typing a path says the folder can\u2019t be found or opened.",
@@ -352,7 +352,7 @@ faq("Typing a path says the folder can\u2019t be found or opened.",
 faq("The Scan button is greyed out.",
     "Choose the folder type in Step 1 (Movies, TV Shows, Documentaries or Animations) and make sure a folder is selected.")
 faq("New episodes don\u2019t appear after Update Library.",
-    "Update Library only rescans library folders. Add the show\u2019s main folder with <b>Add Folder</b>, then run it again.")
+    "Update Library only rescans library folders. Add the show\u2019s main folder with <b>Tools \u203a Add folder</b>, then run it again.")
 faq("Update Library says some folders couldn\u2019t be opened, but all my drives are connected.",
     "Click <b>Show which</b> on the message, or the amber <b>folders skipped</b> chip in the library bar, to see each folder and why. "
     "\u201cAccess denied\u201d usually means a protected or private folder \u2013 if it holds media, right-click it in Explorer \u203a "

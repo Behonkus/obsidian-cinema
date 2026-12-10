@@ -100,7 +100,7 @@ function ScanningOverlay({ path, elapsed }) {
   );
 }
 
-export default function LocalDirectoryBrowser({ onMoviesFound, label, testId }) {
+export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, openSignal }) {
   var [importType, setImportType] = useState(null);
   var [drives, setDrives] = useState([]);
   var [currentPath, setCurrentPath] = useState('');
@@ -123,6 +123,12 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId }) 
       setShowNamingTip(true);
     }
   };
+
+  // Opened from elsewhere (Tools › Add folder) instead of its own button
+  useEffect(function() {
+    if (openSignal) handleBrowseClick();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openSignal]);
 
   var confirmNamingTip = function() {
     if (namingTipDontShow) {
@@ -299,10 +305,10 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId }) 
 
   return (
     <>
-      <Button onClick={handleBrowseClick} className="oc-cta gap-2 h-9 rounded-full px-4 text-xs" data-testid={testId || "browse-local-drives-btn"} title="Browse local and network drives for a folder of your movie files">
+      {openSignal === undefined && <Button onClick={handleBrowseClick} className="oc-cta gap-2 h-9 rounded-full px-4 text-xs" data-testid={testId || "browse-local-drives-btn"} title="Browse local and network drives for a folder of your movie files">
         <FolderOpen className="w-4 h-4" />
         {label || 'Add Folder'}
-      </Button>
+      </Button>}
 
       {/* Naming Convention Tip */}
       <AlertDialog open={showNamingTip} onOpenChange={function(open) { if (!open) { setShowNamingTip(false); setNamingTipDontShow(false); } }}>

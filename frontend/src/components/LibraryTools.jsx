@@ -1,6 +1,6 @@
 import {
   Wrench, ChevronDown, CheckSquare, FilePlus2, FileDown, Image, Sparkles, Wand2, Pause,
-  AlertTriangle, Layers, FileEdit, Loader2, BookOpen, SearchCheck, ScanSearch,
+  AlertTriangle, Layers, FileEdit, Loader2, BookOpen, SearchCheck, ScanSearch, FolderPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { openUserGuide } from "@/lib/userGuide";
@@ -40,6 +40,10 @@ export const LibraryTools = (p) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 max-h-[75vh] overflow-y-auto" data-testid="library-tools-menu">
+        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">Add to library</DropdownMenuLabel>
+        <Item icon={FolderPlus} tone="text-primary" label="Add folder…" hint="Add a folder of movies or shows from any drive or network share" onSelect={p.onAddFolder} testid="add-folder-btn" />
+        <Item icon={FilePlus2} label="Add files…" hint="Pick single video files, e.g. one film in Downloads" onSelect={p.onAddFiles} testid="add-files-btn" />
+        <DropdownMenuSeparator />
         {attention > 0 && (
           <>
             <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-amber-400">Needs your attention</DropdownMenuLabel>
@@ -69,7 +73,6 @@ export const LibraryTools = (p) => {
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">Library</DropdownMenuLabel>
         {p.hasTitles && <Item icon={CheckSquare} label="Select titles" hint="Pick several titles to move them to another category" onSelect={p.onSelect} testid="select-mode-btn" />}
-        <Item icon={FilePlus2} label="Add files…" hint="Pick single video files, e.g. one film in Downloads" onSelect={p.onAddFiles} testid="add-files-btn" />
         {p.hasTitles && <Item icon={FileDown} label="Export list as PDF" hint="Print or share what's currently shown" onSelect={p.onPdf} testid="pdf-export-trigger" />}
         <Item icon={BookOpen} label="User Guide" hint="How to add folders, keep your library updated, fix problems and more" onSelect={openUserGuide} testid="tools-user-guide" />
       </DropdownMenuContent>
