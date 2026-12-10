@@ -238,3 +238,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Admin › Banners: "Match Helper" template (New version style, targets versions older than 1.7.8, Get 1.7.8 → GitHub latest release) — verified via screenshot
 - Library: Load More button replaced by automatic loading on scroll (IntersectionObserver sentinel, 100 per step) — verified 100→200→300→350
 - Quick Filter reminder: glowing amber chip in library toolbar ("No Rating filter on · 14 ×", "Searching only X" when searching), click clears filter; pulsing yellow dot beside active sidebar quick filter (FilterReminder.jsx, Layout qfBtn) — verified via screenshot script
+- Empty result hint: when search returns 0 inside a Quick Filter but matches exist elsewhere, OutsideFilterHint shows "Found N titles outside this filter — show them?" (clears filter, keeps search) — verified

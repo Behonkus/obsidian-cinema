@@ -101,7 +101,7 @@ import { LobbyPicker } from "@/components/LobbyPicker";
 import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
 import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
-import { FilterReminder } from "@/components/FilterReminder";
+import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
 import { isUnmatched } from "@/lib/matchHelper";
 import { Expand, SearchCheck } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -152,6 +152,14 @@ function withParsedName(m) {
 }
 
 // Check if running in Electron
+const matchesSearch = (movie, query) =>
+  String(movie.title || '').toLowerCase().includes(query) ||
+  movie.file_name?.toLowerCase().includes(query) ||
+  (movie.year && String(movie.year) === query) ||
+  (movie.director && movie.director.toLowerCase().includes(query)) ||
+  (movie.aka && movie.aka.some(a => a.toLowerCase().includes(query))) ||
+  (movie.cast && movie.cast.some(c => c.name?.toLowerCase().includes(query)));
+
 const isElectron = () => {
   return typeof window !== 'undefined' && window.electronAPI?.isElectron?.();
 };
@@ -1870,17 +1878,18 @@ export default function LocalLibraryPage() {
       }
       // Collection filter
       if (activeCollectionIds && !activeCollectionIds.has(movie.id)) return false;
-      if (!deferredSearch) return true;
-      const query = deferredSearch.toLowerCase();
-      return String(movie.title || '').toLowerCase().includes(query) || 
-             movie.file_name?.toLowerCase().includes(query) ||
-             (movie.year && String(movie.year) === query) ||
-             (movie.director && movie.director.toLowerCase().includes(query)) ||
-             (movie.aka && movie.aka.some(a => a.toLowerCase().includes(query))) ||
-             (movie.cast && movie.cast.some(c => c.name?.toLowerCase().includes(query)));
+      return !deferredSearch || matchesSearch(movie, deferredSearch.toLowerCase());
     })
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [movies, quickFilter, selectedGenre, activeDirectory, activeCategory, categoryOf, activeCollectionIds, deferredSearch, sortBy, favoriteSet, showRootsKey, personIds, isOfflineTitle]);
+
+  // Search found nothing because a Quick Filter is on: count matches in the whole library
+  const outsideFilterCount = useMemo(() => {
+    if (!quickFilter || !deferredSearch || filteredMovies.length) return 0;
+    const q = deferredSearch.toLowerCase();
+    return movies.reduce((n, m) => n + (matchesSearch(m, q) ? 1 : 0), 0);
+  }, [quickFilter, deferredSearch, filteredMovies.length, movies]);
+  const clearQuickFilter = () => { const next = new URLSearchParams(searchParams); next.delete('qf'); setSearchParams(next, { replace: true }); setQuickFilter(null); };
 
   const openMovieDetailCb = useCallback((m) => { setSelectedMovie(m); trackActivity(m.id, 'view'); }, []);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2416,7 +2425,7 @@ export default function LocalLibraryPage() {
           </button>
         )}
         <FilterReminder filter={quickFilter} searching={!!searchQuery} shown={filteredMovies.length} total={movies.length}
-          onClear={() => { const next = new URLSearchParams(searchParams); next.delete('qf'); setSearchParams(next, { replace: true }); setQuickFilter(null); }} />
+          onClear={clearQuickFilter} />
         {(quickFilter === 'no-match' || quickFilter === 'custom') && (
           <button type="button" onClick={() => setShowMatchHelper(true)} className="oc-chip-in h-7 px-2.5 rounded-full bg-primary/15 text-primary hover:bg-primary/25 text-[11px] flex items-center gap-1.5 transition-colors" data-testid="open-match-helper-chip">
             <SearchCheck className="w-3 h-3" /> Open Match Helper
@@ -2835,6 +2844,10 @@ export default function LocalLibraryPage() {
             <X className="w-4 h-4" />
           </Button>
         </div>
+      )}
+
+      {outsideFilterCount > 0 && !showTrash && (
+        <OutsideFilterHint count={outsideFilterCount} filter={quickFilter} search={deferredSearch} onShow={clearQuickFilter} />
       )}
 
       {/* Load More */}

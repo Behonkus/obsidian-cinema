@@ -30,3 +30,21 @@ export const FilterReminder = ({ filter, searching, shown, total, onClear }) => 
     </button>
   );
 };
+
+// Shown when a search finds nothing inside the active filter but does find titles elsewhere
+export const OutsideFilterHint = ({ count, filter, search, onShow }) => (
+  <div className="oc-chip-in flex flex-col items-center gap-3 py-14 text-center" data-testid="outside-filter-hint">
+    <p className="text-sm text-muted-foreground">
+      No <span className="text-foreground">{QF_LABELS[filter] || 'filtered'}</span> titles match “{search}”.
+    </p>
+    <button
+      type="button"
+      onClick={onShow}
+      className="h-9 px-4 rounded-full border border-amber-400/40 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 text-sm flex items-center gap-2 transition-colors"
+      data-testid="outside-filter-show-btn"
+    >
+      <Filter className="w-3.5 h-3.5" />
+      Found {count} {count === 1 ? 'title' : 'titles'} outside this filter — show {count === 1 ? 'it' : 'them'}?
+    </button>
+  </div>
+);

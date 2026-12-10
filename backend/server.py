@@ -2979,6 +2979,7 @@ CHANGELOG = [
             "Custom entries leave the No Match list, get their own sidebar filter and are never replaced by automatic matching",
             "No more Load More button: the next 100 posters load on their own as you scroll",
             "A small glowing reminder now shows when a Quick Filter is on (click it to see your whole library), and the active filter in the sidebar gets a pulsing yellow dot",
+            "If a search finds nothing because a Quick Filter is on, the library tells you how many titles match outside the filter and shows them in one click",
         ],
     },
     {
