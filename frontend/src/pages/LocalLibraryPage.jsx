@@ -2317,7 +2317,8 @@ export default function LocalLibraryPage() {
         />
       )}
 
-      {/* Header: title, counts and the three main actions */}
+      {/* Title row and library bar stay pinned while scrolling */}
+      <div className="sticky top-0 z-30 -mx-6 px-6 pt-3 pb-3 space-y-4 bg-background/80 backdrop-blur-xl" data-testid="library-sticky-header">
       <LibraryHeader
         catCounts={libraryCounts.catCounts}
         total={movies.length}
@@ -2460,7 +2461,7 @@ export default function LocalLibraryPage() {
       />
 
       {/* Toolbar: search, type filters, genre and sort */}
-      <div className="oc-toolbar sticky top-2 z-30 rounded-2xl border border-border/60 bg-background/70 backdrop-blur-xl shadow-lg shadow-black/20 px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2" data-testid="library-toolbar">
+      <div className="oc-toolbar rounded-2xl border border-border/60 bg-background/70 backdrop-blur-xl shadow-lg shadow-black/20 px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2" data-testid="library-toolbar">
         <div className="relative flex-1 grow-[999] min-w-[14rem] max-w-[26rem] 2xl:max-w-[32rem] focus-within:max-w-[30rem] 2xl:focus-within:max-w-[36rem] transition-[max-width] duration-300">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
@@ -2553,6 +2554,7 @@ export default function LocalLibraryPage() {
             </Button>
           </div>
         )}
+      </div>
       </div>
 
       {/* Poster Fetch Progress */}
