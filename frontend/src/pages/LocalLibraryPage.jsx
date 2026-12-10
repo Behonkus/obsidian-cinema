@@ -2532,6 +2532,19 @@ export default function LocalLibraryPage() {
             {quickFilter === 'offline' && <X className="w-3 h-3 ml-0.5" />}
           </button>
         )}
+        {compactBar && (activeCategory || activeDirectory) && (() => {
+          const cat = DIR_CATEGORIES.find(c => c.id === (activeCategory || dirCategory(dirCategories, activeDirectory)));
+          const Icon = cat ? cat.icon : FolderOpen;
+          const label = activeDirectory ? activeDirectory.split(/[\\/]/).filter(Boolean).pop() : cat?.label;
+          return (
+            <button type="button" onClick={() => { setActiveDirectory(null); setActiveCategory(null); }} title={`Only showing ${label}. Click to show everything.`}
+              className={'oc-chip-in group h-7 px-2.5 rounded-full border text-[11px] ' + ({ tv: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20', docs: 'border-amber-400/40 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20', anim: 'border-fuchsia-400/40 bg-fuchsia-400/10 text-fuchsia-200 hover:bg-fuchsia-400/20' }[cat?.id] || 'border-sky-400/40 bg-sky-400/10 text-sky-200 hover:bg-sky-400/20') + '  flex items-center gap-1.5 transition-colors max-w-[12rem]'} data-testid="active-type-badge">
+              <Icon className="w-3 h-3 shrink-0" />
+              <span className="truncate" data-testid="active-type-badge-label">{label}</span>
+              <X className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0" />
+            </button>
+          );
+        })()}
         <FilterReminder filter={quickFilter} searching={!!searchQuery} shown={filteredMovies.length} total={movies.length}
           onClear={clearQuickFilter} />
         {(quickFilter === 'no-match' || quickFilter === 'custom') && (
