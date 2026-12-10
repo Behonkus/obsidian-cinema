@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Layers, Rows3, PenSquare, PartyPopper } from "lucide-react";
+import { Layers, Rows3, PenSquare, PartyPopper, SearchCheck, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { MatchCard } from "@/components/match/MatchCard";
@@ -31,7 +31,7 @@ function CustomList({ items, onEdit }) {
   );
 }
 
-export const MatchHelperDialog = ({ unmatched, custom, apiKey, onPick, onSaveCustom, onClose }) => {
+export const MatchHelperDialog = ({ unmatched, custom, apiKey, onPick, onSaveCustom, onClose, onRetryAll, retryRun }) => {
   const [tab, setTab] = useState('cards');
   const [index, setIndex] = useState(0);
   const [editing, setEditing] = useState(null);
@@ -57,6 +57,13 @@ export const MatchHelperDialog = ({ unmatched, custom, apiKey, onPick, onSaveCus
           <Tab id="cards" tab={tab} setTab={setTab} icon={Layers} label="One by one" count={unmatched.length} />
           <Tab id="table" tab={tab} setTab={setTab} icon={Rows3} label="All no-match titles" count={unmatched.length} />
           <Tab id="custom" tab={tab} setTab={setTab} icon={PenSquare} label="Custom entries" count={custom.length} />
+          {apiKey && unmatched.length > 0 && (
+            <Button size="sm" variant="outline" className="ml-auto h-8 rounded-full text-xs gap-1.5" onClick={onRetryAll} disabled={!!retryRun}
+              title="Search again for every no-match title automatically, trying spellings without ' - &" data-testid="match-retry-all-btn">
+              {retryRun ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <SearchCheck className="w-3.5 h-3.5" />}
+              {retryRun ? `Retrying ${retryRun.done}/${retryRun.total}` : 'Retry all automatically'}
+            </Button>
+          )}
         </div>
         {tab !== 'custom' && !movie && (
           <div className="py-12 text-center space-y-2" data-testid="match-all-done">

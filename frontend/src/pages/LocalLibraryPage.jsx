@@ -1134,12 +1134,14 @@ export default function LocalLibraryPage() {
   };
 
   // Bulk enrich: fetch cast, director, runtime etc. for matched movies missing full details
+  const moviesRef = useRef(movies);
+  moviesRef.current = movies;
   const fetchAllCast = async () => {
     if (!tmdbApiKey) {
       toast.error('Please add your TMDB API key in Settings first');
       return;
     }
-    const needDetails = movies.filter(m => m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id);
+    const needDetails = moviesRef.current.filter(m => m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id);
     if (needDetails.length === 0) {
       toast.info('All matched movies already have full details');
       return;
@@ -1170,25 +1172,6 @@ export default function LocalLibraryPage() {
     if (failed > 0) toast.error(`${failed} ${failed === 1 ? 'title' : 'titles'} couldn't be reached on TMDB — check your internet connection and TMDB key, then try again`, { duration: 10000 });
   };
 
-
-  // Fetch posters for all movies without posters
-  const startFetchPosters = () => {
-    if (!tmdbApiKey) {
-      toast.error('Please add your TMDB API key in settings first');
-      navigate("/settings");
-      return;
-    }
-    const moviesNeedingPosters = movies.filter(m => !m.poster_path);
-    if (moviesNeedingPosters.length === 0) {
-      toast.info('All movies already have posters');
-      return;
-    }
-    if (!skipPosterTip) {
-      setShowPosterTip(true);
-      return;
-    }
-    fetchAllPosters();
-  };
 
   const confirmPosterTip = () => {
     if (posterTipDontShow) {
@@ -2200,7 +2183,22 @@ export default function LocalLibraryPage() {
     toast.success(found ? `Matched ${found.toLocaleString()} more title${found === 1 ? '' : 's'}` + (left ? ` · ${left.toLocaleString()} still unmatched` : '') : `No new matches found · ${left.toLocaleString()} still unmatched`);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fixRun]);
-  const fixList = quickFilter === 'no-rating' || quickFilter === 'no-year' || quickFilter === 'no-genre' ? filteredMovies : null;
+  // One-click repair: posters, then cast & details, then ratings/years/genres
+  const missingInfoCount = useMemo(() => movies.filter(m => !m.custom_entry && (!m.poster_path || hasGap(m) || (m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id))).length, [movies]);
+  const [fillingAll, setFillingAll] = useState(false);
+  const fillMissingAll = async () => {
+    if (!tmdbApiKey) { toast.error('Please add your TMDB API key in Settings first'); navigate('/settings'); return; }
+    if (fillingAll) return;
+    setFillingAll(true);
+    try {
+      if (moviesRef.current.some(m => !m.poster_path && !m.custom_entry)) await fetchAllPosters();
+      if (moviesRef.current.some(m => m.tmdb_id && !m.metadata_updated_at && m.details_unavailable !== m.tmdb_id)) await fetchAllCast();
+      const gaps = moviesRef.current.filter(m => !m.custom_entry && hasGap(m));
+      if (gaps.length) await runFixMissing(gaps, true);
+    } finally {
+      setFillingAll(false);
+    }
+  };
   // Background: quietly fill gaps in small batches while auto-fill is on
   useEffect(() => {
     if (!libraryReady || !autoEnrichOn || fixRun || fetchingPosters || fetchingCast) return;
@@ -2316,7 +2314,8 @@ export default function LocalLibraryPage() {
       <MergePickerDialog movie={mergeTarget} movies={movies} onClose={() => setMergeTarget(null)} onMerge={mergeManual} />
       {showMatchHelper && (
         <MatchHelperDialog unmatched={movies.filter(isUnmatched)} custom={movies.filter(m => m.custom_entry)} apiKey={tmdbApiKey}
-          onPick={applyMatchTo} onSaveCustom={saveCustomEntry} onClose={() => setShowMatchHelper(false)} />
+          onPick={applyMatchTo} onSaveCustom={saveCustomEntry} onClose={() => setShowMatchHelper(false)}
+          onRetryAll={retryUnmatched} retryRun={fixRun} />
       )}
       {showMismatches && <YearMismatchDialog items={liveMismatches} onClose={() => setShowMismatches(false)} onRename={renameMismatches} onIgnore={ignoreMismatch} ignoredCount={renameIgnored.length} onResetIgnored={resetRenameIgnored} />}
       {showMultiPart && multipartGroups.length > 0 && (
@@ -2375,18 +2374,11 @@ export default function LocalLibraryPage() {
               onMultipart={() => setShowMultiPart(true)}
               mismatches={liveMismatches.length}
               onMismatches={() => setShowMismatches(true)}
-              missingPoster={movies.length > 0 ? libraryCounts.missingPoster : 0}
-              fetchingPosters={fetchingPosters}
-              onFetchPosters={startFetchPosters}
-              needsDetails={libraryCounts.needsDetails}
-              fetchingCast={fetchingCast}
-              castProgress={castFetchProgress}
-              onEnrich={fetchAllCast}
-              fixCount={fixList ? fixList.length : null}
-              fixRun={fixRun}
-              onFix={() => runFixMissing(fixList, true)}
-              unmatched={tmdbApiKey ? libraryCounts.unmatched : 0}
-              onRetryUnmatched={retryUnmatched}
+              missingInfo={missingInfoCount}
+              missingSummary={{ posters: libraryCounts.missingPoster, details: libraryCounts.needsDetails }}
+              filling={fillingAll || fetchingPosters || fetchingCast || !!fixRun}
+              fillLabel={fetchingPosters ? 'Fetching posters…' : fetchingCast ? 'Adding details… ' + castFetchProgress + '%' : fixRun ? 'Filling gaps ' + fixRun.done + '/' + fixRun.total : null}
+              onFillMissing={fillMissingAll}
               matchHelperCount={libraryCounts.unmatched + libraryCounts.custom}
               onMatchHelper={() => setShowMatchHelper(true)}
               showAutoFill={!!tmdbApiKey && movies.length > 0}

@@ -2987,6 +2987,7 @@ CHANGELOG = [
             "The slim row shows your picked type and genre as pills, and a Clear All Filters pill appears whenever two or more filters or a search are on",
             "Resizable sidebar: drag its right edge to make it narrower or wider (double-click the edge to reset); your width is remembered",
             "Auto-make posters on any title: next to Search TMDB, Image URL and Local File, draw a poster from the title and year, shuffle the colours, pick a Classic, Neon, Minimal or Retro look and use it",
+            "Shorter Tools menu: Fetch posters, Enrich details and Fix missing info are now one 'Fill in missing info' click, Retry unmatched lives in Match Helper, the User Guide moved to the sidebar, and descriptions show on hover",
         ],
     },
     {

@@ -216,7 +216,7 @@ h1("Browsing the library")
 shot("04-library", "The Library page: title with folder count, Update Library / Tools, and the library bar.")
 p("Your whole collection loads when the app opens. To keep scrolling smooth with thousands of titles, posters appear 100 at a time and the next 100 load on their own as you scroll down. Search, filters, sorting and counts always cover the entire library.")
 p("When a sidebar <b>Quick Filter</b> is on (No Rating, Favorites, \u2026), the active filter shows a pulsing yellow dot and a small glowing reminder such as <b>\u201cNo Rating filter on\u201d</b> sits beside the search box. Searching while it is on only looks inside that filter. Click the reminder to switch the filter off and see your whole library. If a search finds nothing inside the filter but does find titles elsewhere, you\u2019ll see <b>\u201cFound 3 titles outside this filter \u2014 show them?\u201d</b>; click it to drop the filter and keep your search.")
-p("Want more room for posters, or longer folder names in the sidebar? Drag the sidebar\u2019s right edge to make it narrower or wider. Double-click the edge to put it back to normal. Your width is remembered.")
+p("Open this guide any time from <b>User Guide</b> in the sidebar or any <b>(?)</b> icon. Want more room for posters, or longer folder names in the sidebar? Drag the sidebar\u2019s right edge to make it narrower or wider. Double-click the edge to put it back to normal. Your width is remembered.")
 h2("The header")
 p("Your 24 newest titles stand on the <b>Just added</b> shelf at the top of the library as DVD and Blu-ray case spines. "
   "Hover a case to slide out its cover, click it to open the title, or click the heading to fold the shelf away. Can\u2019t decide? <b>Pick something for me</b> pulls a random case off the shelf, favouring titles you haven\u2019t played yet. "
@@ -243,7 +243,7 @@ shot("05-details", "The details window with poster, plot, cast, ratings and Play
 bullets(["<b>Play (Default Player)</b> opens the file in your default video player.",
          "Click any actor or the director to see their films in your library and films you don\u2019t have yet.",
          "<b>Reset Metadata</b> clears the match so the title can be matched again.",
-         "The sidebar quick filter <b>No Match</b> lists titles that haven\u2019t found a match yet; use <b>Tools \u203a Retry unmatched titles</b> to search for them again.",
+         "The sidebar quick filter <b>No Match</b> lists titles that haven\u2019t found a match yet; use <b>Tools \u203a Match Helper \u203a Retry all automatically</b> to search for them again.",
          "Ratings show where they came from (TMDB, or IMDb via Wikidata when TMDB has no rating).",
          "Click the small pulsing button in the poster\u2019s lower corner to see the poster full size with its title and year. "
          "Use the arrows or \u2190 \u2192 keys to flip through the titles in your current view; close with X, Esc or a click outside.",
@@ -251,7 +251,7 @@ bullets(["<b>Play (Default Player)</b> opens the file in your default video play
          "<b>Lobby Mode</b> goes full screen with slow poster zooms over a blurred copy of the poster and a \u201cNow Showing\u201d banner \u2014 great on a spare TV. Open it from <b>Lobby Mode</b> in the sidebar or from the enlarged poster, then pick a playlist (All titles, Favourites, the current view, a collection or a genre), shuffle and speed. Press Esc or the X to leave."])
 box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matches</b>. It lists titles the app was unsure about so you can "
     "pick the right match. Titles with apostrophes, dashes or \u201c&amp;\u201d (Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) "
-    "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Retry unmatched titles</b>.", "tip")
+    "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Match Helper \u203a Retry all automatically</b>.", "tip")
 
 h2("Match Helper: fixing titles with no match")
 p("Open <b>Tools \u203a Match Helper</b> (or <b>Open Match Helper</b> while the No Match filter is on). It works through every title that found no match:")
@@ -284,9 +284,8 @@ p("If a drive or NAS can\u2019t be reached during Update Library, its titles are
   "skipped. Connect it and click Update Library again.")
 h2("Metadata tools (Tools menu)")
 table([["Tool", "What it does"],
-       ["Fetch posters", "Downloads posters for titles that don\u2019t have one."],
-       ["Enrich details", "Adds cast, director, runtime and genres to titles missing them."],
-       ["Fix missing info", "Fills missing ratings, years or genres (from TMDB, with Wikidata as a backup)."],
+       ["Fill in missing info", "One click: downloads missing posters, adds cast, director and runtime, then fills missing ratings, years and genres (TMDB, with Wikidata as a backup)."],
+       ["Match Helper", "Works through titles with no match: reasons, likely matches, <b>Retry all automatically</b>, and custom entries."],
        ["Auto-fill missing info", "Turns background filling on or off."],
        ["Check uncertain matches", "Shows titles the app was unsure about so you can confirm them."],
        ["File names with a different year", "Offers to rename files whose year differs from TMDB. You confirm before anything is renamed."],
@@ -360,7 +359,7 @@ faq("Update Library says some folders couldn\u2019t be opened, but all my drives
     "Properties \u203a Security and give your account Read access; otherwise click <b>Always skip this folder</b> so it\u2019s never scanned or flagged again (undo it under "
     "<b>Manage Directories \u203a Skipped folders</b>). Nothing is removed from your library because of these folders.")
 faq("Titles have no posters.",
-    "Add your TMDB API key (chapter 3), then use <b>Tools \u203a Fetch posters</b>. Check your internet connection.")
+    "Add your TMDB API key (chapter 3), then use <b>Tools \u203a Fill in missing info</b>. Check your internet connection.")
 faq("A title is matched to the wrong movie.",
     "Open its details and use <b>Reset Metadata</b>, or <b>Tools \u203a Check uncertain matches</b>. Renaming the file to "
     "<font face='Mono'>Title (Year).ext</font> gives the best results.")

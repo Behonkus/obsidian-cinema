@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, Suspense } from "react";
 import { Outlet, NavLink, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { openUserGuide } from "@/lib/userGuide";
 import { 
   HardDrive,
   Film, 
@@ -29,7 +30,8 @@ import {
   AlertTriangle,
   Star,
   TagsIcon,
-  Tv
+  Tv,
+  BookOpen,
 } from "lucide-react";
 import { isSeries, setShowRoots, showRootsFrom } from "@/lib/multiPart";
 import { readLibrary } from "@/lib/libraryStore";
@@ -415,7 +417,13 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
             </AnimatePresence>
           </NavLink>
         ))}
-        
+        <button type="button" onClick={openUserGuide} title="User Guide"
+          className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-muted-foreground hover:bg-white/5 hover:text-white ${collapsed ? "justify-center" : ""}`}
+          data-testid="nav-user-guide">
+          <BookOpen className="w-5 h-5 flex-shrink-0" />
+          {!collapsed && <span className="font-medium text-sm whitespace-nowrap overflow-hidden">User Guide</span>}
+        </button>
+
         {/* Upgrade to Pro button (for free users) */}
         {user && !isProUser && (
           <NavLink
