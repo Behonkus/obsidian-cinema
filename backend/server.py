@@ -2970,14 +2970,9 @@ async def admin_get_stats(request: Request, session_token: Optional[str] = Cooki
 
 CHANGELOG = [
     {
-        "version": "1.7.8",
+        "version": "1.7.9",
         "date": "2026-12",
         "highlights": [
-            "New Tools \u203a Match Helper: go through your no-match titles one by one, or in a table of all of them",
-            "Each title shows why it may not have matched, with a tip, and a pick list of likely matches found by trying many spellings, the folder name, and with or without the year",
-            "Custom entries for titles that will never match: upload your own poster or use an auto-made one, and fill in title, year, genres, cast, runtime and synopsis",
-            "Custom entries leave the No Match list, get their own sidebar filter and are never replaced by automatic matching",
-            "No more Load More button: the next 100 posters load on their own as you scroll",
             "A small glowing reminder now shows when a Quick Filter is on (click it to see your whole library), and the active filter in the sidebar gets a pulsing yellow dot",
             "If a search finds nothing because a Quick Filter is on, the library tells you how many titles match outside the filter and shows them in one click",
             "Tidier library header: the repeated count bubbles are gone (counts live on the library bar) and the folder count now sits beside the Local Library title",
@@ -2988,6 +2983,17 @@ CHANGELOG = [
             "Resizable sidebar: drag its right edge to make it narrower or wider (double-click the edge to reset); your width is remembered",
             "Auto-make posters on any title: next to Search TMDB, Image URL and Local File, draw a poster from the title and year, shuffle the colours, pick a Classic, Neon, Minimal or Retro look and use it",
             "Shorter Tools menu: Fetch posters, Enrich details and Fix missing info are now one 'Fill in missing info' click, Retry unmatched lives in Match Helper, the User Guide moved to the sidebar, and descriptions show on hover",
+        ],
+    },
+    {
+        "version": "1.7.8",
+        "date": "2026-12",
+        "highlights": [
+            "New Tools \u203a Match Helper: go through your no-match titles one by one, or in a table of all of them",
+            "Each title shows why it may not have matched, with a tip, and a pick list of likely matches found by trying many spellings, the folder name, and with or without the year",
+            "Custom entries for titles that will never match: upload your own poster or use an auto-made one, and fill in title, year, genres, cast, runtime and synopsis",
+            "Custom entries leave the No Match list, get their own sidebar filter and are never replaced by automatic matching",
+            "No more Load More button: the next 100 posters load on their own as you scroll",
         ],
     },
     {
