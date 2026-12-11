@@ -12,41 +12,59 @@ const brightness = (g, w, h) => {
   return n ? sum / n : 0;
 };
 
-function grabOnce(filePath, at) {
-  return new Promise((resolve, reject) => {
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+
+function openVideo(filePath) {
+  return withTimeout(new Promise((resolve, reject) => {
     const v = document.createElement('video');
     v.muted = true; v.preload = 'auto';
-    let settled = false;
-    const done = (fn, val) => { if (settled) return; settled = true; clearTimeout(timer); v.onerror = null; fn(val); v.removeAttribute('src'); v.load(); };
-    const timer = setTimeout(() => done(reject, new Error('timeout')), 15000);
-    v.onerror = () => done(reject, new Error('unsupported'));
-    v.onloadedmetadata = () => {
-      if (!v.duration || !isFinite(v.duration) || !v.videoWidth) { done(reject, new Error('unsupported')); return; }
-      v.currentTime = Math.max(1, v.duration * at);
-    };
-    v.onseeked = () => {
-      try {
-        const c = document.createElement('canvas');
-        c.width = v.videoWidth; c.height = v.videoHeight;
-        const g = c.getContext('2d', { willReadFrequently: true });
-        g.drawImage(v, 0, 0, c.width, c.height);
-        done(resolve, { canvas: c, light: brightness(g, c.width, c.height) });
-      } catch (e) { done(reject, e); }
-    };
+    v.onerror = () => reject(new Error('unsupported'));
+    v.onloadedmetadata = () => (v.duration && isFinite(v.duration) && v.videoWidth ? resolve(v) : reject(new Error('unsupported')));
     v.src = toFileUrl(filePath);
-  });
+  }), 15000);
 }
 
-// Random moment between 10% and 85% of the film; skips frames that are nearly black or white
-export async function grabStill(filePath) {
-  let best = null;
-  for (let i = 0; i < 4; i++) {
-    const shot = await grabOnce(filePath, 0.1 + Math.random() * 0.75);
-    if (shot.light > 28 && shot.light < 225) return shot.canvas;
-    if (!best || Math.abs(shot.light - 110) < Math.abs(best.light - 110)) best = shot;
-  }
-  return best.canvas;
+const seekShot = (v, t) => withTimeout(new Promise((resolve, reject) => {
+  v.onseeked = () => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = v.videoWidth; c.height = v.videoHeight;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(v, 0, 0, c.width, c.height);
+      resolve({ canvas: c, light: brightness(g, c.width, c.height) });
+    } catch (e) { reject(e); }
+  };
+  v.currentTime = t;
+}), 15000);
+
+const usable = (s) => s.light > 28 && s.light < 225;
+
+// Six moments spread across 8%–88% of the film; nudges past nearly black or white frames
+export async function grabStrip(filePath, count = 6, onFrame) {
+  const v = await openVideo(filePath);
+  const out = [];
+  try {
+    const span = 0.8 / count;
+    for (let i = 0; i < count; i++) {
+      let best = null;
+      for (let a = 0; a < 3; a++) {
+        const shot = await seekShot(v, Math.max(1, v.duration * (0.08 + span * (i + Math.random()))));
+        if (!best || Math.abs(shot.light - 110) < Math.abs(best.light - 110)) best = shot;
+        if (usable(shot)) break;
+      }
+      out.push(best.canvas);
+      if (onFrame) onFrame(best.canvas, i);
+    }
+  } finally { v.removeAttribute('src'); v.load(); }
+  return out;
 }
+
+export const stillThumb = (canvas) => {
+  const c = document.createElement('canvas');
+  c.width = 192; c.height = Math.round(192 * canvas.height / canvas.width);
+  c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.7);
+};
 
 const wrap = (g, text, max) => {
   const lines = [];

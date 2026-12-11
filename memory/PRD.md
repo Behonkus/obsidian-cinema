@@ -267,3 +267,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Match Helper custom entry poster now has style pills + New colours (shared useAutoPoster/PosterStyleControls in AutoPosterMaker.jsx; same remembered style)
 - 1.7.9: auto-poster tagline (≤40 chars) in poster editor + Match Helper custom entry; placed per style below title (retro: under the sun, above title)
 - 1.7.9: "Video still" poster look (lib/videoStill.js grabStill via hidden <video> + canvas, 10–85% random, skips dark/bright frames, graded full-bleed poster w/ title/year/tagline; Try another still; error for unreadable formats e.g. AVI). Available in poster editor + Match Helper custom entry (desktop only, needs file_path)
+- 1.7.9: Pick From Strip — Video still look now shows 6 stills across the video (grabStrip, one reused <video>, thumbnails fill in progressively); click to choose, "New set of stills" for six more. Changelog + User Guide updated.
