@@ -104,6 +104,7 @@ import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
 import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
 import { isUnmatched, storePoster } from "@/lib/matchHelper";
 import { AutoPosterMaker } from "@/components/match/AutoPosterMaker";
+import { FlipIn } from "@/components/FlipIn";
 import { Expand, SearchCheck, FolderCog } from "lucide-react";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
@@ -2926,9 +2927,10 @@ export default function LocalLibraryPage() {
 
       {/* Movie Detail Modal */}
       {selectedMovie && (
-        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 [perspective:1800px]"
              onClick={closeDetail}>
-          <Card className={'oc-detail max-w-lg w-full max-h-[90vh] overflow-y-auto relative ' + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
+          <FlipIn originId={selectedMovie.id} poster={selectedMovie.poster_path}>
+          <Card className={'oc-detail oc-flip-front max-w-lg w-full max-h-[90vh] overflow-y-auto relative ' + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
             <CardContent className="p-6 space-y-4 relative">
               {/* Close X */}
               <button
@@ -3641,6 +3643,7 @@ export default function LocalLibraryPage() {
               </div>
             </CardContent>
           </Card>
+          </FlipIn>
         </div>
       )}
 
