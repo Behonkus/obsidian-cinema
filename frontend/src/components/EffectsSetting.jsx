@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
-import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref, getFlipPref, setFlipPref } from "@/lib/effects";
-import { Switch } from "@/components/ui/switch";
+import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref, FLIP_MODES, getFlipMode, setFlipMode, FLIP_SPEEDS, getFlipSpeed, setFlipSpeed } from "@/lib/effects";
 import { GlowPreview } from "@/components/GlowPreview";
 import { SHELF_MODES, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 
@@ -100,16 +99,27 @@ const ShelfModePicker = () => {
   );
 };
 
-const FlipToggle = () => {
-  const [on, setOn] = useState(getFlipPref);
-  const change = (v) => { setFlipPref(v); setOn(v); };
+const Pills = ({ items, value, onPick, prefix }) => (
+  <div className="inline-flex rounded-full border border-border p-0.5 bg-secondary/40">
+    {items.map(o => (
+      <button key={o.id} type="button" onClick={() => onPick(o.id)}
+        className={'px-3 h-6 rounded-full text-[11px] font-medium transition-colors ' + (value === o.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
+        data-testid={`${prefix}-${o.id}`}>{o.label}</button>
+    ))}
+  </div>
+);
+
+const FlipSettings = () => {
+  const [mode, setMode] = useState(getFlipMode);
+  const [speed, setSpeed] = useState(getFlipSpeed);
   return (
-    <div className="flex items-center justify-between gap-3 pt-2 border-t border-border/50" data-testid="flip-setting">
-      <div>
-        <p className="text-xs font-medium">Card flip</p>
-        <p className="text-[11px] text-muted-foreground">Posters flip over into the details window and flip back when it closes. Turn off for instant opening.</p>
+    <div className="space-y-1.5 pt-2 border-t border-border/50" data-testid="flip-setting">
+      <p className="text-xs font-medium">Card flip</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Pills items={FLIP_MODES} value={mode} onPick={(v) => { setFlipMode(v); setMode(v); }} prefix="flip-mode" />
+        {mode !== 'off' && <Pills items={FLIP_SPEEDS} value={speed} onPick={(v) => { setFlipSpeed(v); setSpeed(v); }} prefix="flip-speed" />}
       </div>
-      <Switch checked={on} onCheckedChange={change} data-testid="flip-toggle" />
+      <p className="text-[11px] text-muted-foreground">Posters flip over into the details window and back into their spot. Choose when it flips and how fast, or Off for instant opening.</p>
     </div>
   );
 };
@@ -143,7 +153,7 @@ export const EffectsSetting = () => {
         <p className="text-[11px] text-muted-foreground" data-testid="effects-hint">{hint}</p>
         <GlowSlider />
         <ShelfModePicker />
-        <FlipToggle />
+        <FlipSettings />
       </CardContent>
     </Card>
   );

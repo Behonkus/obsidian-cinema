@@ -1,7 +1,7 @@
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from "react";
-import { getFlipPref } from "@/lib/effects";
+import { getFlipMode, flipFactor } from "@/lib/effects";
 
-const animOk = (el) => el && el.animate && getFlipPref() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animOk = (el, dir) => el && el.animate && [dir, 'both'].includes(getFlipMode()) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // How far the window sits from the poster it came from
 function offsetFrom(el, originId) {
@@ -26,16 +26,16 @@ const frames = ({ dx, dy, s }) => [
 export const FlipIn = forwardRef(({ originId, poster, children }, ref) => {
   const el = useRef(null);
   useLayoutEffect(() => {
-    if (!animOk(el.current)) return undefined;
-    const anim = el.current.animate(frames(offsetFrom(el.current, originId)), { duration: 700, easing: 'cubic-bezier(0.22, 0.9, 0.3, 1)' });
+    if (!animOk(el.current, 'in')) return undefined;
+    const anim = el.current.animate(frames(offsetFrom(el.current, originId)), { duration: 700 * flipFactor(), easing: 'cubic-bezier(0.22, 0.9, 0.3, 1)' });
     return () => anim.cancel();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useImperativeHandle(ref, () => ({
     flipOut: () => new Promise((resolve) => {
-      if (!animOk(el.current)) { resolve(); return; }
+      if (!animOk(el.current, 'out')) { resolve(); return; }
       el.current.getAnimations().forEach(a => a.cancel());
-      const anim = el.current.animate(frames(offsetFrom(el.current, originId)).reverse(), { duration: 520, easing: 'cubic-bezier(0.6, 0, 0.8, 0.3)', fill: 'forwards' });
+      const anim = el.current.animate(frames(offsetFrom(el.current, originId)).reverse(), { duration: 520 * flipFactor(), easing: 'cubic-bezier(0.6, 0, 0.8, 0.3)', fill: 'forwards' });
       anim.onfinish = resolve;
       anim.oncancel = resolve;
     }),

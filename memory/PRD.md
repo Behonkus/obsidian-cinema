@@ -260,3 +260,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - STANDING RULE (user): all new features/updates go into 1.7.9 (unpublished draft) until user says "release day". Do not bump version. Release-day order: final Save to GitHub → Emergent publish → GitHub Publish release → enable banner in LIVE admin.
 - 1.7.9: Details window flip-in (FlipIn.jsx, WAAPI): poster lifts from clicked card, rotates 180°, lands as detail card; poster back face; reduced-motion skips; cancel on cleanup (StrictMode)
 - 1.7.9: Flip on close (FlipIn forwardRef flipOut, closeDetail waits ~0.5s, guarded) + Card flip on/off switch in Visual Effects (obsidian_cinema_card_flip, default on)
+- 1.7.9: Card flip settings → mode Both/Opening/Closing/Off (obsidian_cinema_card_flip) + speed Quick 0.6×/Normal/Slow 1.6× (obsidian_cinema_card_flip_speed); old on/off switch replaced

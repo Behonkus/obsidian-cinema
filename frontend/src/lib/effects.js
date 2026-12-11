@@ -14,8 +14,14 @@ export const setGlowPref = (v) => localStorage.setItem(GLOW_KEY, String(v));
 export const glowFactor = (v) => (v / 100) * 1.5;
 
 export const FLIP_KEY = 'obsidian_cinema_card_flip';
-export const getFlipPref = () => localStorage.getItem(FLIP_KEY) !== 'off';
-export const setFlipPref = (on) => localStorage.setItem(FLIP_KEY, on ? 'on' : 'off');
+export const FLIP_MODES = [{ id: 'both', label: 'Both' }, { id: 'in', label: 'Opening' }, { id: 'out', label: 'Closing' }, { id: 'off', label: 'Off' }];
+export const getFlipMode = () => { const v = localStorage.getItem(FLIP_KEY); return v === 'off' || v === 'in' || v === 'out' ? v : 'both'; };
+export const setFlipMode = (v) => localStorage.setItem(FLIP_KEY, v);
+export const FLIP_SPEED_KEY = 'obsidian_cinema_card_flip_speed';
+export const FLIP_SPEEDS = [{ id: 'quick', label: 'Quick', factor: 0.6 }, { id: 'normal', label: 'Normal', factor: 1 }, { id: 'slow', label: 'Slow', factor: 1.6 }];
+export const getFlipSpeed = () => localStorage.getItem(FLIP_SPEED_KEY) || 'normal';
+export const setFlipSpeed = (v) => localStorage.setItem(FLIP_SPEED_KEY, v);
+export const flipFactor = () => (FLIP_SPEEDS.find(s => s.id === getFlipSpeed()) || FLIP_SPEEDS[1]).factor;
 
 export const GLOW_COLOR_KEY = 'obsidian_cinema_glow_color';
 export const getGlowColorPref = () => localStorage.getItem(GLOW_COLOR_KEY) || 'poster';
