@@ -849,8 +849,8 @@ export default function LocalLibraryPage() {
 
   const confirmMatch = (movie) => {
     setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, needs_review: false } : m));
-    setSelectedMovie(prev => prev ? { ...prev, needs_review: false } : prev);
     toast.success('Match confirmed');
+    closeDetail();
   };
 
   // New files found by Update Library / Browse / Add Files are matched automatically
