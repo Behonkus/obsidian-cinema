@@ -1,11 +1,12 @@
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Upload, Wand2, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { makeAutoPoster, storePoster, guessYear } from "@/lib/matchHelper";
+import { storePoster, guessYear } from "@/lib/matchHelper";
+import { useAutoPoster, PosterStyleControls } from "@/components/match/AutoPosterMaker";
 
 const list = (v) => (Array.isArray(v) ? v.map((x) => (typeof x === 'object' ? x.name : x)).join(', ') : '');
 const split = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
@@ -23,7 +24,8 @@ export const CustomEntryDialog = ({ movie, onSave, onClose }) => {
   const [saving, setSaving] = useState(false);
   const fileRef = useRef(null);
   const set = (k) => (e) => setF((p) => ({ ...p, [k]: k === 'year' || k === 'runtime' ? e.target.value.replace(/\D/g, '').slice(0, 4) : e.target.value }));
-  const auto = useMemo(() => makeAutoPoster(f.title, f.year), [f.title, f.year]);
+  const ap = useAutoPoster(f.title, f.year);
+  const auto = ap.src;
   const preview = upload ? upload.existing || upload.dataUrl || 'file://' + upload.sourcePath : auto;
 
   const pick = async () => {
@@ -66,7 +68,7 @@ export const CustomEntryDialog = ({ movie, onSave, onClose }) => {
             <img src={preview} alt="Poster preview" className="w-full aspect-[2/3] object-cover rounded-lg border border-border shadow-xl shadow-black/40" data-testid="custom-poster-preview" />
             <Button variant="secondary" size="sm" className="w-full" onClick={pick} data-testid="custom-upload-poster-btn"><Upload className="w-4 h-4 mr-1.5" />Upload poster</Button>
             {upload && <Button variant="ghost" size="sm" className="w-full" onClick={() => setUpload(null)} data-testid="custom-auto-poster-btn"><Wand2 className="w-4 h-4 mr-1.5" />Use auto-made poster</Button>}
-            {!upload && <p className="text-[11px] text-muted-foreground text-center">Auto-made from the title</p>}
+            {!upload && <PosterStyleControls ap={ap} />}
             <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={readFile} data-testid="custom-poster-file-input" />
           </div>
           <div className="space-y-3">

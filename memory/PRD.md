@@ -264,3 +264,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: renamed "Just added" → "New Arrivals" (shelf, drawer tab, settings, landing, banner template, guide); shelf button "Move Shelf to Side Drawer". Flip smoothness pass: 2-keyframe transforms (translate3d/scale/rotateY), smooth eases, overlay fade, pause glow/blur/transitions during flip (.oc-flipping)
 - 1.7.9: "Yes, correct" on uncertain match now confirms + closes details window (with flip-out)
 - 1.7.9: after "Yes, correct", toast shows "N uncertain matches left" + "Next uncertain →" action (waits for flip-out); final one says none left
+- 1.7.9: Match Helper custom entry poster now has style pills + New colours (shared useAutoPoster/PosterStyleControls in AutoPosterMaker.jsx; same remembered style)
