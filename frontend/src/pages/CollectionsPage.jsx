@@ -358,7 +358,7 @@ export default function CollectionsPage() {
                 transition={{ delay: index * 0.05 }}
               >
                 <Card 
-                  className="bg-card border-border hover:border-border/80 transition-all cursor-pointer group"
+                  className="bg-card border-border hover:border-border/80 transition cursor-pointer group"
                   onClick={() => handleViewCollection(collection)}
                   data-testid={`collection-card-${collection.id}`}
                 >

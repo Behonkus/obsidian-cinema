@@ -160,7 +160,7 @@ function FormatChart({ data }) {
                 </div>
                 <div className="w-full bg-secondary rounded-full h-2.5 overflow-hidden">
                   <div
-                    className="h-full rounded-full transition-all duration-500"
+                    className="h-full rounded-full transition-[width] duration-500"
                     style={{ width: pct + '%', background: COLORS[idx % COLORS.length] }}
                   />
                 </div>
@@ -877,7 +877,7 @@ export default function StatsPage() {
                   <span className="font-medium text-foreground">{stats.completeness}%</span>
                 </div>
                 <div className="w-full h-2 bg-secondary rounded-full mt-1.5 overflow-hidden">
-                  <div className="h-full bg-green-500 rounded-full transition-all" style={{ width: stats.completeness + '%' }} />
+                  <div className="h-full bg-green-500 rounded-full transition-[width]" style={{ width: stats.completeness + '%' }} />
                 </div>
               </div>
               <RecentList movies={stats.recentlyAdded} />

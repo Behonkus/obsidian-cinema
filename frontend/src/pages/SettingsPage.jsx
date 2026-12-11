@@ -1256,7 +1256,7 @@ export default function SettingsPage() {
                               localStorage.setItem(THEME_STORAGE_KEY, theme.id);
                               applyTheme(theme.id);
                             }}
-                            className={'w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
+                            className={'w-7 h-7 rounded-full border-2 transition flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                             style={{ background: theme.preview }}
                             title={theme.name}
                             data-testid={'settings-theme-' + theme.id}
@@ -1280,7 +1280,7 @@ export default function SettingsPage() {
                               localStorage.setItem(THEME_STORAGE_KEY, theme.id);
                               applyTheme(theme.id);
                             }}
-                            className={'w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
+                            className={'w-7 h-7 rounded-full border-2 transition flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                             style={{ background: theme.preview }}
                             title={theme.name}
                             data-testid={'settings-theme-' + theme.id}
@@ -1304,7 +1304,7 @@ export default function SettingsPage() {
                               localStorage.setItem(THEME_STORAGE_KEY, theme.id);
                               applyTheme(theme.id);
                             }}
-                            className={'w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
+                            className={'w-7 h-7 rounded-full border-2 transition flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                             style={{ background: theme.preview }}
                             title={theme.name}
                             data-testid={'settings-theme-' + theme.id}
@@ -1328,7 +1328,7 @@ export default function SettingsPage() {
                               localStorage.setItem(THEME_STORAGE_KEY, theme.id);
                               applyTheme(theme.id);
                             }}
-                            className={'h-7 px-4 rounded-full border-2 transition-all flex items-center justify-center gap-1.5 text-[11px] font-bold text-black ' + (active ? 'border-foreground' : 'border-transparent hover:scale-[1.02]')}
+                            className={'h-7 px-4 rounded-full border-2 transition flex items-center justify-center gap-1.5 text-[11px] font-bold text-black ' + (active ? 'border-foreground' : 'border-transparent hover:scale-[1.02]')}
                             style={{ background: theme.preview }}
                             title={theme.name}
                             data-testid={'settings-theme-' + theme.id}
@@ -1343,7 +1343,7 @@ export default function SettingsPage() {
                           onClick={function() {
                             document.getElementById('custom-color-picker').click();
                           }}
-                          className={'h-7 px-3 rounded-full border-2 transition-all flex items-center gap-1.5 text-[11px] font-medium ' + (currentTheme === 'custom' ? 'border-foreground' : 'border-border hover:border-primary/30')}
+                          className={'h-7 px-3 rounded-full border-2 transition flex items-center gap-1.5 text-[11px] font-medium ' + (currentTheme === 'custom' ? 'border-foreground' : 'border-border hover:border-primary/30')}
                           title="Custom color"
                           data-testid="settings-theme-custom"
                         >
@@ -1519,7 +1519,7 @@ export default function SettingsPage() {
                   {castFetching && castTotal > 0 && (
                     <div className="mt-2 w-full bg-secondary rounded-full h-2 overflow-hidden" data-testid="cast-progress-bar">
                       <div
-                        className="h-full bg-primary rounded-full transition-all duration-300"
+                        className="h-full bg-primary rounded-full transition-[width] duration-300"
                         style={{ width: Math.round((castProgress / castTotal) * 100) + '%' }}
                       />
                     </div>
@@ -1595,7 +1595,7 @@ export default function SettingsPage() {
                   {genreFetching && genreTotal > 0 && (
                     <div className="mt-2 w-full bg-secondary rounded-full h-2 overflow-hidden" data-testid="genre-progress-bar">
                       <div
-                        className="h-full bg-primary rounded-full transition-all duration-300"
+                        className="h-full bg-primary rounded-full transition-[width] duration-300"
                         style={{ width: Math.round((genreProgress / genreTotal) * 100) + '%' }}
                       />
                     </div>

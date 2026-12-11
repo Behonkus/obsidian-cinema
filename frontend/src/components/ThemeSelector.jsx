@@ -216,7 +216,7 @@ export default function ThemeSelector() {
               <button
                 key={theme.id}
                 onClick={function() { selectTheme(theme.id); }}
-                className={'w-8 h-8 rounded-full border-2 transition-all flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
+                className={'w-8 h-8 rounded-full border-2 transition flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                 style={{ background: theme.preview }}
                 title={theme.name}
                 data-testid={'theme-' + theme.id}
@@ -236,7 +236,7 @@ export default function ThemeSelector() {
               <button
                 key={theme.id}
                 onClick={function() { selectTheme(theme.id); }}
-                className={'w-8 h-8 rounded-full border-2 transition-all flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
+                className={'w-8 h-8 rounded-full border-2 transition flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                 style={{ background: theme.preview }}
                 title={theme.name}
                 data-testid={'theme-' + theme.id}
@@ -256,7 +256,7 @@ export default function ThemeSelector() {
               <button
                 key={theme.id}
                 onClick={function() { selectTheme(theme.id); }}
-                className={'w-8 h-8 rounded-full border-2 transition-all flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
+                className={'w-8 h-8 rounded-full border-2 transition flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                 style={{ background: theme.preview }}
                 title={theme.name}
                 data-testid={'theme-' + theme.id}
@@ -276,7 +276,7 @@ export default function ThemeSelector() {
               <button
                 key={theme.id}
                 onClick={function() { selectTheme(theme.id); }}
-                className={'w-full h-8 rounded-full border-2 transition-all flex items-center justify-center gap-2 text-xs font-medium text-white ' + (isActive ? 'border-foreground' : 'border-transparent hover:scale-[1.02]')}
+                className={'w-full h-8 rounded-full border-2 transition flex items-center justify-center gap-2 text-xs font-medium text-white ' + (isActive ? 'border-foreground' : 'border-transparent hover:scale-[1.02]')}
                 style={{ background: theme.preview }}
                 title={theme.name}
                 data-testid={'theme-' + theme.id}

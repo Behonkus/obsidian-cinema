@@ -579,7 +579,7 @@ export default function MovieDetailModal({ movie, isOpen, onClose, onUpdate }) {
                       {searchResults.map((result) => (
                         <div
                           key={result.tmdb_id}
-                          className="flex items-center gap-3 p-3 rounded-lg bg-card hover:bg-primary/10 hover:border-primary/30 border border-transparent cursor-pointer transition-all"
+                          className="flex items-center gap-3 p-3 rounded-lg bg-card hover:bg-primary/10 hover:border-primary/30 border border-transparent cursor-pointer transition"
                           onClick={() => handleSelectResult(result.tmdb_id)}
                           data-testid={`search-result-${result.tmdb_id}`}
                         >

@@ -288,7 +288,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
                   Loading posters... {progress}%
                 </div>
                 <div className="w-full bg-secondary rounded-full h-1.5 overflow-hidden">
-                  <div className="h-full rounded-full bg-primary transition-all" style={{ width: progress + '%' }} />
+                  <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: progress + '%' }} />
                 </div>
               </div>
             )}

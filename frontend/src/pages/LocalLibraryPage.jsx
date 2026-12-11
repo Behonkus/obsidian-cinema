@@ -97,7 +97,7 @@ import { DriveNameEditor } from "@/components/DriveNameEditor";
 import { HelpLink } from "@/components/HelpLink";
 import { ScanIssuesDialog } from "@/components/ScanIssuesDialog";
 import { FolderX } from "lucide-react";
-import { PosterBackdrop } from "@/components/PosterBackdrop";
+import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
 import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
@@ -323,23 +323,23 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
             <span className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-amber-500/90 text-black text-[9px] font-bold" title="Uncertain match — open to verify" data-testid={`needs-review-badge-${movie.id}`}>CHECK</span>
           )}
           {isMultiPart(movie) && (
-            <span className="absolute bottom-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-bold flex items-center gap-1 backdrop-blur-sm" title={movie.parts.length + ' parts'} data-testid={`parts-badge-${movie.id}`}>
+            <span className="absolute bottom-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-bold flex items-center gap-1" title={movie.parts.length + ' parts'} data-testid={`parts-badge-${movie.id}`}>
               <Layers className="w-2.5 h-2.5" />{movie.parts.length} PARTS
             </span>
           )}
           {offline && (
-            <span className="absolute bottom-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-medium text-amber-300 flex items-center gap-1" title={(typeof offline === 'string' ? offline : rootOf(movie.file_path)) + ' is not connected'} data-testid={`offline-badge-${movie.id}`}>
+            <span className="absolute bottom-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-black/75 text-[10px] font-medium text-amber-300 flex items-center gap-1" title={(typeof offline === 'string' ? offline : rootOf(movie.file_path)) + ' is not connected'} data-testid={`offline-badge-${movie.id}`}>
               <HardDrive className="w-3 h-3" /> Drive offline
             </span>
           )}
           {/* Favorite star - top right */}
           {!selectMode && <button
-            className={'absolute top-1.5 right-1.5 z-10 p-1 rounded-full backdrop-blur-sm transition-all ' + (isFavorite ? 'bg-amber-500/20 animate-[favGlow_2s_ease-in-out_infinite]' : 'bg-black/40 hover:bg-black/60')}
+            className={'absolute top-1.5 right-1.5 z-10 p-1 rounded-full transition-colors ' + (isFavorite ? 'bg-amber-500/20 oc-fav-glow' : 'bg-black/50 hover:bg-black/70')}
             onClick={handleFavorite}
             data-testid={`fav-star-${movie.id}`}
           >
             <Star
-              className={`w-4 h-4 transition-all duration-300 ${
+              className={`w-4 h-4 transition-[color,transform] duration-300 ${
                 isFavorite 
                   ? 'text-amber-400 fill-amber-400 scale-110 animate-[favSpin_0.7s_ease-out]' 
                   : 'text-white/50 hover:text-white/80'
@@ -639,7 +639,7 @@ export default function LocalLibraryPage() {
       const str = JSON.stringify(data);
       if (sync && window.__ocSaveLibrarySync) window.__ocSaveLibrarySync(str);
       else localStorage.setItem(STORAGE_KEY, str);
-      publishLibrary(data, localStorage.getItem(STORAGE_KEY));
+      publishLibrary(data, str);
       window.dispatchEvent(new Event('oc-library-updated'));
     } catch (e) { console.error('Library save failed:', e); toast.error('Could not save library — storage is full'); }
   };
@@ -1952,7 +1952,6 @@ export default function LocalLibraryPage() {
   const openMovieDetailCb = useCallback((m) => { setSelectedMovie(m); trackActivity(m.id, 'view'); }, []);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const playMovieCb = useCallback((m) => playMovie(m), []);
-  const [glow, setGlow] = useState(null);
   const [detailRgb, setDetailRgb] = useState(null);
   const detailPoster = selectedMovie ? selectedMovie.poster_path : null;
   const detailTitle = selectedMovie ? selectedMovie.title : null;
@@ -1966,9 +1965,9 @@ export default function LocalLibraryPage() {
   const hoverPoster = useCallback((m) => {
     const g = glowRef.current;
     clearTimeout(g.timer);
-    if (!m) { g.key = null; g.timer = setTimeout(() => setGlow(null), 350); return; }
+    if (!m) { g.key = null; g.timer = setTimeout(() => setBackdropRgb(null), 350); return; }
     g.key = m.id;
-    getPosterColor(m.poster_path, m.title).then(rgb => { if (glowRef.current.key === m.id) setGlow(rgb); });
+    getPosterColor(m.poster_path, m.title).then(rgb => { if (glowRef.current.key === m.id) setBackdropRgb(rgb); });
   }, []);
   const multipartGroups = useMemo(() => findPartGroups(movies, multipartDismissed), [movies, multipartDismissed, showRootsKey]);
   useEffect(() => {
@@ -2329,7 +2328,7 @@ export default function LocalLibraryPage() {
 
   return (
     <div className="p-6 space-y-6 relative isolate min-h-full" onDragOver={onLibraryDragOver} onDragLeave={onLibraryDragLeave} onDrop={onLibraryDrop} data-testid="library-drop-zone">
-      <PosterBackdrop rgb={glow} />
+      <PosterBackdrop />
       {dragOver && (
         <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-background/70 backdrop-blur-sm" data-testid="library-drop-overlay">
           <div className="px-8 py-6 rounded-2xl border-2 border-dashed border-primary bg-card/90 text-center">
@@ -2392,7 +2391,7 @@ export default function LocalLibraryPage() {
       )}
 
       {/* Title row and library bar stay pinned while scrolling */}
-      <div className={'oc-sticky-head sticky top-0 z-30 -mx-6 px-6 bg-background/80 backdrop-blur-xl ' + (compactBar ? 'oc-compact flex items-center gap-3 py-2 border-b border-border/40 shadow-lg shadow-black/30' : 'pt-3 pb-3 space-y-4')} data-testid="library-sticky-header" data-compact={compactBar ? 'true' : 'false'}>
+      <div className={'oc-sticky-head sticky top-0 z-30 -mx-6 px-6 bg-background/90 backdrop-blur-md ' + (compactBar ? 'oc-compact flex items-center gap-3 py-2 border-b border-border/40 shadow-lg shadow-black/30' : 'pt-3 pb-3 space-y-4')} data-testid="library-sticky-header" data-compact={compactBar ? 'true' : 'false'}>
       <LibraryHeader
         catCounts={libraryCounts.catCounts}
         total={movies.length}
@@ -2529,7 +2528,7 @@ export default function LocalLibraryPage() {
       />
 
       {/* Toolbar: search, type filters, genre and sort */}
-      <div className="oc-toolbar rounded-2xl border border-border/60 bg-background/70 backdrop-blur-xl shadow-lg shadow-black/20 px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2" data-testid="library-toolbar">
+      <div className="oc-toolbar rounded-2xl border border-border/60 bg-background/60 shadow-lg shadow-black/20 px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2" data-testid="library-toolbar">
         <div className="relative flex-1 grow-[999] min-w-[14rem] max-w-[26rem] 2xl:max-w-[32rem] focus-within:max-w-[30rem] 2xl:focus-within:max-w-[36rem] transition-[max-width] duration-300">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input

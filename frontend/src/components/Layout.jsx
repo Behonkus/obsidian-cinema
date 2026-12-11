@@ -282,7 +282,7 @@ function FreeTierBadge() {
         </div>
         <div className="w-full bg-secondary rounded-full h-1.5 overflow-hidden">
           <div
-            className="h-full rounded-full transition-all duration-300"
+            className="h-full rounded-full transition-[width] duration-300"
             style={{
               width: pct + '%',
               background: pct > 90 ? '#ef4444' : pct > 70 ? '#f59e0b' : 'hsl(var(--primary))',
@@ -394,7 +394,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
             key={item.path}
             to={item.path}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 ${
+              `flex items-center gap-3 px-3 py-3 rounded-lg transition duration-200 ${
                 isActive && !item.lobby
                   ? "bg-primary/20 text-primary"
                   : "text-muted-foreground hover:bg-white/5 hover:text-white"
@@ -418,7 +418,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
           </NavLink>
         ))}
         <button type="button" onClick={openUserGuide} title="User Guide"
-          className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-muted-foreground hover:bg-white/5 hover:text-white ${collapsed ? "justify-center" : ""}`}
+          className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition duration-200 text-muted-foreground hover:bg-white/5 hover:text-white ${collapsed ? "justify-center" : ""}`}
           data-testid="nav-user-guide">
           <BookOpen className="w-5 h-5 flex-shrink-0" />
           {!collapsed && <span className="font-medium text-sm whitespace-nowrap overflow-hidden">User Guide</span>}
@@ -429,7 +429,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
           <NavLink
             to="/upgrade"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 ${
+              `flex items-center gap-3 px-3 py-3 rounded-lg transition duration-200 ${
                 isActive
                   ? "bg-amber-500/20 text-amber-400"
                   : "bg-gradient-to-r from-amber-500/10 to-orange-500/10 text-amber-400 hover:from-amber-500/20 hover:to-orange-500/20"

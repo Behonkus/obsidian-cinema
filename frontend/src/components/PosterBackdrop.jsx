@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getGlowPref, glowFactor } from "@/lib/effects";
 
+// Hover colour lives outside React page state so hovering never re-renders the library
+const subs = new Set();
+let current = null;
+export const setBackdropRgb = (rgb) => { current = rgb; subs.forEach(fn => fn(rgb)); };
+
 // Soft colour wash behind the library, tinted by the hovered poster
-export const PosterBackdrop = ({ rgb }) => {
+export const PosterBackdrop = () => {
   const [glow] = useState(getGlowPref);
+  const [rgb, setRgb] = useState(current);
+  useEffect(() => { subs.add(setRgb); return () => { subs.delete(setRgb); }; }, []);
   const on = rgb && glow > 0;
   return (
     <div
