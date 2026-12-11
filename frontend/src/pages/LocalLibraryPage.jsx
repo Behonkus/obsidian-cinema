@@ -381,39 +381,38 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
 });
 
 function CastRow({ cast, onClear, onPick }) {
+  const stripRef = useRef(null);
+  // Mouse wheel scrolls the strip sideways instead of the card
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const onWheel = (e) => { if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); el.scrollLeft += e.deltaY; } };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
   return (
-    <div className="space-y-2" data-testid="cast-section">
-      <div className="flex items-center justify-between">
-        <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-          <Users className="w-3.5 h-3.5" /> Cast
-        </p>
-        {onClear && (
-          <button
-            className="text-[10px] text-muted-foreground hover:text-destructive transition-colors"
-            onClick={onClear}
-            data-testid="clear-cast-btn"
-          >
-            Clear
-          </button>
-        )}
-      </div>
-      <div className="flex gap-3 overflow-x-auto pb-1">
+    <div className="flex items-center gap-2" data-testid="cast-section">
+      <Users className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-label="Cast" />
+      <div className="flex-1 min-w-0 flex gap-1.5 overflow-x-auto oc-cast-strip py-0.5" ref={stripRef} data-testid="cast-strip">
         {cast.map(function(actor, idx) {
           return (
-            <button type="button" key={idx} onClick={function() { onPick({ name: actor.name, role: 'actor', photo: actor.profile_path }); }} title={'See ' + actor.name + "'s films"} className="flex flex-col items-center shrink-0 w-20 rounded-md py-1 hover:bg-secondary/60 transition-colors" data-testid={'cast-member-' + idx}>
+            <button type="button" key={idx} onClick={function() { onPick({ name: actor.name, role: 'actor', photo: actor.profile_path }); }} title={actor.name + (actor.character ? ' as ' + actor.character : '') + " — see their films"} className="flex items-center gap-1.5 shrink-0 rounded-full pl-0.5 pr-2.5 py-0.5 bg-secondary/50 border border-border/50 hover:border-primary/60 hover:bg-secondary transition-colors" data-testid={'cast-member-' + idx}>
               {actor.profile_path ? (
-                <img src={actor.profile_path} alt={actor.name} className="w-12 h-12 rounded-full object-cover" />
+                <img src={actor.profile_path} alt={actor.name} className="w-7 h-7 rounded-full object-cover" />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
-                  <Users className="w-5 h-5 text-muted-foreground/50" />
-                </div>
+                <span className="w-7 h-7 rounded-full bg-secondary flex items-center justify-center"><Users className="w-3.5 h-3.5 text-muted-foreground/50" /></span>
               )}
-              <p className="text-[10px] font-medium text-center mt-1.5 leading-tight w-full">{actor.name}</p>
-              <p className="text-[9px] text-muted-foreground text-center leading-tight w-full">{actor.character}</p>
+              <span className="text-left leading-tight">
+                <span className="block text-[11px] font-medium whitespace-nowrap">{actor.name}</span>
+                {actor.character && <span className="block text-[9px] text-muted-foreground whitespace-nowrap max-w-[9rem] truncate">{actor.character}</span>}
+              </span>
             </button>
           );
         })}
       </div>
+      {onClear && (
+        <button className="text-[10px] text-muted-foreground hover:text-destructive transition-colors shrink-0" onClick={onClear} data-testid="clear-cast-btn">Clear</button>
+      )}
     </div>
   );
 }
@@ -3391,48 +3390,32 @@ export default function LocalLibraryPage() {
                 </Button>
               ) : null}
 
-              {/* Poster Management */}
+              {/* Poster Management: slim bar, panel opens only when a tool is picked */}
+              <div className={'rounded-lg border transition-colors ' + (posterMode ? 'border-border bg-secondary/30' : 'border-border/50 bg-secondary/20')} data-testid="poster-panel">
+                <div className="flex items-center gap-1 pl-2.5 pr-1 h-9" data-testid="poster-tools-bar">
+                  <Image className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                  <span className="text-xs text-muted-foreground mr-auto">Poster</span>
+                  {[
+                    { id: 'search', icon: Search, label: 'Search TMDB', open: () => { setPosterMode('search'); const q = posterSearch.trim() || selectedMovie.title || ''; setPosterSearch(q); if (q) searchPosters(q); } },
+                    { id: 'url', icon: ExternalLink, label: 'Image URL', open: () => setPosterMode('url') },
+                    isElectron() && { id: 'local', icon: FolderOpen, label: 'Local File', open: browseLocalImage },
+                    { id: 'auto', icon: Wand2, label: 'Auto-make', open: () => setPosterMode('auto') },
+                  ].filter(Boolean).map(t => (
+                    <Button key={t.id} variant={posterMode === t.id ? 'default' : 'ghost'} size="sm"
+                      className="h-7 px-2 text-[11px] gap-1 [&_svg]:size-3"
+                      onClick={() => (posterMode === t.id ? setPosterMode(null) : t.open())}
+                      data-testid={'poster-' + t.id + '-tab'}>
+                      <t.icon /> {t.label}
+                    </Button>
+                  ))}
+                  {posterMode && (
+                    <Button variant="ghost" size="sm" className="h-7 w-7 p-0 shrink-0" onClick={() => setPosterMode(null)} title="Fold poster tools" data-testid="poster-panel-close">
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    </Button>
+                  )}
+                </div>
               {posterMode && (
-                <div className="space-y-3 p-3 border border-border rounded-lg bg-secondary/30" data-testid="poster-editor">
-                  {/* Mode Tabs */}
-                  <div className="grid grid-cols-2 gap-1" data-testid="poster-mode-tabs">
-                    <Button
-                      variant={posterMode === 'search' ? 'default' : 'ghost'}
-                      size="sm"
-                      onClick={() => { setPosterMode('search'); if (posterSearch.trim()) searchPosters(posterSearch); }}
-                      className="text-xs flex-1"
-                    >
-                      <Search className="w-3 h-3 mr-1" /> Search TMDB
-                    </Button>
-                    <Button
-                      variant={posterMode === 'url' ? 'default' : 'ghost'}
-                      size="sm"
-                      onClick={() => setPosterMode('url')}
-                      className="text-xs flex-1"
-                    >
-                      <ExternalLink className="w-3 h-3 mr-1" /> Image URL
-                    </Button>
-                    {isElectron() && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={browseLocalImage}
-                        className="text-xs flex-1"
-                      >
-                        <FolderOpen className="w-3 h-3 mr-1" /> Local File
-                      </Button>
-                    )}
-                    <Button
-                      variant={posterMode === 'auto' ? 'default' : 'ghost'}
-                      size="sm"
-                      onClick={() => setPosterMode('auto')}
-                      className="text-xs flex-1"
-                      data-testid="poster-auto-tab"
-                    >
-                      <Wand2 className="w-3 h-3 mr-1" /> Auto-make
-                    </Button>
-                  </div>
-
+                <div className="space-y-3 px-3 pb-3 pt-1 oc-chip-in" data-testid="poster-editor">
                   {posterMode === 'auto' && (
                     <AutoPosterMaker title={selectedMovie.title} year={selectedMovie.year} filePath={selectedMovie.file_path || selectedMovie.parts?.[0]?.file_path}
                       onUse={async (dataUrl) => { const url = await storePoster(selectedMovie.id, { dataUrl }); updateMoviePoster(selectedMovie.id, url); toast.success('Poster created'); }} />
@@ -3502,11 +3485,12 @@ export default function LocalLibraryPage() {
                   )}
 
                   {/* Local file tip */}
-                  <p className="text-[10px] text-muted-foreground leading-snug">
+                  {posterMode !== 'auto' && <p className="text-[10px] text-muted-foreground leading-snug">
                     Store local poster images in a dedicated folder like <code className="px-1 py-0.5 bg-secondary rounded font-mono">C:\Users\YourName\Pictures\MoviePosters</code> so they aren't accidentally moved or deleted.
-                  </p>
+                  </p>}
                 </div>
               )}
+              </div>
               
               <div className="flex items-center gap-1 pl-3 pr-1 py-1 bg-secondary/50 rounded-lg" data-testid="detail-file-path">
                 <p className="font-mono text-xs break-all flex-1 min-w-0 py-1" title="File path">{selectedMovie.file_path}</p>

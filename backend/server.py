@@ -2992,6 +2992,8 @@ CHANGELOG = [
             "Manage Folders now stays open after you rename or remove a folder, so you can make several changes in a row",
             "Remove several folders at once: tick them in Manage Folders and click Remove",
             "Tidier movie card: details, tagline and genres sit beside the poster; file path has copy and open-folder buttons built in; smaller Reset and Remove buttons free up room (about a fifth shorter, nothing hidden)",
+            "Cast now sits in one slim line you can scroll sideways (mouse wheel works too)",
+            "Poster tools fold into a small bar on the movie card and only open when you pick Search TMDB, Image URL or Auto-make",
         ],
     },
     {
