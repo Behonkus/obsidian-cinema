@@ -2985,7 +2985,7 @@ CHANGELOG = [
             "Shorter Tools menu: Fetch posters, Enrich details and Fix missing info are now one 'Fill in missing info' click, Retry unmatched lives in Match Helper, the User Guide moved to the sidebar, and descriptions show on hover",
             "Opening a title now flips its poster over: the card lifts out of the library, turns around and becomes the details window, then flips back into its spot when closed (in Settings \u203a Library Visual Effects \u203a Card flip choose Both, Opening, Closing or Off, and Quick, Normal or Slow)",
             "The \"Just added\" shelf is now called New Arrivals, and its drawer button reads \"Move Shelf to Side Drawer\"",
-            "Confirming an uncertain match with \"Yes, correct\" now closes the details window straight away",
+            "Confirming an uncertain match with \"Yes, correct\" now closes the details window straight away and offers \"Next uncertain \u2192\" so you can clear them in a row",
         ],
     },
     {

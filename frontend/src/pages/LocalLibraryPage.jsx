@@ -849,8 +849,16 @@ export default function LocalLibraryPage() {
 
   const confirmMatch = (movie) => {
     setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, needs_review: false } : m));
-    toast.success('Match confirmed');
+    const left = movies.filter(m => m.needs_review && m.id !== movie.id);
     closeDetail();
+    if (!left.length) { toast.success('Match confirmed — no uncertain matches left'); return; }
+    // Offer the next uncertain title so they can be cleared in a row
+    const openNext = () => (closingRef.current ? setTimeout(openNext, 60) : openMovieDetail(left[0]));
+    toast.success('Match confirmed', {
+      description: left.length === 1 ? '1 uncertain match left' : left.length + ' uncertain matches left',
+      duration: 8000,
+      action: { label: 'Next uncertain →', onClick: openNext },
+    });
   };
 
   // New files found by Update Library / Browse / Add Files are matched automatically
