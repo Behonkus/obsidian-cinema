@@ -253,6 +253,9 @@ box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matc
     "pick the right match. Titles with apostrophes, dashes or \u201c&amp;\u201d (Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) "
     "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Match Helper \u203a Retry all automatically</b>.", "tip")
 
+h2("Removing several folders at once")
+p("In <b>Manage Folders</b>, tick the box beside each folder you want gone. A bar shows how many folders and titles are ticked; click <b>Remove</b> and confirm. <b>Tick all</b> and <b>Clear</b> help with big changes. Files on your drives are never deleted, and the window stays open afterwards.")
+
 h2("Making your own posters")
 p("Open a title\u2019s poster, choose <b>Auto-make</b>, and pick a look: <b>Classic</b>, <b>Neon</b>, <b>Minimal</b>, <b>Retro</b> or <b>Video still</b>. <b>Video still</b> grabs a frame from the video file itself and turns it into a poster; six stills from across the video appear in a strip \u2014 click the one you like best, or <b>New set of stills</b> for six more. Add an optional tagline such as \u201cSummer 2004\u201d, then <b>Use this poster</b>. A few older formats (such as some AVI files) can\u2019t be read for stills \u2014 use another look for those.")
 

@@ -520,6 +520,7 @@ export default function LocalLibraryPage() {
   const [dirNewPath, setDirNewPath] = useState('');
   const [showDirManager, setShowDirManager] = useState(false);
   const backToDirManager = useRef(false);
+  const [dirPicks, setDirPicks] = useState([]);
   // Reopen Manage Folders after a rename/remove so several can be done in a row
   useEffect(() => {
     if (backToDirManager.current && !dirToRename && !dirToRemove && !fileDirToRemove) {
@@ -1059,19 +1060,23 @@ export default function LocalLibraryPage() {
   };
 
   // Remove a directory and all its movies
+  // Accepts one folder path or a list of them
   const removeDirectory = (dirPath) => {
-    const count = movies.filter(m => inDir(m.file_path, dirPath)).length;
-    setMovies(prev => prev.filter(m => !inDir(m.file_path, dirPath)));
-    setDirectories(prev => prev.filter(d => d !== dirPath));
-    if (activeDirectory === dirPath) setActiveDirectory(null);
-    if (dirCategories[dirPath]) {
+    const paths = [].concat(dirPath);
+    const hit = (m) => paths.some(d => inDir(m.file_path, d));
+    const count = movies.filter(hit).length;
+    setMovies(prev => prev.filter(m => !hit(m)));
+    setDirectories(prev => prev.filter(d => !paths.includes(d)));
+    if (paths.includes(activeDirectory)) setActiveDirectory(null);
+    if (paths.some(d => dirCategories[d])) {
       const nextCats = { ...dirCategories };
-      delete nextCats[dirPath];
+      paths.forEach(d => delete nextCats[d]);
       setDirCategories(nextCats);
       localStorage.setItem(DIR_CATEGORIES_KEY, JSON.stringify(nextCats));
     }
+    setDirPicks(prev => prev.filter(d => !paths.includes(d)));
     setDirToRemove(null);
-    toast.success('Removed directory and ' + count + ' movies');
+    toast.success(paths.length > 1 ? `Removed ${paths.length} folders and ${count} titles` : 'Removed directory and ' + count + ' movies');
   };
 
   // Rename a directory — updates directory list and all movie file_paths
@@ -3777,7 +3782,10 @@ export default function LocalLibraryPage() {
               var count = libraryCounts.dirCounts[dir] || 0;
               var label = dir.split(/[\\/]/).pop() || dir;
               return (
-                <div key={dir} className="flex items-center gap-1.5 p-2 rounded-lg bg-secondary/40 border border-border/50" data-testid={'dir-manage-' + i}>
+                <div key={dir} className={'flex items-center gap-1.5 p-2 rounded-lg border transition-colors ' + (dirPicks.includes(dir) ? 'bg-destructive/10 border-destructive/40' : 'bg-secondary/40 border-border/50')} data-testid={'dir-manage-' + i}>
+                  <input type="checkbox" checked={dirPicks.includes(dir)} title="Tick to remove several at once"
+                    onChange={() => setDirPicks(p => p.includes(dir) ? p.filter(d => d !== dir) : [...p, dir])}
+                    className="w-3.5 h-3.5 shrink-0 accent-[hsl(var(--destructive))] cursor-pointer" data-testid={'dir-mgr-pick-' + i} />
                   {/* Reorder buttons */}
                   <div className="flex flex-col shrink-0">
                     <button
@@ -3893,6 +3901,22 @@ export default function LocalLibraryPage() {
               );
             })()}
           </div>
+          {(() => {
+            const picks = dirPicks.filter(d => directories.includes(d));
+            if (!picks.length) return null;
+            const titles = movies.filter(m => picks.some(d => inDir(m.file_path, d))).length;
+            return (
+              <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-destructive/10 border border-destructive/30 oc-chip-in shrink-0" data-testid="dir-bulk-bar">
+                <span className="text-xs flex-1" data-testid="dir-bulk-count">{picks.length} {picks.length === 1 ? 'folder' : 'folders'} ticked · {titles} {titles === 1 ? 'title' : 'titles'}</span>
+                {picks.length < directories.length && <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([...directories])} data-testid="dir-bulk-all">Tick all</Button>}
+                <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([])} data-testid="dir-bulk-clear">Clear</Button>
+                <Button size="sm" className="h-7 text-xs gap-1 bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                  onClick={() => { backToDirManager.current = true; setShowDirManager(false); setDirToRemove(picks); }} data-testid="dir-bulk-remove">
+                  <Trash2 className="w-3 h-3" /> Remove {picks.length}
+                </Button>
+              </div>
+            );
+          })()}
           {skippedFolders.length > 0 && (
             <div className="space-y-2 pt-1" data-testid="skipped-section">
               <p className="text-[11px] uppercase tracking-wider text-muted-foreground px-1">Skipped folders <span className="normal-case tracking-normal">({skippedFolders.length}) · never scanned by Update Library</span></p>
@@ -3962,7 +3986,18 @@ export default function LocalLibraryPage() {
       <AlertDialog open={!!dirToRemove} onOpenChange={(open) => { if (!open) setDirToRemove(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove directory?</AlertDialogTitle>
+            <AlertDialogTitle>{Array.isArray(dirToRemove) ? `Remove ${dirToRemove.length} folders?` : 'Remove directory?'}</AlertDialogTitle>
+            {Array.isArray(dirToRemove) ? (
+            <AlertDialogDescription asChild>
+              <div>
+                This will remove these folders and all {movies.filter(m => dirToRemove.some(d => inDir(m.file_path, d))).length} of their titles from your library.
+                <ul className="mt-2 max-h-40 overflow-y-auto space-y-0.5 text-xs font-mono text-foreground/80 break-all" data-testid="bulk-remove-list">
+                  {dirToRemove.map(d => <li key={d}>{d}</li>)}
+                </ul>
+                <span className="block mt-2 text-muted-foreground">No files will be deleted from your system. Your actual movie files will remain untouched.</span>
+              </div>
+            </AlertDialogDescription>
+            ) : (
             <AlertDialogDescription>
               This will remove <strong className="text-foreground">{dirToRemove && (dirToRemove.split(/[\\/]/).pop() || dirToRemove)}</strong> and all {dirToRemove ? movies.filter(m => inDir(m.file_path, dirToRemove)).length : 0} of its movies from your library.
               <span className="block mt-2 text-muted-foreground">
@@ -3970,6 +4005,7 @@ export default function LocalLibraryPage() {
               </span>
               <span className="block mt-1 text-xs text-muted-foreground font-mono break-all">{dirToRemove}</span>
             </AlertDialogDescription>
+            )}
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -3978,7 +4014,7 @@ export default function LocalLibraryPage() {
               onClick={() => removeDirectory(dirToRemove)}
               data-testid="confirm-remove-dir-btn"
             >
-              Remove Directory
+              {Array.isArray(dirToRemove) ? `Remove ${dirToRemove.length} Folders` : 'Remove Directory'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
