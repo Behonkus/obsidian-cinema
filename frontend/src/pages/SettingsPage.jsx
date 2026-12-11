@@ -3,6 +3,7 @@ import { openUserGuide } from "@/lib/userGuide";
 import { HelpLink } from "@/components/HelpLink";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { EffectsSetting } from "@/components/EffectsSetting";
+import { PerformanceCheck } from "@/components/PerformanceCheck";
 import { AutoUpdateLibrarySetting } from "@/components/AutoUpdateLibrarySetting";
 import { useNavigate } from "react-router-dom";
 import { useLicense } from "@/context/LicenseContext";
@@ -1206,9 +1207,8 @@ export default function SettingsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.27 }}
-            className="flex-1"
           >
-            <Card className="bg-card border-border h-full">
+            <Card className="bg-card border-border">
               <CardHeader className="pb-1 pt-3 px-4">
                 <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                   <Copy className="w-4 h-4 text-primary" />
@@ -1221,8 +1221,13 @@ export default function SettingsPage() {
             </Card>
           </motion.div>
         )}
+        {isElectron() && (
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.29 }} className="flex-1">
+            <PerformanceCheck />
+          </motion.div>
+        )}
         </div>
-        <div className="space-y-4">
+        <div className="space-y-4 flex flex-col">
 
         {/* Appearance Card - Desktop Only */}
         {isElectron() && (
@@ -1406,7 +1411,7 @@ export default function SettingsPage() {
         )}
 
         {isElectron() && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.275 }}>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.275 }} className="flex-1">
             <EffectsSetting />
           </motion.div>
         )}

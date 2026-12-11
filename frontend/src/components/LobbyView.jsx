@@ -1,18 +1,51 @@
+import { useEffect, useRef, useState } from "react";
 import { X, Star } from "lucide-react";
 import { thumbUrl } from "@/lib/tmdbMatcher";
 
-// Full-screen cinema lobby display: blurred poster backdrop, slow zoom, "Now Showing" banner
+export const LOBBY_FX_KEY = 'obsidian_cinema_lobby_fx';
+export const getLobbyFx = () => (localStorage.getItem(LOBBY_FX_KEY) === 'fade' ? 'fade' : 'random');
+export const setLobbyFx = (v) => localStorage.setItem(LOBBY_FX_KEY, v);
+
+const TRANSITIONS = ['fade', 'dissolve', 'wipe-left', 'wipe-right', 'wipe-up', 'iris', 'zoom-through', 'blinds'];
+const MOTIONS = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right', 'drift-up'];
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pickNot = (list, last) => { const pool = list.filter(x => x !== last); return pool[Math.floor(Math.random() * pool.length)]; };
+const TX_MS = 1500;
+
+const Scene = ({ layer, speed }) => {
+  const src = thumbUrl(layer.movie.poster_path, 'original');
+  return (
+    <div className={'absolute inset-0 flex items-center justify-center oc-tx-' + layer.tx} style={{ animationDuration: TX_MS + 'ms' }} data-testid="lobby-scene" data-tx={layer.tx} data-mv={layer.mv}>
+      <img src={src} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-40" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
+      <img src={src} alt={layer.movie.title} className={'relative h-[86vh] max-w-[80vw] object-contain rounded-lg shadow-[0_30px_120px_rgba(0,0,0,0.9)] oc-mv-' + layer.mv}
+        style={{ animationDuration: `${speed + 2}s` }} data-testid={layer.top ? 'lobby-poster' : undefined} />
+    </div>
+  );
+};
+
+// Full-screen cinema lobby: each poster arrives with a random dissolve, wipe or zoom and drifts slowly while shown
 export const LobbyView = ({ movie, speed, idle, onWake, onExit }) => {
-  const src = thumbUrl(movie.poster_path, 'original');
+  const seq = useRef(0);
+  const [layers, setLayers] = useState(() => [{ key: 0, movie, tx: 'fade', mv: reduced() ? 'still' : 'zoom-in', top: true }]);
+  useEffect(() => {
+    setLayers(prev => {
+      const last = prev[prev.length - 1];
+      if (last.movie.id === movie.id) return prev;
+      const plain = getLobbyFx() === 'fade' || reduced();
+      seq.current += 1;
+      const next = { key: seq.current, movie, top: true, tx: plain ? 'fade' : pickNot(TRANSITIONS, last.tx), mv: reduced() ? 'still' : plain ? 'zoom-in' : pickNot(MOTIONS, last.mv) };
+      return [{ ...last, top: false }, next];
+    });
+    const t = setTimeout(() => setLayers(prev => prev.slice(-1)), TX_MS + 100);
+    return () => clearTimeout(t);
+  }, [movie]);
   const rating = Number(movie.rating);
   return (
-    <div className={'oc-lobby fixed inset-0 z-[80] bg-black overflow-hidden flex items-center justify-center' + (idle ? ' cursor-none' : '')}
+    <div className={'oc-lobby fixed inset-0 z-[80] bg-black overflow-hidden' + (idle ? ' cursor-none' : '')}
       onMouseMove={onWake} onClick={(e) => e.stopPropagation()} data-testid="lobby-mode">
-      <img key={'bg' + movie.id} src={src} alt="" aria-hidden="true" className="oc-lobby-bg absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-40" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
-      <img key={movie.id} src={src} alt={movie.title} className="oc-lobby-poster relative h-[86vh] max-w-[80vw] object-contain rounded-lg shadow-[0_30px_120px_rgba(0,0,0,0.9)]"
-        style={{ animationDuration: `0.9s, ${speed + 1}s` }} data-testid="lobby-poster" />
-      <div key={'b' + movie.id} className="oc-lobby-banner absolute bottom-8 left-10 max-w-[40vw]" data-testid="lobby-banner">
+      {layers.map(l => <Scene key={l.key} layer={l} speed={speed} />)}
+      <div key={'b' + movie.id} className="oc-lobby-banner absolute bottom-8 left-10 max-w-[40vw] z-10" data-testid="lobby-banner">
         <p className="text-[11px] font-bold tracking-[0.35em] text-primary uppercase">Now Showing</p>
         <p className="text-3xl font-bold font-[Outfit] text-white leading-tight mt-1" data-testid="lobby-title">{movie.title}</p>
         <p className="text-sm text-white/70 mt-1 flex items-center gap-2">
@@ -21,7 +54,7 @@ export const LobbyView = ({ movie, speed, idle, onWake, onExit }) => {
         </p>
       </div>
       <button type="button" onClick={onExit} aria-label="Leave Lobby Mode"
-        className={'absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-opacity duration-500' + (idle ? ' opacity-0 pointer-events-none' : '')} data-testid="lobby-exit-btn">
+        className={'absolute top-5 right-5 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-opacity duration-500' + (idle ? ' opacity-0 pointer-events-none' : '')} data-testid="lobby-exit-btn">
         <X className="w-6 h-6 text-white" />
       </button>
     </div>

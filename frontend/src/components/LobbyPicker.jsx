@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Tv, Shuffle, Heart, Film, Layers, FolderHeart, Tag } from "lucide-react";
+import { Tv, Shuffle, Heart, Film, Layers, FolderHeart, Tag, Sparkles } from "lucide-react";
+import { getLobbyFx, setLobbyFx } from "@/components/LobbyView";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SPEEDS, getSlideshowSpeed, setSlideshowSpeed } from "@/components/SlideshowControls";
@@ -54,6 +55,8 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
   const [sel, setSel] = useState(null);
   const [shuffle, setShuffle] = useState(false);
   const [speed, setSpeed] = useState(getSlideshowSpeed);
+  const [fxMode, setFxMode] = useState(getLobbyFx);
+  const pickFx = (v) => { setFxMode(v); setLobbyFx(v); };
   if (!lists) return null;
   const all = [...lists.quick, ...lists.cols, ...lists.genres];
   const chosen = all.find(p => p.id === sel) || lists.quick.find(p => p.items.length) || lists.quick[0];
@@ -79,6 +82,13 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
               <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s}
                 className={'h-7 px-3 rounded-full text-xs font-medium transition-colors ' + (speed === s ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
                 data-testid={`lobby-picker-speed-${s}`}>{s}s</button>
+            ))}
+          </div>
+          <div className="flex items-center rounded-full border border-border p-0.5" role="group" aria-label="Poster transitions" title="How each poster arrives">
+            {[{ id: 'random', label: 'Random effects', icon: Sparkles }, { id: 'fade', label: 'Simple fade' }].map(o => (
+              <button key={o.id} type="button" onClick={() => pickFx(o.id)} aria-pressed={fxMode === o.id}
+                className={'h-7 px-3 rounded-full text-xs font-medium transition-colors flex items-center gap-1 ' + (fxMode === o.id ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
+                data-testid={`lobby-picker-fx-${o.id}`}>{o.icon && <o.icon className="w-3 h-3" />}{o.label}</button>
             ))}
           </div>
           <Button className="ml-auto" onClick={start} disabled={!chosen.items.length} data-testid="lobby-picker-start">

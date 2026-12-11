@@ -464,12 +464,38 @@ code {
 
 /* ── Lobby Mode ── */
 .oc-lobby { animation: ocFadeIn 0.5s ease both; }
-.oc-lobby-bg { animation: ocFadeIn 1.2s ease both; }
-.oc-lobby-poster { animation-name: ocFadeIn, ocKenBurns; animation-timing-function: ease, linear; animation-fill-mode: both, forwards; }
-@keyframes ocKenBurns { from { transform: scale(1); } to { transform: scale(1.08); } }
+/* Arrival transitions (whole scene) */
+[class*="oc-tx-"] { animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); animation-fill-mode: both; will-change: opacity, clip-path, transform; }
+.oc-tx-fade { animation-name: ocFadeIn; }
+.oc-tx-dissolve { animation-name: ocTxDissolve; }
+.oc-tx-wipe-left { animation-name: ocTxWipeLeft; }
+.oc-tx-wipe-right { animation-name: ocTxWipeRight; }
+.oc-tx-wipe-up { animation-name: ocTxWipeUp; }
+.oc-tx-iris { animation-name: ocTxIris; }
+.oc-tx-zoom-through { animation-name: ocTxZoom; }
+.oc-tx-blinds { animation-name: ocTxBlinds; }
+@keyframes ocTxDissolve { from { opacity: 0; filter: blur(18px) brightness(1.4); transform: scale(1.04); } to { opacity: 1; filter: blur(0) brightness(1); transform: scale(1); } }
+@keyframes ocTxWipeLeft { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ocTxWipeRight { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ocTxWipeUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ocTxIris { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes ocTxZoom { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: scale(1); } }
+@keyframes ocTxBlinds { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: 0.4; } 60% { opacity: 1; } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; } }
+/* Slow motion while each poster is on screen */
+[class*="oc-mv-"] { animation-timing-function: linear; animation-fill-mode: both; will-change: transform; }
+.oc-mv-zoom-in { animation-name: ocMvZoomIn; }
+.oc-mv-zoom-out { animation-name: ocMvZoomOut; }
+.oc-mv-pan-left { animation-name: ocMvPanLeft; }
+.oc-mv-pan-right { animation-name: ocMvPanRight; }
+.oc-mv-drift-up { animation-name: ocMvDriftUp; }
+@keyframes ocMvZoomIn { from { transform: scale(1); } to { transform: scale(1.1); } }
+@keyframes ocMvZoomOut { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes ocMvPanLeft { from { transform: scale(1.07) translateX(2.5%); } to { transform: scale(1.07) translateX(-2.5%); } }
+@keyframes ocMvPanRight { from { transform: scale(1.07) translateX(-2.5%); } to { transform: scale(1.07) translateX(2.5%); } }
+@keyframes ocMvDriftUp { from { transform: scale(1.06) translateY(2.5%); } to { transform: scale(1.06) translateY(-2.5%); } }
 .oc-lobby-banner { animation: ocBannerIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both; }
 @keyframes ocBannerIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .oc-lobby-poster { animation: none; } }
+@media (prefers-reduced-motion: reduce) { [class*="oc-mv-"] { animation: none; } }
 
 /* ── News banner ── */
 .oc-banner {

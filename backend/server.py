@@ -2999,6 +2999,8 @@ CHANGELOG = [
             "Movie card size: pick Compact or Comfortable in Settings › Visual Effects, or with the small expand button on the card itself",
             "Tidier Settings page: balanced columns, compact poster size and effects controls, library tools in a neat three-across grid, feature list folded away (about a quarter shorter)",
             "Smoother library: hovering posters no longer redraws the whole page, lighter blur behind the pinned toolbar while scrolling, favourite-star glow and other animations run on the graphics card, and library saves do less work",
+            "Lobby Mode effects: posters now arrive with random dissolves, fades, wipes, iris and zoom-through transitions, then slowly zoom, pan or drift while on screen. Choose Random effects or Simple fade when starting Lobby Mode",
+            "New \"How fast is my library?\" check in Settings shows load, search, sort and scroll speed with a tip for big collections",
         ],
     },
     {
