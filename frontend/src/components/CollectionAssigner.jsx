@@ -9,16 +9,14 @@ export function CollectionAssigner({
   collections,
   toggleMovieInCollection,
   createCollection,
+  children,
 }) {
   const [newColName, setNewColName] = useState('');
   const [showNewInput, setShowNewInput] = useState(false);
 
   return (
-    <div className="space-y-2" data-testid="add-to-collection-section">
-      <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-        <FolderHeart className="w-3.5 h-3.5" /> Collections
-      </p>
-      <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5" data-testid="add-to-collection-section">
+        <FolderHeart className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-label="Collections" title="Collections" />
         {collections.map(col => {
           const isIn = col.movie_ids.includes(movieId);
           return (
@@ -61,10 +59,10 @@ export function CollectionAssigner({
             onClick={() => setShowNewInput(true)}
             data-testid="new-collection-btn"
           >
-            <Plus className="w-3 h-3" /> New
+            <Plus className="w-3 h-3" /> New collection
           </Button>
         )}
-      </div>
+      {children && <div className="ml-auto">{children}</div>}
     </div>
   );
 }

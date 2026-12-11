@@ -2994,6 +2994,8 @@ CHANGELOG = [
             "Tidier movie card: details, tagline and genres sit beside the poster; file path has copy and open-folder buttons built in; smaller Reset and Remove buttons free up room (about a fifth shorter, nothing hidden)",
             "Cast now sits in one slim line you can scroll sideways (mouse wheel works too)",
             "Poster tools fold into a small bar on the movie card and only open when you pick Search TMDB, Image URL or Auto-make",
+            "Collections and AI picks share one line on the movie card; long synopses get a \"more\" link to read them in full",
+            "Smaller Play button sharing one row with Merge, Reset and Remove",
         ],
     },
     {

@@ -380,6 +380,25 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
   );
 });
 
+// Clamped synopsis with a "more" link only when the text actually overflows
+function SynopsisText({ text, onEdit }) {
+  const ref = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [long, setLong] = useState(false);
+  useEffect(() => { const el = ref.current; if (el && !open) setLong(el.scrollHeight > el.clientHeight + 1); }, [text, open]);
+  return (
+    <div className="text-sm text-muted-foreground" data-testid="synopsis-block">
+      <p ref={ref} className={'cursor-pointer hover:text-foreground transition-colors group ' + (open ? '' : 'line-clamp-3')} onClick={onEdit} title="Click to edit synopsis" data-testid="synopsis-editable">
+        {text}
+        <Edit2 className="inline w-3 h-3 ml-1 -mt-0.5 opacity-0 group-hover:opacity-50" />
+      </p>
+      {(long || open) && (
+        <button type="button" onClick={() => setOpen(o => !o)} className="text-xs text-primary hover:underline mt-0.5" data-testid="synopsis-more-btn">{open ? 'less' : 'more'}</button>
+      )}
+    </div>
+  );
+}
+
 function CastRow({ cast, onClear, onPick }) {
   const stripRef = useRef(null);
   // Mouse wheel scrolls the strip sideways instead of the card
@@ -3278,15 +3297,7 @@ export default function LocalLibraryPage() {
                   </div>
                 </div>
               ) : selectedMovie.overview ? (
-                <p
-                  className="text-sm text-muted-foreground line-clamp-3 cursor-pointer hover:text-foreground transition-colors group flex items-start gap-1"
-                  onClick={() => { setEditingSynopsis(true); setSynopsisInput(selectedMovie.overview); }}
-                  title="Click to edit synopsis"
-                  data-testid="synopsis-editable"
-                >
-                  <span className="flex-1">{selectedMovie.overview}</span>
-                  <Edit2 className="w-3 h-3 mt-0.5 opacity-0 group-hover:opacity-50 text-muted-foreground shrink-0" />
-                </p>
+                <SynopsisText key={selectedMovie.id} text={selectedMovie.overview} onEdit={() => { setEditingSynopsis(true); setSynopsisInput(selectedMovie.overview); }} />
               ) : (
                 <div className="flex flex-wrap gap-2">
                   <Button
@@ -3504,27 +3515,29 @@ export default function LocalLibraryPage() {
                 collections={collections}
                 toggleMovieInCollection={toggleMovieInCollection}
                 createCollection={createCollection}
-              />
+              >
+                {movies.length > 1 && aiSuggestions.length === 0 && !aiLoading && !aiError && (
+                  <SparkleHover active={aiButtonHover}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-7 rounded-full gap-1.5 text-xs"
+                      onClick={() => fetchAiSuggestions(selectedMovie)}
+                      onMouseEnter={() => setAiButtonHover(true)}
+                      onMouseLeave={() => setAiButtonHover(false)}
+                      title="If you liked this, you might also enjoy…"
+                      data-testid="get-ai-suggestions-btn"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      AI picks: more like this
+                    </Button>
+                  </SparkleHover>
+                )}
+              </CollectionAssigner>
 
               {/* AI Movie Suggestions */}
-              {movies.length > 1 && (
+              {movies.length > 1 && (aiSuggestions.length > 0 || aiLoading || aiError) && (
                 <div className="space-y-2" data-testid="ai-suggestions-section">
-                  {aiSuggestions.length === 0 && !aiLoading && !aiError && (
-                    <SparkleHover active={aiButtonHover}>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="w-full gap-2 text-xs"
-                        onClick={() => fetchAiSuggestions(selectedMovie)}
-                        onMouseEnter={() => setAiButtonHover(true)}
-                        onMouseLeave={() => setAiButtonHover(false)}
-                        data-testid="get-ai-suggestions-btn"
-                      >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        AI picks: if you liked this, you might also enjoy…
-                      </Button>
-                    </SparkleHover>
-                  )}
                   {aiLoading && (
                     <div className="py-4" data-testid="ai-loading">
                       <ClapperAnimation text="Finding similar movies..." />
@@ -3588,24 +3601,22 @@ export default function LocalLibraryPage() {
                 </div>
               )}
 
-              <div className="flex gap-2">
-                <Button className={'flex-1 ' + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? 'secondary' : 'default'} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
-                  {detailOffline ? <HardDrive className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
+              <div className="flex flex-wrap items-center gap-2">
+                <Button size="sm" className={'h-8 px-4 text-xs ' + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? 'secondary' : 'default'} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
+                  {detailOffline ? <HardDrive className="w-3.5 h-3.5 mr-1.5" /> : <Play className="w-3.5 h-3.5 mr-1.5" />}
                   {detailOffline ? `Drive offline · ${driveLabel(rootOf(selectedMovie.file_path), driveNames)}` : isMultiPart(selectedMovie) ? 'Play a Part…' : 'Play (Default Player)'}
                 </Button>
-                <Button variant="outline" onClick={() => setMergeTarget(selectedMovie)} title="Merge other cards into this one as parts" data-testid="merge-parts-btn">
-                  <Layers className="w-4 h-4" />
+                <Button variant="outline" size="sm" className="h-8 w-8 p-0" onClick={() => setMergeTarget(selectedMovie)} title="Merge other cards into this one as parts" data-testid="merge-parts-btn">
+                  <Layers className="w-3.5 h-3.5" />
                 </Button>
-              </div>
-
-              <div className="flex items-center gap-1.5 -mt-1" data-testid="detail-secondary-actions">
-                <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground hover:text-foreground" onClick={() => resetMetadata(selectedMovie)} data-testid="reset-metadata-btn">
-                  <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Reset Metadata
+                <div className="flex items-center gap-0.5 ml-auto" data-testid="detail-secondary-actions">
+                <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground hover:text-foreground" onClick={() => resetMetadata(selectedMovie)} title="Reset Metadata: clear the matched details so it can be matched again" data-testid="reset-metadata-btn">
+                  <RotateCcw className="w-3.5 h-3.5 mr-1" /> Reset
                 </Button>
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 text-xs ml-auto text-destructive/80 hover:text-destructive hover:bg-destructive/10"
+                  className="h-7 text-xs text-destructive/80 hover:text-destructive hover:bg-destructive/10"
                   onClick={() => {
                     if (skipRemoveConfirm) {
                       removeMovie(selectedMovie.id);
@@ -3613,10 +3624,12 @@ export default function LocalLibraryPage() {
                       setMovieToDelete(selectedMovie);
                     }
                   }}
+                  title="Remove from Database (your file stays on disk)"
                   data-testid="remove-movie-btn"
                 >
-                  <Trash2 className="w-3.5 h-3.5 mr-1.5" /> Remove from Database
+                  <Trash2 className="w-3.5 h-3.5 mr-1" /> Remove
                 </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
