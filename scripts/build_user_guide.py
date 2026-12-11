@@ -218,9 +218,9 @@ p("Your whole collection loads when the app opens. To keep scrolling smooth with
 p("When a sidebar <b>Quick Filter</b> is on (No Rating, Favorites, \u2026), the active filter shows a pulsing yellow dot and a small glowing reminder such as <b>\u201cNo Rating filter on\u201d</b> sits beside the search box. Searching while it is on only looks inside that filter. Click the reminder to switch the filter off and see your whole library. If a search finds nothing inside the filter but does find titles elsewhere, you\u2019ll see <b>\u201cFound 3 titles outside this filter \u2014 show them?\u201d</b>; click it to drop the filter and keep your search.")
 p("Open this guide any time from <b>User Guide</b> in the sidebar or any <b>(?)</b> icon. Want more room for posters, or longer folder names in the sidebar? Drag the sidebar\u2019s right edge to make it narrower or wider. Double-click the edge to put it back to normal. Your width is remembered.")
 h2("The header")
-p("Your 24 newest titles stand on the <b>Just added</b> shelf at the top of the library as DVD and Blu-ray case spines. "
+p("Your 24 newest titles stand on the <b>New Arrivals</b> shelf at the top of the library as DVD and Blu-ray case spines. "
   "Hover a case to slide out its cover, click it to open the title, or click the heading to fold the shelf away. Can\u2019t decide? <b>Pick something for me</b> pulls a random case off the shelf, favouring titles you haven\u2019t played yet. "
-  "Prefer it out of the way? Switch to a side drawer (a tab on the right edge) or hide it in <b>Settings \u203a Library Visual Effects \u203a \u201cJust added\u201d titles</b>.")
+  "Prefer it out of the way? Use <b>Move Shelf to Side Drawer</b> to tuck it into a tab on the right edge, or hide it in <b>Settings \u203a Library Visual Effects \u203a \u201cNew Arrivals\u201d shelf</b>.")
 p("Shows how many library folders you have, plus two buttons: <b>Update Library</b> and <b>Tools</b>. <b>Tools</b> starts with <b>Add folder\u2026</b> and <b>Add files\u2026</b>. "
   "The Tools button shows an amber badge when something needs your attention.")
 h2("The library bar")

@@ -433,6 +433,11 @@ code {
 .oc-flip { transform-style: preserve-3d; will-change: transform; }
 .oc-flip-back { transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .oc-flip-front { backface-visibility: hidden; -webkit-backface-visibility: hidden; animation: none; }
+/* While flipping, pause costly effects so every frame stays smooth */
+.oc-flipping, .oc-flipping * { transition: none !important; }
+.oc-flipping .oc-play-glow { animation: none !important; }
+.oc-flipping .oc-detail-on { box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8); }
+.oc-flipping [class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 @keyframes ocPlayPulse {
   0%, 100% { box-shadow: 0 0 0 1px rgb(var(--oc-r) var(--oc-g) var(--oc-b) / 0.35), 0 0 14px 0 rgb(var(--oc-r) var(--oc-g) var(--oc-b) / 0.45); }
   50% { box-shadow: 0 0 0 1px rgb(var(--oc-r) var(--oc-g) var(--oc-b) / 0.6), 0 0 30px 4px rgb(var(--oc-r) var(--oc-g) var(--oc-b) / 0.7); }

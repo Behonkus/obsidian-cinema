@@ -50,7 +50,7 @@ const MATCH_HELPER_TEMPLATE = () => ({
 });
 const SHELF_TEMPLATE = () => ({
   ...EMPTY,
-  title: "Meet the new \"Just added\" shelf",
+  title: "Meet the New Arrivals shelf",
   message: "Your newest titles on a shelf of DVD and Blu-ray cases — plus a Pick something for me button. Update to 1.7.7 to try it",
   tone: "celebrate",
   button_label: "Get 1.7.7",
@@ -174,7 +174,7 @@ export default function BannersAdmin() {
             )}
             {!editId && (
               <Button size="sm" variant="outline" onClick={() => setForm(SHELF_TEMPLATE())} data-testid="banner-shelf-template-btn">
-                Use "Just added shelf" template
+                Use "New Arrivals shelf" template
               </Button>
             )}
             {!editId && (

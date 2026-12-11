@@ -14,12 +14,12 @@ const FEATURES = [
   },
   {
     icon: Library,
-    kicker: "The Just added shelf",
+    kicker: "The New Arrivals shelf",
     title: "Your newest arrivals, on the shelf.",
     text: "Fresh additions stand above your library as DVD and Blu-ray cases. Hover one to slide it out and see the cover — or hit Pick something for me and let the shelf choose tonight's film.",
     points: ["Blu-ray cases for your HD and 4K files", "Fold it away or tuck it into a side drawer", "Favours titles you haven't played yet"],
     image: "/promo/shelf.jpg",
-    alt: "Just added shelf showing DVD case spines with one cover slid out",
+    alt: "New Arrivals shelf showing DVD case spines with one cover slid out",
   },
 ];
 

@@ -71,7 +71,7 @@ export const JustAddedShelf = ({ items, onOpen, onMode, isPlayed = () => false }
   return (
     <section className="mb-6" data-testid="just-added-shelf">
       <button type="button" onClick={toggle} className="flex items-center gap-2 mb-2 text-sm font-semibold font-[Outfit] hover:text-primary transition-colors" data-testid="just-added-toggle">
-        <Sparkles className="w-4 h-4 text-primary" /> Just added
+        <Sparkles className="w-4 h-4 text-primary" /> New Arrivals
         <span className="text-xs font-normal text-muted-foreground">{items.length}</span>
         <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${folded ? "-rotate-90" : ""}`} />
       </button>
@@ -80,7 +80,7 @@ export const JustAddedShelf = ({ items, onOpen, onMode, isPlayed = () => false }
           <Dices className={`w-3.5 h-3.5 ${picker.busy ? "animate-spin" : ""}`} /> Pick something for me
         </button>
         <button type="button" onClick={() => onMode("drawer")} className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors" data-testid="just-added-to-drawer">
-          <PanelRight className="w-3.5 h-3.5" /> Move to side drawer
+          <PanelRight className="w-3.5 h-3.5" /> Move Shelf to Side Drawer
         </button>
       </div>
       {!folded && (
@@ -132,9 +132,9 @@ export const JustAddedDrawer = ({ items, onOpen, onMode }) => {
   const pick = (m) => { setOpen(false); onOpen(m); };
   return (
     <>
-      <button type="button" onClick={show} className={`oc-drawer-tab ${open ? "oc-drawer-tab-hidden" : ""}`} data-testid="just-added-tab" aria-label="Open Just added drawer">
+      <button type="button" onClick={show} className={`oc-drawer-tab ${open ? "oc-drawer-tab-hidden" : ""}`} data-testid="just-added-tab" aria-label="Open New Arrivals drawer">
         <span className="oc-drawer-tab-stack" aria-hidden="true"><i /><i /><i /></span>
-        <span className="oc-drawer-tab-label">Just added</span>
+        <span className="oc-drawer-tab-label">New Arrivals</span>
         {hasNew && <span className="oc-drawer-dot" data-testid="just-added-new-dot" />}
       </button>
       {open && <div className="oc-drawer-scrim" onClick={() => setOpen(false)} data-testid="just-added-scrim" />}
@@ -142,7 +142,7 @@ export const JustAddedDrawer = ({ items, onOpen, onMode }) => {
         <header className="oc-drawer-head">
           <div>
             <p className="text-[10px] uppercase tracking-[0.25em] text-primary/90">New arrivals</p>
-            <h3 className="text-lg font-bold font-[Outfit] flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> Just added <span className="text-xs font-normal text-muted-foreground">{items.length}</span></h3>
+            <h3 className="text-lg font-bold font-[Outfit] flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> New Arrivals <span className="text-xs font-normal text-muted-foreground">{items.length}</span></h3>
           </div>
           <div className="flex items-center gap-1">
             <button type="button" onClick={() => { setOpen(false); onMode("shelf"); }} title="Show as a shelf at the top of the library" className="oc-drawer-icon" data-testid="just-added-to-shelf"><PanelTop className="w-4 h-4" /></button>

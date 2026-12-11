@@ -2984,6 +2984,7 @@ CHANGELOG = [
             "Auto-make posters on any title: next to Search TMDB, Image URL and Local File, draw a poster from the title and year, shuffle the colours, pick a Classic, Neon, Minimal or Retro look and use it",
             "Shorter Tools menu: Fetch posters, Enrich details and Fix missing info are now one 'Fill in missing info' click, Retry unmatched lives in Match Helper, the User Guide moved to the sidebar, and descriptions show on hover",
             "Opening a title now flips its poster over: the card lifts out of the library, turns around and becomes the details window, then flips back into its spot when closed (in Settings \u203a Library Visual Effects \u203a Card flip choose Both, Opening, Closing or Off, and Quick, Normal or Slow)",
+            "The \"Just added\" shelf is now called New Arrivals, and its drawer button reads \"Move Shelf to Side Drawer\"",
         ],
     },
     {

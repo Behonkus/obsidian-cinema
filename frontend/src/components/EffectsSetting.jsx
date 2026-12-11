@@ -85,7 +85,7 @@ const ShelfModePicker = () => {
   const pick = (m) => { setMode(m); setShelfMode(m); };
   return (
     <div className="pt-3 space-y-1" data-testid="shelf-mode-setting">
-      <span className="text-xs font-medium text-foreground">"Just added" titles</span>
+      <span className="text-xs font-medium text-foreground">"New Arrivals" shelf</span>
       <div className="flex rounded-full border border-border p-0.5 bg-secondary/40 w-fit">
         {SHELF_MODES.map(o => (
           <button key={o.id} type="button" onClick={() => pick(o.id)} data-testid={`shelf-mode-${o.id}`}
