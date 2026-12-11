@@ -270,3 +270,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Pick From Strip — Video still look now shows 6 stills across the video (grabStrip, one reused <video>, thumbnails fill in progressively); click to choose, "New set of stills" for six more. Changelog + User Guide updated.
 - 1.7.9: Manage Folders reopens automatically after rename/remove (confirm or cancel) via backToDirManager ref in LocalLibraryPage.
 - 1.7.9: Bulk folder remove in Manage Folders (checkbox per folder, bulk bar w/ Tick all/Clear/Remove N, confirm lists paths; removeDirectory accepts array).
+- 1.7.9: Compact detail card — extras+genres moved into header beside poster, Genres label folded to icon, file path row w/ inline copy/open folder, AI header folded into button, bottom 3 button rows → Play+Merge row + slim Reset/Remove row (Close button dropped; X/Esc/click-outside remain). copyPath now handles clipboard failure.

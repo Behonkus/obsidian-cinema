@@ -1628,8 +1628,7 @@ export default function LocalLibraryPage() {
   };
 
   const copyPath = (path) => {
-    navigator.clipboard.writeText(path);
-    toast.success('Path copied to clipboard');
+    navigator.clipboard.writeText(path).then(() => toast.success('Path copied to clipboard'), () => toast.error('Could not copy the path'));
   };
 
   const removeMovie = (movieId) => {
@@ -2959,8 +2958,8 @@ export default function LocalLibraryPage() {
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 [perspective:1800px]"
              onClick={closeDetail}>
           <FlipIn ref={flipRef} originId={selectedMovie.id} poster={selectedMovie.poster_path}>
-          <Card className={'oc-detail oc-flip-front max-w-lg w-full max-h-[90vh] overflow-y-auto relative ' + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
-            <CardContent className="p-6 space-y-4 relative">
+          <Card className={'oc-detail oc-flip-front max-w-xl w-full max-h-[90vh] overflow-y-auto relative ' + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
+            <CardContent className="p-5 space-y-3.5 relative">
               {/* Close X */}
               <button
                 onClick={closeDetail}
@@ -2999,7 +2998,7 @@ export default function LocalLibraryPage() {
                     </div>
                   )}
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0 pr-6">
                   {editingTitle ? (
                     <div className="flex items-center gap-1.5" data-testid="edit-title-input-wrapper">
                       <Input
@@ -3185,6 +3184,75 @@ export default function LocalLibraryPage() {
                       <Edit2 className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
                   )}
+                  {(filmDirectors(selectedMovie).length > 0 || selectedMovie.runtime || selectedMovie.certification || selectedMovie.tagline || selectedMovie.imdb_id || (selectedMovie.aka && selectedMovie.aka.length > 0)) && (
+                    <div className="space-y-1 pt-1" data-testid="movie-extra-details">
+                      {selectedMovie.tagline && <p className="text-xs italic text-muted-foreground" data-testid="movie-tagline">"{selectedMovie.tagline}"</p>}
+                      {selectedMovie.aka && selectedMovie.aka.length > 0 && (
+                        <p className="text-xs text-muted-foreground" data-testid="movie-aka">Also known as: <span className="text-foreground">{selectedMovie.aka.join(' · ')}</span></p>
+                      )}
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                        {selectedMovie.certification && <span className="px-1.5 py-0.5 border border-border rounded text-[10px] font-semibold" data-testid="movie-certification">{selectedMovie.certification}</span>}
+                        {selectedMovie.runtime ? <span className="flex items-center gap-1" data-testid="movie-runtime"><Clock className="w-3 h-3" />{Math.floor(selectedMovie.runtime / 60) > 0 ? Math.floor(selectedMovie.runtime / 60) + 'h ' : ''}{selectedMovie.runtime % 60}m</span> : null}
+                        {selectedMovie.media_type === 'tv' && <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary text-[10px] font-semibold" data-testid="movie-series-badge">TV SERIES{selectedMovie.episode_count ? ' · ' + selectedMovie.episode_count + ' episodes' : ''}</span>}
+                        {filmDirectors(selectedMovie).length > 0 && <span data-testid="movie-director">{selectedMovie.media_type === 'tv' ? 'Created by' : 'Directed by'} {filmDirectors(selectedMovie).map((d, i) => (
+                          <span key={d.name + i}>{i > 0 && ', '}<button type="button" onClick={() => setPerson({ name: d.name, role: 'director', photo: d.profile_path })} className="text-foreground hover:text-primary hover:underline" data-testid={'movie-director-link-' + i}>{d.name}</button></span>
+                        ))}</span>}
+                        {selectedMovie.imdb_id && (
+                          <button className="text-amber-400 hover:underline" onClick={() => { var u = 'https://www.imdb.com/title/' + selectedMovie.imdb_id + '/'; if (window.electronAPI?.openExternal) window.electronAPI.openExternal(u); else window.open(u, '_blank'); }} data-testid="movie-imdb-link">IMDb</button>
+                        )}
+                      </div>
+                      {selectedMovie.collection_name && <p className="text-[11px] text-muted-foreground" data-testid="movie-collection-name">Part of: {selectedMovie.collection_name}</p>}
+                    </div>
+                  )}
+                  {/* Genre Editor */}
+                  <div className="pt-1" data-testid="genre-editor">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Tag className="w-3.5 h-3.5 text-muted-foreground" aria-label="Genres" />
+                      {(selectedMovie.genres || []).map((g, i) => {
+                        const name = typeof g === 'object' && g.name ? g.name : String(g);
+                        return (
+                          <span key={name + i} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-primary/15 text-primary border border-primary/20">
+                            {name}
+                            <button
+                              className="hover:text-destructive transition-colors"
+                              onClick={() => {
+                                const updated = (selectedMovie.genres || []).filter((_, idx) => idx !== i);
+                                setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, genres: updated } : m));
+                                setSelectedMovie(prev => ({ ...prev, genres: updated }));
+                              }}
+                              data-testid={`remove-genre-${name}`}
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        );
+                      })}
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <button className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full border border-dashed border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors" data-testid="add-genre-btn">
+                            <Plus className="w-3 h-3" /> Add
+                          </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="start" className="w-44 max-h-60 overflow-y-auto">
+                          <DropdownMenuLabel className="text-xs">Select Genre</DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          {TMDB_GENRES.filter(g => {
+                            const current = (selectedMovie.genres || []).map(x => typeof x === 'object' && x.name ? x.name : String(x));
+                            return !current.includes(g);
+                          }).map(g => (
+                            <DropdownMenuItem key={g} onClick={() => {
+                              const updated = [...(selectedMovie.genres || []), g];
+                              setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, genres: updated } : m));
+                              setSelectedMovie(prev => ({ ...prev, genres: updated }));
+                              toast.success(g + ' added');
+                            }}>
+                              {g}
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -3278,59 +3346,6 @@ export default function LocalLibraryPage() {
                 </div>
               )}
 
-              {/* Genre Editor */}
-              <div className="space-y-1.5" data-testid="genre-editor">
-                <div className="flex items-center gap-2">
-                  <Tag className="w-3.5 h-3.5 text-muted-foreground" />
-                  <span className="text-xs font-medium text-muted-foreground">Genres</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {(selectedMovie.genres || []).map((g, i) => {
-                    const name = typeof g === 'object' && g.name ? g.name : String(g);
-                    return (
-                      <span key={name + i} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-primary/15 text-primary border border-primary/20">
-                        {name}
-                        <button
-                          className="hover:text-destructive transition-colors"
-                          onClick={() => {
-                            const updated = (selectedMovie.genres || []).filter((_, idx) => idx !== i);
-                            setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, genres: updated } : m));
-                            setSelectedMovie(prev => ({ ...prev, genres: updated }));
-                          }}
-                          data-testid={`remove-genre-${name}`}
-                        >
-                          <X className="w-3 h-3" />
-                        </button>
-                      </span>
-                    );
-                  })}
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full border border-dashed border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors" data-testid="add-genre-btn">
-                        <Plus className="w-3 h-3" /> Add
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" className="w-44 max-h-60 overflow-y-auto">
-                      <DropdownMenuLabel className="text-xs">Select Genre</DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      {TMDB_GENRES.filter(g => {
-                        const current = (selectedMovie.genres || []).map(x => typeof x === 'object' && x.name ? x.name : String(x));
-                        return !current.includes(g);
-                      }).map(g => (
-                        <DropdownMenuItem key={g} onClick={() => {
-                          const updated = [...(selectedMovie.genres || []), g];
-                          setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, genres: updated } : m));
-                          setSelectedMovie(prev => ({ ...prev, genres: updated }));
-                          toast.success(g + ' added');
-                        }}>
-                          {g}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              </div>
-
               {selectedMovie.needs_review && (
                 <div className="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 space-y-2" data-testid="needs-review-panel">
                   <p className="text-xs text-amber-300 flex items-center gap-1.5">
@@ -3345,27 +3360,6 @@ export default function LocalLibraryPage() {
                       <Search className="w-3 h-3 mr-1" /> Pick the right one
                     </Button>
                   </div>
-                </div>
-              )}
-
-              {(filmDirectors(selectedMovie).length > 0 || selectedMovie.runtime || selectedMovie.certification || selectedMovie.tagline || selectedMovie.imdb_id || (selectedMovie.aka && selectedMovie.aka.length > 0)) && (
-                <div className="space-y-1.5" data-testid="movie-extra-details">
-                  {selectedMovie.tagline && <p className="text-xs italic text-muted-foreground" data-testid="movie-tagline">"{selectedMovie.tagline}"</p>}
-                  {selectedMovie.aka && selectedMovie.aka.length > 0 && (
-                    <p className="text-xs text-muted-foreground" data-testid="movie-aka">Also known as: <span className="text-foreground">{selectedMovie.aka.join(' · ')}</span></p>
-                  )}
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                    {selectedMovie.certification && <span className="px-1.5 py-0.5 border border-border rounded text-[10px] font-semibold" data-testid="movie-certification">{selectedMovie.certification}</span>}
-                    {selectedMovie.runtime ? <span className="flex items-center gap-1" data-testid="movie-runtime"><Clock className="w-3 h-3" />{Math.floor(selectedMovie.runtime / 60) > 0 ? Math.floor(selectedMovie.runtime / 60) + 'h ' : ''}{selectedMovie.runtime % 60}m</span> : null}
-                    {selectedMovie.media_type === 'tv' && <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary text-[10px] font-semibold" data-testid="movie-series-badge">TV SERIES{selectedMovie.episode_count ? ' · ' + selectedMovie.episode_count + ' episodes' : ''}</span>}
-                    {filmDirectors(selectedMovie).length > 0 && <span data-testid="movie-director">{selectedMovie.media_type === 'tv' ? 'Created by' : 'Directed by'} {filmDirectors(selectedMovie).map((d, i) => (
-                      <span key={d.name + i}>{i > 0 && ', '}<button type="button" onClick={() => setPerson({ name: d.name, role: 'director', photo: d.profile_path })} className="text-foreground hover:text-primary hover:underline" data-testid={'movie-director-link-' + i}>{d.name}</button></span>
-                    ))}</span>}
-                    {selectedMovie.imdb_id && (
-                      <button className="text-amber-400 hover:underline" onClick={() => { var u = 'https://www.imdb.com/title/' + selectedMovie.imdb_id + '/'; if (window.electronAPI?.openExternal) window.electronAPI.openExternal(u); else window.open(u, '_blank'); }} data-testid="movie-imdb-link">IMDb</button>
-                    )}
-                  </div>
-                  {selectedMovie.collection_name && <p className="text-[11px] text-muted-foreground" data-testid="movie-collection-name">Part of: {selectedMovie.collection_name}</p>}
                 </div>
               )}
 
@@ -3514,9 +3508,10 @@ export default function LocalLibraryPage() {
                 </div>
               )}
               
-              <div className="p-3 bg-secondary/50 rounded-lg">
-                <p className="text-xs text-muted-foreground mb-1">File path:</p>
-                <p className="font-mono text-sm break-all">{selectedMovie.file_path}</p>
+              <div className="flex items-center gap-1 pl-3 pr-1 py-1 bg-secondary/50 rounded-lg" data-testid="detail-file-path">
+                <p className="font-mono text-xs break-all flex-1 min-w-0 py-1" title="File path">{selectedMovie.file_path}</p>
+                <Button variant="ghost" size="sm" className="h-7 w-7 p-0 shrink-0" onClick={() => copyPath(selectedMovie.file_path)} title="Copy file path" data-testid="detail-copy-path-btn"><Copy className="w-3.5 h-3.5" /></Button>
+                <Button variant="ghost" size="sm" className="h-7 w-7 p-0 shrink-0" onClick={() => openFolder(selectedMovie)} title="Open folder" data-testid="detail-open-folder-btn"><FolderOpen className="w-3.5 h-3.5" /></Button>
               </div>
 
               {/* Add to Collection */}
@@ -3530,11 +3525,6 @@ export default function LocalLibraryPage() {
               {/* AI Movie Suggestions */}
               {movies.length > 1 && (
                 <div className="space-y-2" data-testid="ai-suggestions-section">
-                  <div className="flex items-center justify-between">
-                    <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-                      <Wand2 className="w-3.5 h-3.5" /> AI Suggestions
-                    </p>
-                  </div>
                   {aiSuggestions.length === 0 && !aiLoading && !aiError && (
                     <SparkleHover active={aiButtonHover}>
                       <Button
@@ -3547,7 +3537,7 @@ export default function LocalLibraryPage() {
                         data-testid="get-ai-suggestions-btn"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
-                        If you liked this, you might also enjoy...
+                        AI picks: if you liked this, you might also enjoy…
                       </Button>
                     </SparkleHover>
                   )}
@@ -3622,41 +3612,16 @@ export default function LocalLibraryPage() {
                 <Button variant="outline" onClick={() => setMergeTarget(selectedMovie)} title="Merge other cards into this one as parts" data-testid="merge-parts-btn">
                   <Layers className="w-4 h-4" />
                 </Button>
-                <Button variant="outline" onClick={() => copyPath(selectedMovie.file_path)}>
-                  <Copy className="w-4 h-4" />
-                </Button>
               </div>
 
-              <div className="flex gap-2">
-                <Button 
-                  variant="outline" 
-                  className="flex-1"
-                  onClick={() => openFolder(selectedMovie)}
-                >
-                  <FolderOpen className="w-4 h-4 mr-2" />
-                  Open Folder
+              <div className="flex items-center gap-1.5 -mt-1" data-testid="detail-secondary-actions">
+                <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground hover:text-foreground" onClick={() => resetMetadata(selectedMovie)} data-testid="reset-metadata-btn">
+                  <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Reset Metadata
                 </Button>
                 <Button
-                  variant="outline"
-                  className="flex-1"
-                  onClick={() => resetMetadata(selectedMovie)}
-                  data-testid="reset-metadata-btn"
-                >
-                  <RotateCcw className="w-4 h-4 mr-2" />
-                  Reset Metadata
-                </Button>
-              </div>
-
-              <div className="flex gap-2">
-                <Button 
-                  variant="outline" 
-                  className="flex-1"
-                  onClick={closeDetail}
-                >
-                  Close
-                </Button>
-                <Button 
-                  variant="destructive"
+                  variant="ghost"
+                  size="sm"
+                  className="h-7 text-xs ml-auto text-destructive/80 hover:text-destructive hover:bg-destructive/10"
                   onClick={() => {
                     if (skipRemoveConfirm) {
                       removeMovie(selectedMovie.id);
@@ -3666,8 +3631,7 @@ export default function LocalLibraryPage() {
                   }}
                   data-testid="remove-movie-btn"
                 >
-                  <Trash2 className="w-4 h-4 mr-2" />
-                  Remove from Database
+                  <Trash2 className="w-3.5 h-3.5 mr-1.5" /> Remove from Database
                 </Button>
               </div>
             </CardContent>

@@ -2991,6 +2991,7 @@ CHANGELOG = [
             "New \"Video still\" poster look: the app picks a frame from the video itself (skipping black or washed-out frames), grades it and adds the title, year and tagline. It shows six stills from across the video at once: click the best one, or \"New set of stills\" for six more",
             "Manage Folders now stays open after you rename or remove a folder, so you can make several changes in a row",
             "Remove several folders at once: tick them in Manage Folders and click Remove",
+            "Tidier movie card: details, tagline and genres sit beside the poster; file path has copy and open-folder buttons built in; smaller Reset and Remove buttons free up room (about a fifth shorter, nothing hidden)",
         ],
     },
     {
