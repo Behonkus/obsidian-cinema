@@ -24,7 +24,7 @@ export const CustomEntryDialog = ({ movie, onSave, onClose }) => {
   const [saving, setSaving] = useState(false);
   const fileRef = useRef(null);
   const set = (k) => (e) => setF((p) => ({ ...p, [k]: k === 'year' || k === 'runtime' ? e.target.value.replace(/\D/g, '').slice(0, 4) : e.target.value }));
-  const ap = useAutoPoster(f.title, f.year);
+  const ap = useAutoPoster(f.title, f.year, movie.file_path || movie.parts?.[0]?.file_path);
   const auto = ap.src;
   const preview = upload ? upload.existing || upload.dataUrl || 'file://' + upload.sourcePath : auto;
 
@@ -65,7 +65,11 @@ export const CustomEntryDialog = ({ movie, onSave, onClose }) => {
         </DialogHeader>
         <div className="grid sm:grid-cols-[200px_1fr] gap-5">
           <div className="space-y-2">
-            <img src={preview} alt="Poster preview" className="w-full aspect-[2/3] object-cover rounded-lg border border-border shadow-xl shadow-black/40" data-testid="custom-poster-preview" />
+            {preview
+              ? <img src={preview} alt="Poster preview" className="w-full aspect-[2/3] object-cover rounded-lg border border-border shadow-xl shadow-black/40" data-testid="custom-poster-preview" />
+              : <div className="w-full aspect-[2/3] rounded-lg border border-border bg-secondary/60 flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground" data-testid="custom-poster-preview-loading">
+                  <Loader2 className={'w-5 h-5 ' + (ap.still.loading ? 'animate-spin text-primary' : '')} />{ap.still.loading ? 'Picking a still…' : 'No still yet'}
+                </div>}
             <Button variant="secondary" size="sm" className="w-full" onClick={pick} data-testid="custom-upload-poster-btn"><Upload className="w-4 h-4 mr-1.5" />Upload poster</Button>
             {upload && <Button variant="ghost" size="sm" className="w-full" onClick={() => setUpload(null)} data-testid="custom-auto-poster-btn"><Wand2 className="w-4 h-4 mr-1.5" />Use auto-made poster</Button>}
             {!upload && <PosterStyleControls ap={ap} />}
@@ -82,7 +86,7 @@ export const CustomEntryDialog = ({ movie, onSave, onClose }) => {
             <Field label="Synopsis"><Textarea value={f.overview} onChange={set('overview')} rows={4} data-testid="custom-synopsis-input" /></Field>
             <div className="flex justify-end gap-2 pt-1">
               <Button variant="ghost" onClick={onClose} data-testid="custom-cancel-btn">Cancel</Button>
-              <Button onClick={save} disabled={saving || !f.title.trim()} data-testid="custom-save-btn">{saving && <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />}Save custom entry</Button>
+              <Button onClick={save} disabled={saving || !f.title.trim() || !preview} data-testid="custom-save-btn">{saving && <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />}Save custom entry</Button>
             </div>
           </div>
         </div>

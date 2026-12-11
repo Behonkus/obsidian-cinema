@@ -2988,6 +2988,7 @@ CHANGELOG = [
             "Confirming an uncertain match with \"Yes, correct\" now closes the details window straight away and offers \"Next uncertain \u2192\" so you can clear them in a row",
             "Match Helper custom entries get the same poster looks (Classic, Neon, Minimal, Retro) and New colours button as the poster editor",
             "Add your own tagline, like \"Summer 2004\", to auto-made posters in any look",
+            "New \"Video still\" poster look: the app picks a frame from the video itself (skipping black or washed-out frames), grades it and adds the title, year and tagline. Click \"Try another still\" for a different moment",
         ],
     },
     {

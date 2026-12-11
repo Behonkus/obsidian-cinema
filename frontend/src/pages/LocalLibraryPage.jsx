@@ -3427,7 +3427,7 @@ export default function LocalLibraryPage() {
                   </div>
 
                   {posterMode === 'auto' && (
-                    <AutoPosterMaker title={selectedMovie.title} year={selectedMovie.year}
+                    <AutoPosterMaker title={selectedMovie.title} year={selectedMovie.year} filePath={selectedMovie.file_path || selectedMovie.parts?.[0]?.file_path}
                       onUse={async (dataUrl) => { const url = await storePoster(selectedMovie.id, { dataUrl }); updateMoviePoster(selectedMovie.id, url); toast.success('Poster created'); }} />
                   )}
 

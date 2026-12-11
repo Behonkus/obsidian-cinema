@@ -253,6 +253,9 @@ box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matc
     "pick the right match. Titles with apostrophes, dashes or \u201c&amp;\u201d (Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) "
     "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Match Helper \u203a Retry all automatically</b>.", "tip")
 
+h2("Making your own posters")
+p("Open a title\u2019s poster, choose <b>Auto-make</b>, and pick a look: <b>Classic</b>, <b>Neon</b>, <b>Minimal</b>, <b>Retro</b> or <b>Video still</b>. <b>Video still</b> grabs a frame from the video file itself and turns it into a poster; click <b>Try another still</b> for a different moment. Add an optional tagline such as \u201cSummer 2004\u201d, then <b>Use this poster</b>. A few older formats (such as some AVI files) can\u2019t be read for stills \u2014 use another look for those.")
+
 h2("Match Helper: fixing titles with no match")
 p("Open <b>Tools \u203a Match Helper</b> (or <b>Open Match Helper</b> while the No Match filter is on). It works through every title that found no match:")
 bullets(["<b>One by one</b>: each title shows why it may not have matched (no year in the name, looks like a TV episode, words run together, extra words, accents\u2026) with a tip, plus a pick list of likely matches found by trying many spellings, the folder name, and with or without the year. Click the right poster to match it, or edit the search and year and search again.",
