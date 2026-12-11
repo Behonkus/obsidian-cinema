@@ -20,7 +20,7 @@ const COLOR_OPTIONS = [
 ];
 
 const GlowColorPicker = ({ value, onPick }) => (
-  <div className="space-y-1" data-testid="glow-color-setting">
+  <div className="flex flex-wrap items-center gap-2" data-testid="glow-color-setting">
     <span className="text-xs font-medium text-foreground">Glow colour</span>
     <div className="flex rounded-full border border-border p-0.5 bg-secondary/40 w-fit">
       {COLOR_OPTIONS.map(o => (
@@ -127,7 +127,7 @@ const FlipSettings = () => {
 const DensitySetting = () => {
   const d = useCardDensity();
   return (
-    <div className="space-y-1.5 pt-2 border-t border-border/50" data-testid="density-setting">
+    <div className="pt-3 space-y-1" data-testid="density-setting">
       <p className="text-xs font-medium">Movie card size</p>
       <Pills items={DENSITIES} value={d} onPick={setCardDensity} prefix="density" />
       <p className="text-[11px] text-muted-foreground">Compact fits everything in less space. Comfortable gives a wider card with a bigger poster, larger text and more breathing room.</p>
@@ -148,6 +148,7 @@ export const EffectsSetting = () => {
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3 space-y-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <div className="inline-flex rounded-full border border-border p-0.5 bg-secondary/40">
           {OPTIONS.map(o => (
             <button
@@ -162,10 +163,13 @@ export const EffectsSetting = () => {
           ))}
         </div>
         <p className="text-[11px] text-muted-foreground" data-testid="effects-hint">{hint}</p>
+        </div>
         <GlowSlider />
-        <ShelfModePicker />
+        <div className="grid sm:grid-cols-2 gap-x-5">
+          <ShelfModePicker />
+          <DensitySetting />
+        </div>
         <FlipSettings />
-        <DensitySetting />
       </CardContent>
     </Card>
   );

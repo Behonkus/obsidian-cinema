@@ -2997,6 +2997,7 @@ CHANGELOG = [
             "Collections and AI picks share one line on the movie card; long synopses get a \"more\" link to read them in full",
             "Smaller Play button sharing one row with Merge, Reset and Remove",
             "Movie card size: pick Compact or Comfortable in Settings › Visual Effects, or with the small expand button on the card itself",
+            "Tidier Settings page: balanced columns, compact poster size and effects controls, library tools in a neat three-across grid, feature list folded away (about a quarter shorter)",
         ],
     },
     {

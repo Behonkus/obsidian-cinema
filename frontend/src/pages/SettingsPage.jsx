@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { openUserGuide } from "@/lib/userGuide";
 import { HelpLink } from "@/components/HelpLink";
-import { BookOpen } from "lucide-react";
+import { BookOpen, ChevronRight } from "lucide-react";
 import { EffectsSetting } from "@/components/EffectsSetting";
 import { AutoUpdateLibrarySetting } from "@/components/AutoUpdateLibrarySetting";
 import { useNavigate } from "react-router-dom";
@@ -792,8 +792,8 @@ export default function SettingsPage() {
         </motion.div>
       </div>
       
-      <div className="grid gap-4 md:grid-cols-2 items-start">
-        <div className="space-y-4">
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="space-y-4 flex flex-col">
         {/* TMDB API Key Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -1206,8 +1206,9 @@ export default function SettingsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.27 }}
+            className="flex-1"
           >
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-border h-full">
               <CardHeader className="pb-1 pt-3 px-4">
                 <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                   <Copy className="w-4 h-4 text-primary" />
@@ -1374,9 +1375,9 @@ export default function SettingsPage() {
               <Separator />
 
               {/* Poster Size */}
-              <div>
-                <Label className="text-xs font-medium mb-2 block">Poster Size</Label>
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-3">
+                <Label className="text-xs font-medium">Poster Size</Label>
+                <div className="inline-flex rounded-full border border-border p-0.5 bg-secondary/40">
                   {[
                     { key: 'small', label: 'S' },
                     { key: 'medium', label: 'M' },
@@ -1390,10 +1391,10 @@ export default function SettingsPage() {
                           setGridSize(size.key);
                           localStorage.setItem('obsidian_cinema_grid_size', size.key);
                         }}
-                        className={'flex-1 py-2 rounded-lg border-2 transition-all text-center ' + (active ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/30')}
+                        className={'w-9 h-7 rounded-full text-xs font-medium transition-colors ' + (active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
                         data-testid={'settings-grid-' + size.key}
                       >
-                        <p className={'text-sm font-medium ' + (active ? 'text-primary' : 'text-foreground')}>{size.label}</p>
+                        {size.label}
                       </button>
                     );
                   })}
@@ -1429,7 +1430,7 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="px-4 pb-3">
               <AutoUpdateLibrarySetting />
-              <div className="grid md:grid-cols-2 gap-3">
+              <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
               {/* Recently Deleted */}
               <div className="p-3 rounded-lg border border-border bg-secondary/30 space-y-2">
                 <div>
@@ -1647,8 +1648,53 @@ export default function SettingsPage() {
                 </Button>
               </div>
 
+              {/* Poster Cache — critical */}
+              <div className="p-3 rounded-lg border border-destructive/20 bg-secondary/30 space-y-2">
+                <div>
+                  <p className="font-medium text-foreground text-sm">Poster Cache</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {posterCount > 0
+                      ? `${posterCount} posters cached. Clearing removes URLs only — movies and metadata remain.`
+                      : 'No poster data cached.'}
+                  </p>
+                </div>
+                {posterCount > 0 && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-destructive border-destructive/30 hover:bg-destructive/10"
+                    onClick={function() { setShowClearPostersConfirm(true); }}
+                    data-testid="settings-clear-posters-btn"
+                  >
+                    <Trash2 className="w-4 h-4 mr-2" />
+                    Clear All Posters ({posterCount})
+                  </Button>
+                )}
+              </div>
+
+              {/* Reset Library — most critical */}
+              <div className="p-3 rounded-lg border border-destructive/20 bg-destructive/5 space-y-2">
+                <div>
+                  <p className="font-medium text-destructive text-sm">Reset Entire Library</p>
+                  <p className="text-xs text-foreground font-medium mt-1">
+                    Your actual movie files on disk are never touched.
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Clears the app's internal database only — movie list, collections, poster data, and directories. Start fresh.
+                  </p>
+                </div>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={function() { setShowResetConfirm(true); }}
+                  data-testid="settings-clear-library-btn"
+                >
+                  Reset Library Database
+                </Button>
+              </div>
+
               {/* Re-link Moved Files — spans full width */}
-              <div className="md:col-span-2 p-3 rounded-lg border border-primary/30 bg-primary/5 space-y-2">
+              <div className="col-span-full p-3 rounded-lg border border-primary/30 bg-primary/5 space-y-2">
                 <div>
                   <p className="font-medium text-foreground text-sm flex items-center gap-2">
                     <Link2 className="w-4 h-4 text-primary" /> Re-link Moved Files
@@ -1823,7 +1869,7 @@ export default function SettingsPage() {
               </div>
 
               {/* Backup & Restore — spans full width */}
-              <div className="md:col-span-2 p-3 rounded-lg border border-border bg-secondary/30 space-y-2">
+              <div className="col-span-full p-3 rounded-lg border border-border bg-secondary/30 space-y-2">
                 <div>
                   <p className="font-medium text-foreground text-sm flex items-center gap-2">
                     <FolderArchive className="w-4 h-4" /> Backup & Restore
@@ -1883,48 +1929,6 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              {/* Poster Cache — critical */}
-              <div className="p-3 rounded-lg border border-destructive/20 bg-secondary/30 space-y-2">
-                <div>
-                  <p className="font-medium text-foreground text-sm">Poster Cache</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {posterCount > 0
-                      ? `${posterCount} posters cached. Clearing removes URLs only — movies and metadata remain.`
-                      : 'No poster data cached.'}
-                  </p>
-                </div>
-                {posterCount > 0 && (
-                  <Button
-                    variant="outline"
-                    className="text-destructive border-destructive/30 hover:bg-destructive/10"
-                    onClick={function() { setShowClearPostersConfirm(true); }}
-                    data-testid="settings-clear-posters-btn"
-                  >
-                    <Trash2 className="w-4 h-4 mr-2" />
-                    Clear All Posters ({posterCount})
-                  </Button>
-                )}
-              </div>
-
-              {/* Reset Library — most critical */}
-              <div className="p-3 rounded-lg border border-destructive/20 bg-destructive/5 space-y-2">
-                <div>
-                  <p className="font-medium text-destructive text-sm">Reset Entire Library</p>
-                  <p className="text-xs text-foreground font-medium mt-1">
-                    Your actual movie files on disk are never touched.
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Clears the app's internal database only — movie list, collections, poster data, and directories. Start fresh.
-                  </p>
-                </div>
-                <Button
-                  variant="destructive"
-                  onClick={function() { setShowResetConfirm(true); }}
-                  data-testid="settings-clear-library-btn"
-                >
-                  Reset Library Database
-                </Button>
-              </div>
               </div>
             </CardContent>
           </Card>
@@ -1947,7 +1951,7 @@ export default function SettingsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="px-4 pb-3">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 p-3 rounded-lg bg-primary/5 border border-primary/20" data-testid="settings-user-guide">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-3 p-3 rounded-lg bg-primary/5 border border-primary/20" data-testid="settings-user-guide">
                 <div className="flex items-center gap-3 min-w-0">
                   <BookOpen className="w-5 h-5 text-primary shrink-0" />
                   <div className="min-w-0">
@@ -1955,11 +1959,33 @@ export default function SettingsPage() {
                     <p className="text-xs text-muted-foreground">Step-by-step help for adding folders, TV shows, drives, backups and troubleshooting.</p>
                   </div>
                 </div>
-                <Button size="sm" variant="outline" className="gap-1.5" onClick={openUserGuide} data-testid="settings-user-guide-btn">
-                  <BookOpen className="w-4 h-4" /> Open User Guide
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button size="sm" variant="outline" className="gap-1.5" onClick={openUserGuide} data-testid="settings-user-guide-btn">
+                    <BookOpen className="w-4 h-4" /> Open User Guide
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-1.5"
+                    title="Questions, feedback, or feature requests?"
+                    onClick={() => {
+                      if (isElectron()) {
+                        window.electronAPI.openExternal('mailto:obsidiancinemaplus@gmail.com?subject=Obsidian Cinema Feedback');
+                      } else {
+                        window.open('mailto:obsidiancinemaplus@gmail.com?subject=Obsidian Cinema Feedback', '_blank');
+                      }
+                    }}
+                    data-testid="contact-email-btn"
+                  >
+                    <Mail className="w-3.5 h-3.5" /> Contact Us
+                  </Button>
+                </div>
               </div>
-              <div className="grid md:grid-cols-3 gap-4 text-sm">
+              <details className="group" data-testid="settings-feature-list">
+                <summary className="cursor-pointer select-none text-xs text-muted-foreground hover:text-foreground transition-colors list-none flex items-center gap-1.5">
+                  <ChevronRight className="w-3.5 h-3.5 transition-transform group-open:rotate-90" /> See everything Obsidian Cinema can do
+                </summary>
+              <div className="grid md:grid-cols-3 gap-4 text-xs mt-3">
                 <div>
                   <h4 className="font-medium text-foreground mb-2">Library</h4>
                   <ul className="space-y-1 text-muted-foreground">
@@ -2001,27 +2027,7 @@ export default function SettingsPage() {
                   </ul>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
-                <div className="text-xs text-muted-foreground">
-                  Questions, feedback, or feature requests?
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="text-xs gap-1.5"
-                  onClick={() => {
-                    if (isElectron()) {
-                      window.electronAPI.openExternal('mailto:obsidiancinemaplus@gmail.com?subject=Obsidian Cinema Feedback');
-                    } else {
-                      window.open('mailto:obsidiancinemaplus@gmail.com?subject=Obsidian Cinema Feedback', '_blank');
-                    }
-                  }}
-                  data-testid="contact-email-btn"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                  Contact Us
-                </Button>
-              </div>
+              </details>
             </CardContent>
           </Card>
         </motion.div>
