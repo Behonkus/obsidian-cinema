@@ -32,6 +32,8 @@ import {
   Edit2,
   Sparkles,
   Wand2,
+  Maximize2,
+  Minimize2,
   FileEdit,
   Users,
   RotateCcw,
@@ -88,7 +90,7 @@ import PdfExportDialog from "@/components/PdfExportDialog";
 import { LibraryHeader } from "@/components/LibraryHeader";
 import { WelcomeGuide } from "@/components/WelcomeGuide";
 import { LibraryTools } from "@/components/LibraryTools";
-import { useEffectsLevel } from "@/lib/effects";
+import { useEffectsLevel, useCardDensity, setCardDensity } from "@/lib/effects";
 import { getPosterColor } from "@/lib/posterColor";
 import { rootOf, loadDriveNames, driveLabel, DRIVE_NAMES_KEY } from "@/lib/driveRoots";
 import { DriveNameEditor } from "@/components/DriveNameEditor";
@@ -381,14 +383,14 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
 });
 
 // Clamped synopsis with a "more" link only when the text actually overflows
-function SynopsisText({ text, onEdit }) {
+function SynopsisText({ text, onEdit, lines = 3 }) {
   const ref = useRef(null);
   const [open, setOpen] = useState(false);
   const [long, setLong] = useState(false);
   useEffect(() => { const el = ref.current; if (el && !open) setLong(el.scrollHeight > el.clientHeight + 1); }, [text, open]);
   return (
     <div className="text-sm text-muted-foreground" data-testid="synopsis-block">
-      <p ref={ref} className={'cursor-pointer hover:text-foreground transition-colors group ' + (open ? '' : 'line-clamp-3')} onClick={onEdit} title="Click to edit synopsis" data-testid="synopsis-editable">
+      <p ref={ref} className={'cursor-pointer hover:text-foreground transition-colors group ' + (open ? '' : lines > 3 ? 'line-clamp-6' : 'line-clamp-3')} onClick={onEdit} title="Click to edit synopsis" data-testid="synopsis-editable">
         {text}
         <Edit2 className="inline w-3 h-3 ml-1 -mt-0.5 opacity-0 group-hover:opacity-50" />
       </p>
@@ -452,6 +454,7 @@ export default function LocalLibraryPage() {
   const [quickFilter, setQuickFilter] = useState(() => searchParams.get('qf') || null);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [posterPopId, setPosterPopId] = useState(null);
+  const comfy = useCardDensity() === 'comfortable';
   const [lobbyPick, setLobbyPick] = useState(null);
   const [lobbyRun, setLobbyRun] = useState(null);
   const [tmdbApiKey, setTmdbApiKey] = useState('');
@@ -2975,9 +2978,17 @@ export default function LocalLibraryPage() {
       {selectedMovie && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 [perspective:1800px]"
              onClick={closeDetail}>
-          <FlipIn ref={flipRef} originId={selectedMovie.id} poster={selectedMovie.poster_path}>
-          <Card className={'oc-detail oc-flip-front max-w-xl w-full max-h-[90vh] overflow-y-auto relative ' + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
-            <CardContent className="p-5 space-y-3.5 relative">
+          <FlipIn ref={flipRef} originId={selectedMovie.id} poster={selectedMovie.poster_path} wide={comfy}>
+          <Card className={'oc-detail oc-flip-front w-full max-h-[90vh] overflow-y-auto relative ' + (comfy ? 'oc-comfy ' : '') + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
+            <CardContent className={(comfy ? 'p-7 space-y-5' : 'p-5 space-y-3.5') + ' relative'}>
+              <button
+                onClick={() => setCardDensity(comfy ? 'compact' : 'comfortable')}
+                className="absolute top-3.5 right-11 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors z-10"
+                title={comfy ? 'Switch to Compact card' : 'Switch to Comfortable card'}
+                data-testid="detail-density-toggle"
+              >
+                {comfy ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              </button>
               {/* Close X */}
               <button
                 onClick={closeDetail}
@@ -2988,7 +2999,7 @@ export default function LocalLibraryPage() {
               </button>
               <div className="flex gap-4">
                 <div 
-                  className="w-24 h-36 rounded-lg overflow-hidden bg-secondary flex items-center justify-center cursor-pointer group relative shrink-0"
+                  className={(comfy ? 'w-36' : 'w-24 h-36') + ' rounded-lg overflow-hidden bg-secondary flex items-center justify-center cursor-pointer group relative shrink-0'} style={comfy ? { height: '13.5rem' } : undefined}
                   onClick={() => { if (posterMode) { setPosterMode(null); } else { setPosterMode('search'); setPosterSearch(selectedMovie.title || ''); searchPosters(selectedMovie.title || ''); } }}
                   data-testid="poster-change-trigger"
                 >
@@ -3016,7 +3027,7 @@ export default function LocalLibraryPage() {
                     </div>
                   )}
                 </div>
-                <div className="flex-1 min-w-0 pr-6">
+                <div className={'flex-1 min-w-0 ' + (comfy ? 'pr-14 space-y-1' : 'pr-12')}>
                   {editingTitle ? (
                     <div className="flex items-center gap-1.5" data-testid="edit-title-input-wrapper">
                       <Input
@@ -3050,7 +3061,7 @@ export default function LocalLibraryPage() {
                     </div>
                   ) : (
                     <h2
-                      className="text-xl font-bold group flex items-center gap-1.5 select-text"
+                      className={(comfy ? 'text-2xl' : 'text-xl') + ' font-bold group flex items-center gap-1.5 select-text'}
                       data-testid="movie-title-editable"
                     >
                       <span
@@ -3297,7 +3308,7 @@ export default function LocalLibraryPage() {
                   </div>
                 </div>
               ) : selectedMovie.overview ? (
-                <SynopsisText key={selectedMovie.id} text={selectedMovie.overview} onEdit={() => { setEditingSynopsis(true); setSynopsisInput(selectedMovie.overview); }} />
+                <SynopsisText key={selectedMovie.id + comfy} text={selectedMovie.overview} lines={comfy ? 6 : 3} onEdit={() => { setEditingSynopsis(true); setSynopsisInput(selectedMovie.overview); }} />
               ) : (
                 <div className="flex flex-wrap gap-2">
                   <Button
@@ -3602,11 +3613,11 @@ export default function LocalLibraryPage() {
               )}
 
               <div className="flex flex-wrap items-center gap-2">
-                <Button size="sm" className={'h-8 px-4 text-xs ' + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? 'secondary' : 'default'} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
+                <Button size="sm" className={(comfy ? 'h-10 px-6 text-sm ' : 'h-8 px-4 text-xs ') + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? 'secondary' : 'default'} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
                   {detailOffline ? <HardDrive className="w-3.5 h-3.5 mr-1.5" /> : <Play className="w-3.5 h-3.5 mr-1.5" />}
                   {detailOffline ? `Drive offline · ${driveLabel(rootOf(selectedMovie.file_path), driveNames)}` : isMultiPart(selectedMovie) ? 'Play a Part…' : 'Play (Default Player)'}
                 </Button>
-                <Button variant="outline" size="sm" className="h-8 w-8 p-0" onClick={() => setMergeTarget(selectedMovie)} title="Merge other cards into this one as parts" data-testid="merge-parts-btn">
+                <Button variant="outline" size="sm" className={(comfy ? 'h-10 w-10' : 'h-8 w-8') + ' p-0'} onClick={() => setMergeTarget(selectedMovie)} title="Merge other cards into this one as parts" data-testid="merge-parts-btn">
                   <Layers className="w-3.5 h-3.5" />
                 </Button>
                 <div className="flex items-center gap-0.5 ml-auto" data-testid="detail-secondary-actions">

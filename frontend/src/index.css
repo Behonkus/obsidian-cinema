@@ -573,3 +573,7 @@ code {
 .oc-cast-strip { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
 .oc-cast-strip::-webkit-scrollbar { height: 4px; }
 .oc-cast-strip::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
+.oc-comfy [data-testid^="cast-member-"] > :first-child { width: 2.25rem; height: 2.25rem; }
+.oc-comfy [data-testid^="cast-member-"] { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.oc-comfy [data-testid="synopsis-block"] { font-size: 0.95rem; line-height: 1.65; }
+.oc-comfy [data-testid="movie-extra-details"] .text-xs { font-size: 0.8rem; }

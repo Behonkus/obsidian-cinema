@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
-import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref, FLIP_MODES, getFlipMode, setFlipMode, FLIP_SPEEDS, getFlipSpeed, setFlipSpeed } from "@/lib/effects";
+import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref, FLIP_MODES, getFlipMode, setFlipMode, FLIP_SPEEDS, getFlipSpeed, setFlipSpeed, DENSITIES, useCardDensity, setCardDensity } from "@/lib/effects";
 import { GlowPreview } from "@/components/GlowPreview";
 import { SHELF_MODES, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 
@@ -124,6 +124,17 @@ const FlipSettings = () => {
   );
 };
 
+const DensitySetting = () => {
+  const d = useCardDensity();
+  return (
+    <div className="space-y-1.5 pt-2 border-t border-border/50" data-testid="density-setting">
+      <p className="text-xs font-medium">Movie card size</p>
+      <Pills items={DENSITIES} value={d} onPick={setCardDensity} prefix="density" />
+      <p className="text-[11px] text-muted-foreground">Compact fits everything in less space. Comfortable gives a wider card with a bigger poster, larger text and more breathing room.</p>
+    </div>
+  );
+};
+
 export const EffectsSetting = () => {
   const [pref, setPref] = useState(getEffectsPref);
   const pick = (id) => { setEffectsPref(id); setPref(id); };
@@ -154,6 +165,7 @@ export const EffectsSetting = () => {
         <GlowSlider />
         <ShelfModePicker />
         <FlipSettings />
+        <DensitySetting />
       </CardContent>
     </Card>
   );

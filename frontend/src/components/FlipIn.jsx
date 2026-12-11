@@ -27,7 +27,7 @@ const shade = (el, from, to, duration, easing) => el.parentElement && el.parentE
   [{ backgroundColor: `rgba(0,0,0,${from})` }, { backgroundColor: `rgba(0,0,0,${to})` }], { duration, easing, fill: 'forwards' });
 
 // Details window flips over out of the poster that was clicked, and back into it on close
-export const FlipIn = forwardRef(({ originId, poster, children }, ref) => {
+export const FlipIn = forwardRef(({ originId, poster, wide, children }, ref) => {
   const el = useRef(null);
   useLayoutEffect(() => {
     if (!animOk(el.current, 'in')) return undefined;
@@ -53,7 +53,7 @@ export const FlipIn = forwardRef(({ originId, poster, children }, ref) => {
     }),
   }), [originId]);
   return (
-    <div ref={el} className="oc-flip relative max-w-lg w-full" data-testid="detail-flip">
+    <div ref={el} className={'oc-flip relative w-full ' + (wide ? 'max-w-2xl' : 'max-w-lg')} data-testid="detail-flip">
       <div className="oc-flip-back absolute inset-0 rounded-xl overflow-hidden bg-card border border-border" aria-hidden="true">
         {poster && <img src={poster} alt="" decoding="sync" className="w-full h-full object-cover" />}
       </div>

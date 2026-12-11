@@ -2996,6 +2996,7 @@ CHANGELOG = [
             "Poster tools fold into a small bar on the movie card and only open when you pick Search TMDB, Image URL or Auto-make",
             "Collections and AI picks share one line on the movie card; long synopses get a \"more\" link to read them in full",
             "Smaller Play button sharing one row with Merge, Reset and Remove",
+            "Movie card size: pick Compact or Comfortable in Settings › Visual Effects, or with the small expand button on the card itself",
         ],
     },
     {

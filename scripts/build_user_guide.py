@@ -253,6 +253,9 @@ box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matc
     "pick the right match. Titles with apostrophes, dashes or \u201c&amp;\u201d (Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) "
     "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Match Helper \u203a Retry all automatically</b>.", "tip")
 
+h2("Movie card size")
+p("Prefer a roomier details card? Choose <b>Compact</b> or <b>Comfortable</b> under <b>Settings \u203a Library Visual Effects \u203a Movie card size</b>, or click the small expand icon beside the red X on any movie card. Comfortable is wider, with a bigger poster, larger text and longer synopsis preview. Your choice is remembered.")
+
 h2("Removing several folders at once")
 p("In <b>Manage Folders</b>, tick the box beside each folder you want gone. A bar shows how many folders and titles are ticked; click <b>Remove</b> and confirm. <b>Tick all</b> and <b>Clear</b> help with big changes. Files on your drives are never deleted, and the window stays open afterwards.")
 

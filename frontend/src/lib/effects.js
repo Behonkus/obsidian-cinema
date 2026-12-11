@@ -23,6 +23,16 @@ export const getFlipSpeed = () => localStorage.getItem(FLIP_SPEED_KEY) || 'norma
 export const setFlipSpeed = (v) => localStorage.setItem(FLIP_SPEED_KEY, v);
 export const flipFactor = () => (FLIP_SPEEDS.find(s => s.id === getFlipSpeed()) || FLIP_SPEEDS[1]).factor;
 
+export const DENSITY_KEY = 'obsidian_cinema_card_density';
+export const DENSITIES = [{ id: 'compact', label: 'Compact' }, { id: 'comfortable', label: 'Comfortable' }];
+export const getCardDensity = () => (localStorage.getItem(DENSITY_KEY) === 'comfortable' ? 'comfortable' : 'compact');
+export const setCardDensity = (v) => { localStorage.setItem(DENSITY_KEY, v); window.dispatchEvent(new Event('oc-density')); };
+export const useCardDensity = () => {
+  const [d, setD] = useState(getCardDensity);
+  useEffect(() => { const on = () => setD(getCardDensity()); window.addEventListener('oc-density', on); return () => window.removeEventListener('oc-density', on); }, []);
+  return d;
+};
+
 export const GLOW_COLOR_KEY = 'obsidian_cinema_glow_color';
 export const getGlowColorPref = () => localStorage.getItem(GLOW_COLOR_KEY) || 'poster';
 export const setGlowColorPref = (v) => localStorage.setItem(GLOW_COLOR_KEY, v);
