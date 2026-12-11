@@ -133,9 +133,11 @@ const DRAW = {
     g.strokeStyle = `hsla(${h},70%,70%,0.35)`; g.lineWidth = 2; g.strokeRect(24, 24, 452, 702);
     g.fillStyle = `hsla(${h},80%,75%,0.9)`; g.fillRect(60, 300, 60, 4);
     g.fillStyle = '#f5f1e8'; g.font = 'bold 50px Georgia, serif';
-    wrapLines(g, String(title || 'Untitled').toUpperCase(), 380).forEach((l, i) => g.fillText(l, 60, 330 + i * 60, 390));
+    const cl = wrapLines(g, String(title || 'Untitled').toUpperCase(), 380);
+    cl.forEach((l, i) => g.fillText(l, 60, 330 + i * 60, 390));
     if (year) { g.font = '28px Georgia, serif'; g.fillStyle = `hsla(${h},60%,80%,0.85)`; g.fillText(String(year), 60, 250); }
     g.font = '16px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText('MY COLLECTION', 60, 680);
+    return 330 + cl.length * 60;
   },
   neon(g, title, year, h) {
     g.fillStyle = '#07060b'; g.fillRect(0, 0, 500, 750);
@@ -152,16 +154,19 @@ const DRAW = {
     g.shadowBlur = 14; g.fillStyle = c1; g.font = '600 26px Arial, sans-serif';
     if (year) g.fillText(String(year), 250, top - 56);
     g.shadowBlur = 0; g.font = '15px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillText('MY COLLECTION', 250, 670);
+    return top + lines.length * 62;
   },
   minimal(g, title, year, h) {
     g.fillStyle = `hsl(${h},18%,92%)`; g.fillRect(0, 0, 500, 750);
     g.fillStyle = `hsl(${h},55%,45%)`; g.beginPath(); g.arc(380, 190, 70, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#16151a'; g.font = '300 44px "Helvetica Neue", Arial, sans-serif';
-    wrapLines(g, title, 380).forEach((l, i) => g.fillText(l, 56, 470 + i * 52, 390));
+    const ml = wrapLines(g, title, 380);
+    ml.forEach((l, i) => g.fillText(l, 56, 470 + i * 52, 390));
     g.fillStyle = 'rgba(22,21,26,0.25)'; g.fillRect(56, 445, 380, 1);
     g.fillStyle = 'rgba(22,21,26,0.6)'; g.font = '18px "Helvetica Neue", Arial, sans-serif';
     if (year) g.fillText(String(year), 56, 410);
     g.fillText('My collection', 56, 690);
+    return 470 + ml.length * 52;
   },
   retro(g, title, year, h) {
     const sky = g.createLinearGradient(0, 0, 0, 750);
@@ -184,7 +189,14 @@ const DRAW = {
 };
 
 // A stylish poster drawn from the title, for titles without artwork
-export function makeAutoPoster(title, year, shift = 0, style = 'classic') {
+const TAGLINE = {
+  classic: (h) => ({ x: 60, y: 628, align: 'left', font: 'italic 24px Georgia, serif', color: `hsla(${h},60%,82%,0.9)` }),
+  neon: (h) => ({ x: 250, y: 600, align: 'center', font: 'italic 600 24px Arial, sans-serif', color: `hsl(${(h + 150) % 360},100%,70%)`, glow: true }),
+  minimal: () => ({ x: 56, y: 648, align: 'left', font: 'italic 20px "Helvetica Neue", Arial, sans-serif', color: 'rgba(22,21,26,0.7)' }),
+  retro: () => ({ x: 250, y: 482, align: 'center', font: 'italic bold 22px Georgia, serif', color: '#ffe27a', fixed: true }),
+};
+
+export function makeAutoPoster(title, year, shift = 0, style = 'classic', tagline = '') {
   const c = document.createElement('canvas');
   c.width = 500; c.height = 750;
   const g = c.getContext('2d');
@@ -192,7 +204,17 @@ export function makeAutoPoster(title, year, shift = 0, style = 'classic') {
   for (const ch of String(title || '')) h = (h * 31 + ch.charCodeAt(0)) % 360;
   h = (h + shift) % 360;
   g.textBaseline = 'top';
-  (DRAW[style] || DRAW.classic)(g, title, year, h);
+  const bottom = (DRAW[style] || DRAW.classic)(g, title, year, h);
+  const tag = String(tagline || '').trim().slice(0, 40);
+  if (tag) {
+    const t = (TAGLINE[style] || TAGLINE.classic)(h);
+    const y = t.fixed ? t.y : Math.min(Math.max(t.y, (bottom || 0) + 18), 650);
+    g.save();
+    g.shadowOffsetY = 0; g.shadowColor = t.color; g.shadowBlur = t.glow ? 14 : 0;
+    g.textAlign = t.align; g.font = t.font; g.fillStyle = t.color;
+    g.fillText(tag, t.x, y, 390);
+    g.restore();
+  }
   return c.toDataURL('image/jpeg', 0.85);
 }
 

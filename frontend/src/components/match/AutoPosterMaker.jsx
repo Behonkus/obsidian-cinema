@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Shuffle, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { makeAutoPoster, POSTER_STYLES } from "@/lib/matchHelper";
 
 const STYLE_KEY = 'obsidian_cinema_auto_poster_style';
@@ -9,9 +10,10 @@ const STYLE_KEY = 'obsidian_cinema_auto_poster_style';
 export function useAutoPoster(title, year) {
   const [shift, setShift] = useState(0);
   const [style, setStyle] = useState(() => localStorage.getItem(STYLE_KEY) || 'classic');
+  const [tagline, setTagline] = useState('');
   const pick = (id) => { setStyle(id); localStorage.setItem(STYLE_KEY, id); };
-  const src = useMemo(() => makeAutoPoster(title, year, shift, style), [title, year, shift, style]);
-  return { src, style, pick, shuffle: () => setShift(s => (s + 67) % 360), key: style + shift };
+  const src = useMemo(() => makeAutoPoster(title, year, shift, style, tagline), [title, year, shift, style, tagline]);
+  return { src, style, pick, tagline, setTagline, shuffle: () => setShift(s => (s + 67) % 360), key: style + shift };
 }
 
 export const PosterStyleControls = ({ ap }) => (
@@ -25,6 +27,8 @@ export const PosterStyleControls = ({ ap }) => (
         </button>
       ))}
     </div>
+    <Input value={ap.tagline} onChange={(e) => ap.setTagline(e.target.value)} maxLength={40} placeholder='Tagline, e.g. "Summer 2004"'
+      className="h-8 text-xs" data-testid="auto-poster-tagline-input" />
     <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5 w-full" onClick={ap.shuffle} data-testid="auto-poster-shuffle-btn">
       <Shuffle className="w-3 h-3" /> New colours
     </Button>

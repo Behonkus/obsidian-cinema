@@ -265,3 +265,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: "Yes, correct" on uncertain match now confirms + closes details window (with flip-out)
 - 1.7.9: after "Yes, correct", toast shows "N uncertain matches left" + "Next uncertain →" action (waits for flip-out); final one says none left
 - 1.7.9: Match Helper custom entry poster now has style pills + New colours (shared useAutoPoster/PosterStyleControls in AutoPosterMaker.jsx; same remembered style)
+- 1.7.9: auto-poster tagline (≤40 chars) in poster editor + Match Helper custom entry; placed per style below title (retro: under the sun, above title)
