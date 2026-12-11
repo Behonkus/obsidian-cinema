@@ -256,6 +256,9 @@ box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matc
 h2("Lobby Mode effects")
 p("When you start Lobby Mode, pick <b>Random effects</b> or <b>Simple fade</b>. With Random effects each poster arrives with a different dissolve, wipe, iris or zoom, then slowly zooms, pans or drifts while it is on screen. Simple fade keeps things calm.")
 
+h2("Coming Soon cards")
+p("Lobby Mode mixes in a <b>Coming Soon</b> card for anything you added in the last 7 days, after every three posters. Turn it on or off with the <b>Coming Soon</b> button when starting Lobby Mode; the number shows how many new titles qualify.")
+
 h2("How fast is my library?")
 p("In <b>Settings</b>, click <b>Run speed check</b> for a two-second test of how quickly your library loads, searches, sorts and scrolls on this PC, with a tip if anything could be smoother.")
 

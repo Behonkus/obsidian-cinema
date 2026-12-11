@@ -3001,6 +3001,7 @@ CHANGELOG = [
             "Smoother library: hovering posters no longer redraws the whole page, lighter blur behind the pinned toolbar while scrolling, favourite-star glow and other animations run on the graphics card, and library saves do less work",
             "Lobby Mode effects: posters now arrive with random dissolves, fades, wipes, iris and zoom-through transitions, then slowly zoom, pan or drift while on screen. Choose Random effects or Simple fade when starting Lobby Mode",
             "New \"How fast is my library?\" check in Settings shows load, search, sort and scroll speed with a tip for big collections",
+            "Lobby Mode \"Coming Soon\" cards: titles you added this week appear after every three posters under a glowing marquee, like a real cinema foyer (turn on or off when starting Lobby Mode)",
         ],
     },
     {

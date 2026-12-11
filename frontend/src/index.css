@@ -607,3 +607,9 @@ code {
 .oc-fav-glow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 12px rgba(251, 191, 36, 0.6), 0 0 24px rgba(251, 191, 36, 0.2); opacity: 0.25; animation: ocFavGlow 2s ease-in-out infinite; pointer-events: none; will-change: opacity; }
 @keyframes ocFavGlow { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .oc-fav-glow::after { animation: none; } }
+
+/* Lobby "Coming Soon" marquee: drops in, then a soft bulb-like shimmer */
+.oc-coming-soon { animation: ocComingIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both, ocComingGlow 2.4s ease-in-out 1.2s infinite; text-shadow: 0 0 14px rgba(252, 211, 77, 0.6); }
+@keyframes ocComingIn { from { opacity: 0; transform: translate(-50%, -24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes ocComingGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+@media (prefers-reduced-motion: reduce) { .oc-coming-soon { animation: none; } }

@@ -5,6 +5,17 @@ import { thumbUrl } from "@/lib/tmdbMatcher";
 export const LOBBY_FX_KEY = 'obsidian_cinema_lobby_fx';
 export const getLobbyFx = () => (localStorage.getItem(LOBBY_FX_KEY) === 'fade' ? 'fade' : 'random');
 export const setLobbyFx = (v) => localStorage.setItem(LOBBY_FX_KEY, v);
+const COMING_KEY = 'obsidian_cinema_lobby_coming_soon';
+export const getComingSoonOn = () => localStorage.getItem(COMING_KEY) !== 'off';
+export const setComingSoonOn = (on) => localStorage.setItem(COMING_KEY, on ? 'on' : 'off');
+const WEEK_MS = 7 * 24 * 3600 * 1000;
+// Newest first, one card per poster
+export const recentlyAdded = (list) => {
+  const since = Date.now() - WEEK_MS;
+  const seen = new Set();
+  return list.filter(m => m.poster_path && (m.added_at || 0) >= since && !seen.has(m.poster_path) && seen.add(m.poster_path))
+    .sort((a, b) => (b.added_at || 0) - (a.added_at || 0));
+};
 
 const TRANSITIONS = ['fade', 'dissolve', 'wipe-left', 'wipe-right', 'wipe-up', 'iris', 'zoom-through', 'blinds'];
 const MOTIONS = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right', 'drift-up'];
@@ -25,7 +36,7 @@ const Scene = ({ layer, speed }) => {
 };
 
 // Full-screen cinema lobby: each poster arrives with a random dissolve, wipe or zoom and drifts slowly while shown
-export const LobbyView = ({ movie, speed, idle, onWake, onExit }) => {
+export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onExit }) => {
   const seq = useRef(0);
   const [layers, setLayers] = useState(() => [{ key: 0, movie, tx: 'fade', mv: reduced() ? 'still' : 'zoom-in', top: true }]);
   useEffect(() => {
@@ -45,8 +56,13 @@ export const LobbyView = ({ movie, speed, idle, onWake, onExit }) => {
     <div className={'oc-lobby fixed inset-0 z-[80] bg-black overflow-hidden' + (idle ? ' cursor-none' : '')}
       onMouseMove={onWake} onClick={(e) => e.stopPropagation()} data-testid="lobby-mode">
       {layers.map(l => <Scene key={l.key} layer={l} speed={speed} />)}
+      {comingSoon && (
+        <div key={'cs' + movie.id} className="oc-coming-soon absolute top-8 left-1/2 -translate-x-1/2 z-10 px-8 py-2.5 rounded-md border-2 border-amber-300/80 bg-black/60 text-amber-200 font-[Outfit] font-bold text-2xl tracking-[0.4em] uppercase" data-testid="lobby-coming-soon">
+          Coming Soon
+        </div>
+      )}
       <div key={'b' + movie.id} className="oc-lobby-banner absolute bottom-8 left-10 max-w-[40vw] z-10" data-testid="lobby-banner">
-        <p className="text-[11px] font-bold tracking-[0.35em] text-primary uppercase">Now Showing</p>
+        <p className={'text-[11px] font-bold tracking-[0.35em] uppercase ' + (comingSoon ? 'text-amber-300' : 'text-primary')} data-testid="lobby-banner-label">{comingSoon ? 'Just added to the collection' : 'Now Showing'}</p>
         <p className="text-3xl font-bold font-[Outfit] text-white leading-tight mt-1" data-testid="lobby-title">{movie.title}</p>
         <p className="text-sm text-white/70 mt-1 flex items-center gap-2">
           {movie.year && <span>{movie.year}</span>}

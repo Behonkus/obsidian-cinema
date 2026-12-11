@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Tv, Shuffle, Heart, Film, Layers, FolderHeart, Tag, Sparkles } from "lucide-react";
-import { getLobbyFx, setLobbyFx } from "@/components/LobbyView";
+import { getLobbyFx, setLobbyFx, getComingSoonOn, setComingSoonOn, recentlyAdded } from "@/components/LobbyView";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SPEEDS, getSlideshowSpeed, setSlideshowSpeed } from "@/components/SlideshowControls";
@@ -57,6 +57,8 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
   const [speed, setSpeed] = useState(getSlideshowSpeed);
   const [fxMode, setFxMode] = useState(getLobbyFx);
   const pickFx = (v) => { setFxMode(v); setLobbyFx(v); };
+  const [coming, setComing] = useState(getComingSoonOn);
+  const recentCount = useMemo(() => (open ? recentlyAdded(movies).length : 0), [open, movies]);
   if (!lists) return null;
   const all = [...lists.quick, ...lists.cols, ...lists.genres];
   const chosen = all.find(p => p.id === sel) || lists.quick.find(p => p.items.length) || lists.quick[0];
@@ -91,6 +93,10 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
                 data-testid={`lobby-picker-fx-${o.id}`}>{o.icon && <o.icon className="w-3 h-3" />}{o.label}</button>
             ))}
           </div>
+          <button type="button" onClick={() => { setComingSoonOn(!coming); setComing(!coming); }} aria-pressed={coming} disabled={!recentCount}
+            title={recentCount ? `Mix in a "Coming Soon" card for the ${recentCount} title${recentCount === 1 ? '' : 's'} added this week, after every three posters` : 'Nothing added in the last 7 days'}
+            className={'flex items-center gap-1.5 h-8 px-3 rounded-full border text-xs font-medium transition-colors disabled:opacity-40 ' + (coming && recentCount ? 'bg-amber-300 text-black border-amber-300' : 'border-border text-muted-foreground hover:text-foreground')}
+            data-testid="lobby-picker-coming-soon">Coming Soon{recentCount > 0 && <span className="opacity-60">{recentCount}</span>}</button>
           <Button className="ml-auto" onClick={start} disabled={!chosen.items.length} data-testid="lobby-picker-start">
             <Tv className="w-4 h-4 mr-2" /> Start · {chosen.items.length.toLocaleString()} posters
           </Button>

@@ -3,7 +3,8 @@ import { createPortal } from "react-dom";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { thumbUrl } from "@/lib/tmdbMatcher";
 import { SlideshowControls, getSlideshowSpeed, setSlideshowSpeed } from "@/components/SlideshowControls";
-import { LobbyView } from "@/components/LobbyView";
+import { LobbyView, getComingSoonOn, recentlyAdded } from "@/components/LobbyView";
+import { readLibrary } from "@/lib/libraryStore";
 
 const IDLE_MS = 2500;
 
@@ -40,6 +41,11 @@ export const PosterLightbox = ({ movies, startMovie, onClose, onLobby, autoLobby
   const [speed, setSpeed] = useState(() => initialSpeed || getSlideshowSpeed());
   const [lobby, setLobby] = useState(autoLobby);
   const [idle, wake] = useIdle(playing);
+  // Lobby mixes a "Coming Soon" card for something added this week in after every three posters
+  const recent = useMemo(() => (lobby && getComingSoonOn() ? recentlyAdded(readLibrary()) : []), [lobby]);
+  const [coming, setComing] = useState(null);
+  const tick = useRef(0);
+  const nextComing = useRef(0);
   const m = list[order[pos]];
   const many = list.length > 1;
   const go = useCallback((d) => setPos(v => (v + d + order.length) % order.length), [order.length]);
@@ -75,9 +81,15 @@ export const PosterLightbox = ({ movies, startMovie, onClose, onLobby, autoLobby
 
   useEffect(() => {
     if (!playing) return undefined;
-    const t = setTimeout(() => go(1), speed * 1000);
+    const t = setTimeout(() => {
+      tick.current += 1;
+      const cand = lobby && recent.length && !coming && tick.current % 4 === 0 ? recent[nextComing.current++ % recent.length] : null;
+      const near = [m?.id, list[order[(pos + 1) % order.length]]?.id];
+      if (cand && !near.includes(cand.id)) setComing(cand);
+      else { setComing(null); go(1); }
+    }, speed * 1000);
     return () => clearTimeout(t);
-  }, [playing, pos, speed, go]);
+  }, [playing, pos, speed, go, lobby, recent, coming, m, list, order]);
 
   useEffect(() => {
     const next = list[order[(pos + 1) % order.length]];
@@ -88,8 +100,8 @@ export const PosterLightbox = ({ movies, startMovie, onClose, onLobby, autoLobby
     const onKey = (e) => {
       wake();
       if (e.key === 'Escape') { e.stopPropagation(); if (lobby) exitLobby(); else onClose(); }
-      else if (e.key === 'ArrowRight') go(1);
-      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') { setComing(null); go(1); }
+      else if (e.key === 'ArrowLeft') { setComing(null); go(-1); }
       else if (e.key === ' ' && many) { e.preventDefault(); setPlaying(p => !p); }
     };
     window.addEventListener('keydown', onKey, true);
@@ -117,7 +129,7 @@ export const PosterLightbox = ({ movies, startMovie, onClose, onLobby, autoLobby
         )}
       </figure>
       {many && <NavButton side="right" onClick={() => go(1)} hide={hide} />}
-      {lobby && <LobbyView movie={m} speed={speed} idle={idle} onWake={wake} onExit={exitLobby} />}
+      {lobby && <LobbyView movie={coming || m} comingSoon={!!coming} speed={speed} idle={idle} onWake={wake} onExit={exitLobby} />}
     </div>,
     document.body
   );
