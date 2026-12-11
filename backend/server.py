@@ -2989,6 +2989,7 @@ CHANGELOG = [
             "Match Helper custom entries get the same poster looks (Classic, Neon, Minimal, Retro) and New colours button as the poster editor",
             "Add your own tagline, like \"Summer 2004\", to auto-made posters in any look",
             "New \"Video still\" poster look: the app picks a frame from the video itself (skipping black or washed-out frames), grades it and adds the title, year and tagline. It shows six stills from across the video at once: click the best one, or \"New set of stills\" for six more",
+            "Manage Folders now stays open after you rename or remove a folder, so you can make several changes in a row",
         ],
     },
     {

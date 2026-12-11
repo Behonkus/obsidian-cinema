@@ -519,6 +519,14 @@ export default function LocalLibraryPage() {
   const [dirToRename, setDirToRename] = useState(null);
   const [dirNewPath, setDirNewPath] = useState('');
   const [showDirManager, setShowDirManager] = useState(false);
+  const backToDirManager = useRef(false);
+  // Reopen Manage Folders after a rename/remove so several can be done in a row
+  useEffect(() => {
+    if (backToDirManager.current && !dirToRename && !dirToRemove && !fileDirToRemove) {
+      backToDirManager.current = false;
+      setShowDirManager(true);
+    }
+  }, [dirToRename, dirToRemove, fileDirToRemove]);
   // Folders the last Update Library couldn't open (offline drive, access denied…)
   const [scanIssues, setScanIssues] = useState([]);
   const [skippedFolders, setSkippedFolders] = useState(() => { try { return JSON.parse(localStorage.getItem('obsidian_cinema_skipped_folders') || '[]'); } catch (e) { return []; } });
@@ -3824,7 +3832,7 @@ export default function LocalLibraryPage() {
                     variant="ghost"
                     size="sm"
                     className="h-7 w-7 p-0 shrink-0"
-                    onClick={() => { setShowDirManager(false); setDirToRename(dir); setDirNewPath(dir); }}
+                    onClick={() => { backToDirManager.current = true; setShowDirManager(false); setDirToRename(dir); setDirNewPath(dir); }}
                     title="Rename"
                     data-testid={'dir-mgr-rename-' + i}
                   >
@@ -3834,7 +3842,7 @@ export default function LocalLibraryPage() {
                     variant="ghost"
                     size="sm"
                     className="h-7 w-7 p-0 shrink-0 text-muted-foreground hover:text-destructive"
-                    onClick={() => { setShowDirManager(false); setDirToRemove(dir); }}
+                    onClick={() => { backToDirManager.current = true; setShowDirManager(false); setDirToRemove(dir); }}
                     title="Remove"
                     data-testid={'dir-mgr-remove-' + i}
                   >
@@ -3872,7 +3880,7 @@ export default function LocalLibraryPage() {
                           variant="ghost"
                           size="sm"
                           className="h-7 w-7 p-0 shrink-0 text-muted-foreground hover:text-destructive"
-                          onClick={() => { setShowDirManager(false); setFileDirToRemove(dir); }}
+                          onClick={() => { backToDirManager.current = true; setShowDirManager(false); setFileDirToRemove(dir); }}
                           title="Remove these titles"
                           data-testid={'file-dir-remove-' + i}
                         >
