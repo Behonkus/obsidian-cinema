@@ -259,3 +259,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - v1.7.8 was already PUBLISHED (Dec 8 19:11 UTC build: Match Helper + scroll loading). Everything after (filter reminder, header/toolbar layout, sticky/compact bar, badges, clear all, sidebar resize, auto-make posters + styles, slim Tools menu, draft release flow) bumped to v1.7.9
 - STANDING RULE (user): all new features/updates go into 1.7.9 (unpublished draft) until user says "release day". Do not bump version. Release-day order: final Save to GitHub → Emergent publish → GitHub Publish release → enable banner in LIVE admin.
 - 1.7.9: Details window flip-in (FlipIn.jsx, WAAPI): poster lifts from clicked card, rotates 180°, lands as detail card; poster back face; reduced-motion skips; cancel on cleanup (StrictMode)
+- 1.7.9: Flip on close (FlipIn forwardRef flipOut, closeDetail waits ~0.5s, guarded) + Card flip on/off switch in Visual Effects (obsidian_cinema_card_flip, default on)

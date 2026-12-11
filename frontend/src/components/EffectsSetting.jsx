@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
-import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref } from "@/lib/effects";
+import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref, getFlipPref, setFlipPref } from "@/lib/effects";
+import { Switch } from "@/components/ui/switch";
 import { GlowPreview } from "@/components/GlowPreview";
 import { SHELF_MODES, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 
@@ -99,6 +100,20 @@ const ShelfModePicker = () => {
   );
 };
 
+const FlipToggle = () => {
+  const [on, setOn] = useState(getFlipPref);
+  const change = (v) => { setFlipPref(v); setOn(v); };
+  return (
+    <div className="flex items-center justify-between gap-3 pt-2 border-t border-border/50" data-testid="flip-setting">
+      <div>
+        <p className="text-xs font-medium">Card flip</p>
+        <p className="text-[11px] text-muted-foreground">Posters flip over into the details window and flip back when it closes. Turn off for instant opening.</p>
+      </div>
+      <Switch checked={on} onCheckedChange={change} data-testid="flip-toggle" />
+    </div>
+  );
+};
+
 export const EffectsSetting = () => {
   const [pref, setPref] = useState(getEffectsPref);
   const pick = (id) => { setEffectsPref(id); setPref(id); };
@@ -128,6 +143,7 @@ export const EffectsSetting = () => {
         <p className="text-[11px] text-muted-foreground" data-testid="effects-hint">{hint}</p>
         <GlowSlider />
         <ShelfModePicker />
+        <FlipToggle />
       </CardContent>
     </Card>
   );

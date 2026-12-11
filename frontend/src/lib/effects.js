@@ -13,6 +13,10 @@ export const setGlowPref = (v) => localStorage.setItem(GLOW_KEY, String(v));
 // 0 = off, 50 = soft, 100 = vivid (1.5x the 1.7.4 glow)
 export const glowFactor = (v) => (v / 100) * 1.5;
 
+export const FLIP_KEY = 'obsidian_cinema_card_flip';
+export const getFlipPref = () => localStorage.getItem(FLIP_KEY) !== 'off';
+export const setFlipPref = (on) => localStorage.setItem(FLIP_KEY, on ? 'on' : 'off');
+
 export const GLOW_COLOR_KEY = 'obsidian_cinema_glow_color';
 export const getGlowColorPref = () => localStorage.getItem(GLOW_COLOR_KEY) || 'poster';
 export const setGlowColorPref = (v) => localStorage.setItem(GLOW_COLOR_KEY, v);

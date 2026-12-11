@@ -1000,7 +1000,15 @@ export default function LocalLibraryPage() {
   };
 
   // Reset poster state when closing modal
+  const flipRef = useRef(null);
+  const closingRef = useRef(false);
   const closeDetail = () => {
+    if (closingRef.current) return;
+    if (flipRef.current) {
+      closingRef.current = true;
+      flipRef.current.flipOut().then(() => { closingRef.current = false; flipRef.current = null; closeDetail(); });
+      return;
+    }
     setSelectedMovie(null);
     setPosterMode(null);
     setPosterSearch('');
@@ -2929,7 +2937,7 @@ export default function LocalLibraryPage() {
       {selectedMovie && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 [perspective:1800px]"
              onClick={closeDetail}>
-          <FlipIn originId={selectedMovie.id} poster={selectedMovie.poster_path}>
+          <FlipIn ref={flipRef} originId={selectedMovie.id} poster={selectedMovie.poster_path}>
           <Card className={'oc-detail oc-flip-front max-w-lg w-full max-h-[90vh] overflow-y-auto relative ' + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
             <CardContent className="p-6 space-y-4 relative">
               {/* Close X */}
