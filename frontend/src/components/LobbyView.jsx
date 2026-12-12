@@ -51,6 +51,25 @@ const Scene = ({ layer, speed }) => {
   );
 };
 
+// Small foyer clock; re-renders only itself, on the minute
+const LobbyClock = () => {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    let t;
+    const tick = () => { setNow(new Date()); t = setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };
+    t = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div className="absolute top-6 left-8 z-10 text-white/85 select-none pointer-events-none [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]" data-testid="lobby-clock">
+      <p className="text-2xl font-[Outfit] font-semibold tabular-nums tracking-wide leading-none" data-testid="lobby-clock-time">
+        {now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+      </p>
+      <p className="text-[10px] uppercase tracking-[0.3em] text-white/50 mt-1">{now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' })}</p>
+    </div>
+  );
+};
+
 // Full-screen cinema lobby: each poster arrives with a random dissolve, wipe or zoom and drifts slowly while shown
 export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onExit }) => {
   const seq = useRef(0);
@@ -72,6 +91,7 @@ export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onEx
     <div className={'oc-lobby fixed inset-0 z-[80] bg-black overflow-hidden' + (idle ? ' cursor-none' : '')}
       onMouseMove={onWake} onClick={(e) => e.stopPropagation()} data-testid="lobby-mode">
       {layers.map(l => <Scene key={l.key} layer={l} speed={speed} />)}
+      <LobbyClock />
       {comingSoon && (
         <div key={'cs' + movie.id} className="oc-coming-soon absolute top-8 left-1/2 -translate-x-1/2 z-10 px-8 py-2.5 rounded-md border-2 border-amber-300/80 bg-black/60 text-amber-200 font-[Outfit] font-bold text-2xl tracking-[0.4em] uppercase" data-testid="lobby-coming-soon">
           Coming Soon

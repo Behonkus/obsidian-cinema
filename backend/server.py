@@ -3009,6 +3009,7 @@ CHANGELOG = [
             "Smoother start-up on big libraries: folder checking now runs in the background without freezing the window, with a clear \"Updating your library\" notice (folder X of Y) and a \"Library updated\" confirmation when done",
             "Quiet start: optionally wait a minute after opening before the automatic library check, so the app is ready instantly (Settings › Library Management)",
             "The start-up library check now waits until you pause clicking, typing or scrolling for a few seconds, so it never gets in the way (runs within 2 minutes regardless)",
+            "Lobby Mode now shows a small clock and date in the corner",
         ],
     },
     {
