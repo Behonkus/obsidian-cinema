@@ -147,6 +147,15 @@ ipcMain.handle('fs:scanForVideos', (event, dirPath, recursive) => {
 // Watch library folders: tell the app when video files appear, change or disappear
 let folderWatchers = [];
 let watchTimer = null;
+let watchFirst = 0;
+const changedDirs = new Set();
+// Only the folders that actually changed are sent, once copying has gone quiet for a few seconds
+// (or every minute during a long copy), so adding 250 files means a handful of small checks, not 250 full ones
+const flushChanged = () => {
+  watchTimer = null; watchFirst = 0;
+  const list = [...changedDirs]; changedDirs.clear();
+  if (list.length && mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('library:changed', list);
+};
 ipcMain.handle('fs:watchFolders', (event, dirs) => {
   folderWatchers.forEach(w => { try { w.close(); } catch (e) { /* already closed */ } });
   folderWatchers = [];
@@ -155,10 +164,11 @@ ipcMain.handle('fs:watchFolders', (event, dirs) => {
     try {
       const w = fs.watch(dir, { recursive: true }, (_type, name) => {
         if (name && !VIDEO_EXTENSIONS.includes(path.extname(String(name)).toLowerCase())) return;
+        changedDirs.add(dir);
+        const now = Date.now();
+        if (!watchFirst) watchFirst = now;
         clearTimeout(watchTimer);
-        watchTimer = setTimeout(() => {
-          if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('library:changed');
-        }, 4000);
+        watchTimer = setTimeout(flushChanged, now - watchFirst > 60000 ? 0 : 6000);
       });
       w.on('error', () => { try { w.close(); } catch (e) { /* ignore */ } });
       folderWatchers.push(w);

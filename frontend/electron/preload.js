@@ -34,7 +34,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   rescanFolder: (dirPath, skipList) => ipcRenderer.invoke('fs:rescanFolder', dirPath, skipList),
   watchFolders: (dirs) => ipcRenderer.invoke('fs:watchFolders', dirs),
   onLibraryChanged: (callback) => {
-    const handler = () => callback();
+    const handler = (_e, dirs) => callback(dirs);
     ipcRenderer.on('library:changed', handler);
     return () => ipcRenderer.removeListener('library:changed', handler);
   },

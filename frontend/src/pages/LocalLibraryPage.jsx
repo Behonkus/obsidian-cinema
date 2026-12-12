@@ -1524,21 +1524,31 @@ export default function LocalLibraryPage() {
 
   const rescanningRef = useRef(false);
   const [scanNotice, setScanNotice] = useState(null);
+  const pendingScanRef = useRef(null);
   const scanNoticeTimer = useRef(null);
   // quiet: automatic scans (app start, folder changes) only speak up when something changed
-  const rescanAllDirectories = async ({ quiet = false } = {}) => {
-    if (!isElectron() || !window.electronAPI?.scanForVideos || directories.length === 0 || rescanningRef.current) return;
+  // only: limit the check to these library folders (folder-watch changes); null checks every folder
+  const rescanAllDirectories = async ({ quiet = false, only = null } = {}) => {
+    if (!isElectron() || !window.electronAPI?.scanForVideos || directories.length === 0) return;
+    if (rescanningRef.current) {
+      // A check is already running: remember what else changed and check it straight after
+      const p = pendingScanRef.current;
+      pendingScanRef.current = !only || p === 'all' ? 'all' : new Set([...(p || []), ...only]);
+      return;
+    }
+    const targets = only ? directories.filter(d => only.includes(d)) : directories;
+    if (!targets.length) return;
     rescanningRef.current = true;
     setIsRescanning(true);
     clearTimeout(scanNoticeTimer.current);
-    setScanNotice({ phase: 'running', done: 0, total: directories.length });
+    setScanNotice({ phase: 'running', done: 0, total: targets.length });
     let summary = 'Everything is up to date';
     try {
       let allScanned = [];
       // Folders we couldn't read: their titles are kept, never treated as deleted
       const issues = [];
-      for (const [di, dir] of directories.entries()) {
-        setScanNotice({ phase: 'running', done: di, total: directories.length });
+      for (const [di, dir] of targets.entries()) {
+        setScanNotice({ phase: 'running', done: di, total: targets.length });
         try {
           if (window.electronAPI.rescanFolder) {
             const res = await window.electronAPI.rescanFolder(dir, skippedFolders);
@@ -1561,8 +1571,7 @@ export default function LocalLibraryPage() {
       const unreadable = issues.map(i => i.path).concat(skippedFolders);
 
       const scannedPaths = new Set(allScanned.map(f => f.file_path));
-      const dirSet = new Set(directories);
-      const inDirs = (p) => directories.some(d => inDir(p, d));
+      const inDirs = (p) => targets.some(d => inDir(p, d));
       const existingInDirs = movies.filter(m => partsOf(m).some(p => p.file_path && inDirs(p.file_path)));
       const existingPaths = new Set();
       existingInDirs.forEach(m => partsOf(m).forEach(p => { if (p.file_path && inDirs(p.file_path)) existingPaths.add(p.file_path); }));
@@ -1634,6 +1643,9 @@ export default function LocalLibraryPage() {
       setIsRescanning(false);
       setScanNotice({ phase: 'done', text: summary });
       scanNoticeTimer.current = setTimeout(() => setScanNotice(null), 3500);
+      const pending = pendingScanRef.current;
+      pendingScanRef.current = null;
+      if (pending) setTimeout(() => rescanRef.current({ quiet: true, only: pending === 'all' ? null : [...pending] }), 1500);
     }
   };
 
@@ -1653,7 +1665,7 @@ export default function LocalLibraryPage() {
   useEffect(() => {
     if (movies.length === 0 || !window.electronAPI?.watchFolders || !getAutoUpdateLibrary()) return undefined;
     Promise.resolve(window.electronAPI.watchFolders(directories)).catch(() => {});
-    const off = window.electronAPI.onLibraryChanged?.(() => rescanRef.current({ quiet: true }));
+    const off = window.electronAPI.onLibraryChanged?.((dirs) => rescanRef.current({ quiet: true, only: Array.isArray(dirs) && dirs.length ? dirs : null }));
     return () => { if (typeof off === 'function') off(); Promise.resolve(window.electronAPI.watchFolders([])).catch(() => {}); };
   }, [movies.length > 0, directories]);
 
