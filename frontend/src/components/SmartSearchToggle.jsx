@@ -11,7 +11,7 @@ const Explainer = ({ tags }) => (
       <li>• <span className="text-foreground">fast car movies</span> (also finds racing and chases)</li>
       <li>• <span className="text-foreground">relationships with prisoners</span></li>
     </ul>
-    <p className="text-muted-foreground">Best matches come first. It works offline and costs nothing.</p>
+    <p className="text-muted-foreground">Best matches come first, and it works offline.</p>
     <p className="text-[11px] text-muted-foreground border-t border-border pt-2" data-testid="smart-search-tag-status">
       {tags.running ? `Gathering story tags in the background: ${tags.done} of ${tags.total}` : tags.total ? 'Story tags are up to date.' : 'Story tags are gathered for matched titles once a TMDB key is set.'}
     </p>
