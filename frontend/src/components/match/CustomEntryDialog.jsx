@@ -20,7 +20,7 @@ export const CustomEntryDialog = ({ movie, onSave, onClose }) => {
     title: movie.title || '', year: String(movie.year || guessYear(movie) || ''), genres: list(movie.genres),
     overview: movie.overview || '', cast: list(movie.cast), runtime: movie.runtime ? String(movie.runtime) : '',
   }));
-  const [upload, setUpload] = useState(movie.custom_entry && !movie.auto_poster ? { existing: movie.poster_path } : null);
+  const [upload, setUpload] = useState(movie.poster_path && !movie.auto_poster ? { existing: movie.poster_path } : null);
   const [saving, setSaving] = useState(false);
   const fileRef = useRef(null);
   const set = (k) => (e) => setF((p) => ({ ...p, [k]: k === 'year' || k === 'runtime' ? e.target.value.replace(/\D/g, '').slice(0, 4) : e.target.value }));
