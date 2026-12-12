@@ -192,7 +192,7 @@ export function MarathonMode({ total, minutes }) {
       <CardContent className="p-4 h-full flex flex-col justify-center flex-wrap items-center gap-4 md:gap-6">
         <div className="flex items-center gap-2 text-muted-foreground">
           <Timer className="w-4 h-4 text-emerald-400" />
-          <span className="text-sm font-medium">Marathon Mode</span>
+          <span className="text-sm font-medium">Binge Clock</span>
         </div>
         <p className="text-xs text-muted-foreground hidden md:block">{minutes ? "If you watched everything back-to-back (real runtimes, estimates where unknown):" : "If you watched every movie back-to-back (~88 min avg):"}</p>
         <div className="flex gap-6 text-sm">
