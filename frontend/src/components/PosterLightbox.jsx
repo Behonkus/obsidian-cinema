@@ -93,7 +93,7 @@ export const PosterLightbox = ({ movies, startMovie, onClose, onLobby, autoLobby
 
   useEffect(() => {
     const next = list[order[(pos + 1) % order.length]];
-    if (next) new Image().src = thumbUrl(next.poster_path, 'original');
+    if (next) { new Image().src = thumbUrl(next.poster_path, 'original'); new Image().src = thumbUrl(next.poster_path, 'w185'); }
   }, [pos, order, list]);
 
   useEffect(() => {

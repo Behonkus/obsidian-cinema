@@ -39,14 +39,22 @@ const pickNot = (list, last, fallback) => {
 };
 const TX_MS = 1500;
 
+const bgSrc = (m) => thumbUrl(m.poster_path, 'w185');
+const fgSrc = (m) => thumbUrl(m.poster_path, 'original');
+// Decode both pictures before a scene starts, so the background never pops in after the poster
+const ready = (m) => Promise.race([
+  Promise.all([bgSrc(m), fgSrc(m)].map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); })),
+  new Promise(r => setTimeout(r, 2500)),
+]);
+
 const Scene = ({ layer, speed }) => {
-  const src = thumbUrl(layer.movie.poster_path, 'original');
+  const src = fgSrc(layer.movie);
   return (
     <div className={'absolute inset-0 flex items-center justify-center bg-black overflow-hidden oc-tx-' + layer.tx} style={{ animationDuration: TX_MS + 'ms' }} data-testid="lobby-scene" data-tx={layer.tx} data-mv={layer.mv}>
-      <img src={src} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-40" />
+      <img src={bgSrc(layer.movie)} alt="" aria-hidden="true" decoding="sync" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-40" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
       <img src={src} alt={layer.movie.title} className={'relative h-[86vh] max-w-[80vw] object-contain rounded-lg shadow-[0_30px_120px_rgba(0,0,0,0.9)] oc-mv-' + layer.mv}
-        style={{ animationDuration: `${speed + 2}s` }} data-testid={layer.top ? 'lobby-poster' : undefined} />
+        decoding="sync" style={{ animationDuration: `${speed + 2}s` }} data-testid={layer.top ? 'lobby-poster' : undefined} />
     </div>
   );
 };
@@ -75,18 +83,25 @@ export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onEx
   const seq = useRef(0);
   const [layers, setLayers] = useState(() => [{ key: 0, movie, tx: 'fade', mv: 'zoom-in', top: true }]);
   useEffect(() => {
-    setLayers(prev => {
-      const last = prev[prev.length - 1];
-      if (last.movie.id === movie.id) return prev;
-      const plain = getLobbyFx() === 'fade';
-      seq.current += 1;
-      const next = { key: seq.current, movie, top: true, tx: plain ? 'fade' : pickNot(getLobbySet('tx'), last.tx, 'fade'), mv: plain ? 'zoom-in' : pickNot(getLobbySet('mv'), last.mv, 'still') };
-      return [{ ...last, top: false }, next];
+    let live = true;
+    let t;
+    ready(movie).then(() => {
+      if (!live) return;
+      setLayers(prev => {
+        const last = prev[prev.length - 1];
+        if (last.movie.id === movie.id) return prev;
+        const plain = getLobbyFx() === 'fade';
+        seq.current += 1;
+        const next = { key: seq.current, movie, top: true, tx: plain ? 'fade' : pickNot(getLobbySet('tx'), last.tx, 'fade'), mv: plain ? 'zoom-in' : pickNot(getLobbySet('mv'), last.mv, 'still') };
+        return [{ ...last, top: false }, next];
+      });
+      t = setTimeout(() => setLayers(prev => prev.slice(-1)), TX_MS + 100);
     });
-    const t = setTimeout(() => setLayers(prev => prev.slice(-1)), TX_MS + 100);
-    return () => clearTimeout(t);
+    return () => { live = false; clearTimeout(t); };
   }, [movie]);
-  const rating = Number(movie.rating);
+  // Caption follows the scene actually on screen, so it changes together with the picture
+  const shown = layers[layers.length - 1].movie;
+  const rating = Number(shown.rating);
   return (
     <div className={'oc-lobby fixed inset-0 z-[80] bg-black overflow-hidden' + (idle ? ' cursor-none' : '')}
       onMouseMove={onWake} onClick={(e) => e.stopPropagation()} data-testid="lobby-mode">
@@ -97,11 +112,11 @@ export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onEx
           Coming Soon
         </div>
       )}
-      <div key={'b' + movie.id} className="oc-lobby-banner absolute bottom-8 left-10 max-w-[40vw] z-10" data-testid="lobby-banner">
+      <div key={'b' + shown.id} className="oc-lobby-banner absolute bottom-8 left-10 max-w-[40vw] z-10" data-testid="lobby-banner">
         <p className={'text-[11px] font-bold tracking-[0.35em] uppercase ' + (comingSoon ? 'text-amber-300' : 'text-primary')} data-testid="lobby-banner-label">{comingSoon ? 'Just added to the collection' : 'Now Showing'}</p>
-        <p className="text-3xl font-bold font-[Outfit] text-white leading-tight mt-1" data-testid="lobby-title">{movie.title}</p>
+        <p className="text-3xl font-bold font-[Outfit] text-white leading-tight mt-1" data-testid="lobby-title">{shown.title}</p>
         <p className="text-sm text-white/70 mt-1 flex items-center gap-2">
-          {movie.year && <span>{movie.year}</span>}
+          {shown.year && <span>{shown.year}</span>}
           {rating > 0 && <span className="flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />{rating.toFixed(1)}</span>}
         </p>
       </div>
