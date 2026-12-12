@@ -25,7 +25,7 @@ const TX_MS = 1500;
 const Scene = ({ layer, speed }) => {
   const src = thumbUrl(layer.movie.poster_path, 'original');
   return (
-    <div className={'absolute inset-0 flex items-center justify-center oc-tx-' + layer.tx} style={{ animationDuration: TX_MS + 'ms' }} data-testid="lobby-scene" data-tx={layer.tx} data-mv={layer.mv}>
+    <div className={'absolute inset-0 flex items-center justify-center bg-black overflow-hidden oc-tx-' + layer.tx} style={{ animationDuration: TX_MS + 'ms' }} data-testid="lobby-scene" data-tx={layer.tx} data-mv={layer.mv}>
       <img src={src} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-40" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
       <img src={src} alt={layer.movie.title} className={'relative h-[86vh] max-w-[80vw] object-contain rounded-lg shadow-[0_30px_120px_rgba(0,0,0,0.9)] oc-mv-' + layer.mv}
