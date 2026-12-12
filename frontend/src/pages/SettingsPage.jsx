@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { openUserGuide } from "@/lib/userGuide";
+import { TOUR_SLIDES, OPEN_TOUR_EVENT } from "@/lib/tourSlides";
+import packageJson from "../../package.json";
 import { HelpLink } from "@/components/HelpLink";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { EffectsSetting } from "@/components/EffectsSetting";
@@ -1968,6 +1970,11 @@ export default function SettingsPage() {
                   <Button size="sm" variant="outline" className="gap-1.5" onClick={openUserGuide} data-testid="settings-user-guide-btn">
                     <BookOpen className="w-4 h-4" /> Open User Guide
                   </Button>
+                  {TOUR_SLIDES[packageJson.version] && (
+                    <Button size="sm" variant="outline" className="gap-1.5" onClick={() => window.dispatchEvent(new Event(OPEN_TOUR_EVENT))} data-testid="settings-replay-tour-btn">
+                      <Sparkles className="w-4 h-4" /> What's New tour
+                    </Button>
+                  )}
                   <Button
                     variant="outline"
                     size="sm"
