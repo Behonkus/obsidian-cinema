@@ -1618,11 +1618,6 @@ export default function LocalLibraryPage() {
       if (removedPaths.length > 0) parts.push(`${removedPaths.length} removed`);
       if (skippedForLimit > 0) toast.warning(`Free tier organizes up to ${FREE_TIER_MOVIE_LIMIT} of your own files — ${skippedForLimit.toLocaleString()} new file${skippedForLimit === 1 ? '' : 's'} not added. Upgrade to Pro to remove the limit!`);
       if (parts.length) summary = parts.join(', ');
-      if (parts.length === 0) {
-        if (!quiet) toast.info('All directories are up to date — no changes found');
-      } else {
-        toast.success(`${quiet ? 'Library updated automatically' : 'Library updated'}: ${parts.join(', ')}`);
-      }
       checkDrives();
       const known = allLibraryPaths(movies);
       const detailed = issues.map(i => ({ ...i, kept: [...known].filter(p => p === i.path || inDir(p, i.path)).length, root: directories.includes(i.path) }));
@@ -2397,7 +2392,6 @@ export default function LocalLibraryPage() {
   return (
     <div className="p-6 space-y-6 relative isolate min-h-full" onDragOver={onLibraryDragOver} onDragLeave={onLibraryDragLeave} onDrop={onLibraryDrop} data-testid="library-drop-zone">
       <PosterBackdrop />
-      <LibraryUpdateNotice notice={scanNotice} size={movies.length} />
       {dragOver && (
         <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-background/70 backdrop-blur-sm" data-testid="library-drop-overlay">
           <div className="px-8 py-6 rounded-2xl border-2 border-dashed border-primary bg-card/90 text-center">
@@ -2620,6 +2614,7 @@ export default function LocalLibraryPage() {
             </button>
           )}
         </div>
+        <LibraryUpdateNotice notice={scanNotice} size={movies.length} />
         {typedDirs.length > 0 && (
           <div className="basis-full order-last pt-2 border-t border-border/40" data-testid="library-type-row">
             <DirectoryDropdowns

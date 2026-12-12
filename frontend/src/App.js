@@ -194,7 +194,7 @@ function App() {
           </LicenseProvider>
         </AuthProvider>
       </Router>
-      <Toaster position="bottom-right" richColors />
+      <Toaster position="bottom-right" richColors expand visibleToasts={4} duration={3500} gap={8} offset={44} closeButton />
     </div>
   );
 }

@@ -3016,6 +3016,7 @@ CHANGELOG = [
             "Genres you set by hand on a title are now kept (marked \"Kept\") when its details are refreshed from TMDB; click Kept to unlock",
             "Tiny genre-colour dots under each poster in the library grid, with the genre names on hover. Every genre has a built-in colour you can change in Manage genres",
             "Much lighter auto-update while copying files in: only the folder you are adding to is checked (not every library folder), it waits until copying pauses, and changes that arrive mid-check are bundled into one follow-up check",
+            "Tidier notifications: bottom-right messages now stack neatly (up to 4 visible) above the status bar, clear after about 3.5 seconds and have a close button; the library update notice now sits in the toolbar beside the search bar so it never covers buttons",
         ],
     },
     {
