@@ -285,3 +285,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Lobby effect picker (obsidian_cinema_lobby_tx_set / _mv_set arrays, default all; FxRow chips in LobbyPicker shown when Random; empty tx→fade, empty mv→still).
 - 1.7.9: Startup/auto library update — electron scanForVideos now async (fs.promises.readdir, 4 parallel workers) instead of recursive readdirSync that blocked the main process; LibraryUpdateNotice pill (bottom-center) shows "Updating your library · folder X of Y" (+ "expect a brief slowdown" ≥1500 titles) then "Library updated · summary" for 3.5s.
 - 1.7.9: Quiet start (obsidian_cinema_auto_update_quiet_start; startupScanDelay 60s vs 3s; switch under Auto-update setting). Start-up scan timer reschedules if cleared before firing (was silently skipped).
+- 1.7.9: Check While Idle — runWhenIdle (pointerdown/keydown/wheel/touchstart, 4s quiet, 2-min cap) gates the start-up scan after startupScanDelay (0 / 60s quiet start).

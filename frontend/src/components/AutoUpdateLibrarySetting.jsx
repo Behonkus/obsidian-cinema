@@ -13,7 +13,7 @@ export const AutoUpdateLibrarySetting = () => {
       <FolderSync className="w-4 h-4 mt-0.5 text-primary shrink-0" />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium">Update library automatically</p>
-        <p className="text-xs text-muted-foreground">Checks your folders each time the app opens and adds new files the moment you drop them in. Titles on disconnected drives are never removed.</p>
+        <p className="text-xs text-muted-foreground">Checks your folders each time the app opens, waiting until you pause clicking for a few seconds, and adds new files the moment you drop them in. Titles on disconnected drives are never removed.</p>
         {on && (
           <label className="mt-2 flex items-center gap-2 text-xs cursor-pointer w-fit" data-testid="quiet-start-setting">
             <Switch checked={quiet} onCheckedChange={(v) => { setQuiet(v); setQuietStart(v); }} className="scale-75 -ml-1" data-testid="quiet-start-switch" />

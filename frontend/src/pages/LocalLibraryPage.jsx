@@ -102,7 +102,7 @@ import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
 import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
-import { getAutoUpdateLibrary, startupScanDelay } from "@/lib/autoUpdateLibrary";
+import { getAutoUpdateLibrary, startupScanDelay, runWhenIdle } from "@/lib/autoUpdateLibrary";
 import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
 import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
 import { isUnmatched, storePoster } from "@/lib/matchHelper";
@@ -1613,9 +1613,11 @@ export default function LocalLibraryPage() {
     if (movies.length === 0 || autoScanState.started || !getAutoUpdateLibrary() || directories.length === 0) return;
     autoScanState.started = true;
     let fired = false;
-    const t = setTimeout(() => { fired = true; rescanRef.current({ quiet: true }); }, startupScanDelay());
+    let stopIdle = null;
+    // After the start-up delay, wait until clicking/typing/scrolling pauses for a few seconds
+    const t = setTimeout(() => { stopIdle = runWhenIdle(() => { fired = true; rescanRef.current({ quiet: true }); }); }, startupScanDelay());
     // Leaving the page (or adding a folder) before it fires reschedules instead of skipping the check
-    return () => { clearTimeout(t); if (!fired) autoScanState.started = false; };
+    return () => { clearTimeout(t); if (stopIdle) stopIdle(); if (!fired) autoScanState.started = false; };
   }, [movies.length > 0, directories.length]);
   useEffect(() => {
     if (movies.length === 0 || !window.electronAPI?.watchFolders || !getAutoUpdateLibrary()) return undefined;

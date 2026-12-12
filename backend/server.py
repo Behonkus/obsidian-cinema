@@ -3008,6 +3008,7 @@ CHANGELOG = [
             "Pick your favourite Lobby effects: tick or untick each arrival (fade, dissolve, wipes, iris, zoom-through, blinds) and on-screen motion (slow zooms, pans, drift) when starting Lobby Mode",
             "Smoother start-up on big libraries: folder checking now runs in the background without freezing the window, with a clear \"Updating your library\" notice (folder X of Y) and a \"Library updated\" confirmation when done",
             "Quiet start: optionally wait a minute after opening before the automatic library check, so the app is ready instantly (Settings › Library Management)",
+            "The start-up library check now waits until you pause clicking, typing or scrolling for a few seconds, so it never gets in the way (runs within 2 minutes regardless)",
         ],
     },
     {
