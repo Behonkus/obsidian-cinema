@@ -3006,6 +3006,7 @@ CHANGELOG = [
             "Choose how movie cards open: Flip, Zoom-pop or Slide-up (Settings › Library Visual Effects › Card opening)",
             "Movie cards show the first 10 actors with a \"+N more\" link for the full cast",
             "Pick your favourite Lobby effects: tick or untick each arrival (fade, dissolve, wipes, iris, zoom-through, blinds) and on-screen motion (slow zooms, pans, drift) when starting Lobby Mode",
+            "Smoother start-up on big libraries: folder checking now runs in the background without freezing the window, with a clear \"Updating your library\" notice (folder X of Y) and a \"Library updated\" confirmation when done",
         ],
     },
     {

@@ -608,3 +608,7 @@ code {
 @keyframes ocComingIn { from { opacity: 0; transform: translate(-50%, -24px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes ocComingGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
 @media (prefers-reduced-motion: reduce) { .oc-coming-soon { animation: none; } }
+
+/* Library update pill: soft breathing glow while folders are checked */
+.oc-update-pulse { animation: ocUpdatePulse 2s ease-in-out infinite; }
+@keyframes ocUpdatePulse { 0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.35), 0 20px 50px -10px rgba(0,0,0,0.7); } 50% { box-shadow: 0 0 0 6px hsl(var(--primary) / 0), 0 20px 50px -10px rgba(0,0,0,0.7); } }

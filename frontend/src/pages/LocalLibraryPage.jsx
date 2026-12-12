@@ -97,6 +97,7 @@ import { DriveNameEditor } from "@/components/DriveNameEditor";
 import { HelpLink } from "@/components/HelpLink";
 import { ScanIssuesDialog } from "@/components/ScanIssuesDialog";
 import { FolderX } from "lucide-react";
+import { LibraryUpdateNotice } from "@/components/LibraryUpdateNotice";
 import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
@@ -1491,16 +1492,22 @@ export default function LocalLibraryPage() {
   const [isRescanning, setIsRescanning] = useState(false);
 
   const rescanningRef = useRef(false);
+  const [scanNotice, setScanNotice] = useState(null);
+  const scanNoticeTimer = useRef(null);
   // quiet: automatic scans (app start, folder changes) only speak up when something changed
   const rescanAllDirectories = async ({ quiet = false } = {}) => {
     if (!isElectron() || !window.electronAPI?.scanForVideos || directories.length === 0 || rescanningRef.current) return;
     rescanningRef.current = true;
     setIsRescanning(true);
+    clearTimeout(scanNoticeTimer.current);
+    setScanNotice({ phase: 'running', done: 0, total: directories.length });
+    let summary = 'Everything is up to date';
     try {
       let allScanned = [];
       // Folders we couldn't read: their titles are kept, never treated as deleted
       const issues = [];
-      for (const dir of directories) {
+      for (const [di, dir] of directories.entries()) {
+        setScanNotice({ phase: 'running', done: di, total: directories.length });
         try {
           if (window.electronAPI.rescanFolder) {
             const res = await window.electronAPI.rescanFolder(dir, skippedFolders);
@@ -1570,6 +1577,7 @@ export default function LocalLibraryPage() {
       if (newMovies.length > 0) parts.push(`${newMovies.length} added`);
       if (removedPaths.length > 0) parts.push(`${removedPaths.length} removed`);
       if (skippedForLimit > 0) toast.warning(`Free tier organizes up to ${FREE_TIER_MOVIE_LIMIT} of your own files — ${skippedForLimit.toLocaleString()} new file${skippedForLimit === 1 ? '' : 's'} not added. Upgrade to Pro to remove the limit!`);
+      if (parts.length) summary = parts.join(', ');
       if (parts.length === 0) {
         if (!quiet) toast.info('All directories are up to date — no changes found');
       } else {
@@ -1589,9 +1597,12 @@ export default function LocalLibraryPage() {
     } catch (err) {
       console.error('Rescan all failed:', err);
       if (!quiet) toast.error('Failed to update library');
+      summary = "Couldn't finish checking — try Update Library";
     } finally {
       rescanningRef.current = false;
       setIsRescanning(false);
+      setScanNotice({ phase: 'done', text: summary });
+      scanNoticeTimer.current = setTimeout(() => setScanNotice(null), 3500);
     }
   };
 
@@ -2339,6 +2350,7 @@ export default function LocalLibraryPage() {
   return (
     <div className="p-6 space-y-6 relative isolate min-h-full" onDragOver={onLibraryDragOver} onDragLeave={onLibraryDragLeave} onDrop={onLibraryDrop} data-testid="library-drop-zone">
       <PosterBackdrop />
+      <LibraryUpdateNotice notice={scanNotice} size={movies.length} />
       {dragOver && (
         <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-background/70 backdrop-blur-sm" data-testid="library-drop-overlay">
           <div className="px-8 py-6 rounded-2xl border-2 border-dashed border-primary bg-card/90 text-center">

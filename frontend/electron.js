@@ -65,57 +65,54 @@ function listDirectory(dirPath) {
 const SYSTEM_DIRS = new Set(['$recycle.bin', 'system volume information', 'config.msi', 'recovery', '$winreagent',
   'windowsapps', 'msocache', 'found.000', '$sysreset', '$windows.~bt', '$windows.~ws', 'documents and settings', 'perflogs', '$getcurrent']);
 
-// Scan directory for video files
-function scanForVideos(dirPath, recursive = true, failed = null, skip = null) {
+// Scan directory for video files. Async with a few folders read at once, so big
+// libraries and slow drives never freeze the app window while it looks around.
+function videoEntry(currentPath, name) {
+  const ext = path.extname(name).toLowerCase();
+  if (!VIDEO_EXTENSIONS.includes(ext)) return null;
+  const nameWithoutExt = path.basename(name, ext);
+  const yearMatch = nameWithoutExt.match(/[\(\[\s]*(19|20)\d{2}[\)\]\s]*/);
+  const year = yearMatch ? parseInt(yearMatch[0].replace(/[\(\[\]\)\s]/g, '')) : null;
+  const title = nameWithoutExt
+    .replace(/[\(\[\s]*(19|20)\d{2}[\)\]\s]*/g, '')
+    .replace(/\./g, ' ')
+    .replace(/[_-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { id: crypto.randomUUID(), file_path: path.join(currentPath, name), file_name: name, title, year, directory_path: currentPath };
+}
+
+async function scanForVideos(dirPath, recursive = true, failed = null, skip = null) {
   const videos = [];
-  
-  function scan(currentPath) {
-    try {
-      const items = fs.readdirSync(currentPath, { withFileTypes: true });
-      
+  const queue = [dirPath];
+  const worker = async () => {
+    while (queue.length) {
+      const currentPath = queue.pop();
+      let items;
+      try {
+        items = await fs.promises.readdir(currentPath, { withFileTypes: true });
+      } catch (err) {
+        console.error('Error scanning:', currentPath, err.message);
+        if (failed) failed.push({ path: currentPath, code: err.code || 'ERR' });
+        continue;
+      }
       for (const item of items) {
-        const fullPath = path.join(currentPath, item.name);
-        
-        if (item.isDirectory() && recursive) {
+        if (item.isDirectory()) {
+          if (!recursive) continue;
           // Skip hidden and Windows system folders (never contain your media, often locked)
-          if (item.name.startsWith('.') || SYSTEM_DIRS.has(item.name.toLowerCase())) {
-            continue;
-          }
+          if (item.name.startsWith('.') || SYSTEM_DIRS.has(item.name.toLowerCase())) continue;
+          const fullPath = path.join(currentPath, item.name);
           // Folders the user chose to always skip
           if (skip && skip.has(fullPath.toLowerCase())) continue;
-          scan(fullPath);
+          queue.push(fullPath);
         } else if (item.isFile()) {
-          const ext = path.extname(item.name).toLowerCase();
-          if (VIDEO_EXTENSIONS.includes(ext)) {
-            // Extract title and year from filename
-            const nameWithoutExt = path.basename(item.name, ext);
-            const yearMatch = nameWithoutExt.match(/[\(\[\s]*(19|20)\d{2}[\)\]\s]*/);
-            const year = yearMatch ? parseInt(yearMatch[0].replace(/[\(\[\]\)\s]/g, '')) : null;
-            const title = nameWithoutExt
-              .replace(/[\(\[\s]*(19|20)\d{2}[\)\]\s]*/g, '')
-              .replace(/\./g, ' ')
-              .replace(/[_-]/g, ' ')
-              .replace(/\s+/g, ' ')
-              .trim();
-            
-            videos.push({
-              id: crypto.randomUUID(),
-              file_path: fullPath,
-              file_name: item.name,
-              title: title,
-              year: year,
-              directory_path: currentPath
-            });
-          }
+          const v = videoEntry(currentPath, item.name);
+          if (v) videos.push(v);
         }
       }
-    } catch (err) {
-      console.error('Error scanning:', currentPath, err.message);
-      if (failed) failed.push({ path: currentPath, code: err.code || 'ERR' });
     }
-  }
-  
-  scan(dirPath);
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
   return videos;
 }
 
@@ -171,10 +168,10 @@ ipcMain.handle('fs:watchFolders', (event, dirs) => {
   return { watching };
 });
 
-ipcMain.handle('fs:rescanFolder', (event, dirPath, skipList) => {
+ipcMain.handle('fs:rescanFolder', async (event, dirPath, skipList) => {
   const failed = [];
   const skip = new Set((skipList || []).map(p => String(p).replace(/[\\/]+$/, '').toLowerCase()));
-  const videos = scanForVideos(dirPath, true, failed, skip);
+  const videos = await scanForVideos(dirPath, true, failed, skip);
   return { videos, failed, reachable: !failed.some(f => f.path === dirPath) };
 });
 
