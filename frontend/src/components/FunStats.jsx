@@ -6,6 +6,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CountUp } from "@/components/CountUp";
 
 const ACTIVITY_KEY = 'obsidian_cinema_activity';
 const BACKEND_API = process.env.REACT_APP_BACKEND_URL + '/api';
@@ -89,7 +90,7 @@ export function BingeScore({ movies }) {
           <Flame className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-2xl font-bold text-foreground">{views30}</p>
+          <p className="text-2xl font-bold text-foreground"><CountUp end={views30} /></p>
           <p className="text-xs text-muted-foreground">Movies browsed (30d)</p>
           <p className="text-xs text-muted-foreground/70">{views7} in the last 7 days</p>
         </div>
@@ -117,7 +118,7 @@ export function AverageMovieAge({ movies }) {
           <CalendarDays className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-2xl font-bold text-foreground">{avg}</p>
+          <p className="text-2xl font-bold text-foreground"><CountUp end={avg} /></p>
           <p className="text-xs text-muted-foreground">Average release year</p>
           <p className="text-xs text-muted-foreground/70">~{avgAge} years old &middot; {label}</p>
         </div>
@@ -196,19 +197,19 @@ export function MarathonMode({ total, minutes }) {
         <p className="text-xs text-muted-foreground hidden md:block">{minutes ? "If you watched everything back-to-back (real runtimes, estimates where unknown):" : "If you watched every movie back-to-back (~88 min avg):"}</p>
         <div className="flex gap-6 text-sm">
           <div className="text-center">
-            <p className="text-lg font-bold text-foreground">{Number(hours).toLocaleString()}</p>
+            <p className="text-lg font-bold text-foreground"><CountUp end={Number(hours)} /></p>
             <p className="text-[10px] text-muted-foreground">hours</p>
           </div>
           <div className="text-center">
-            <p className="text-lg font-bold text-foreground">{days}</p>
+            <p className="text-lg font-bold text-foreground"><CountUp end={days} /></p>
             <p className="text-[10px] text-muted-foreground">days</p>
           </div>
           <div className="text-center">
-            <p className="text-lg font-bold text-foreground">{weeks}</p>
+            <p className="text-lg font-bold text-foreground"><CountUp end={weeks} /></p>
             <p className="text-[10px] text-muted-foreground">weeks</p>
           </div>
           <div className="text-center">
-            <p className="text-lg font-bold text-foreground">{months}</p>
+            <p className="text-lg font-bold text-foreground"><CountUp end={months} /></p>
             <p className="text-[10px] text-muted-foreground">months</p>
           </div>
         </div>

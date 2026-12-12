@@ -116,6 +116,7 @@ import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
 import { SmartSearchToggle } from "@/components/SmartSearchToggle";
 import { smartScores } from "@/lib/smartSearch";
 import { useStoryTags } from "@/lib/storyTags";
+import { OnThisDay } from "@/components/OnThisDay";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
@@ -287,8 +288,8 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
   var tilt = function(e) {
     var r = e.currentTarget.getBoundingClientRect();
     var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    e.currentTarget.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
-    e.currentTarget.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+    e.currentTarget.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
+    e.currentTarget.style.setProperty('--ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
     e.currentTarget.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
     e.currentTarget.style.setProperty('--my', (y * 100).toFixed(1) + '%');
   };
@@ -310,9 +311,9 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
     <div
       className={'group relative oc-card ' + (fx === 'full' ? 'oc-card-full' : 'oc-card-lite')}
       style={fx === 'full' ? { animationDelay: ((index || 0) % 24) * 28 + 'ms' } : undefined}
-      onMouseMove={fx === 'full' ? tilt : undefined}
+      onMouseMove={tilt}
       onMouseEnter={function() { onHover(movie); }}
-      onMouseLeave={function(e) { onHover(null); if (fx === 'full') untilt(e); }}
+      onMouseLeave={function(e) { onHover(null); untilt(e); }}
     >
       {showConfetti && (
         <div className="fav-confetti" style={{ position: 'absolute', top: '0.75rem', right: '1rem', zIndex: 50 }}>
@@ -332,7 +333,8 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
           ) : (
             <Film className="w-12 h-12 text-primary/50" />
           )}
-          {fx === 'full' && <div className="oc-sheen" />}
+          <div className="oc-sheen" />
+          <div className="oc-glare" />
           {showShimmer && <div className="poster-shimmer" />}
           {movie.needs_review && (
             <span className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-amber-500/90 text-black text-[9px] font-bold" title="Uncertain match — open to verify" data-testid={`needs-review-badge-${movie.id}`}>CHECK</span>
@@ -2937,6 +2939,7 @@ export default function LocalLibraryPage() {
           addFolderButton={<LocalDirectoryBrowser onMoviesFound={handleMoviesFound} label="Add your first folder" testId="welcome-add-folder-btn" />}
         />
       ) : (<>
+        {showShelf && <OnThisDay movies={movies} onOpen={openMovieDetailCb} />}
         {showShelf && shelfMode === 'shelf' && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} isPlayed={hasBeenPlayed} />}
         {showShelf && shelfMode === 'drawer' && <JustAddedDrawer items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
         {quickFilter === 'offline' ? (
@@ -3071,6 +3074,7 @@ export default function LocalLibraryPage() {
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 [perspective:1800px]"
              onClick={closeDetail}>
           <FlipIn ref={flipRef} originId={selectedMovie.id} poster={selectedMovie.poster_path} wide={comfy}>
+          {detailRgb && <div className="oc-aura" aria-hidden="true" style={{ '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] }} />}
           <Card className={'oc-detail oc-flip-front w-full max-h-[90vh] overflow-y-auto relative ' + (comfy ? 'oc-comfy ' : '') + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
             <CardContent className={(comfy ? 'p-7 space-y-5' : 'p-5 space-y-3.5') + ' relative'}>
               <button

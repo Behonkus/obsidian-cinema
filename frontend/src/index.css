@@ -372,8 +372,31 @@ code {
 .oc-compact [data-testid="library-toolbar"] { order: 1; flex: 1 1 auto; min-width: 0; padding-top: 0.25rem; padding-bottom: 0.25rem; box-shadow: none; animation: ocChipIn 0.3s ease both; }
 .oc-compact [data-testid="library-header-actions"] { animation: ocChipIn 0.3s ease both; }
 
-.oc-card-lite .oc-card-surface { transition: transform 0.2s ease, border-color 0.2s ease; }
-.oc-card-lite:hover .oc-card-surface { transform: translateY(-3px); }
+.oc-card-lite { perspective: 900px; }
+.oc-card-lite .oc-card-surface { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.18s ease-out, border-color 0.2s ease; backface-visibility: hidden; }
+.oc-card-lite:hover .oc-card-surface { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); }
+/* Moving light streak across the poster as it tilts */
+.oc-glare {
+  position: absolute; inset: -50%; pointer-events: none; z-index: 6; opacity: 0; transition: opacity 0.3s ease;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.10) 45%, rgba(255, 255, 255, 0.32) 50%, rgba(255, 255, 255, 0.10) 55%, transparent 62%);
+  transform: translate(calc((var(--mx, 50%) - 50%) * 0.7), calc((var(--my, 50%) - 50%) * 0.7));
+  mix-blend-mode: screen;
+}
+.oc-card:hover .oc-glare, .oc-card:hover .oc-sheen { opacity: 1; }
+/* Instant press feedback so a click always feels registered */
+.oc-card:active .oc-card-surface { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(0.965) !important; filter: brightness(1.12); transition-duration: 0.06s !important; }
+/* Breathing poster-colour aura behind the open details window */
+.oc-aura {
+  position: absolute; inset: -28px; border-radius: 36px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%, rgb(var(--oc-r) var(--oc-g) var(--oc-b) / 0.6), rgb(var(--oc-r) var(--oc-g) var(--oc-b) / 0.15) 55%, transparent 72%);
+  filter: blur(28px); animation: ocAura 5s ease-in-out infinite; will-change: opacity, transform;
+}
+@keyframes ocAura { 0%, 100% { opacity: 0.55; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.04); } }
+.oc-flipping .oc-aura { display: none; }
+/* On This Day */
+.oc-otd { animation: ocChipIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; background: linear-gradient(100deg, rgb(245 158 11 / 0.14), rgb(236 72 153 / 0.10) 45%, rgb(59 130 246 / 0.10)); }
+.oc-otd-chip { transition: transform 0.2s ease, background-color 0.2s ease; }
+.oc-otd-chip:hover { transform: translateY(-2px); }
 
 .oc-card-full { animation: ocCardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; perspective: 900px; }
 .oc-card-full .oc-card-surface {
@@ -396,7 +419,8 @@ code {
 
 @media (prefers-reduced-motion: reduce) {
   .oc-card-full, .oc-chip-in, .oc-filter-remind, .oc-title-shine, .oc-title-icon, .oc-attn { animation: none !important; }
-  .oc-card-full .oc-card-surface { transform: none !important; }
+  .oc-card-full .oc-card-surface, .oc-card-lite .oc-card-surface { transform: none !important; }
+  .oc-aura { animation: none; }
 }
 
 /* ── Poster backdrop glow ── */

@@ -7,6 +7,7 @@ import { InsightsLocked, isOverFreeLimit } from "@/components/InsightsLocked";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
 import { isFilmCard, isActingCredit, computeDirectorStats } from "@/lib/peopleStats";
 import { motion } from "framer-motion";
+import { CountUp, DrawIn } from "@/components/CountUp";
 import {
   Film,
   FolderOpen,
@@ -54,25 +55,10 @@ const COLLECTIONS_KEY = 'obsidian_cinema_collections';
 
 const COLORS = ['hsl(var(--primary))', '#8b5cf6', '#06b6d4', '#f59e0b', '#ef4444', '#10b981', '#ec4899', '#6366f1', '#f97316', '#14b8a6'];
 
-function CountUp({ end, duration = 3500 }) {
-  const [value, setValue] = useState(0);
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (typeof end !== 'number' || isNaN(end)) { setValue(end); setDone(true); return; }
-    var start = 0;
-    var startTime = null;
-    function step(ts) {
-      if (!startTime) startTime = ts;
-      var progress = Math.min((ts - startTime) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(start + (end - start) * eased));
-      if (progress < 1) requestAnimationFrame(step);
-      else { setValue(end); setDone(true); }
-    }
-    requestAnimationFrame(step);
-  }, [end, duration]);
-  return <span className={done ? 'count-up-done' : ''}>{typeof value === 'number' ? value.toLocaleString() : value}</span>;
-}
+const RAINBOW = ['#f43f5e', '#f97316', '#f59e0b', '#84cc16', '#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#d946ef', '#ec4899'];
+const RATING_RAMP = ['#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16', '#22c55e', '#10b981', '#14b8a6', '#06b6d4', '#3b82f6'];
+const DRAW = { animationDuration: 1400, animationEasing: 'ease-out' };
+const cells = (data, colors) => data.map((d, i) => <Cell key={i} fill={colors[i % colors.length]} />);
 
 function StatCard({ icon: Icon, label, value, sub, color, delay }) {
   var isNum = typeof value === 'number' && !isNaN(value);
@@ -104,15 +90,15 @@ function DecadeChart({ data }) {
         <CardTitle className="text-sm font-medium text-muted-foreground">Movies by Decade</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
-        <ResponsiveContainer width="100%" height={180}>
+        <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
           <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
             <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
             <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} allowDecimals={false} />
             <Tooltip />
-            <Bar dataKey="count" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="count" radius={[4, 4, 0, 0]} {...DRAW}>{cells(data, RAINBOW)}</Bar>
           </BarChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></DrawIn>
       </CardContent>
     </Card>
   );
@@ -126,15 +112,15 @@ function RatingChart({ data }) {
         <CardTitle className="text-sm font-medium text-muted-foreground">Rating Distribution</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
-        <ResponsiveContainer width="100%" height={180}>
+        <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
           <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
             <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
             <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} allowDecimals={false} />
             <Tooltip />
-            <Bar dataKey="count" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="count" radius={[4, 4, 0, 0]} {...DRAW}>{cells(data, RATING_RAMP)}</Bar>
           </BarChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></DrawIn>
       </CardContent>
     </Card>
   );
@@ -181,15 +167,15 @@ function DirectoryChart({ data }) {
         <CardTitle className="text-sm font-medium text-muted-foreground">Movies per Directory</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
-        <ResponsiveContainer width="100%" height={180}>
+        <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
           <BarChart data={data} layout="vertical">
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
             <XAxis type="number" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} allowDecimals={false} />
             <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} width={120} />
             <Tooltip />
-            <Bar dataKey="count" fill="#06b6d4" radius={[0, 4, 4, 0]} />
+            <Bar dataKey="count" radius={[0, 4, 4, 0]} {...DRAW}>{cells(data, RAINBOW)}</Bar>
           </BarChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></DrawIn>
       </CardContent>
     </Card>
   );
@@ -316,15 +302,16 @@ function GrowthChart({ data }) {
         <CardTitle className="text-sm font-medium text-muted-foreground">Library Growth</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
-        <ResponsiveContainer width="100%" height={180}>
+        <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
           <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
             <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} />
             <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} allowDecimals={false} />
             <Tooltip />
-            <Bar dataKey="added" fill="#10b981" radius={[4, 4, 0, 0]} name="Movies Added" />
+            <defs><linearGradient id="ocGrowth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#34d399" /><stop offset="100%" stopColor="#0891b2" /></linearGradient></defs>
+            <Bar dataKey="added" fill="url(#ocGrowth)" radius={[4, 4, 0, 0]} name="Movies Added" {...DRAW} />
           </BarChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></DrawIn>
       </CardContent>
     </Card>
   );
