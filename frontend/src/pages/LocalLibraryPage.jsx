@@ -102,7 +102,7 @@ import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
 import { JustAddedShelf, JustAddedDrawer, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
-import { getAutoUpdateLibrary } from "@/lib/autoUpdateLibrary";
+import { getAutoUpdateLibrary, startupScanDelay } from "@/lib/autoUpdateLibrary";
 import { MatchHelperDialog } from "@/components/match/MatchHelperDialog";
 import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
 import { isUnmatched, storePoster } from "@/lib/matchHelper";
@@ -1612,8 +1612,10 @@ export default function LocalLibraryPage() {
   useEffect(() => {
     if (movies.length === 0 || autoScanState.started || !getAutoUpdateLibrary() || directories.length === 0) return;
     autoScanState.started = true;
-    const t = setTimeout(() => rescanRef.current({ quiet: true }), 3000);
-    return () => clearTimeout(t);
+    let fired = false;
+    const t = setTimeout(() => { fired = true; rescanRef.current({ quiet: true }); }, startupScanDelay());
+    // Leaving the page (or adding a folder) before it fires reschedules instead of skipping the check
+    return () => { clearTimeout(t); if (!fired) autoScanState.started = false; };
   }, [movies.length > 0, directories.length]);
   useEffect(() => {
     if (movies.length === 0 || !window.electronAPI?.watchFolders || !getAutoUpdateLibrary()) return undefined;
