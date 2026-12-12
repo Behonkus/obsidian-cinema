@@ -252,7 +252,20 @@ function CardMoveMenu({ movie, category, onMove }) {
   );
 }
 
-const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie, isFavorite, onToggleFav, category, onMove, selectMode, selected, onSelect, fx, index, onHover, offline }) {
+// Tiny dots for the coloured genres a title has (uncoloured genres stay out of the way)
+function GenreDots({ genres, colors }) {
+  if (!genres || !genres.length || !colors) return null;
+  const dots = [];
+  for (const g of genres) { const n = typeof g === 'object' && g.name ? g.name : String(g); if (colors[n]) dots.push([n, colors[n]]); }
+  if (!dots.length) return null;
+  return (
+    <span className="inline-flex items-center gap-[3px] shrink-0" title={dots.map(d => d[0]).join(' · ')} data-testid="genre-dots">
+      {dots.slice(0, 4).map(([n, c]) => <span key={n} className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: c, boxShadow: `0 0 4px ${c}99` }} />)}
+    </span>
+  );
+}
+
+const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie, isFavorite, onToggleFav, category, onMove, selectMode, selected, onSelect, fx, index, onHover, offline, genreColors }) {
   var onClick = function() { if (selectMode) onSelect(movie.id); else onOpen(movie); };
   var onPlay = function(e) { e.stopPropagation(); onPlayMovie(movie); };
   var onToggleFavorite = function(e) { onToggleFav(movie.id, e); };
@@ -364,13 +377,20 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
           )}
         </div>
         <CardContent className={gridSize === 'small' ? 'p-2' : 'p-3'}>
-          <h3 className={`font-medium truncate ${gridSize === 'small' ? 'text-xs' : 'text-sm'}`}>{movie.title}</h3>
+          {gridSize === 'small' ? (
+            <div className="flex items-center gap-1.5"><h3 className="font-medium truncate text-xs flex-1 min-w-0">{movie.title}</h3><GenreDots genres={movie.genres} colors={genreColors} /></div>
+          ) : (
+            <h3 className="font-medium truncate text-sm">{movie.title}</h3>
+          )}
           {gridSize !== 'small' && movie.aka && movie.aka.length > 0 && (
             <p className="text-[10px] text-muted-foreground/80 truncate italic" title={'Also known as: ' + movie.aka.join(' · ')} data-testid="movie-card-aka">aka {movie.aka[0]}</p>
           )}
           {gridSize !== 'small' && (
             <div className="flex items-center justify-between">
-              {movie.year && <p className="text-xs text-muted-foreground">{movie.year}</p>}
+              <span className="flex items-center gap-1.5 min-w-0">
+                {movie.year && <p className="text-xs text-muted-foreground">{movie.year}</p>}
+                <GenreDots genres={movie.genres} colors={genreColors} />
+              </span>
               {movie.rating > 0 && <p className="text-xs text-amber-400">★ {movie.rating.toFixed(1)}<RatingSourceTag source={movie.rating_source} /></p>}
             </div>
           )}
@@ -2910,7 +2930,7 @@ export default function LocalLibraryPage() {
                 </div>
                 <div className={`grid ${GRID_SIZES[gridSize].cols} ${GRID_SIZES[gridSize].gap}`}>
                   {list.map((movie, i) => (
-                    <MovieCard index={i} key={movie.id} movie={movie} gridSize={gridSize} onOpen={openMovieDetailCb} onPlayMovie={playMovieCb} isFavorite={favoriteSet.has(movie.id)} onToggleFav={toggleFavorite} category={categoryOf(movie)} onMove={moveToCategory} selectMode={selectMode} selected={selectMode && selectedIds.has(movie.id)} onSelect={toggleSelect} fx={fx} onHover={hoverPoster} offline={driveLabel(root, driveNames)} />
+                    <MovieCard index={i} key={movie.id} movie={movie} gridSize={gridSize} onOpen={openMovieDetailCb} onPlayMovie={playMovieCb} isFavorite={favoriteSet.has(movie.id)} onToggleFav={toggleFavorite} category={categoryOf(movie)} onMove={moveToCategory} selectMode={selectMode} selected={selectMode && selectedIds.has(movie.id)} onSelect={toggleSelect} fx={fx} genreColors={genreColors} onHover={hoverPoster} offline={driveLabel(root, driveNames)} />
                   ))}
                 </div>
               </div>
@@ -2937,7 +2957,7 @@ export default function LocalLibraryPage() {
                 </div>
                 <div className={`grid ${GRID_SIZES[gridSize].cols} ${GRID_SIZES[gridSize].gap}`}>
                   {dirMovies.map((movie, i) => (
-                    <MovieCard index={i} key={movie.id} movie={movie} gridSize={gridSize} onOpen={openMovieDetailCb} onPlayMovie={playMovieCb} isFavorite={favoriteSet.has(movie.id)} onToggleFav={toggleFavorite} category={categoryOf(movie)} onMove={moveToCategory} selectMode={selectMode} selected={selectMode && selectedIds.has(movie.id)} onSelect={toggleSelect} fx={fx} onHover={hoverPoster} offline={offlineRoots.size > 0 && offlineRoots.has(rootOf(movie.file_path)) && driveLabel(rootOf(movie.file_path), driveNames)} />
+                    <MovieCard index={i} key={movie.id} movie={movie} gridSize={gridSize} onOpen={openMovieDetailCb} onPlayMovie={playMovieCb} isFavorite={favoriteSet.has(movie.id)} onToggleFav={toggleFavorite} category={categoryOf(movie)} onMove={moveToCategory} selectMode={selectMode} selected={selectMode && selectedIds.has(movie.id)} onSelect={toggleSelect} fx={fx} genreColors={genreColors} onHover={hoverPoster} offline={offlineRoots.size > 0 && offlineRoots.has(rootOf(movie.file_path)) && driveLabel(rootOf(movie.file_path), driveNames)} />
                   ))}
                 </div>
               </div>
@@ -2946,7 +2966,7 @@ export default function LocalLibraryPage() {
         ) : (
         <div className={`grid ${GRID_SIZES[gridSize].cols} ${GRID_SIZES[gridSize].gap}`}>
           {displayedMovies.map((movie, i) => (
-            <MovieCard index={i} key={movie.id} movie={movie} gridSize={gridSize} onOpen={openMovieDetailCb} onPlayMovie={playMovieCb} isFavorite={favoriteSet.has(movie.id)} onToggleFav={toggleFavorite} category={categoryOf(movie)} onMove={moveToCategory} selectMode={selectMode} selected={selectMode && selectedIds.has(movie.id)} onSelect={toggleSelect} fx={fx} onHover={hoverPoster} offline={offlineRoots.size > 0 && offlineRoots.has(rootOf(movie.file_path)) && driveLabel(rootOf(movie.file_path), driveNames)} />
+            <MovieCard index={i} key={movie.id} movie={movie} gridSize={gridSize} onOpen={openMovieDetailCb} onPlayMovie={playMovieCb} isFavorite={favoriteSet.has(movie.id)} onToggleFav={toggleFavorite} category={categoryOf(movie)} onMove={moveToCategory} selectMode={selectMode} selected={selectMode && selectedIds.has(movie.id)} onSelect={toggleSelect} fx={fx} genreColors={genreColors} onHover={hoverPoster} offline={offlineRoots.size > 0 && offlineRoots.has(rootOf(movie.file_path)) && driveLabel(rootOf(movie.file_path), driveNames)} />
           ))}
         </div>
         )
