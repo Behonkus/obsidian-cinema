@@ -113,6 +113,9 @@ import { AutoPosterMaker } from "@/components/match/AutoPosterMaker";
 import { FlipIn } from "@/components/FlipIn";
 import { Expand, SearchCheck, FolderCog, PenSquare } from "lucide-react";
 import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
+import { SmartSearchToggle } from "@/components/SmartSearchToggle";
+import { smartScores } from "@/lib/smartSearch";
+import { useStoryTags } from "@/lib/storyTags";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
@@ -1882,6 +1885,10 @@ export default function LocalLibraryPage() {
   }, [movies]);
 
   const deferredSearch = useDeferredValue(searchQuery);
+  const [smartOn, setSmartOn] = useState(() => localStorage.getItem('obsidian_cinema_smart_search') === 'on');
+  const toggleSmart = () => setSmartOn(v => { localStorage.setItem('obsidian_cinema_smart_search', v ? 'off' : 'on'); return !v; });
+  const storyTags = useStoryTags(movies, setMovies, tmdbApiKey, !!scanNotice);
+  const smartHits = useMemo(() => (smartOn && deferredSearch.trim() ? smartScores(movies, deferredSearch, matchesSearch) : null), [smartOn, deferredSearch, movies]);
   const activeCollectionIds = useMemo(() => {
     if (!activeCollection) return null;
     const col = collections.find(c => c.id === activeCollection);
@@ -1978,7 +1985,7 @@ export default function LocalLibraryPage() {
     window.__ocOffline = { titles: offlineTitleCount, drives: offlineRoots.size };
     window.dispatchEvent(new CustomEvent('oc-offline-drives', { detail: window.__ocOffline }));
   }, [offlineTitleCount, offlineRoots]);
-  const filteredMovies = useMemo(() => (quickFilter === 'recent' ? sortNewestAdded : sortMovies)(
+  const filteredMovies = useMemo(() => (smartHits ? (l => l.sort((a, b) => smartHits.get(b.id) - smartHits.get(a.id))) : quickFilter === 'recent' ? sortNewestAdded : sortMovies)(
     movies.filter(movie => {
       if (personIds && !personIds.has(movie.id)) return false;
       // Quick filter
@@ -2005,17 +2012,19 @@ export default function LocalLibraryPage() {
       }
       // Collection filter
       if (activeCollectionIds && !activeCollectionIds.has(movie.id)) return false;
+      if (smartHits) return smartHits.has(movie.id);
       return !deferredSearch || matchesSearch(movie, deferredSearch.toLowerCase());
     })
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  ), [movies, quickFilter, selectedGenre, activeDirectory, activeCategory, categoryOf, activeCollectionIds, deferredSearch, sortBy, favoriteSet, showRootsKey, personIds, isOfflineTitle]);
+  ), [smartHits, movies, quickFilter, selectedGenre, activeDirectory, activeCategory, categoryOf, activeCollectionIds, deferredSearch, sortBy, favoriteSet, showRootsKey, personIds, isOfflineTitle]);
 
   // Search found nothing because a Quick Filter is on: count matches in the whole library
   const outsideFilterCount = useMemo(() => {
     if (!quickFilter || !deferredSearch || filteredMovies.length) return 0;
+    if (smartHits) return smartHits.size;
     const q = deferredSearch.toLowerCase();
     return movies.reduce((n, m) => n + (matchesSearch(m, q) ? 1 : 0), 0);
-  }, [quickFilter, deferredSearch, filteredMovies.length, movies]);
+  }, [quickFilter, deferredSearch, filteredMovies.length, movies, smartHits]);
   const activeFilterCount = [quickFilter, activeCategory || activeDirectory, selectedGenre, searchQuery, activeCollection, personParam].filter(Boolean).length;
   const clearAllFilters = () => {
     const next = new URLSearchParams(searchParams);
@@ -2612,21 +2621,24 @@ export default function LocalLibraryPage() {
         <div className="relative flex-1 grow-[999] min-w-[14rem] max-w-[26rem] 2xl:max-w-[32rem] focus-within:max-w-[30rem] 2xl:focus-within:max-w-[36rem] transition-[max-width] duration-300">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Search titles, actors or years"
+            placeholder={smartOn ? 'Describe it: shark, fast cars, prison romance…' : 'Search titles, actors or years'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 pr-12 h-8 text-sm rounded-full bg-secondary/50 border-transparent focus-visible:border-primary/50 focus-visible:ring-primary/30"
+            className="pl-9 pr-36 h-8 text-sm rounded-full bg-secondary/50 border-transparent focus-visible:border-primary/50 focus-visible:ring-primary/30"
             data-testid="movie-search-input"
           />
+          <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-[10px] font-medium text-muted-foreground hover:text-foreground transition-colors"
               data-testid="movie-search-clear-btn"
             >
               Clear
             </button>
           )}
+          <SmartSearchToggle on={smartOn} onToggle={toggleSmart} tags={storyTags} />
+          </div>
         </div>
         <LibraryUpdateNotice notice={scanNotice} size={movies.length} />
         {typedDirs.length > 0 && (

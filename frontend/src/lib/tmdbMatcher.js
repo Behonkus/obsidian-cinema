@@ -7,6 +7,9 @@ const TMDB_BACKDROP = 'https://image.tmdb.org/t/p/w780';
 export const MATCH_THRESHOLD = 0.55;
 export const LOW_CONFIDENCE = 0.75;
 
+// TMDB story tags: movies return keywords.keywords, TV returns keywords.results
+export const keywordsFrom = (d) => ((d && d.keywords && (d.keywords.keywords || d.keywords.results)) || []).map(k => k.name).slice(0, 40);
+
 const RELEASE_TAGS = /\b(2160p|1080p|1080i|720p|576p|480p|4k|uhd|hdr10?|hdr|dv|dolby ?vision|bluray|blu ray|brrip|bdrip|bdremux|remux|web ?dl|webrip|web|hdtv|dvdrip|dvdscr|dvd|hdrip|hdcam|cam|ts|x264|x265|h ?264|h ?265|hevc|avc|xvid|divx|10bit|8bit|aac(2 0|5 1)?|ac3|eac3|dts(-hd)?|truehd|atmos|ddp?5 1|dd5 1|5 1|7 1|2 0|yify|yts|rarbg|ettv|evo|fgt|sparks|amzn|nf|hulu|dsnp|hmax|proper|repack|extended|unrated|uncut|directors cut|director s cut|theatrical|remastered|criterion|imax|limited|internal|multi|dual audio|subbed|dubbed|eng|english|ita|fre|french|ger|german|spa|hindi|sample)\b.*$/i;
 
 function stripAccents(s) {
@@ -321,7 +324,7 @@ function akaTitles(d) {
 
 // Single request for all rich metadata
 export async function fetchMovieDetails(tmdbId, apiKey, meta = null) {
-  const d = await tmdbGet(`/movie/${tmdbId}`, apiKey, { append_to_response: 'credits,release_dates,external_ids,alternative_titles' }, 0, meta);
+  const d = await tmdbGet(`/movie/${tmdbId}`, apiKey, { append_to_response: 'credits,release_dates,external_ids,alternative_titles,keywords' }, 0, meta);
   if (!d || !d.id) return null;
   const crew = (d.credits && d.credits.crew) || [];
   const directorCrew = crew.filter(c => c.job === 'Director');
@@ -365,6 +368,7 @@ export async function fetchMovieDetails(tmdbId, apiKey, meta = null) {
     })),
     directors: directorCrew.map(c => ({ name: c.name, profile_path: c.profile_path ? TMDB_PROFILE + c.profile_path : null })),
     aka: akaTitles(d),
+    keywords: keywordsFrom(d),
     media_type: 'movie',
     season_count: null,
     episode_count: null,
@@ -375,7 +379,7 @@ export async function fetchMovieDetails(tmdbId, apiKey, meta = null) {
 
 // Same fields as fetchMovieDetails, for a TMDB TV series (documentaries, mini-series)
 export async function fetchTvDetails(tvId, apiKey, meta = null) {
-  const d = await tmdbGet(`/tv/${tvId}`, apiKey, { append_to_response: 'credits,content_ratings,external_ids' }, 0, meta);
+  const d = await tmdbGet(`/tv/${tvId}`, apiKey, { append_to_response: 'credits,content_ratings,external_ids,keywords' }, 0, meta);
   if (!d || !d.id) return null;
   const ratings = (d.content_ratings && d.content_ratings.results) || [];
   const us = ratings.find(r => r.iso_3166_1 === 'US');
@@ -407,6 +411,7 @@ export async function fetchTvDetails(tvId, apiKey, meta = null) {
     collection_name: null,
     studios: (d.networks || []).slice(0, 3).map(n => n.name),
     countries: d.origin_country || [],
+    keywords: keywordsFrom(d),
     season_count: d.number_of_seasons || null,
     episode_count: d.number_of_episodes || null,
     cast: ((d.credits && d.credits.cast) || []).slice(0, 10).map(c => ({
