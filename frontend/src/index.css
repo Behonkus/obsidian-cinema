@@ -495,7 +495,6 @@ code {
 @keyframes ocMvDriftUp { from { transform: scale(1.06) translateY(2.5%); } to { transform: scale(1.06) translateY(-2.5%); } }
 .oc-lobby-banner { animation: ocBannerIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both; }
 @keyframes ocBannerIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { [class*="oc-mv-"] { animation: none; } }
 
 /* ── News banner ── */
 .oc-banner {

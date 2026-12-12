@@ -19,7 +19,6 @@ export const recentlyAdded = (list) => {
 
 const TRANSITIONS = ['fade', 'dissolve', 'wipe-left', 'wipe-right', 'wipe-up', 'iris', 'zoom-through', 'blinds'];
 const MOTIONS = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right', 'drift-up'];
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pickNot = (list, last) => { const pool = list.filter(x => x !== last); return pool[Math.floor(Math.random() * pool.length)]; };
 const TX_MS = 1500;
 
@@ -38,14 +37,14 @@ const Scene = ({ layer, speed }) => {
 // Full-screen cinema lobby: each poster arrives with a random dissolve, wipe or zoom and drifts slowly while shown
 export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onExit }) => {
   const seq = useRef(0);
-  const [layers, setLayers] = useState(() => [{ key: 0, movie, tx: 'fade', mv: reduced() ? 'still' : 'zoom-in', top: true }]);
+  const [layers, setLayers] = useState(() => [{ key: 0, movie, tx: 'fade', mv: 'zoom-in', top: true }]);
   useEffect(() => {
     setLayers(prev => {
       const last = prev[prev.length - 1];
       if (last.movie.id === movie.id) return prev;
-      const plain = getLobbyFx() === 'fade' || reduced();
+      const plain = getLobbyFx() === 'fade';
       seq.current += 1;
-      const next = { key: seq.current, movie, top: true, tx: plain ? 'fade' : pickNot(TRANSITIONS, last.tx), mv: reduced() ? 'still' : plain ? 'zoom-in' : pickNot(MOTIONS, last.mv) };
+      const next = { key: seq.current, movie, top: true, tx: plain ? 'fade' : pickNot(TRANSITIONS, last.tx), mv: plain ? 'zoom-in' : pickNot(MOTIONS, last.mv) };
       return [{ ...last, top: false }, next];
     });
     const t = setTimeout(() => setLayers(prev => prev.slice(-1)), TX_MS + 100);

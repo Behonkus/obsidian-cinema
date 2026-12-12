@@ -1,7 +1,8 @@
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from "react";
 import { getFlipMode, flipFactor } from "@/lib/effects";
 
-const animOk = (el, dir) => el && el.animate && [dir, 'both'].includes(getFlipMode()) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The in-app Card flip setting decides; Windows' "Animation effects" switch no longer silently turns it off
+const animOk = (el, dir) => el && el.animate && [dir, 'both'].includes(getFlipMode());
 
 // How far the window sits from the poster it came from
 function offsetFrom(el, originId) {

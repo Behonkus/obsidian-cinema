@@ -3002,6 +3002,7 @@ CHANGELOG = [
             "Lobby Mode effects: posters now arrive with random dissolves, fades, wipes, iris and zoom-through transitions, then slowly zoom, pan or drift while on screen. Choose Random effects or Simple fade when starting Lobby Mode",
             "New \"How fast is my library?\" check in Settings shows load, search, sort and scroll speed with a tip for big collections",
             "Lobby Mode \"Coming Soon\" cards: titles you added this week appear after every three posters under a glowing marquee, like a real cinema foyer (turn on or off when starting Lobby Mode)",
+            "Fixed: the movie card flip (and Lobby Mode effects) no longer get switched off when Windows \"Animation effects\" is turned off; the in-app settings now decide",
         ],
     },
     {
