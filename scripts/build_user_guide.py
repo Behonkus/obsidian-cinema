@@ -254,7 +254,7 @@ box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matc
     "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Match Helper \u203a Retry all automatically</b>.", "tip")
 
 h2("Lobby Mode effects")
-p("When you start Lobby Mode, pick <b>Random effects</b> or <b>Simple fade</b>. With Random effects each poster arrives with a different dissolve, wipe, iris or zoom, then slowly zooms, pans or drifts while it is on screen. Simple fade keeps things calm.")
+p("When you start Lobby Mode, pick <b>Random effects</b> or <b>Simple fade</b>. With Random effects each poster arrives with a different dissolve, wipe, iris or zoom, then slowly zooms, pans or drifts while it is on screen. Simple fade keeps things calm. With Random effects chosen, tick or untick each <b>Arrival</b> and <b>While on screen</b> effect to keep only the ones you like.")
 
 h2("Coming Soon cards")
 p("Lobby Mode mixes in a <b>Coming Soon</b> card for anything you added in the last 7 days, after every three posters. Turn it on or off with the <b>Coming Soon</b> button when starting Lobby Mode; the number shows how many new titles qualify.")

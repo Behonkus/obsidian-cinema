@@ -282,3 +282,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Cast slim strip reverted (too thin to grab) → original photo tiles in auto-fill grid that wraps (no horizontal scroll).
 - 1.7.9: Card opening style (obsidian_cinema_card_open_style flip|zoom|slide; FlipIn frames per style, pace factors; pills in FlipSettings). Cast first 10 + "+N more"/"Show less" (CastRow keyed by movie id).
 - 1.7.9: Lobby scenes now opaque (bg-black) so wipes/iris/blinds visibly sweep over the previous poster; verified random tx under reduced-motion.
+- 1.7.9: Lobby effect picker (obsidian_cinema_lobby_tx_set / _mv_set arrays, default all; FxRow chips in LobbyPicker shown when Random; empty tx→fade, empty mv→still).

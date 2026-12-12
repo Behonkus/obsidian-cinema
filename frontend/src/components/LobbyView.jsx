@@ -17,9 +17,26 @@ export const recentlyAdded = (list) => {
     .sort((a, b) => (b.added_at || 0) - (a.added_at || 0));
 };
 
-const TRANSITIONS = ['fade', 'dissolve', 'wipe-left', 'wipe-right', 'wipe-up', 'iris', 'zoom-through', 'blinds'];
-const MOTIONS = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right', 'drift-up'];
-const pickNot = (list, last) => { const pool = list.filter(x => x !== last); return pool[Math.floor(Math.random() * pool.length)]; };
+export const LOBBY_TRANSITIONS = [
+  { id: 'fade', label: 'Fade' }, { id: 'dissolve', label: 'Dissolve' }, { id: 'wipe-left', label: 'Wipe left' }, { id: 'wipe-right', label: 'Wipe right' },
+  { id: 'wipe-up', label: 'Wipe up' }, { id: 'iris', label: 'Iris' }, { id: 'zoom-through', label: 'Zoom-through' }, { id: 'blinds', label: 'Blinds' },
+];
+export const LOBBY_MOTIONS = [
+  { id: 'zoom-in', label: 'Slow zoom in' }, { id: 'zoom-out', label: 'Slow zoom out' }, { id: 'pan-left', label: 'Pan left' }, { id: 'pan-right', label: 'Pan right' }, { id: 'drift-up', label: 'Drift up' },
+];
+const SET_KEY = { tx: 'obsidian_cinema_lobby_tx_set', mv: 'obsidian_cinema_lobby_mv_set' };
+const ALL = { tx: LOBBY_TRANSITIONS.map(t => t.id), mv: LOBBY_MOTIONS.map(m => m.id) };
+// Which effects the user kept; everything is on until they untick some
+export const getLobbySet = (kind) => {
+  try { const v = JSON.parse(localStorage.getItem(SET_KEY[kind])); if (Array.isArray(v)) return v.filter(x => ALL[kind].includes(x)); } catch { /* default */ }
+  return ALL[kind];
+};
+export const setLobbySet = (kind, list) => localStorage.setItem(SET_KEY[kind], JSON.stringify(list));
+const pickNot = (list, last, fallback) => {
+  if (!list.length) return fallback;
+  const pool = list.length > 1 ? list.filter(x => x !== last) : list;
+  return pool[Math.floor(Math.random() * pool.length)];
+};
 const TX_MS = 1500;
 
 const Scene = ({ layer, speed }) => {
@@ -44,7 +61,7 @@ export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onEx
       if (last.movie.id === movie.id) return prev;
       const plain = getLobbyFx() === 'fade';
       seq.current += 1;
-      const next = { key: seq.current, movie, top: true, tx: plain ? 'fade' : pickNot(TRANSITIONS, last.tx), mv: plain ? 'zoom-in' : pickNot(MOTIONS, last.mv) };
+      const next = { key: seq.current, movie, top: true, tx: plain ? 'fade' : pickNot(getLobbySet('tx'), last.tx, 'fade'), mv: plain ? 'zoom-in' : pickNot(getLobbySet('mv'), last.mv, 'still') };
       return [{ ...last, top: false }, next];
     });
     const t = setTimeout(() => setLayers(prev => prev.slice(-1)), TX_MS + 100);

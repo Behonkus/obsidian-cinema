@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Tv, Shuffle, Heart, Film, Layers, FolderHeart, Tag, Sparkles } from "lucide-react";
-import { getLobbyFx, setLobbyFx, getComingSoonOn, setComingSoonOn, recentlyAdded } from "@/components/LobbyView";
+import { getLobbyFx, setLobbyFx, getComingSoonOn, setComingSoonOn, recentlyAdded, LOBBY_TRANSITIONS, LOBBY_MOTIONS, getLobbySet, setLobbySet } from "@/components/LobbyView";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SPEEDS, getSlideshowSpeed, setSlideshowSpeed } from "@/components/SlideshowControls";
@@ -50,6 +50,19 @@ const Group = ({ title, list, sel, onPick }) => list.length > 0 && (
   </div>
 );
 
+const FxRow = ({ title, hint, items, on, onToggle, kind }) => (
+  <div>
+    <p className="text-[11px] font-medium text-muted-foreground mb-1">{title}{hint && <span className="ml-2 text-amber-400/90">{hint}</span>}</p>
+    <div className="flex flex-wrap gap-1.5">
+      {items.map(t => (
+        <button key={t.id} type="button" onClick={() => onToggle(t.id)} aria-pressed={on.includes(t.id)}
+          className={'h-6 px-2.5 rounded-full border text-[11px] font-medium transition-colors ' + (on.includes(t.id) ? 'bg-primary/15 border-primary/60 text-foreground' : 'border-border text-muted-foreground/70 line-through decoration-muted-foreground/40 hover:text-foreground')}
+          data-testid={`lobby-fx-${kind}-${t.id}`}>{t.label}</button>
+      ))}
+    </div>
+  </div>
+);
+
 export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections, currentView, onStart }) => {
   const lists = useMemo(() => (open ? buildPlaylists(movies, favorites, collections, currentView) : null), [open, movies, favorites, collections, currentView]);
   const [sel, setSel] = useState(null);
@@ -58,6 +71,12 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
   const [fxMode, setFxMode] = useState(getLobbyFx);
   const pickFx = (v) => { setFxMode(v); setLobbyFx(v); };
   const [coming, setComing] = useState(getComingSoonOn);
+  const [fxSets, setFxSets] = useState(() => ({ tx: getLobbySet('tx'), mv: getLobbySet('mv') }));
+  const toggleFx = (kind, id) => setFxSets(prev => {
+    const list = prev[kind].includes(id) ? prev[kind].filter(x => x !== id) : [...prev[kind], id];
+    setLobbySet(kind, list);
+    return { ...prev, [kind]: list };
+  });
   const recentCount = useMemo(() => (open ? recentlyAdded(movies).length : 0), [open, movies]);
   if (!lists) return null;
   const all = [...lists.quick, ...lists.cols, ...lists.genres];
@@ -101,6 +120,12 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
             <Tv className="w-4 h-4 mr-2" /> Start · {chosen.items.length.toLocaleString()} posters
           </Button>
         </div>
+        {fxMode === 'random' && (
+          <div className="space-y-2 pt-2 border-t border-border oc-chip-in" data-testid="lobby-fx-picker">
+            <FxRow title="Arrivals" hint={fxSets.tx.length ? null : 'None ticked: posters will simply fade in'} items={LOBBY_TRANSITIONS} on={fxSets.tx} onToggle={(id) => toggleFx('tx', id)} kind="tx" />
+            <FxRow title="While on screen" hint={fxSets.mv.length ? null : 'None ticked: posters will stay still'} items={LOBBY_MOTIONS} on={fxSets.mv} onToggle={(id) => toggleFx('mv', id)} kind="mv" />
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

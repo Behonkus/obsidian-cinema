@@ -3005,6 +3005,7 @@ CHANGELOG = [
             "Fixed: the movie card flip (and Lobby Mode effects) no longer get switched off when Windows \"Animation effects\" is turned off; the in-app settings now decide",
             "Choose how movie cards open: Flip, Zoom-pop or Slide-up (Settings › Library Visual Effects › Card opening)",
             "Movie cards show the first 10 actors with a \"+N more\" link for the full cast",
+            "Pick your favourite Lobby effects: tick or untick each arrival (fade, dissolve, wipes, iris, zoom-through, blinds) and on-screen motion (slow zooms, pans, drift) when starting Lobby Mode",
         ],
     },
     {
