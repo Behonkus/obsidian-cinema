@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 // Library-wide genre tools: custom genres plus rename/merge/remove rules that survive TMDB refreshes
 const CUSTOM_KEY = 'obsidian_cinema_custom_genres';
 const RULES_KEY = 'obsidian_cinema_genre_rules';
@@ -16,8 +17,27 @@ const saveCustom = (list) => localStorage.setItem(CUSTOM_KEY, JSON.stringify(lis
 export const getGenreRules = () => ({ renames: {}, removed: [], ...read(RULES_KEY, {}) });
 const saveRules = (r) => localStorage.setItem(RULES_KEY, JSON.stringify(r));
 export const hasGenreRules = () => { const r = getGenreRules(); return r.removed.length > 0 || Object.keys(r.renames).length > 0; };
+export const needsGenreUpkeep = (movies) => hasGenreRules() || movies.some(isGenreLocked);
 
 const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
+
+// Per-genre colours for chips and filters
+const COLORS_KEY = 'obsidian_cinema_genre_colors';
+export const GENRE_PALETTE = ['#ef4444', '#f97316', '#f59e0b', '#84cc16', '#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#d946ef', '#ec4899', '#a8a29e'];
+export const getGenreColors = () => read(COLORS_KEY, {});
+export const genreColor = (name, colors = getGenreColors()) => colors[name] || null;
+export const setGenreColor = (name, hex) => {
+  const c = getGenreColors();
+  if (hex) c[name] = hex; else delete c[name];
+  localStorage.setItem(COLORS_KEY, JSON.stringify(c));
+  window.dispatchEvent(new Event('oc-genre-colors'));
+};
+const moveColor = (from, to) => { const c = getGenreColors(); if (c[from]) { if (to && !c[to]) c[to] = c[from]; delete c[from]; localStorage.setItem(COLORS_KEY, JSON.stringify(c)); window.dispatchEvent(new Event('oc-genre-colors')); } };
+export const chipStyle = (hex) => (hex ? { backgroundColor: hex + '26', color: hex, borderColor: hex + '66' } : undefined);
+
+// Genres set by hand on one title are stored in genres_locked and win over later TMDB refreshes
+const sameList = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => genreName(x) === genreName(b[i]));
+export const isGenreLocked = (m) => Array.isArray(m && m.genres_locked);
 
 // Maps one title's genres through the saved rules; returns the same array when nothing changes
 export function applyGenreRules(genres, rules = getGenreRules()) {
@@ -40,6 +60,12 @@ export function enforceGenreRules(movies) {
   const rules = getGenreRules();
   let changed = false;
   const next = movies.map(m => {
+    if (isGenreLocked(m)) {
+      const locked = applyGenreRules(m.genres_locked, rules);
+      if (locked === m.genres_locked && sameList(m.genres, locked)) return m;
+      changed = true;
+      return { ...m, genres: locked, genres_locked: locked };
+    }
     const g = applyGenreRules(m.genres, rules);
     if (g === m.genres) return m;
     changed = true;
@@ -86,6 +112,7 @@ export function renameGenre(movies, from, to) {
   const custom = getCustomGenres().filter(c => c !== from);
   if (!TMDB_GENRES.includes(target) && !custom.some(c => sameName(c, target))) custom.push(target);
   saveCustom(custom);
+  moveColor(from, target);
   return enforceGenreRules(movies);
 }
 
@@ -95,6 +122,7 @@ export function removeGenre(movies, name) {
   Object.keys(rules.renames).forEach(k => { if (rules.renames[k] === name) rules.removed.push(k); });
   saveRules(rules);
   saveCustom(getCustomGenres().filter(c => c !== name));
+  moveColor(name, null);
   return enforceGenreRules(movies);
 }
 
@@ -103,6 +131,15 @@ export function addGenreToTitles(movies, name, ids) {
   return movies.map(m => {
     if (!set.has(m.id)) return m;
     const cur = (m.genres || []).map(genreName);
-    return cur.some(g => sameName(g, name)) ? m : { ...m, genres: [...cur, name] };
+    if (cur.some(g => sameName(g, name))) return m;
+    const genres = [...cur, name];
+    return isGenreLocked(m) ? { ...m, genres, genres_locked: genres } : { ...m, genres };
   });
 }
+
+// Live colour map for components
+export const useGenreColors = () => {
+  const [c, setC] = useState(getGenreColors);
+  useEffect(() => { const on = () => setC(getGenreColors()); window.addEventListener('oc-genre-colors', on); return () => window.removeEventListener('oc-genre-colors', on); }, []);
+  return c;
+};

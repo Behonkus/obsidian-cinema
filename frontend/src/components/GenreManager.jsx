@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { genreCounts, genreName, createGenre, renameGenre, removeGenre, addGenreToTitles } from "@/lib/genreStore";
+import { genreCounts, genreName, createGenre, renameGenre, removeGenre, addGenreToTitles, GENRE_PALETTE, setGenreColor, useGenreColors } from "@/lib/genreStore";
 
 const SHOW_MAX = 300;
 
@@ -55,7 +55,25 @@ const BulkAdd = ({ genre, movies, onApply, onBack }) => {
   );
 };
 
-const GenreRow = ({ name, count, others, onRename, onMerge, onRemove, onBulk }) => {
+const ColorDot = ({ name, color }) => (
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <button type="button" title="Pick a colour" className="w-4 h-4 rounded-full border border-border shrink-0 transition-transform hover:scale-125" style={{ backgroundColor: color || 'transparent' }} data-testid={`genre-color-btn-${name}`}>
+        {!color && <Tag className="w-2.5 h-2.5 m-auto text-muted-foreground" />}
+      </button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="start" className="p-2 w-auto">
+      <div className="grid grid-cols-6 gap-1.5">
+        {GENRE_PALETTE.map(c => (
+          <button key={c} type="button" onClick={() => setGenreColor(name, c)} className={'w-5 h-5 rounded-full transition-transform hover:scale-110 ' + (c === color ? 'ring-2 ring-offset-2 ring-offset-popover ring-foreground' : '')} style={{ backgroundColor: c }} data-testid={`genre-color-${name}-${c}`} />
+        ))}
+        <button type="button" onClick={() => setGenreColor(name, null)} title="No colour" className="w-5 h-5 rounded-full border border-dashed border-muted-foreground flex items-center justify-center" data-testid={`genre-color-${name}-none`}><X className="w-3 h-3 text-muted-foreground" /></button>
+      </div>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
+const GenreRow = ({ name, count, color, others, onRename, onMerge, onRemove, onBulk }) => {
   const [editing, setEditing] = useState(false);
   const [val, setVal] = useState(name);
   const [confirm, setConfirm] = useState(false);
@@ -70,8 +88,8 @@ const GenreRow = ({ name, count, others, onRename, onMerge, onRemove, onBulk }) 
   );
   return (
     <div className="group flex items-center gap-2 px-3 py-1.5 hover:bg-secondary/40 transition-colors" data-testid={`genre-row-${name}`}>
-      <Tag className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-      <span className="flex-1 text-sm truncate">{name}</span>
+      <ColorDot name={name} color={color} />
+      <span className="flex-1 text-sm truncate" style={color ? { color } : undefined}>{name}</span>
       <span className="text-xs text-muted-foreground tabular-nums w-14 text-right" data-testid={`genre-count-${name}`}>{count.toLocaleString()} {count === 1 ? 'title' : 'titles'}</span>
       {confirm ? (
         <span className="flex items-center gap-1 text-xs">
@@ -105,6 +123,7 @@ export const GenreManager = ({ open, onOpenChange, movies, setMovies }) => {
   const [newName, setNewName] = useState('');
   const [bulkFor, setBulkFor] = useState(null);
   const [rev, setRev] = useState(0);
+  const colors = useGenreColors();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rows = useMemo(() => (open ? genreCounts(movies) : []), [open, movies, rev]);
   const names = rows.map(r => r[0]);
@@ -121,7 +140,7 @@ export const GenreManager = ({ open, onOpenChange, movies, setMovies }) => {
       <DialogContent className="max-w-lg" data-testid="genre-manager">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Tag className="w-4 h-4 text-primary" /> Manage genres</DialogTitle>
-          <DialogDescription>Changes apply to every title and are kept when details are refreshed from TMDB.</DialogDescription>
+          <DialogDescription>Changes apply to every title and are kept when details are refreshed from TMDB. Click a dot to give a genre its colour.</DialogDescription>
         </DialogHeader>
         {bulkFor ? (
           <BulkAdd genre={bulkFor} movies={movies} onBack={() => setBulkFor(null)}
@@ -134,7 +153,7 @@ export const GenreManager = ({ open, onOpenChange, movies, setMovies }) => {
             </div>
             <div className="max-h-[50vh] overflow-y-auto rounded-lg border border-border divide-y divide-border/50" data-testid="genre-list">
               {rows.map(([n, c]) => (
-                <GenreRow key={n + rev} name={n} count={c} others={names.filter(x => x !== n)}
+                <GenreRow key={n + rev} name={n} count={c} color={colors[n]} others={names.filter(x => x !== n)}
                   onRename={(to) => commit(renameGenre(movies, n, to), names.includes(to) ? `Merged "${n}" into "${to}"` : `Renamed "${n}" to "${to}"`)}
                   onMerge={(to) => commit(renameGenre(movies, n, to), `Merged "${n}" into "${to}"`)}
                   onRemove={() => commit(removeGenre(movies, n), `Removed "${n}"${c ? ` from ${c} ${c === 1 ? 'title' : 'titles'}` : ''}`)}

@@ -3012,6 +3012,8 @@ CHANGELOG = [
             "Lobby Mode now shows a small clock and date in the corner",
             "Smoother Lobby changes: the soft background now arrives together with each poster instead of popping in a moment later",
             "New Manage genres tool (Tools menu): create your own genres, rename or merge genres across the whole library, remove a genre from every title, and add a genre to many titles at once. Your changes stay put when details are refreshed from TMDB",
+            "Genre colours: give any genre its own colour in Manage genres; it shows on movie card chips, in the Genre filter and the pinned genre badge",
+            "Genres you set by hand on a title are now kept (marked \"Kept\") when its details are refreshed from TMDB; click Kept to unlock",
         ],
     },
     {

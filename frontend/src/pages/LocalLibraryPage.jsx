@@ -33,6 +33,7 @@ import {
   Sparkles,
   Wand2,
   Maximize2,
+  Lock,
   Minimize2,
   FileEdit,
   Users,
@@ -99,7 +100,7 @@ import { ScanIssuesDialog } from "@/components/ScanIssuesDialog";
 import { FolderX } from "lucide-react";
 import { LibraryUpdateNotice } from "@/components/LibraryUpdateNotice";
 import { GenreManager } from "@/components/GenreManager";
-import { enforceGenreRules, hasGenreRules, allGenreNames } from "@/lib/genreStore";
+import { enforceGenreRules, needsGenreUpkeep, allGenreNames, useGenreColors, chipStyle, isGenreLocked } from "@/lib/genreStore";
 import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
@@ -838,9 +839,16 @@ export default function LocalLibraryPage() {
   // Match Helper: titles that never matched, and the user's custom entries
   const [showMatchHelper, setShowMatchHelper] = useState(false);
   const [showGenreManager, setShowGenreManager] = useState(false);
+  const genreColors = useGenreColors();
+  // Genres edited by hand on a title are locked so TMDB refreshes keep them
+  const setTitleGenres = (id, genres, lock = true) => {
+    const patch = lock ? { genres, genres_locked: genres } : { genres_locked: null };
+    setMovies(prev => prev.map(m => m.id === id ? { ...m, ...patch } : m));
+    setSelectedMovie(prev => (prev && prev.id === id ? { ...prev, ...patch } : prev));
+  };
   // Renames, merges and removals from Manage genres also apply to genres TMDB brings back later
   useEffect(() => {
-    if (!movies.length || !hasGenreRules()) return;
+    if (!movies.length || !needsGenreUpkeep(movies)) return;
     const next = enforceGenreRules(movies);
     if (next !== movies) setMovies(next);
   }, [movies]);
@@ -1083,7 +1091,7 @@ export default function LocalLibraryPage() {
       overview: null,
       rating: null,
       tmdb_id: null,
-      genres: null,
+      genres: null, genres_locked: null,
       runtime: null, tagline: null, director: null, directors: null, writers: null, certification: null,
       aka: null, rating_source: null, media_type: null, season_count: null, episode_count: null, gap_checked_at: null,
       imdb_id: null, tmdb_title: null, original_title: null, collection_name: null,
@@ -2489,6 +2497,7 @@ export default function LocalLibraryPage() {
                 <DropdownMenuSeparator />
                 {availableGenres.map(([genre, count]) => (
                   <DropdownMenuItem key={genre} onClick={() => setSelectedGenre(selectedGenre === genre ? null : genre)} className={selectedGenre === genre ? 'bg-accent' : ''}>
+                    <span className="w-2 h-2 rounded-full mr-2 shrink-0" style={{ backgroundColor: genreColors[genre] || 'hsl(var(--muted-foreground) / 0.3)' }} data-testid={`genre-filter-dot-${genre}`} />
                     <span className="flex-1">{genre}</span>
                     <Badge variant="secondary" className="h-4 px-1 text-[10px] ml-2">{count}</Badge>
                   </DropdownMenuItem>
@@ -2629,7 +2638,7 @@ export default function LocalLibraryPage() {
         })()}
         {compactBar && selectedGenre && (
           <button type="button" onClick={() => setSelectedGenre(null)} title={`Only showing ${selectedGenre}. Click to show every genre.`}
-            className="oc-chip-in group h-7 px-2.5 rounded-full border border-violet-400/40 bg-violet-400/10 text-violet-200 hover:bg-violet-400/20 text-[11px] flex items-center gap-1.5 transition-colors max-w-[12rem]" data-testid="active-genre-badge">
+            className="oc-chip-in group h-7 px-2.5 rounded-full border border-violet-400/40 bg-violet-400/10 text-violet-200 hover:bg-violet-400/20 text-[11px] flex items-center gap-1.5 transition-colors max-w-[12rem]" style={chipStyle(genreColors[selectedGenre])} data-testid="active-genre-badge">
             <Tag className="w-3 h-3 shrink-0" />
             <span className="truncate" data-testid="active-genre-badge-label">{selectedGenre}</span>
             <X className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0" />
@@ -3270,15 +3279,11 @@ export default function LocalLibraryPage() {
                       {(selectedMovie.genres || []).map((g, i) => {
                         const name = typeof g === 'object' && g.name ? g.name : String(g);
                         return (
-                          <span key={name + i} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-primary/15 text-primary border border-primary/20">
+                          <span key={name + i} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-primary/15 text-primary border border-primary/20" style={chipStyle(genreColors[name])} data-testid={`genre-chip-${name}`}>
                             {name}
                             <button
                               className="hover:text-destructive transition-colors"
-                              onClick={() => {
-                                const updated = (selectedMovie.genres || []).filter((_, idx) => idx !== i);
-                                setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, genres: updated } : m));
-                                setSelectedMovie(prev => ({ ...prev, genres: updated }));
-                              }}
+                              onClick={() => setTitleGenres(selectedMovie.id, (selectedMovie.genres || []).filter((_, idx) => idx !== i).map(x => (typeof x === 'object' && x.name ? x.name : String(x))))}
                               data-testid={`remove-genre-${name}`}
                             >
                               <X className="w-3 h-3" />
@@ -3300,16 +3305,22 @@ export default function LocalLibraryPage() {
                             return !current.includes(g);
                           }).map(g => (
                             <DropdownMenuItem key={g} onClick={() => {
-                              const updated = [...(selectedMovie.genres || []), g];
-                              setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, genres: updated } : m));
-                              setSelectedMovie(prev => ({ ...prev, genres: updated }));
+                              setTitleGenres(selectedMovie.id, [...(selectedMovie.genres || []).map(x => (typeof x === 'object' && x.name ? x.name : String(x))), g]);
                               toast.success(g + ' added');
                             }}>
+                              <span className="w-2 h-2 rounded-full mr-2 shrink-0" style={{ backgroundColor: genreColors[g] || 'hsl(var(--muted-foreground) / 0.3)' }} />
                               {g}
                             </DropdownMenuItem>
                           ))}
                         </DropdownMenuContent>
                       </DropdownMenu>
+                      {isGenreLocked(selectedMovie) && (
+                        <button type="button" onClick={() => { setTitleGenres(selectedMovie.id, null, false); toast.success('Genres unlocked — the next refresh can update them from TMDB'); }}
+                          title="You set these genres by hand, so refreshing from TMDB keeps them. Click to unlock."
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] rounded-full text-amber-300/90 hover:text-amber-200 hover:bg-amber-400/10 transition-colors" data-testid="genre-lock-btn">
+                          <Lock className="w-3 h-3" /> Kept
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
