@@ -402,38 +402,39 @@ function SynopsisText({ text, onEdit, lines = 3 }) {
 }
 
 function CastRow({ cast, onClear, onPick }) {
-  const stripRef = useRef(null);
-  // Mouse wheel scrolls the strip sideways instead of the card
-  useEffect(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    const onWheel = (e) => { if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); el.scrollLeft += e.deltaY; } };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
-  }, []);
   return (
-    <div className="flex items-center gap-2" data-testid="cast-section">
-      <Users className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-label="Cast" />
-      <div className="flex-1 min-w-0 flex gap-1.5 overflow-x-auto oc-cast-strip py-0.5" ref={stripRef} data-testid="cast-strip">
+    <div className="space-y-2" data-testid="cast-section">
+      <div className="flex items-center justify-between">
+        <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+          <Users className="w-3.5 h-3.5" /> Cast
+        </p>
+        {onClear && (
+          <button
+            className="text-[10px] text-muted-foreground hover:text-destructive transition-colors"
+            onClick={onClear}
+            data-testid="clear-cast-btn"
+          >
+            Clear
+          </button>
+        )}
+      </div>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-x-2 gap-y-1" data-testid="cast-grid">
         {cast.map(function(actor, idx) {
           return (
-            <button type="button" key={idx} onClick={function() { onPick({ name: actor.name, role: 'actor', photo: actor.profile_path }); }} title={actor.name + (actor.character ? ' as ' + actor.character : '') + " — see their films"} className="flex items-center gap-1.5 shrink-0 rounded-full pl-0.5 pr-2.5 py-0.5 bg-secondary/50 border border-border/50 hover:border-primary/60 hover:bg-secondary transition-colors" data-testid={'cast-member-' + idx}>
+            <button type="button" key={idx} onClick={function() { onPick({ name: actor.name, role: 'actor', photo: actor.profile_path }); }} title={'See ' + actor.name + "'s films"} className="flex flex-col items-center min-w-0 rounded-md py-1 hover:bg-secondary/60 transition-colors" data-testid={'cast-member-' + idx}>
               {actor.profile_path ? (
-                <img src={actor.profile_path} alt={actor.name} className="w-7 h-7 rounded-full object-cover" />
+                <img src={actor.profile_path} alt={actor.name} className="w-12 h-12 rounded-full object-cover" />
               ) : (
-                <span className="w-7 h-7 rounded-full bg-secondary flex items-center justify-center"><Users className="w-3.5 h-3.5 text-muted-foreground/50" /></span>
+                <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
+                  <Users className="w-5 h-5 text-muted-foreground/50" />
+                </div>
               )}
-              <span className="text-left leading-tight">
-                <span className="block text-[11px] font-medium whitespace-nowrap">{actor.name}</span>
-                {actor.character && <span className="block text-[9px] text-muted-foreground whitespace-nowrap max-w-[9rem] truncate">{actor.character}</span>}
-              </span>
+              <p className="text-[10px] font-medium text-center mt-1.5 leading-tight w-full">{actor.name}</p>
+              <p className="text-[9px] text-muted-foreground text-center leading-tight w-full">{actor.character}</p>
             </button>
           );
         })}
       </div>
-      {onClear && (
-        <button className="text-[10px] text-muted-foreground hover:text-destructive transition-colors shrink-0" onClick={onClear} data-testid="clear-cast-btn">Clear</button>
-      )}
     </div>
   );
 }

@@ -595,11 +595,7 @@ code {
 .oc-promo-frame { position: relative; padding: 6px; border-radius: 18px; background: linear-gradient(140deg, hsl(var(--primary) / 0.55), rgb(255 255 255 / 0.06) 40%, rgb(245 158 11 / 0.35)); box-shadow: 0 30px 80px -30px hsl(var(--primary) / 0.7); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .oc-promo-frame:hover { transform: translateY(-4px) rotate(-0.3deg); }
 
-.oc-cast-strip { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
-.oc-cast-strip::-webkit-scrollbar { height: 4px; }
-.oc-cast-strip::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
-.oc-comfy [data-testid^="cast-member-"] > :first-child { width: 2.25rem; height: 2.25rem; }
-.oc-comfy [data-testid^="cast-member-"] { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.oc-comfy [data-testid^="cast-member-"] > :first-child { width: 3.5rem; height: 3.5rem; }
 .oc-comfy [data-testid="synopsis-block"] { font-size: 0.95rem; line-height: 1.65; }
 .oc-comfy [data-testid="movie-extra-details"] .text-xs { font-size: 0.8rem; }
 /* Favourite star glow: animate a pre-painted shadow's opacity (GPU) instead of repainting box-shadow */
