@@ -291,3 +291,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Genre Manager (Tools › Manage genres; lib/genreStore.js custom genres + rules {renames, removed} enforced via effect on movies so TMDB refreshes keep user changes; per-title picker uses allGenreNames; bulk add with search/tick).
 - 1.7.9: Genre colours (obsidian_cinema_genre_colors, palette dot in GenreManager, chips/filter dots/active badge via chipStyle; rename moves, remove deletes). Single-title genre lock (genres_locked array set on manual edit, enforced in enforceGenreRules, "Kept" button unlocks, reset metadata clears).
 - 1.7.9: GenreDots on MovieCard (next to year; beside title in small grid), coloured genres only, max 4, hover tooltip; genreColors passed as prop (memo-safe).
+- 1.7.9: defaultGenreColor (TMDB genres evenly spaced hues, custom genres hashed) so dots/chips/filter dots show without setup; manager "x" resets to built-in.

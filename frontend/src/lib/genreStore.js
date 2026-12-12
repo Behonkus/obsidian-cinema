@@ -25,7 +25,20 @@ const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
 const COLORS_KEY = 'obsidian_cinema_genre_colors';
 export const GENRE_PALETTE = ['#ef4444', '#f97316', '#f59e0b', '#84cc16', '#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#d946ef', '#ec4899', '#a8a29e'];
 export const getGenreColors = () => read(COLORS_KEY, {});
-export const genreColor = (name, colors = getGenreColors()) => colors[name] || null;
+const hslHex = (h, sat = 70, l = 58) => {
+  const a = (sat / 100) * Math.min(l / 100, 1 - l / 100);
+  const f = (n) => { const k = (n + h / 30) % 12; const c = l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(c * 255).toString(16).padStart(2, '0'); };
+  return `#${f(0)}${f(8)}${f(4)}`;
+};
+// Every genre gets a steady built-in colour until you pick your own
+export const defaultGenreColor = (name) => {
+  const i = TMDB_GENRES.indexOf(name);
+  if (i >= 0) return hslHex((i * 360) / TMDB_GENRES.length);
+  let h = 0;
+  for (const ch of name.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return hslHex(h, 60, 62);
+};
+export const genreColor = (name, colors = getGenreColors()) => colors[name] || defaultGenreColor(name);
 export const setGenreColor = (name, hex) => {
   const c = getGenreColors();
   if (hex) c[name] = hex; else delete c[name];

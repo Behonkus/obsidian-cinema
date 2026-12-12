@@ -3014,7 +3014,7 @@ CHANGELOG = [
             "New Manage genres tool (Tools menu): create your own genres, rename or merge genres across the whole library, remove a genre from every title, and add a genre to many titles at once. Your changes stay put when details are refreshed from TMDB",
             "Genre colours: give any genre its own colour in Manage genres; it shows on movie card chips, in the Genre filter and the pinned genre badge",
             "Genres you set by hand on a title are now kept (marked \"Kept\") when its details are refreshed from TMDB; click Kept to unlock",
-            "Tiny genre-colour dots under each poster in the library grid (for genres you\u2019ve given a colour), with the genre names on hover",
+            "Tiny genre-colour dots under each poster in the library grid, with the genre names on hover. Every genre has a built-in colour you can change in Manage genres",
         ],
     },
     {

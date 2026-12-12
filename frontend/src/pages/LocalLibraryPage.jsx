@@ -100,7 +100,7 @@ import { ScanIssuesDialog } from "@/components/ScanIssuesDialog";
 import { FolderX } from "lucide-react";
 import { LibraryUpdateNotice } from "@/components/LibraryUpdateNotice";
 import { GenreManager } from "@/components/GenreManager";
-import { enforceGenreRules, needsGenreUpkeep, allGenreNames, useGenreColors, chipStyle, isGenreLocked } from "@/lib/genreStore";
+import { enforceGenreRules, needsGenreUpkeep, allGenreNames, useGenreColors, chipStyle, isGenreLocked, genreColor } from "@/lib/genreStore";
 import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
@@ -252,11 +252,11 @@ function CardMoveMenu({ movie, category, onMove }) {
   );
 }
 
-// Tiny dots for the coloured genres a title has (uncoloured genres stay out of the way)
+// Tiny dots, one per genre, in each genre's colour
 function GenreDots({ genres, colors }) {
   if (!genres || !genres.length || !colors) return null;
   const dots = [];
-  for (const g of genres) { const n = typeof g === 'object' && g.name ? g.name : String(g); if (colors[n]) dots.push([n, colors[n]]); }
+  for (const g of genres) { const n = typeof g === 'object' && g.name ? g.name : String(g); dots.push([n, genreColor(n, colors)]); }
   if (!dots.length) return null;
   return (
     <span className="inline-flex items-center gap-[3px] shrink-0" title={dots.map(d => d[0]).join(' · ')} data-testid="genre-dots">
@@ -2517,7 +2517,7 @@ export default function LocalLibraryPage() {
                 <DropdownMenuSeparator />
                 {availableGenres.map(([genre, count]) => (
                   <DropdownMenuItem key={genre} onClick={() => setSelectedGenre(selectedGenre === genre ? null : genre)} className={selectedGenre === genre ? 'bg-accent' : ''}>
-                    <span className="w-2 h-2 rounded-full mr-2 shrink-0" style={{ backgroundColor: genreColors[genre] || 'hsl(var(--muted-foreground) / 0.3)' }} data-testid={`genre-filter-dot-${genre}`} />
+                    <span className="w-2 h-2 rounded-full mr-2 shrink-0" style={{ backgroundColor: genreColor(genre, genreColors) }} data-testid={`genre-filter-dot-${genre}`} />
                     <span className="flex-1">{genre}</span>
                     <Badge variant="secondary" className="h-4 px-1 text-[10px] ml-2">{count}</Badge>
                   </DropdownMenuItem>
@@ -2658,7 +2658,7 @@ export default function LocalLibraryPage() {
         })()}
         {compactBar && selectedGenre && (
           <button type="button" onClick={() => setSelectedGenre(null)} title={`Only showing ${selectedGenre}. Click to show every genre.`}
-            className="oc-chip-in group h-7 px-2.5 rounded-full border border-violet-400/40 bg-violet-400/10 text-violet-200 hover:bg-violet-400/20 text-[11px] flex items-center gap-1.5 transition-colors max-w-[12rem]" style={chipStyle(genreColors[selectedGenre])} data-testid="active-genre-badge">
+            className="oc-chip-in group h-7 px-2.5 rounded-full border border-violet-400/40 bg-violet-400/10 text-violet-200 hover:bg-violet-400/20 text-[11px] flex items-center gap-1.5 transition-colors max-w-[12rem]" style={chipStyle(genreColor(selectedGenre, genreColors))} data-testid="active-genre-badge">
             <Tag className="w-3 h-3 shrink-0" />
             <span className="truncate" data-testid="active-genre-badge-label">{selectedGenre}</span>
             <X className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0" />
@@ -3299,7 +3299,7 @@ export default function LocalLibraryPage() {
                       {(selectedMovie.genres || []).map((g, i) => {
                         const name = typeof g === 'object' && g.name ? g.name : String(g);
                         return (
-                          <span key={name + i} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-primary/15 text-primary border border-primary/20" style={chipStyle(genreColors[name])} data-testid={`genre-chip-${name}`}>
+                          <span key={name + i} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-primary/15 text-primary border border-primary/20" style={chipStyle(genreColor(name, genreColors))} data-testid={`genre-chip-${name}`}>
                             {name}
                             <button
                               className="hover:text-destructive transition-colors"
@@ -3328,7 +3328,7 @@ export default function LocalLibraryPage() {
                               setTitleGenres(selectedMovie.id, [...(selectedMovie.genres || []).map(x => (typeof x === 'object' && x.name ? x.name : String(x))), g]);
                               toast.success(g + ' added');
                             }}>
-                              <span className="w-2 h-2 rounded-full mr-2 shrink-0" style={{ backgroundColor: genreColors[g] || 'hsl(var(--muted-foreground) / 0.3)' }} />
+                              <span className="w-2 h-2 rounded-full mr-2 shrink-0" style={{ backgroundColor: genreColor(g, genreColors) }} />
                               {g}
                             </DropdownMenuItem>
                           ))}
