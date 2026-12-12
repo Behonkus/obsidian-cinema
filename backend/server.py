@@ -3011,6 +3011,7 @@ CHANGELOG = [
             "The start-up library check now waits until you pause clicking, typing or scrolling for a few seconds, so it never gets in the way (runs within 2 minutes regardless)",
             "Lobby Mode now shows a small clock and date in the corner",
             "Smoother Lobby changes: the soft background now arrives together with each poster instead of popping in a moment later",
+            "New Manage genres tool (Tools menu): create your own genres, rename or merge genres across the whole library, remove a genre from every title, and add a genre to many titles at once. Your changes stay put when details are refreshed from TMDB",
         ],
     },
     {

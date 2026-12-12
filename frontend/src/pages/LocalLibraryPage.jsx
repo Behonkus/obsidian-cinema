@@ -98,6 +98,8 @@ import { HelpLink } from "@/components/HelpLink";
 import { ScanIssuesDialog } from "@/components/ScanIssuesDialog";
 import { FolderX } from "lucide-react";
 import { LibraryUpdateNotice } from "@/components/LibraryUpdateNotice";
+import { GenreManager } from "@/components/GenreManager";
+import { enforceGenreRules, hasGenreRules, allGenreNames } from "@/lib/genreStore";
 import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
 import { PosterLightbox } from "@/components/PosterLightbox";
 import { LobbyPicker } from "@/components/LobbyPicker";
@@ -189,12 +191,6 @@ const FAVORITES_KEY = 'obsidian_cinema_favorites';
 const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
 // Standard TMDB genre list
-const TMDB_GENRES = [
-  'Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary',
-  'Drama', 'Family', 'Fantasy', 'History', 'Horror', 'Music',
-  'Mystery', 'Romance', 'Science Fiction', 'TV Movie', 'Thriller',
-  'War', 'Western'
-];
 
 
 // Sort options
@@ -841,6 +837,13 @@ export default function LocalLibraryPage() {
   };
   // Match Helper: titles that never matched, and the user's custom entries
   const [showMatchHelper, setShowMatchHelper] = useState(false);
+  const [showGenreManager, setShowGenreManager] = useState(false);
+  // Renames, merges and removals from Manage genres also apply to genres TMDB brings back later
+  useEffect(() => {
+    if (!movies.length || !hasGenreRules()) return;
+    const next = enforceGenreRules(movies);
+    if (next !== movies) setMovies(next);
+  }, [movies]);
   const [addFolderSignal, setAddFolderSignal] = useState(0);
   // Pinned header folds into one slim row once you scroll a little
   const [compactBar, setCompactBar] = useState(false);
@@ -2388,6 +2391,7 @@ export default function LocalLibraryPage() {
       <FilmographyDialog person={person} movies={movies} onClose={() => setPerson(null)} onLeave={() => setSelectedMovie(null)} />
       <PartsPlayDialog movie={partsMovie} onClose={() => setPartsMovie(null)} onPlayPart={playPart} />
       <MergePickerDialog movie={mergeTarget} movies={movies} onClose={() => setMergeTarget(null)} onMerge={mergeManual} />
+      <GenreManager open={showGenreManager} onOpenChange={setShowGenreManager} movies={movies} setMovies={setMovies} />
       {showMatchHelper && (
         <MatchHelperDialog unmatched={movies.filter(isUnmatched)} custom={movies.filter(m => m.custom_entry)} apiKey={tmdbApiKey}
           onPick={applyMatchTo} onSaveCustom={saveCustomEntry} onClose={() => setShowMatchHelper(false)}
@@ -2457,6 +2461,7 @@ export default function LocalLibraryPage() {
               onFillMissing={fillMissingAll}
               matchHelperCount={libraryCounts.unmatched + libraryCounts.custom}
               onMatchHelper={() => setShowMatchHelper(true)}
+              onGenres={() => setShowGenreManager(true)}
               showAutoFill={!!tmdbApiKey && movies.length > 0}
               autoEnrich={autoEnrich}
               bgEnrich={bgEnrich}
@@ -3290,7 +3295,7 @@ export default function LocalLibraryPage() {
                         <DropdownMenuContent align="start" className="w-44 max-h-60 overflow-y-auto">
                           <DropdownMenuLabel className="text-xs">Select Genre</DropdownMenuLabel>
                           <DropdownMenuSeparator />
-                          {TMDB_GENRES.filter(g => {
+                          {allGenreNames(movies).filter(g => {
                             const current = (selectedMovie.genres || []).map(x => typeof x === 'object' && x.name ? x.name : String(x));
                             return !current.includes(g);
                           }).map(g => (

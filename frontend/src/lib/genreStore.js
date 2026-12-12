@@ -1,0 +1,108 @@
+// Library-wide genre tools: custom genres plus rename/merge/remove rules that survive TMDB refreshes
+const CUSTOM_KEY = 'obsidian_cinema_custom_genres';
+const RULES_KEY = 'obsidian_cinema_genre_rules';
+
+export const TMDB_GENRES = [
+  'Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary',
+  'Drama', 'Family', 'Fantasy', 'History', 'Horror', 'Music',
+  'Mystery', 'Romance', 'Science Fiction', 'TV Movie', 'Thriller',
+  'War', 'Western',
+];
+
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+export const genreName = (g) => (g && typeof g === 'object' && g.name ? g.name : String(g));
+export const getCustomGenres = () => read(CUSTOM_KEY, []);
+const saveCustom = (list) => localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+export const getGenreRules = () => ({ renames: {}, removed: [], ...read(RULES_KEY, {}) });
+const saveRules = (r) => localStorage.setItem(RULES_KEY, JSON.stringify(r));
+export const hasGenreRules = () => { const r = getGenreRules(); return r.removed.length > 0 || Object.keys(r.renames).length > 0; };
+
+const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
+
+// Maps one title's genres through the saved rules; returns the same array when nothing changes
+export function applyGenreRules(genres, rules = getGenreRules()) {
+  if (!Array.isArray(genres) || genres.length === 0) return genres;
+  const out = [];
+  let changed = false;
+  for (const g of genres) {
+    let name = genreName(g);
+    if (typeof g !== 'string') changed = true;
+    for (let hop = 0; rules.renames[name] && hop < 10; hop++) { name = rules.renames[name]; changed = true; }
+    if (rules.removed.includes(name)) { changed = true; continue; }
+    if (out.some(x => sameName(x, name))) { changed = true; continue; }
+    out.push(name);
+  }
+  return changed ? out : genres;
+}
+
+// Re-applies the rules across the library (after TMDB refreshes); same array back when nothing changed
+export function enforceGenreRules(movies) {
+  const rules = getGenreRules();
+  let changed = false;
+  const next = movies.map(m => {
+    const g = applyGenreRules(m.genres, rules);
+    if (g === m.genres) return m;
+    changed = true;
+    return { ...m, genres: g };
+  });
+  return changed ? next : movies;
+}
+
+// Every genre name in use or available, with how many titles carry it
+export function genreCounts(movies) {
+  const rules = getGenreRules();
+  const counts = new Map();
+  const add = (n, c = 0) => { const key = [...counts.keys()].find(k => sameName(k, n)) || n; counts.set(key, (counts.get(key) || 0) + c); };
+  TMDB_GENRES.forEach(g => { if (!rules.removed.includes(g) && !rules.renames[g]) add(g); });
+  getCustomGenres().forEach(g => add(g));
+  movies.forEach(m => (m.genres || []).forEach(g => add(genreName(g), 1)));
+  return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+export const allGenreNames = (movies) => genreCounts(movies).map(([n]) => n);
+
+export function createGenre(name) {
+  const n = name.trim();
+  if (!n) return false;
+  const rules = getGenreRules();
+  rules.removed = rules.removed.filter(r => !sameName(r, n));
+  Object.keys(rules.renames).forEach(k => { if (sameName(k, n)) delete rules.renames[k]; });
+  saveRules(rules);
+  const custom = getCustomGenres();
+  if (!custom.some(c => sameName(c, n))) saveCustom([...custom, n]);
+  return true;
+}
+
+// Rename (or merge, when the new name already exists) everywhere
+export function renameGenre(movies, from, to) {
+  const target = to.trim();
+  if (!target || from === target) return movies;
+  const rules = getGenreRules();
+  Object.keys(rules.renames).forEach(k => { if (rules.renames[k] === from) rules.renames[k] = target; });
+  delete rules.renames[target];
+  Object.keys(rules.renames).forEach(k => { if (k === rules.renames[k]) delete rules.renames[k]; });
+  rules.renames[from] = target;
+  rules.removed = rules.removed.filter(r => r !== target);
+  saveRules(rules);
+  const custom = getCustomGenres().filter(c => c !== from);
+  if (!TMDB_GENRES.includes(target) && !custom.some(c => sameName(c, target))) custom.push(target);
+  saveCustom(custom);
+  return enforceGenreRules(movies);
+}
+
+export function removeGenre(movies, name) {
+  const rules = getGenreRules();
+  if (!rules.removed.includes(name)) rules.removed.push(name);
+  Object.keys(rules.renames).forEach(k => { if (rules.renames[k] === name) rules.removed.push(k); });
+  saveRules(rules);
+  saveCustom(getCustomGenres().filter(c => c !== name));
+  return enforceGenreRules(movies);
+}
+
+export function addGenreToTitles(movies, name, ids) {
+  const set = new Set(ids);
+  return movies.map(m => {
+    if (!set.has(m.id)) return m;
+    const cur = (m.genres || []).map(genreName);
+    return cur.some(g => sameName(g, name)) ? m : { ...m, genres: [...cur, name] };
+  });
+}

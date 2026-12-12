@@ -288,3 +288,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Check While Idle — runWhenIdle (pointerdown/keydown/wheel/touchstart, 4s quiet, 2-min cap) gates the start-up scan after startupScanDelay (0 / 60s quiet start).
 - 1.7.9: LobbyClock (top-left, minute-aligned tick, locale time + weekday/date).
 - 1.7.9: Lobby bg pop fix — bg uses w185 thumb (cheap blur), both images decoded (img.decode, 2.5s cap) before a scene starts, caption follows on-screen scene, lightbox preloads w185 too.
+- 1.7.9: Genre Manager (Tools › Manage genres; lib/genreStore.js custom genres + rules {renames, removed} enforced via effect on movies so TMDB refreshes keep user changes; per-title picker uses allGenreNames; bulk add with search/tick).
