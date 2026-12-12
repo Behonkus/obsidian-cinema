@@ -305,7 +305,8 @@ h2("Match Helper: titles with no match")
 p("Open <b>Tools \u203a Match Helper</b> (or <b>Open Match Helper</b> while the <b>No Match</b> filter is on). <b>Retry all automatically</b> searches again for every one. Then:")
 bullets(["<b>One by one</b>: each title shows why it may not have matched (no year in the name, looks like a TV episode, words run together, extra words, accents\u2026) with a tip, plus a pick list of likely matches. Click the right poster, or edit the search and year and search again.",
          "<b>All no-match titles</b>: a table of every title with its likely reason. Click <b>Find</b> to open it one by one.",
-         "<b>Make custom entry</b>: for home videos and films that will never match. Upload your own poster or auto-make one (all looks, colours and tagline), and fill in title, year, genres, cast, runtime and synopsis. Custom entries appear under the <b>Custom Entries</b> sidebar filter and are never replaced by automatic matching."])
+         "<b>Make custom entry</b>: for home videos and films that will never match. Upload your own poster or auto-make one (all looks, colours and tagline), and fill in title, year, genres, cast, runtime and synopsis. Custom entries appear under the <b>Custom Entries</b> sidebar filter and are never replaced by automatic matching.",
+         "<b>Already filled in a title yourself?</b> Open its movie card and click <b>Mark as custom entry</b> (next to Reset). It keeps everything you added and takes the title off the No Match list in one click; <b>Undo</b> appears in the message if you change your mind. If the card has no poster yet, the Custom entry form opens instead so one can be made."])
 
 h1("TV shows, seasons and multi-part titles")
 bullets(["In a TV Shows folder each show becomes one card. Open it to see seasons and episodes and play any of them.",

@@ -111,7 +111,8 @@ import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
 import { isUnmatched, storePoster } from "@/lib/matchHelper";
 import { AutoPosterMaker } from "@/components/match/AutoPosterMaker";
 import { FlipIn } from "@/components/FlipIn";
-import { Expand, SearchCheck, FolderCog } from "lucide-react";
+import { Expand, SearchCheck, FolderCog, PenSquare } from "lucide-react";
+import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
@@ -892,6 +893,19 @@ export default function LocalLibraryPage() {
     setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...data } : m));
     setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...data } : prev);
     toast.success('Saved custom entry "' + data.title + '"');
+  };
+  // One click when the card already has a poster; otherwise open the form so a poster gets made
+  const [customFormFor, setCustomFormFor] = useState(null);
+  const markAsCustom = (movie) => {
+    if (!movie.poster_path) { setCustomFormFor(movie); return; }
+    const before = { custom_entry: movie.custom_entry, match_method: movie.match_method, needs_review: movie.needs_review };
+    const data = { custom_entry: true, match_method: 'custom', needs_review: false, metadata_updated_at: Date.now() };
+    setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...data } : m));
+    setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...data } : prev);
+    toast.success('"' + movie.title + '" is now a custom entry', { action: { label: 'Undo', onClick: () => {
+      setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...before } : m));
+      setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...before } : prev);
+    } } });
   };
 
   // Look up a multi-part card as a TMDB TV series and attach episode names to each part
@@ -3689,6 +3703,11 @@ export default function LocalLibraryPage() {
                   <Layers className="w-3.5 h-3.5" />
                 </Button>
                 <div className="flex items-center gap-0.5 ml-auto" data-testid="detail-secondary-actions">
+                {isUnmatched(selectedMovie) && (
+                  <Button variant="ghost" size="sm" className="h-7 text-xs text-primary hover:text-primary hover:bg-primary/10" onClick={() => markAsCustom(selectedMovie)} title="Keep the details you've added and take this title off the No Match list" data-testid="mark-custom-entry-btn">
+                    <PenSquare className="w-3.5 h-3.5 mr-1" /> Mark as custom entry
+                  </Button>
+                )}
                 <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground hover:text-foreground" onClick={() => resetMetadata(selectedMovie)} title="Reset Metadata: clear the matched details so it can be matched again" data-testid="reset-metadata-btn">
                   <RotateCcw className="w-3.5 h-3.5 mr-1" /> Reset
                 </Button>
@@ -3715,6 +3734,8 @@ export default function LocalLibraryPage() {
           </FlipIn>
         </div>
       )}
+
+      {customFormFor && <CustomEntryDialog movie={customFormFor} onSave={(m, d) => { saveCustomEntry(m, d); setCustomFormFor(null); }} onClose={() => setCustomFormFor(null)} />}
 
       {/* Remove Movie Confirmation */}
       <AlertDialog open={!!movieToDelete} onOpenChange={(open) => { if (!open) { setMovieToDelete(null); setDontShowAgainChecked(false); } }}>
