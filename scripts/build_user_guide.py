@@ -139,7 +139,7 @@ box("Obsidian Cinema does not supply, stream or download any movies. It organize
 h2("What you need")
 bullets(["A Windows 10 or Windows 11 PC.",
          "Your own video files (MP4, MKV, AVI, MOV, WMV, FLV, WEBM, M4V, MPG, MPEG, 3GP or TS).",
-         "A free TMDB API key, used to fetch posters, cast and ratings (chapter 3).",
+         "A free TMDB API key, used to fetch posters, cast and ratings (see Getting a free TMDB API key).",
          "A video player such as the Windows Media Player, VLC or MPC-HC. Obsidian Cinema opens files in your default player."])
 h2("Free and Pro")
 table([["", "Free", "Pro (one-time $25)"],
@@ -205,7 +205,10 @@ p("Every library folder has a type: <b>Movies</b>, <b>TV Shows</b>, <b>Documenta
   "The type decides which category its titles appear in and how files are grouped (TV shows become one card per show).")
 bullets(["The coloured category buttons in the library bar filter by type; each opens a list of its folders.",
          "The header shows a count per category, e.g. \u201c18,000 Movies \u00b7 1,240 TV Shows \u00b7 6 folders\u201d.",
-         "Change a folder\u2019s type in <b>Manage Directories</b> (the <b>Manage Folders</b> button at the top of the Library, next to Update Library)."])
+         "Change a folder\u2019s type in <b>Manage Folders</b> (the button at the top of the Library, next to Update Library)."])
+h2("Manage Folders")
+p("<b>Manage Folders</b> lists every library folder. Rename (point it at a new path) or remove folders one after another \u2014 the window stays open while you work. "
+  "To remove several at once, tick the box beside each folder: a bar shows how many folders and titles are ticked, with <b>Tick all</b>, <b>Clear</b> and <b>Remove</b>. Removing a folder takes its titles out of the library; files on your drives are never deleted.")
 h2("Moving a single title to another category")
 steps(["Hover a poster and click the <b>\u22ee</b> button in its top-right corner.",
        "Choose <b>Move to</b> Movies, TV Shows, Documentaries or Animations.",
@@ -228,7 +231,8 @@ bullets(["<b>Search</b> by title, year or actor.",
          "<b>All</b> and the category buttons filter by type or folder.",
          "<b>Genre</b> and <b>Sort</b> (Recently Added, Title, Year, Rating, by Directory and more).",
          "Status chips appear while tasks run (e.g. \u201cEnriching 34%\u201d with a Pause button) or when drives are offline.",
-         "The bar stays at the top of the screen as you scroll."])
+         "The bar stays at the top of the screen as you scroll, and shrinks to one slim row after you scroll a little.",
+         "Short messages appear in the bottom-right corner, stacked neatly above the status bar. They clear after a few seconds, or click \u00d7 to dismiss one."])
 h2("Quick Filters (sidebar)")
 p("Favorites, No Poster, No Rating, No Year, No Genre, Recently Added and, when a drive is missing, Offline Drives.")
 h2("Posters and favourites")
@@ -240,45 +244,68 @@ bullets(["Click a poster to open its details. Hover and click <b>Play</b> to sta
 
 h1("Title details and playback")
 shot("05-details", "The details window with poster, plot, cast, ratings and Play button.")
-bullets(["<b>Play (Default Player)</b> opens the file in your default video player.",
-         "Click any actor or the director to see their films in your library and films you don\u2019t have yet.",
-         "<b>Reset Metadata</b> clears the match so the title can be matched again.",
-         "The sidebar quick filter <b>No Match</b> lists titles that haven\u2019t found a match yet; use <b>Tools \u203a Match Helper \u203a Retry all automatically</b> to search for them again.",
-         "Ratings show where they came from (TMDB, or IMDb via Wikidata when TMDB has no rating).",
-         "Click the small pulsing button in the poster\u2019s lower corner to see the poster full size with its title and year. "
-         "Use the arrows or \u2190 \u2192 keys to flip through the titles in your current view; close with X, Esc or a click outside.",
-         "Press <b>Slideshow</b> (or Space) to flip through posters automatically like a cinema lobby display. Choose 6, 10 (default) or 15 seconds per poster and turn on shuffle; the controls fade away until you move the mouse.",
-         "<b>Lobby Mode</b> goes full screen with slow poster zooms over a blurred copy of the poster and a \u201cNow Showing\u201d banner \u2014 great on a spare TV. Open it from <b>Lobby Mode</b> in the sidebar or from the enlarged poster, then pick a playlist (All titles, Favourites, the current view, a collection or a genre), shuffle and speed. Press Esc or the X to leave."])
-box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matches</b>. It lists titles the app was unsure about so you can "
-    "pick the right match. Titles with apostrophes, dashes or \u201c&amp;\u201d (Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) "
-    "are automatically retried without them, so you rarely need to retype a search. To re-check older titles, use <b>Tools \u203a Match Helper \u203a Retry all automatically</b>.", "tip")
+p("Click any poster to open its details card. The card opens with an animation: a <b>Flip</b> (the poster turns over), a <b>Zoom-pop</b> or a <b>Slide-up</b>. "
+  "Choose the style, when it plays (opening, closing, both or off) and how fast in <b>Settings \u203a Library Visual Effects \u203a Card opening</b>.")
+bullets(["<b>Beside the poster</b>: title, year, rating (with where it came from: TMDB, or IMDb via Wikidata), tagline, age rating, runtime, director, IMDb link, the collection it belongs to and its genres.",
+         "<b>Synopsis</b>: long plots are shortened to a few lines; click <b>more</b> to read it all, or click the text itself to edit it.",
+         "<b>Cast</b>: round photo tiles with each actor\u2019s role. The first 10 show; click <b>+12 more</b> (the real number) for the full cast. Click any actor or the director to see their films in your library and films you don\u2019t have yet.",
+         "<b>Poster bar</b>: a slim <b>Poster</b> bar with <b>Search TMDB</b>, <b>Image URL</b>, <b>Local File</b> and <b>Auto-make</b>. The panel only opens when you pick one; click it again (or the \u2303 arrow) to fold it away. See the Posters chapter.",
+         "<b>File path</b>: shown in one line with small buttons to copy it and to open its folder in Explorer.",
+         "<b>Collections and AI picks</b> share one line: click a collection chip to add or remove the title, <b>New collection</b> to make one, or <b>AI picks: more like this</b> for suggestions.",
+         "<b>Play</b> opens the file in your default video player. Beside it: <b>Merge</b> (combine other cards into this one as parts), <b>Reset</b> (clear the match so it can be matched again) and <b>Remove</b> (takes it out of the library; your file stays on disk). Hover a button to see its full description.",
+         "Close the card with the red X, Esc or a click outside."])
+p("<b>Card size:</b> choose <b>Compact</b> (fits everything in less space) or <b>Comfortable</b> (wider, bigger poster, larger text, longer synopsis preview) "
+  "in <b>Settings \u203a Library Visual Effects \u203a Movie card size</b>, or with the small expand icon beside the red X on any card.")
+p("<b>Uncertain matches:</b> when the app wasn\u2019t sure it found the right film, the card asks <b>Is this the right movie?</b>. "
+  "Click <b>Yes, correct</b> and the card closes; a message then offers <b>Next uncertain \u2192</b> so you can clear them one after another.")
+p("Click the small pulsing button in the poster\u2019s lower corner to see the poster full size. Use the arrows or \u2190 \u2192 keys to flip through the titles in your current view. "
+  "<b>Slideshow</b> (or Space) flips through posters automatically: 6, 10 or 15 seconds each, with shuffle.")
 
-h2("Lobby Mode effects")
-p("When you start Lobby Mode, pick <b>Random effects</b> or <b>Simple fade</b>. With Random effects each poster arrives with a different dissolve, wipe, iris or zoom, then slowly zooms, pans or drifts while it is on screen. Simple fade keeps things calm. With Random effects chosen, tick or untick each <b>Arrival</b> and <b>While on screen</b> effect to keep only the ones you like.")
+h1("Posters: finding and making your own")
+p("Open a title and use the <b>Poster</b> bar on its card:")
+table([["Tool", "What it does"],
+       ["Search TMDB", "Shows other posters for the film so you can pick a different one."],
+       ["Image URL", "Paste a link to any poster image on the web."],
+       ["Local File", "Pick a poster image from your PC. Keep them in one folder (e.g. Pictures\\MoviePosters) so they aren\u2019t moved or deleted."],
+       ["Auto-make", "Draws a poster for you \u2014 ideal for home videos and titles that will never match."]], [36, 134])
+h2("Auto-make looks")
+bullets(["<b>Classic</b>, <b>Neon</b>, <b>Minimal</b> and <b>Retro</b> draw a designed poster from the title and year. Click <b>New colours</b> for another colour scheme.",
+         "<b>Video still</b> builds the poster from a frame of the video itself. Six stills from across the video appear in a strip; click the one you like best, or <b>New set of stills</b> for six more. It skips black and washed-out frames, then adds a cinematic colour grade, the title, year and tagline.",
+         "Add an optional <b>tagline</b> such as \u201cSummer 2004\u201d, then click <b>Use this poster</b>.",
+         "The same looks are available in Match Helper\u2019s custom entries."])
+box("A few older formats (such as some AVI/XviD files) can\u2019t be read for stills. A short note says so \u2014 use another look for those.", "info")
 
-h2("Coming Soon cards")
-p("Lobby Mode mixes in a <b>Coming Soon</b> card for anything you added in the last 7 days, after every three posters. Turn it on or off with the <b>Coming Soon</b> button when starting Lobby Mode; the number shows how many new titles qualify.")
-
-h2("How fast is my library?")
-p("In <b>Settings</b>, click <b>Run speed check</b> for a two-second test of how quickly your library loads, searches, sorts and scrolls on this PC, with a tip if anything could be smoother.")
-
+h1("Genres")
 h2("Managing genres")
-p("Open <b>Tools \u203a Manage genres</b>. Type a name and click <b>Add genre</b> to create your own (for example Christmas or Anime); it appears in every title\u2019s genre list. Beside each genre: <b>+</b> adds it to many titles at once (search, tick, add), the pencil renames it everywhere (typing an existing name merges them), the merge icon folds it into another genre, and the bin removes it from every title. These changes are remembered, so refreshing details from TMDB won\u2019t bring the old genres back. Click the dot beside a genre to give it a colour; it shows on movie cards and in the Genre filter. When you add or remove a genre on a single title, that title\u2019s genres are marked <b>Kept</b> and survive TMDB refreshes; click <b>Kept</b> to unlock them.")
+p("Open <b>Tools \u203a Manage genres</b> to see every genre and how many titles use it.")
+bullets(["<b>Create</b>: type a name such as Christmas or Anime and click <b>Add genre</b>. It appears in every title\u2019s genre list.",
+         "<b>Rename everywhere</b> with the pencil. Typing a name that already exists merges the two.",
+         "<b>Merge</b> with the merge icon, e.g. fold Family into Comedy.",
+         "<b>Remove</b> with the bin: takes the genre off every title (the titles stay).",
+         "<b>Add to many titles</b> with <b>+</b>: search, tick titles (or <b>Tick all shown</b>) and add the genre to all of them at once."])
+p("Renames, merges and removals are remembered, so refreshing details from TMDB won\u2019t bring the old genres back.")
+h2("Genre colours and dots")
+p("Every genre has its own colour. Change it by clicking the dot beside a genre in Manage genres (\u00d7 returns to the built-in colour). "
+  "Colours show on the genre chips on movie cards, as dots in the <b>Genre</b> filter, on the genre badge in the pinned bar, and as tiny dots under each poster in the library (hover them to see the names).")
+h2("Genres on a single title")
+p("Add or remove genres on any card with the chips and <b>+ Add</b>. Once you change them by hand, the title\u2019s genres are marked <b>Kept</b> (with a small lock) and survive TMDB refreshes. Click <b>Kept</b> to unlock them; <b>Reset</b> also unlocks.")
 
-h2("Movie card size")
-p("Prefer a roomier details card? Choose <b>Compact</b> or <b>Comfortable</b> under <b>Settings \u203a Library Visual Effects \u203a Movie card size</b>, or click the small expand icon beside the red X on any movie card. Comfortable is wider, with a bigger poster, larger text and longer synopsis preview. Your choice is remembered.")
+h1("Lobby Mode")
+p("Lobby Mode turns your PC or a spare TV into a cinema foyer: full-screen posters over a soft blurred background, a <b>Now Showing</b> banner and a small clock and date in the corner. "
+  "Open it from <b>Lobby Mode</b> in the sidebar or from the enlarged poster, then choose:")
+bullets(["<b>Playlist</b>: All titles, Favourites, the current view, a collection or a genre; plus shuffle and speed.",
+         "<b>Random effects</b> or <b>Simple fade</b>. With Random effects each poster arrives with a dissolve, fade, wipe, iris, zoom-through or blinds, then slowly zooms, pans or drifts. Tick or untick each <b>Arrival</b> and <b>While on screen</b> effect to keep only the ones you like.",
+         "<b>Coming Soon</b>: after every three posters, a <b>Coming Soon</b> card under a glowing marquee shows something you added in the last 7 days. The button shows how many titles qualify."])
+p("Move the mouse to show the controls; press Esc or the X to leave.")
 
-h2("Removing several folders at once")
-p("In <b>Manage Folders</b>, tick the box beside each folder you want gone. A bar shows how many folders and titles are ticked; click <b>Remove</b> and confirm. <b>Tick all</b> and <b>Clear</b> help with big changes. Files on your drives are never deleted, and the window stays open afterwards.")
-
-h2("Making your own posters")
-p("Open a title\u2019s poster, choose <b>Auto-make</b>, and pick a look: <b>Classic</b>, <b>Neon</b>, <b>Minimal</b>, <b>Retro</b> or <b>Video still</b>. <b>Video still</b> grabs a frame from the video file itself and turns it into a poster; six stills from across the video appear in a strip \u2014 click the one you like best, or <b>New set of stills</b> for six more. Add an optional tagline such as \u201cSummer 2004\u201d, then <b>Use this poster</b>. A few older formats (such as some AVI files) can\u2019t be read for stills \u2014 use another look for those.")
-
-h2("Match Helper: fixing titles with no match")
-p("Open <b>Tools \u203a Match Helper</b> (or <b>Open Match Helper</b> while the No Match filter is on). It works through every title that found no match:")
-bullets(["<b>One by one</b>: each title shows why it may not have matched (no year in the name, looks like a TV episode, words run together, extra words, accents\u2026) with a tip, plus a pick list of likely matches found by trying many spellings, the folder name, and with or without the year. Click the right poster to match it, or edit the search and year and search again.",
+h1("Fixing matches")
+box("If a title shows the wrong movie, open <b>Tools \u203a Check uncertain matches</b> to pick the right one. Titles with apostrophes, dashes or \u201c&amp;\u201d "
+    "(Ocean\u2019s Eleven, Spider-Man, Fast &amp; Furious) are automatically retried without them.", "tip")
+h2("Match Helper: titles with no match")
+p("Open <b>Tools \u203a Match Helper</b> (or <b>Open Match Helper</b> while the <b>No Match</b> filter is on). <b>Retry all automatically</b> searches again for every one. Then:")
+bullets(["<b>One by one</b>: each title shows why it may not have matched (no year in the name, looks like a TV episode, words run together, extra words, accents\u2026) with a tip, plus a pick list of likely matches. Click the right poster, or edit the search and year and search again.",
          "<b>All no-match titles</b>: a table of every title with its likely reason. Click <b>Find</b> to open it one by one.",
-         "<b>Make custom entry</b>: for home videos and films that will never match. Upload your own poster (or use the auto-made poster drawn from the title) and fill in title, year, genres, cast, runtime and synopsis. Custom entries leave the No Match list, appear under the <b>Custom Entries</b> sidebar filter and are never replaced by automatic matching."])
+         "<b>Make custom entry</b>: for home videos and films that will never match. Upload your own poster or auto-make one (all looks, colours and tagline), and fill in title, year, genres, cast, runtime and synopsis. Custom entries appear under the <b>Custom Entries</b> sidebar filter and are never replaced by automatic matching."])
 
 h1("TV shows, seasons and multi-part titles")
 bullets(["In a TV Shows folder each show becomes one card. Open it to see seasons and episodes and play any of them.",
@@ -293,6 +320,11 @@ box("<b>The easy way:</b> just copy new films or episodes into a folder you\u201
     "folders each time it opens and picks up new files the moment you drop them in \u2014 no need to add the folder again. "
     "Name files like <b>Movie Title (2019).mkv</b> or <b>Show Name S01E02.mkv</b> for the best matches. "
     "You can switch this off in <b>Settings \u203a Library Management \u203a Update library automatically</b>.", "tip")
+p("How automatic updating stays out of your way:")
+bullets(["<b>At start-up</b> the check waits until you stop clicking, typing or scrolling for a few seconds (and runs within 2 minutes regardless). It runs in the background, so the window keeps responding even on very large libraries.",
+         "<b>Quiet start</b> (under Update library automatically) waits a full minute after opening before checking, so the app is ready instantly.",
+         "<b>While you copy files in</b>, only the folder that changed is checked, once copying pauses for a few seconds (or once a minute during a very long copy). Changes that arrive during a check are bundled into one follow-up check.",
+         "A slim pill beside the search bar shows <b>Updating library \u00b7 2/12</b> while it works (with a note to expect a brief slowdown on very big libraries), then <b>Library updated</b> with a summary such as \u201c3 added\u201d."])
 p("To check by hand at any time, click <b>Update Library</b>. It rescans every library "
   "folder, including subfolders, then:")
 bullets(["adds new video files and matches them with TMDB;",
@@ -307,6 +339,7 @@ h2("Metadata tools (Tools menu)")
 table([["Tool", "What it does"],
        ["Fill in missing info", "One click: downloads missing posters, adds cast, director and runtime, then fills missing ratings, years and genres (TMDB, with Wikidata as a backup)."],
        ["Match Helper", "Works through titles with no match: reasons, likely matches, <b>Retry all automatically</b>, and custom entries."],
+       ["Manage genres", "Create, rename, merge, remove and colour genres, and add one to many titles at once."],
        ["Auto-fill missing info", "Turns background filling on or off."],
        ["Check uncertain matches", "Shows titles the app was unsure about so you can confirm them."],
        ["File names with a different year", "Offers to rename files whose year differs from TMDB. You confirm before anything is renamed."],
@@ -338,12 +371,14 @@ shot("08-stats", "The Stats page with type statistics and Director Insights.")
 h1("Settings")
 table([["Section", "What you can change"],
        ["TMDB API Key", "Add or replace your key."],
-       ["Appearance", "Choose an accent colour theme (Crimson, Ocean Blue, Emerald and more)."],
-       ["Library Visual Effects", "Auto (lighter effects above 3,000 titles), Full or Lite, plus a Poster glow slider from Off to Vivid."],
-       ["Library Management", "Backups, restore and library maintenance."],
+       ["Appearance", "Accent colour theme (Crimson, Ocean Blue, Emerald and more) and poster size (S / M / L)."],
+       ["Library Visual Effects", "Auto (lighter effects above 3,000 titles), Full or Lite; Poster glow and Glow colour; New Arrivals shelf; Movie card size (Compact / Comfortable); Card opening style (Flip, Zoom-pop, Slide-up), when it plays and its speed."],
+       ["Library Management", "Update library automatically and Quiet start, backups, restore, Recently Deleted, poster cache and library maintenance."],
+       ["How fast is my library?", "<b>Run speed check</b>: a two-second test of how quickly your library loads, searches, sorts and scrolls on this PC, with a tip if anything could be smoother."],
        ["Duplicate Detection", "Find files that appear more than once."],
        ["License", "Activate or check your Pro license."],
-       ["App Updates", "Check for and install updates."]], [52, 118])
+       ["App Updates", "Check for and install updates."],
+       ["About", "Open the User Guide, contact support, and see everything the app can do."]], [52, 118])
 
 h1("Backups and restoring")
 p("Your library (titles, matches, favourites and collections) is saved on your PC. Make a backup regularly, and always "
@@ -380,7 +415,7 @@ faq("Update Library says some folders couldn\u2019t be opened, but all my drives
     "Properties \u203a Security and give your account Read access; otherwise click <b>Always skip this folder</b> so it\u2019s never scanned or flagged again (undo it under "
     "<b>Manage Directories \u203a Skipped folders</b>). Nothing is removed from your library because of these folders.")
 faq("Titles have no posters.",
-    "Add your TMDB API key (chapter 3), then use <b>Tools \u203a Fill in missing info</b>. Check your internet connection.")
+    "Add your TMDB API key (see Getting a free TMDB API key), then use <b>Tools \u203a Fill in missing info</b>. Check your internet connection.")
 faq("A title is matched to the wrong movie.",
     "Open its details and use <b>Reset Metadata</b>, or <b>Tools \u203a Check uncertain matches</b>. Renaming the file to "
     "<font face='Mono'>Title (Year).ext</font> gives the best results.")
@@ -390,9 +425,14 @@ faq("Play does nothing or opens the wrong program.",
     "Obsidian Cinema uses your Windows default app for the file type. Right-click a video in Explorer \u203a Open with \u203a "
     "Choose another app, pick your player and tick \u201cAlways use this app\u201d.")
 faq("The library feels slow with a very large collection.",
-    "Set <b>Settings \u203a Library Visual Effects</b> to Lite or Auto. Auto already lightens effects above 3,000 titles.")
+    "Set <b>Settings \u203a Library Visual Effects</b> to Lite or Auto (Auto already lightens effects above 3,000 titles), and try <b>Run speed check</b> in Settings for a tip. "
+    "If it slows down right after opening, turn on <b>Quiet start</b>.")
+faq("My PC slows down while I copy lots of files into my folders.",
+    "Version 1.7.9 checks only the folder you are copying into, and waits until copying pauses. Update to 1.7.9 or later.")
+faq("Movie cards don\u2019t animate when opening.",
+    "Check <b>Settings \u203a Library Visual Effects \u203a Card opening</b> isn\u2019t set to Off. From 1.7.9 the animation plays even when Windows \u201cAnimation effects\u201d is turned off.")
 faq("I reinstalled Windows or moved to a new PC.",
-    "Install Obsidian Cinema, restore your backup file (chapter 13) and re-activate Pro after deactivating it on the old PC.")
+    "Install Obsidian Cinema, restore your backup file (see Backups and restoring) and re-activate Pro after deactivating it on the old PC.")
 
 h1("Getting help")
 p("Visit the Obsidian Cinema website for the FAQ and the latest version. If you need help, email support with your app version "
@@ -401,7 +441,7 @@ p("Visit the Obsidian Cinema website for the FAQ and the latest version. If you 
 # ───────────────────────── Layout ─────────────────────────
 
 PAGES = {}
-KEYS = ["welcome", "install", "tmdb", "adding", "types", "browsing", "details", "tv", "updating", "drives",
+KEYS = ["welcome", "install", "tmdb", "adding", "types", "browsing", "details", "posters", "genres", "lobby", "matching", "tv", "updating", "drives",
         "collections", "settings", "backups", "pro", "troubleshooting", "help"]
 
 
