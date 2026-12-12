@@ -299,3 +299,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9 fix: Custom entry dialog now keeps a poster the user already set on the movie card (previously replaced with auto-poster when converting a no-match title).
 - 1.7.9: "Mark as custom entry" button on movie card (only for No Match titles) — one click keeps current details (Undo in toast); opens Custom entry form if no poster. Guide updated.
 - 1.7.9: Smart Search (offline, no AI) — "Smart" toggle + (i) hover explainer in search bar (components/SmartSearchToggle.jsx); lib/smartSearch.js concept/synonym matching over keywords/title/tagline/overview/genres, ranked; lib/storyTags.js background TMDB keyword fetch (~3/s, pauses during scans, 15s start delay); new matches include keywords via append_to_response. Guide updated.
+- 1.7.9 fix: Smart Search (i) explainer now renders in a portal (z-200) so the category/type row no longer covers it.

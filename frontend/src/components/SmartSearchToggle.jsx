@@ -1,4 +1,5 @@
 import { Sparkles, Info } from "lucide-react";
+import { Portal as HoverCardPortal } from "@radix-ui/react-hover-card";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card";
 
 const Explainer = ({ tags }) => (
@@ -29,7 +30,7 @@ export const SmartSearchToggle = ({ on, onToggle, tags }) => (
           <Info className="w-3.5 h-3.5" />
         </button>
       </HoverCardTrigger>
-      <HoverCardContent align="end" className="w-72"><Explainer tags={tags} /></HoverCardContent>
+      <HoverCardPortal><HoverCardContent align="end" className="w-72 z-[200]"><Explainer tags={tags} /></HoverCardContent></HoverCardPortal>
     </HoverCard>
   </div>
 );
