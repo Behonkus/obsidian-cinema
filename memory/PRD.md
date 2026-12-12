@@ -280,3 +280,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Lobby Coming Soon cards (recentlyAdded 7d via added_at, every 4th tick in PosterLightbox lobby, skips if same as current/next, marquee .oc-coming-soon, toggle obsidian_cinema_lobby_coming_soon in LobbyPicker w/ count).
 - 1.7.9 fix: FlipIn + LobbyView no longer gated by prefers-reduced-motion (Windows Animation effects off made flip silently do nothing); in-app settings govern.
 - 1.7.9: Cast slim strip reverted (too thin to grab) → original photo tiles in auto-fill grid that wraps (no horizontal scroll).
+- 1.7.9: Card opening style (obsidian_cinema_card_open_style flip|zoom|slide; FlipIn frames per style, pace factors; pills in FlipSettings). Cast first 10 + "+N more"/"Show less" (CastRow keyed by movie id).

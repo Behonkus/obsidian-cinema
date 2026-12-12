@@ -3003,6 +3003,8 @@ CHANGELOG = [
             "New \"How fast is my library?\" check in Settings shows load, search, sort and scroll speed with a tip for big collections",
             "Lobby Mode \"Coming Soon\" cards: titles you added this week appear after every three posters under a glowing marquee, like a real cinema foyer (turn on or off when starting Lobby Mode)",
             "Fixed: the movie card flip (and Lobby Mode effects) no longer get switched off when Windows \"Animation effects\" is turned off; the in-app settings now decide",
+            "Choose how movie cards open: Flip, Zoom-pop or Slide-up (Settings › Library Visual Effects › Card opening)",
+            "Movie cards show the first 10 actors with a \"+N more\" link for the full cast",
         ],
     },
     {

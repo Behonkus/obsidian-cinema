@@ -401,7 +401,11 @@ function SynopsisText({ text, onEdit, lines = 3 }) {
   );
 }
 
+const CAST_PREVIEW = 10;
 function CastRow({ cast, onClear, onPick }) {
+  const [all, setAll] = useState(false);
+  const extra = cast.length - CAST_PREVIEW;
+  const shown = all || extra <= 0 ? cast : cast.slice(0, CAST_PREVIEW);
   return (
     <div className="space-y-2" data-testid="cast-section">
       <div className="flex items-center justify-between">
@@ -419,7 +423,7 @@ function CastRow({ cast, onClear, onPick }) {
         )}
       </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-x-2 gap-y-1" data-testid="cast-grid">
-        {cast.map(function(actor, idx) {
+        {shown.map(function(actor, idx) {
           return (
             <button type="button" key={idx} onClick={function() { onPick({ name: actor.name, role: 'actor', photo: actor.profile_path }); }} title={'See ' + actor.name + "'s films"} className="flex flex-col items-center min-w-0 rounded-md py-1 hover:bg-secondary/60 transition-colors" data-testid={'cast-member-' + idx}>
               {actor.profile_path ? (
@@ -435,6 +439,11 @@ function CastRow({ cast, onClear, onPick }) {
           );
         })}
       </div>
+      {extra > 0 && (
+        <button type="button" onClick={() => setAll(v => !v)} className="text-xs text-primary hover:underline" data-testid="cast-more-btn">
+          {all ? 'Show less' : `+${extra} more`}
+        </button>
+      )}
     </div>
   );
 }
@@ -3386,7 +3395,7 @@ export default function LocalLibraryPage() {
 
               {/* Cast Section */}
               {selectedMovie.cast && selectedMovie.cast.length > 0 ? (
-                <CastRow cast={selectedMovie.cast} onPick={setPerson} onClear={() => {
+                <CastRow key={selectedMovie.id} cast={selectedMovie.cast} onPick={setPerson} onClear={() => {
                   setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, cast: null } : m));
                   setSelectedMovie(prev => ({ ...prev, cast: null }));
                   toast.success('Cast cleared');

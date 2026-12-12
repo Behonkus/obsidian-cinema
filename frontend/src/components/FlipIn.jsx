@@ -1,5 +1,5 @@
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from "react";
-import { getFlipMode, flipFactor } from "@/lib/effects";
+import { getFlipMode, flipFactor, getFlipStyle } from "@/lib/effects";
 
 // The in-app Card flip setting decides; Windows' "Animation effects" switch no longer silently turns it off
 const animOk = (el, dir) => el && el.animate && [dir, 'both'].includes(getFlipMode());
@@ -17,11 +17,24 @@ function offsetFrom(el, originId) {
     s: Math.max(0.15, from.width / to.width),
   };
 }
-// Two keyframes with matching transform lists interpolate each part smoothly (no mid-point kink)
-const frames = ({ dx, dy, s }) => [
-  { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${s}) rotateY(180deg)` },
-  { transform: 'translate3d(0px, 0px, 0) scale(1) rotateY(0deg)' },
-];
+// Matching transform lists in every keyframe so each part interpolates smoothly (no mid-point kink)
+const frames = ({ dx, dy, s }, closing) => {
+  const style = getFlipStyle();
+  if (style === 'zoom') return [
+    { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${s})`, opacity: 0.4 },
+    { transform: 'translate3d(0px, 0px, 0) scale(1.035)', opacity: 1, offset: closing ? 0.75 : 0.72 },
+    { transform: 'translate3d(0px, 0px, 0) scale(1)', opacity: 1 },
+  ];
+  if (style === 'slide') return [
+    { transform: 'translate3d(0px, 70px, 0) scale(0.97)', opacity: 0 },
+    { transform: 'translate3d(0px, 0px, 0) scale(1)', opacity: 1 },
+  ];
+  return [
+    { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${s}) rotateY(180deg)` },
+    { transform: 'translate3d(0px, 0px, 0) scale(1) rotateY(0deg)' },
+  ];
+};
+const pace = () => ({ flip: 1, zoom: 0.8, slide: 0.65 })[getFlipStyle()];
 const EASE_IN = 'cubic-bezier(0.25, 1, 0.5, 1)';
 const EASE_OUT = 'cubic-bezier(0.5, 0, 0.75, 0)';
 const shade = (el, from, to, duration, easing) => el.parentElement && el.parentElement.animate(
@@ -32,7 +45,7 @@ export const FlipIn = forwardRef(({ originId, poster, wide, children }, ref) => 
   const el = useRef(null);
   useLayoutEffect(() => {
     if (!animOk(el.current, 'in')) return undefined;
-    const duration = 700 * flipFactor();
+    const duration = 700 * flipFactor() * pace();
     el.current.classList.add('oc-flipping');
     const anim = el.current.animate(frames(offsetFrom(el.current, originId)), { duration, easing: EASE_IN });
     const bg = shade(el.current, 0, 0.8, duration * 0.6, 'ease-out');
@@ -46,8 +59,9 @@ export const FlipIn = forwardRef(({ originId, poster, wide, children }, ref) => 
       if (!animOk(el.current, 'out')) { resolve(); return; }
       el.current.getAnimations().forEach(a => a.cancel());
       el.current.classList.add('oc-flipping');
-      const duration = 520 * flipFactor();
-      const anim = el.current.animate(frames(offsetFrom(el.current, originId)).reverse(), { duration, easing: EASE_OUT, fill: 'forwards' });
+      const duration = 520 * flipFactor() * pace();
+      const f = frames(offsetFrom(el.current, originId), true).reverse().map(k => (k.offset !== undefined ? { ...k, offset: 1 - k.offset } : k));
+      const anim = el.current.animate(f, { duration, easing: EASE_OUT, fill: 'forwards' });
       shade(el.current, 0.8, 0, duration, 'ease-in');
       anim.onfinish = resolve;
       anim.oncancel = resolve;

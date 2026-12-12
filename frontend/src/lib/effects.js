@@ -21,6 +21,10 @@ export const FLIP_SPEED_KEY = 'obsidian_cinema_card_flip_speed';
 export const FLIP_SPEEDS = [{ id: 'quick', label: 'Quick', factor: 0.6 }, { id: 'normal', label: 'Normal', factor: 1 }, { id: 'slow', label: 'Slow', factor: 1.6 }];
 export const getFlipSpeed = () => localStorage.getItem(FLIP_SPEED_KEY) || 'normal';
 export const setFlipSpeed = (v) => localStorage.setItem(FLIP_SPEED_KEY, v);
+export const FLIP_STYLE_KEY = 'obsidian_cinema_card_open_style';
+export const FLIP_STYLES = [{ id: 'flip', label: 'Flip' }, { id: 'zoom', label: 'Zoom-pop' }, { id: 'slide', label: 'Slide-up' }];
+export const getFlipStyle = () => { const v = localStorage.getItem(FLIP_STYLE_KEY); return v === 'zoom' || v === 'slide' ? v : 'flip'; };
+export const setFlipStyle = (v) => localStorage.setItem(FLIP_STYLE_KEY, v);
 export const flipFactor = () => (FLIP_SPEEDS.find(s => s.id === getFlipSpeed()) || FLIP_SPEEDS[1]).factor;
 
 export const DENSITY_KEY = 'obsidian_cinema_card_density';

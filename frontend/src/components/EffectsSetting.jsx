@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
-import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref, FLIP_MODES, getFlipMode, setFlipMode, FLIP_SPEEDS, getFlipSpeed, setFlipSpeed, DENSITIES, useCardDensity, setCardDensity } from "@/lib/effects";
+import { getEffectsPref, setEffectsPref, LITE_THRESHOLD, getGlowPref, setGlowPref, getGlowColorPref, setGlowColorPref, FLIP_MODES, getFlipMode, setFlipMode, FLIP_SPEEDS, getFlipSpeed, setFlipSpeed, DENSITIES, useCardDensity, setCardDensity, FLIP_STYLES, getFlipStyle, setFlipStyle } from "@/lib/effects";
 import { GlowPreview } from "@/components/GlowPreview";
 import { SHELF_MODES, getShelfMode, setShelfMode } from "@/components/JustAddedShelf";
 
@@ -112,14 +112,16 @@ const Pills = ({ items, value, onPick, prefix }) => (
 const FlipSettings = () => {
   const [mode, setMode] = useState(getFlipMode);
   const [speed, setSpeed] = useState(getFlipSpeed);
+  const [style, setStyle] = useState(getFlipStyle);
   return (
     <div className="space-y-1.5 pt-2 border-t border-border/50" data-testid="flip-setting">
-      <p className="text-xs font-medium">Card flip</p>
+      <p className="text-xs font-medium">Card opening</p>
       <div className="flex flex-wrap items-center gap-2">
         <Pills items={FLIP_MODES} value={mode} onPick={(v) => { setFlipMode(v); setMode(v); }} prefix="flip-mode" />
+        {mode !== 'off' && <Pills items={FLIP_STYLES} value={style} onPick={(v) => { setFlipStyle(v); setStyle(v); }} prefix="flip-style" />}
         {mode !== 'off' && <Pills items={FLIP_SPEEDS} value={speed} onPick={(v) => { setFlipSpeed(v); setSpeed(v); }} prefix="flip-speed" />}
       </div>
-      <p className="text-[11px] text-muted-foreground">Posters flip over into the details window and back into their spot. Choose when it flips and how fast, or Off for instant opening.</p>
+      <p className="text-[11px] text-muted-foreground">Flip turns the poster over into the details window, Zoom-pop grows it out of its poster with a little bounce, Slide-up glides it in from below. Choose when it plays and how fast, or Off for instant opening.</p>
     </div>
   );
 };
