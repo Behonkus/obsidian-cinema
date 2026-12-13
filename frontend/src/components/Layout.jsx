@@ -24,6 +24,7 @@ import {
   ImageOff,
   SearchX,
   PenSquare,
+  Library as LibraryIcon,
   StarOff,
   CalendarOff,
   Clock,
@@ -162,6 +163,7 @@ function SidebarWidgets() {
         noGenre: movies.filter(m => !m.genres || m.genres.length === 0).length,
         noMatch: movies.filter(m => !m.tmdb_id && !m.custom_entry).length,
         customCount: movies.filter(m => m.custom_entry).length,
+        franchiseCount: new Set(movies.filter(m => m.collection_id && m.media_type !== 'tv').map(m => m.collection_id)).size,
         recentCount: recentIds.size,
         recentIds: recentIds,
         favCount: favList.length,
@@ -233,6 +235,7 @@ function SidebarWidgets() {
           {qfBtn("No Genre", <TagsIcon className="w-3.5 h-3.5" />, "no-genre", stats.noGenre)}
           {qfBtn("No Match", <SearchX className="w-3.5 h-3.5" />, "no-match", stats.noMatch)}
           {stats.customCount > 0 && qfBtn("Custom Entries", <PenSquare className="w-3.5 h-3.5" />, "custom", stats.customCount)}
+          {stats.franchiseCount > 0 && qfBtn("Franchises", <LibraryIcon className="w-3.5 h-3.5 text-amber-400" />, "franchises", stats.franchiseCount)}
           {qfBtn("Recently Added", <Clock className="w-3.5 h-3.5" />, "recent", stats.recentCount)}
           {offline.titles > 0 && qfBtn("Offline Drives", <HardDrive className="w-3.5 h-3.5 text-amber-400" />, "offline", offline.titles)}
         </div>

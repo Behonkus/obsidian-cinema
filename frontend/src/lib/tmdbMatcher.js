@@ -358,6 +358,7 @@ export async function fetchMovieDetails(tmdbId, apiKey, meta = null) {
     original_language: d.original_language || null,
     tmdb_title: d.title || null,
     collection_name: d.belongs_to_collection ? d.belongs_to_collection.name : null,
+    collection_id: d.belongs_to_collection ? d.belongs_to_collection.id : null,
     studios: (d.production_companies || []).slice(0, 3).map(c => c.name),
     countries: (d.production_countries || []).map(c => c.iso_3166_1),
     cast: ((d.credits && d.credits.cast) || []).slice(0, 10).map(c => ({
@@ -409,6 +410,7 @@ export async function fetchTvDetails(tvId, apiKey, meta = null) {
     original_language: d.original_language || null,
     tmdb_title: d.name || null,
     collection_name: null,
+    collection_id: null,
     studios: (d.networks || []).slice(0, 3).map(n => n.name),
     countries: d.origin_country || [],
     keywords: keywordsFrom(d),

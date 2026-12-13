@@ -304,3 +304,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: Stats "Marathon Mode" card renamed "Binge Clock".
 - 1.7.9: Removed mouse-following light glare/sheen on posters (tilt kept).
 - 1.7.9: Settings → Library Management "On this day" on/off switch (OnThisDaySetting, key obsidian_cinema_otd_off).
+- 1.7.9: Franchise Vault (components/franchise/*, lib/franchises.js) — collection_id backfilled via storyTags (/movie/{id}?append=keywords), TMDB /collection cache 30d in localStorage; tiles w/ fanned posters, progress ring, gold Complete badge; summary (count/complete/longest/closest); tabs All/In progress/Complete/Missing films; detail with parts in order, Missing/Coming, Binge Clock, Watch in order, Franchise night (Lobby); sidebar qf "franchises" + Open Vault chip; Tools item; movie card franchise chip + "Next in series" (plays next owned part); Stats Franchises card. Guide updated.

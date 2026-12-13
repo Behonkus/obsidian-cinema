@@ -2,7 +2,7 @@ import { Filter, X } from "lucide-react";
 
 export const QF_LABELS = {
   favorites: "Favorites", "no-poster": "No Poster", "no-rating": "No Rating", "no-year": "No Year",
-  "no-genre": "No Genre", "no-match": "No Match", custom: "Custom Entries", recent: "Recently Added",
+  "no-genre": "No Genre", "no-match": "No Match", custom: "Custom Entries", franchises: "Franchises", recent: "Recently Added",
 };
 
 // Gentle reminder that a sidebar Quick Filter is narrowing the library; click to clear it

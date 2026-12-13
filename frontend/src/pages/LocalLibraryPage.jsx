@@ -111,12 +111,14 @@ import { FilterReminder, OutsideFilterHint } from "@/components/FilterReminder";
 import { isUnmatched, storePoster } from "@/lib/matchHelper";
 import { AutoPosterMaker } from "@/components/match/AutoPosterMaker";
 import { FlipIn } from "@/components/FlipIn";
-import { Expand, SearchCheck, FolderCog, PenSquare } from "lucide-react";
+import { Expand, SearchCheck, FolderCog, PenSquare, Library } from "lucide-react";
 import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
 import { SmartSearchToggle } from "@/components/SmartSearchToggle";
 import { smartScores } from "@/lib/smartSearch";
 import { useStoryTags } from "@/lib/storyTags";
 import { OnThisDay } from "@/components/OnThisDay";
+import { FranchiseVault } from "@/components/franchise/FranchiseVault";
+import { nextInSeries } from "@/lib/franchises";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
@@ -267,6 +269,24 @@ function GenreDots({ genres, colors }) {
     <span className="inline-flex items-center gap-[3px] shrink-0" title={dots.map(d => d[0]).join(' · ')} data-testid="genre-dots">
       {dots.slice(0, 4).map(([n, c]) => <span key={n} className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: c, boxShadow: `0 0 4px ${c}99` }} />)}
     </span>
+  );
+}
+
+// Franchise name (opens the Vault) and a "Next in series" button that plays the following part
+function FranchiseLine({ movie, movies, onOpen, onNext }) {
+  const next = useMemo(() => nextInSeries(movie, movies), [movie, movies]);
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 text-[11px]" data-testid="movie-collection-name">
+      <span className="text-muted-foreground">Part of:</span>
+      {movie.collection_id
+        ? <button type="button" onClick={onOpen} className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 px-2 py-0.5" data-testid="movie-franchise-chip"><Library className="w-3 h-3" />{movie.collection_name}</button>
+        : <span>{movie.collection_name}</span>}
+      {next && (
+        <button type="button" onClick={() => onNext(next)} title={'Play the next part: ' + next.title} className="inline-flex items-center gap-1 rounded-full bg-primary/15 text-primary hover:bg-primary/25 px-2 py-0.5" data-testid="movie-next-in-series-btn">
+          <Play className="w-3 h-3" /> Next in series: {next.title}{next.year ? ' (' + next.year + ')' : ''}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -487,6 +507,7 @@ export default function LocalLibraryPage() {
   const comfy = useCardDensity() === 'comfortable';
   const [lobbyPick, setLobbyPick] = useState(null);
   const [lobbyRun, setLobbyRun] = useState(null);
+  const [franchiseView, setFranchiseView] = useState(null);
   const [tmdbApiKey, setTmdbApiKey] = useState('');
   const [fetchingPosters, setFetchingPosters] = useState(false);
   const [fetchProgress, setFetchProgress] = useState(0);
@@ -813,7 +834,7 @@ export default function LocalLibraryPage() {
     if (!d) return null;
     const keep = {};
     if (d.media_type === 'tv' && isMultiPart(movie)) keep.parts = (await attachEpisodes(movie.parts, d.tmdb_id, tmdbApiKey)).parts;
-    ['media_type', 'season_count', 'episode_count', 'cast', 'directors', 'aka', 'runtime', 'tagline', 'director', 'writers', 'certification', 'imdb_id', 'original_title', 'original_language', 'tmdb_title', 'collection_name', 'studios', 'countries', 'backdrop_path', 'vote_count', 'release_date', 'metadata_updated_at'].forEach(k => { if (d[k] != null) keep[k] = d[k]; });
+    ['media_type', 'season_count', 'episode_count', 'cast', 'directors', 'aka', 'runtime', 'tagline', 'director', 'writers', 'certification', 'imdb_id', 'original_title', 'original_language', 'tmdb_title', 'collection_name', 'collection_id', 'keywords', 'studios', 'countries', 'backdrop_path', 'vote_count', 'release_date', 'metadata_updated_at'].forEach(k => { if (d[k] != null) keep[k] = d[k]; });
     if (!movie.poster_path && d.poster_path) keep.poster_path = d.poster_path;
     if (!movie.overview && d.overview) keep.overview = d.overview;
     if (!movie.rating && d.rating) { keep.rating = d.rating; keep.rating_source = null; }
@@ -1129,7 +1150,7 @@ export default function LocalLibraryPage() {
       genres: null, genres_locked: null,
       runtime: null, tagline: null, director: null, directors: null, writers: null, certification: null,
       aka: null, rating_source: null, media_type: null, season_count: null, episode_count: null, gap_checked_at: null,
-      imdb_id: null, tmdb_title: null, original_title: null, collection_name: null,
+      imdb_id: null, tmdb_title: null, original_title: null, collection_name: null, collection_id: undefined,
       backdrop_path: null, match_confidence: null, needs_review: false, metadata_updated_at: null,
     };
     setMovies(prev => prev.map(m => m.id === movie.id ? cleaned : m));
@@ -1885,6 +1906,7 @@ export default function LocalLibraryPage() {
   const deferredSearch = useDeferredValue(searchQuery);
   const [smartOn, setSmartOn] = useState(() => localStorage.getItem('obsidian_cinema_smart_search') === 'on');
   const toggleSmart = () => setSmartOn(v => { localStorage.setItem('obsidian_cinema_smart_search', v ? 'off' : 'on'); return !v; });
+  const franchiseCount = useMemo(() => new Set(movies.filter(m => m.collection_id && m.media_type !== 'tv').map(m => m.collection_id)).size, [movies]);
   const storyTags = useStoryTags(movies, setMovies, tmdbApiKey, !!scanNotice);
   const smartHits = useMemo(() => (smartOn && deferredSearch.trim() ? smartScores(movies, deferredSearch, matchesSearch) : null), [smartOn, deferredSearch, movies]);
   const activeCollectionIds = useMemo(() => {
@@ -1983,7 +2005,7 @@ export default function LocalLibraryPage() {
     window.__ocOffline = { titles: offlineTitleCount, drives: offlineRoots.size };
     window.dispatchEvent(new CustomEvent('oc-offline-drives', { detail: window.__ocOffline }));
   }, [offlineTitleCount, offlineRoots]);
-  const filteredMovies = useMemo(() => (smartHits ? (l => l.sort((a, b) => smartHits.get(b.id) - smartHits.get(a.id))) : quickFilter === 'recent' ? sortNewestAdded : sortMovies)(
+  const filteredMovies = useMemo(() => (smartHits ? (l => l.sort((a, b) => smartHits.get(b.id) - smartHits.get(a.id))) : quickFilter === 'franchises' ? (l => l.sort((a, b) => String(a.collection_name).localeCompare(String(b.collection_name)) || String(a.release_date || '9999').localeCompare(String(b.release_date || '9999')))) : quickFilter === 'recent' ? sortNewestAdded : sortMovies)(
     movies.filter(movie => {
       if (personIds && !personIds.has(movie.id)) return false;
       // Quick filter
@@ -1995,6 +2017,7 @@ export default function LocalLibraryPage() {
       if (quickFilter === 'needs-review' && !movie.needs_review) return false;
       if (quickFilter === 'no-match' && !isUnmatched(movie)) return false;
       if (quickFilter === 'custom' && !movie.custom_entry) return false;
+      if (quickFilter === 'franchises' && (!movie.collection_id || movie.media_type === 'tv')) return false;
       if (quickFilter === 'recent' && !recentIds.has(movie.id)) return false;
       if (quickFilter === 'offline' && !isOfflineTitle(movie)) return false;
       // Genre filter
@@ -2443,6 +2466,9 @@ export default function LocalLibraryPage() {
         <PosterLightbox movies={lobbyRun.movies} startMovie={lobbyRun.movies[0]} autoLobby initialShuffle={lobbyRun.shuffle}
           initialSpeed={lobbyRun.speed} onClose={() => setLobbyRun(null)} />
       )}
+      <FranchiseVault open={!!franchiseView} onOpenChange={(o) => !o && setFranchiseView(null)} movies={movies} apiKey={tmdbApiKey} startId={franchiseView && franchiseView.id}
+        onOpenMovie={(m) => { setFranchiseView(null); openMovieDetail(m); }} onPlay={playMovie}
+        onLobby={(list) => { setFranchiseView(null); setLobbyRun({ movies: list, shuffle: false }); }} />
       <FilmographyDialog person={person} movies={movies} onClose={() => setPerson(null)} onLeave={() => setSelectedMovie(null)} />
       <PartsPlayDialog movie={partsMovie} onClose={() => setPartsMovie(null)} onPlayPart={playPart} />
       <MergePickerDialog movie={mergeTarget} movies={movies} onClose={() => setMergeTarget(null)} onMerge={mergeManual} />
@@ -2517,6 +2543,8 @@ export default function LocalLibraryPage() {
               matchHelperCount={libraryCounts.unmatched + libraryCounts.custom}
               onMatchHelper={() => setShowMatchHelper(true)}
               onGenres={() => setShowGenreManager(true)}
+              franchiseCount={franchiseCount}
+              onFranchises={() => setFranchiseView({})}
               showAutoFill={!!tmdbApiKey && movies.length > 0}
               autoEnrich={autoEnrich}
               bgEnrich={bgEnrich}
@@ -2701,6 +2729,11 @@ export default function LocalLibraryPage() {
           <button type="button" onClick={clearAllFilters} title="Turn off every filter and search, and show your whole library"
             className="oc-chip-in h-7 px-2.5 rounded-full bg-foreground/90 text-background hover:bg-foreground text-[11px] font-medium flex items-center gap-1.5 transition-colors" data-testid="clear-all-filters-btn">
             <X className="w-3 h-3" /> Clear All Filters <span className="opacity-60 tabular-nums">{activeFilterCount}</span>
+          </button>
+        )}
+        {quickFilter === 'franchises' && (
+          <button type="button" onClick={() => setFranchiseView({})} className="oc-chip-in h-7 px-2.5 rounded-full bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 text-[11px] flex items-center gap-1.5 transition-colors" data-testid="open-franchise-vault-chip">
+            <Library className="w-3 h-3" /> Open Franchise Vault
           </button>
         )}
         {(quickFilter === 'no-match' || quickFilter === 'custom') && (
@@ -3322,7 +3355,7 @@ export default function LocalLibraryPage() {
                           <button className="text-amber-400 hover:underline" onClick={() => { var u = 'https://www.imdb.com/title/' + selectedMovie.imdb_id + '/'; if (window.electronAPI?.openExternal) window.electronAPI.openExternal(u); else window.open(u, '_blank'); }} data-testid="movie-imdb-link">IMDb</button>
                         )}
                       </div>
-                      {selectedMovie.collection_name && <p className="text-[11px] text-muted-foreground" data-testid="movie-collection-name">Part of: {selectedMovie.collection_name}</p>}
+                      {selectedMovie.collection_name && <FranchiseLine movie={selectedMovie} movies={movies} onOpen={() => setFranchiseView({ id: selectedMovie.collection_id })} onNext={playMovie} />}
                     </div>
                   )}
                   {/* Genre Editor */}

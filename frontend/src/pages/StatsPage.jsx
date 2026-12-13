@@ -8,6 +8,7 @@ import { FilmographyDialog } from "@/components/FilmographyDialog";
 import { isFilmCard, isActingCredit, computeDirectorStats } from "@/lib/peopleStats";
 import { motion } from "framer-motion";
 import { CountUp, DrawIn } from "@/components/CountUp";
+import { FranchiseStatsCard } from "@/components/franchise/FranchiseStatsCard";
 import {
   Film,
   FolderOpen,
@@ -828,6 +829,9 @@ export default function StatsPage() {
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
           <DirectoryChart data={stats.dirData} />
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
+          <FranchiseStatsCard movies={movies} />
         </motion.div>
       </div>
 

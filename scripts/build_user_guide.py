@@ -365,6 +365,18 @@ h1("Collections, Stats and insights")
 h2("Collections")
 p("Group titles into your own collections (for example \u201cChristmas\u201d or \u201cKids\u201d) from the <b>Collections</b> page or a "
   "title\u2019s details. Free accounts can create up to 3 collections; Pro is unlimited.")
+h2("Franchise Vault: sequels, prequels and series")
+p("Every matched movie is checked in the background for the series it belongs to (for example \u201cAlien Collection\u201d). Open the "
+  "<b>Franchise Vault</b> from <b>Tools</b>, from the <b>Franchises</b> quick filter in the sidebar (which shows just those films, grouped by series in release order), "
+  "or by clicking the franchise name on any movie card.")
+bullets(["<b>Tiles</b>: each franchise shows a fan of its posters and a progress ring, e.g. 2/4. When you own every released part the ring turns gold and a <b>Complete</b> badge appears.",
+         "<b>Top row</b>: how many franchises you own, how many are complete, your longest series and the one closest to complete.",
+         "<b>Inside a franchise</b>: every part in release order. Yours open their movie card when clicked; parts you don\u2019t own are faded and marked <b>Missing</b>, and announced sequels show <b>Coming</b> with their year.",
+         "<b>Missing films</b> tab: one list of every part you\u2019re missing, across all franchises \u2014 handy for shopping.",
+         "<b>Binge Clock</b>: how long the parts you own take back-to-back.",
+         "<b>Watch in order</b> plays the first part; on its movie card, <b>Next in series</b> plays the following one.",
+         "<b>Franchise night</b> starts Lobby Mode with just that series, in order."])
+p("The Stats page also has a <b>Franchises</b> card with the same highlights plus your biggest franchise binge.")
 h2("Stats")
 p("Numbers count up and the colourful charts draw themselves in as you scroll to them.")
 p("The <b>Stats</b> page shows counts and running time per type, library growth, ratings, decades, file formats and "
