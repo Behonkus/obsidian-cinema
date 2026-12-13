@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { openUserGuide } from "@/lib/userGuide";
-import { OnThisDaySetting } from "@/components/OnThisDay";
 import { TOUR_SLIDES, OPEN_TOUR_EVENT } from "@/lib/tourSlides";
 import packageJson from "../../package.json";
 import { HelpLink } from "@/components/HelpLink";
@@ -1438,7 +1437,6 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="px-4 pb-3">
               <AutoUpdateLibrarySetting />
-              <OnThisDaySetting />
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
               {/* Recently Deleted */}
               <div className="p-3 rounded-lg border border-border bg-secondary/30 space-y-2">
@@ -1997,7 +1995,7 @@ export default function SettingsPage() {
               </div>
               <div className="mb-3 flex flex-wrap items-center gap-1.5" data-testid="settings-new-in-version">
                 <span className="text-xs font-semibold text-primary mr-1">New in v{packageJson.version}:</span>
-                {['Franchise Vault', 'Smart Search', 'On this day', 'Manage genres', 'Video-still posters', 'Lobby effects', 'Card flip & glow', 'Animated stats'].map(f => (
+                {['Franchise Vault', 'Smart Search', 'Manage genres', 'Video-still posters', 'Lobby effects', 'Card flip & glow', 'Animated stats'].map(f => (
                   <span key={f} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/20">{f}</span>
                 ))}
               </div>
@@ -2039,7 +2037,6 @@ export default function SettingsPage() {
                   <ul className="space-y-1 text-muted-foreground">
                     <li>• Animated stats, charts & Binge Clock</li>
                     <li>• Franchises, cast & director insights</li>
-                    <li>• On this day release anniversaries</li>
                     <li>• Lobby Mode with effects, Coming Soon & clock</li>
                     <li>• New Arrivals shelf & Pick something for me</li>
                     <li>• Flip, zoom-pop or slide-up movie cards</li>

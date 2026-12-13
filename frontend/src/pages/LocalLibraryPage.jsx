@@ -116,7 +116,6 @@ import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
 import { SmartSearchToggle } from "@/components/SmartSearchToggle";
 import { smartScores } from "@/lib/smartSearch";
 import { useStoryTags } from "@/lib/storyTags";
-import { OnThisDay } from "@/components/OnThisDay";
 import { FranchiseVault } from "@/components/franchise/FranchiseVault";
 import { nextInSeries } from "@/lib/franchises";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -2970,7 +2969,6 @@ export default function LocalLibraryPage() {
           addFolderButton={<LocalDirectoryBrowser onMoviesFound={handleMoviesFound} label="Add your first folder" testId="welcome-add-folder-btn" />}
         />
       ) : (<>
-        {!searchQuery && !selectMode && <OnThisDay movies={filteredMovies} onOpen={openMovieDetailCb} gathering={storyTags.running} />}
         {showShelf && shelfMode === 'shelf' && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} isPlayed={hasBeenPlayed} />}
         {showShelf && shelfMode === 'drawer' && <JustAddedDrawer items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
         {quickFilter === 'offline' ? (

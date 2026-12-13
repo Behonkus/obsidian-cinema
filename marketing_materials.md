@@ -24,7 +24,6 @@
 > Obsidian Cinema 1.7.9 is our biggest update yet.
 > • Franchise Vault — every series you own, progress rings, gold Complete badges, a Missing films list, Watch in order and Franchise night in Lobby Mode
 > • Smart Search — describe a film ("prison romance", "ocean") and it finds it by its story, offline
-> • On this day — films in your library released on today's date
 > • Movie cards that flip open and glow in the poster's colours, Compact/Comfortable sizes
 > • Manage genres with your own colours, video-still posters, livelier Lobby Mode and animated Stats
 > • Much lighter auto-update when copying lots of files
@@ -36,7 +35,7 @@
 > Hi all — I make Obsidian Cinema, a free Windows app that turns the movie files you already own into a poster library (no server, no streaming, plays in your own player). 1.7.9 just landed:
 > - **Franchise Vault:** finds the series in your collection, shows which parts you own and which are missing, with a "Missing films" shopping list, Watch in order and Franchise night.
 > - **Smart Search:** type "shark" or "fast car movies" and it searches synopses and TMDB story tags, not just titles — works offline.
-> - **On this day**, a full **genre manager** with colours, **video-still posters**, flip-open movie cards and animated stats.
+> - A full **genre manager** with colours, **video-still posters**, flip-open movie cards and animated stats.
 > - Big libraries: copying in hundreds of files no longer re-checks every folder.
 > Free up to 500 files; Pro is a one-time $25. Feedback very welcome!
 
@@ -96,7 +95,6 @@ Obsidian Cinema sits between a file manager and a full media server. Point it at
 - **Match Helper (new in 1.7.8)** — explains why each title didn't match, offers a pick list of likely matches, and lets you make custom entries with your own or an auto-made poster.
 - **Franchise Vault (new in 1.7.9)** — every movie series you own with progress rings, gold Complete badges, a Missing films list, Binge Clock, Watch in order, Next in series and Franchise night in Lobby Mode.
 - **Smart Search (new in 1.7.9)** — describe a film ("shark", "fast car movies") and it searches synopses, taglines, genres and TMDB story tags, understanding related words. Works offline.
-- **On this day (new in 1.7.9)** — titles in your library released on today's date in past years.
 - **Manage genres (new in 1.7.9)** — create, rename, merge, remove and bulk-add genres, give each its own colour, see colour dots under posters, and keep hand-set genres through TMDB refreshes.
 - **Poster maker & video stills (new in 1.7.9)** — auto-make posters in Classic, Neon, Minimal or Retro with a tagline, or pick the best of six frames from the video itself.
 - **Flip-open movie cards (new in 1.7.9)** — flip, zoom-pop or slide-up openings, Compact/Comfortable sizes, poster-colour glow and a tidier layout.

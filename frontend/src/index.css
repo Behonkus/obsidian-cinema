@@ -393,10 +393,6 @@ code {
 }
 @keyframes ocAura { 0%, 100% { opacity: 0.55; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.04); } }
 .oc-flipping .oc-aura { display: none; }
-/* On This Day */
-.oc-otd { animation: ocChipIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; background: linear-gradient(100deg, rgb(245 158 11 / 0.14), rgb(236 72 153 / 0.10) 45%, rgb(59 130 246 / 0.10)); }
-.oc-otd-chip { transition: transform 0.2s ease, background-color 0.2s ease; }
-.oc-otd-chip:hover { transform: translateY(-2px); }
 
 .oc-card-full { animation: ocCardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; perspective: 900px; }
 .oc-card-full .oc-card-surface {

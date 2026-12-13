@@ -17,10 +17,6 @@ Our biggest update yet: a Franchise Vault, Smart Search, livelier movie cards, S
 - Reads synopses, taglines, genres and TMDB story tags, understands related words, and puts the best matches first. Works offline.
 - Story tags and franchise info are gathered quietly in the background, a few titles per second. A small amber pill beside the search bar shows progress.
 
-### On this day
-- A small banner lists titles in your library first released on today's date in past years. On days with none, it names the next anniversary coming up.
-- You can switch it off in Settings → Library Management.
-
 ## Movie cards
 - Cards open with a **Flip**, **Zoom-pop** or **Slide-up** and flip back into place when closed (Settings → Library Visual Effects).
 - **Compact / Comfortable** card size.

@@ -5,8 +5,8 @@ const BATCH = 40;
 const GAP_MS = 350;
 
 // Story tags for every matched title, plus the franchise (TMDB collection) for movies
-// Also fills in full release dates (used by On this day) for titles matched by older versions
-export const needsTags = (m) => !!m.tmdb_id && (!Array.isArray(m.keywords) || (m.media_type !== 'tv' && m.collection_id === undefined) || (!m.release_date && !m.date_checked));
+// Also fills in full release dates for titles matched by older versions
+export const needsTags = (m) => !!m.tmdb_id && (!Array.isArray(m.keywords) || (m.media_type !== 'tv' && m.collection_id === undefined));
 
 // Quietly fetch TMDB story tags (keywords) for titles that don't have them yet, a few per second
 export function useStoryTags(movies, setMovies, apiKey, paused) {

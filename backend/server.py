@@ -3027,7 +3027,6 @@ CHANGELOG = [
             "\"Next in series\" button on movie cards plays the following part you own; a new Franchises card on the Stats page shows your longest series, the one closest to complete and your biggest binge",
             "Smart Search: switch on Smart in the search bar and describe what you want, like \"shark\", \"fast car movies\" or \"relationships with prisoners\"; it reads synopses, taglines, genres and TMDB story tags, understands related words and lists the best matches first (works offline)",
             "Franchise and story information is gathered quietly in the background a few titles per second, with a small progress pill beside the search bar; it pauses while the library updates",
-            "On this day: a small banner shows titles in your library first released on today's date in past years, or the next anniversary coming up (switch it off in Settings › Library Management)",
             "\"Mark as custom entry\" on No Match movie cards: keep the details and poster you've added and take the title off the No Match list in one click (with Undo)",
             "Livelier Stats: numbers count up, colourful charts draw themselves in as you scroll to them, and Marathon Mode is now called Binge Clock",
             "Posters tilt towards your mouse in every Visual Effects mode and press in the instant you click, so you always know a card is opening; open cards glow softly in the poster's colours",
