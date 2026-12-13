@@ -26,7 +26,7 @@ const todayKey = () => new Date().toDateString();
 const yearsAgoText = (n) => (n === 1 ? "1 year ago today" : `${n} years ago today`);
 
 // Titles first released on today's date in earlier years
-export const OnThisDay = ({ movies, onOpen }) => {
+export const OnThisDay = ({ movies, onOpen, gathering }) => {
   const [hidden, setHidden] = useState(() => !isEnabled() || localStorage.getItem(KEY) === todayKey());
   const { items, next } = useMemo(() => {
     const now = new Date();
@@ -47,7 +47,13 @@ export const OnThisDay = ({ movies, onOpen }) => {
     });
     return { items: today, next: best };
   }, [movies]);
-  if (hidden || (!items.length && !next)) return null;
+  if (hidden) return null;
+  if (!items.length && !next) return gathering ? (
+    <div className="mb-3 flex items-center gap-2 text-[11px] text-muted-foreground" data-testid="on-this-day-gathering">
+      <CalendarHeart className="w-3.5 h-3.5 text-amber-400/70" />
+      <span>On this day: collecting release dates from TMDB, anniversaries will appear here shortly.</span>
+    </div>
+  ) : null;
   const hide = () => { localStorage.setItem(KEY, todayKey()); setHidden(true); };
   if (!items.length) return (
     <div className="mb-3 flex items-center gap-2 text-[11px] text-muted-foreground" data-testid="on-this-day-next">
