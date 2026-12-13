@@ -58,7 +58,9 @@ export const LibraryTools = (p) => {
           hint={`Posters, cast & details, ratings, years and genres in one go${p.missingSummary.posters ? ' · ' + p.missingSummary.posters + ' posters' : ''}${p.missingSummary.details ? ' · ' + p.missingSummary.details + ' details' : ''}`}
           count={p.missingInfo} onSelect={p.onFillMissing} disabled={p.filling || !p.missingInfo} testid="fill-missing-btn" />
         {p.hasTitles && <Item icon={Tags} label="Manage genres" hint="Create, rename, merge or remove genres, and add one to many titles at once" onSelect={p.onGenres} testid="genre-manager-btn" />}
-        {p.franchiseCount > 0 && <Item icon={Library} tone="text-amber-400" label="Franchise Vault" hint="Sequels, prequels and series you own, what's missing, and watching them in order" count={p.franchiseCount} onSelect={p.onFranchises} testid="franchise-vault-btn" />}
+        {p.hasTitles && <Item icon={Library} tone="text-amber-400" label="Franchise Vault"
+          hint={p.franchiseScan && p.franchiseScan.running ? `Finding your franchises… ${p.franchiseScan.done} of ${p.franchiseScan.total} titles checked` : "Sequels, prequels and series you own, what's missing, and watching them in order"}
+          count={p.franchiseCount || undefined} onSelect={p.onFranchises} testid="franchise-vault-btn" />}
         {p.matchHelperCount > 0 && <Item icon={ScanSearch} tone="text-primary" label="Match Helper" hint="Why titles found no match, likely matches, retry all, or custom entries" count={p.matchHelperCount} onSelect={p.onMatchHelper} testid="match-helper-btn" />}
         {p.showAutoFill && (
           <Item

@@ -2466,7 +2466,7 @@ export default function LocalLibraryPage() {
         <PosterLightbox movies={lobbyRun.movies} startMovie={lobbyRun.movies[0]} autoLobby initialShuffle={lobbyRun.shuffle}
           initialSpeed={lobbyRun.speed} onClose={() => setLobbyRun(null)} />
       )}
-      <FranchiseVault open={!!franchiseView} onOpenChange={(o) => !o && setFranchiseView(null)} movies={movies} apiKey={tmdbApiKey} startId={franchiseView && franchiseView.id}
+      <FranchiseVault scan={storyTags} open={!!franchiseView} onOpenChange={(o) => !o && setFranchiseView(null)} movies={movies} apiKey={tmdbApiKey} startId={franchiseView && franchiseView.id}
         onOpenMovie={(m) => { setFranchiseView(null); openMovieDetail(m); }} onPlay={playMovie}
         onLobby={(list) => { setFranchiseView(null); setLobbyRun({ movies: list, shuffle: false }); }} />
       <FilmographyDialog person={person} movies={movies} onClose={() => setPerson(null)} onLeave={() => setSelectedMovie(null)} />
@@ -2544,6 +2544,7 @@ export default function LocalLibraryPage() {
               onMatchHelper={() => setShowMatchHelper(true)}
               onGenres={() => setShowGenreManager(true)}
               franchiseCount={franchiseCount}
+              franchiseScan={storyTags}
               onFranchises={() => setFranchiseView({})}
               showAutoFill={!!tmdbApiKey && movies.length > 0}
               autoEnrich={autoEnrich}

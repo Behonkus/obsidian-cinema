@@ -9,7 +9,7 @@ import { FranchiseSummary, MissingList } from "./FranchiseSummary";
 const TABS = [["all", "All"], ["incomplete", "In progress"], ["complete", "Complete"], ["missing", "Missing films"]];
 
 // Franchise Vault: sequels, prequels and series you own, what's missing, and ways to watch them
-export const FranchiseVault = ({ open, onOpenChange, movies, apiKey, startId, onOpenMovie, onPlay, onLobby }) => {
+export const FranchiseVault = ({ scan, open, onOpenChange, movies, apiKey, startId, onOpenMovie, onPlay, onLobby }) => {
   const groups = useMemo(() => groupFranchises(movies), [movies]);
   const ids = useMemo(() => (open ? [...groups.keys()] : []), [open, groups]);
   const [info, loading] = useFranchiseInfo(ids, apiKey);
@@ -32,7 +32,9 @@ export const FranchiseVault = ({ open, onOpenChange, movies, apiKey, startId, on
           </DialogTitle>
         </DialogHeader>
         {!list.length ? (
-          <p className="text-sm text-muted-foreground py-10 text-center" data-testid="franchise-empty">No franchises yet. Matched movies are checked for their series in the background, so they'll appear here shortly.</p>
+          <p className="text-sm text-muted-foreground py-10 text-center" data-testid="franchise-empty">{scan && scan.running
+            ? `Finding your franchises… ${scan.done} of ${scan.total} matched titles checked so far. Series appear here as they're found.`
+            : "No franchises found yet. Matched movies are checked for their series in the background, so they'll appear here once found."}</p>
         ) : current ? (
           <FranchiseDetail f={current} onBack={() => setOpenId(null)} onOpenMovie={onOpenMovie} onPlay={onPlay} onLobby={onLobby} />
         ) : (
