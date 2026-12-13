@@ -2970,7 +2970,7 @@ export default function LocalLibraryPage() {
           addFolderButton={<LocalDirectoryBrowser onMoviesFound={handleMoviesFound} label="Add your first folder" testId="welcome-add-folder-btn" />}
         />
       ) : (<>
-        {showShelf && <OnThisDay movies={movies} onOpen={openMovieDetailCb} />}
+        {!searchQuery && !selectMode && <OnThisDay movies={filteredMovies} onOpen={openMovieDetailCb} />}
         {showShelf && shelfMode === 'shelf' && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} isPlayed={hasBeenPlayed} />}
         {showShelf && shelfMode === 'drawer' && <JustAddedDrawer items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
         {quickFilter === 'offline' ? (

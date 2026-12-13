@@ -309,3 +309,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: TmdbFetchNotice amber pill (right of search, same slot as Updating library) while background TMDB franchise/story-tag fetch runs with 25+ titles left; X hides for the session; yields to the library-update pill.
 - 1.7.9: Guide notes Franchise Vault is movies-only and TMDB pill count includes TV (story tags).
 - 1.7.9 fix: Franchise Vault "Checking TMDB for every part…" spinner no longer sticks after closing/reopening the Vault mid-fetch.
+- 1.7.9 fix: On This Day no longer tied to New Arrivals shelf/filters (was hidden when shelf off or a type/folder/filter active); uses filteredMovies, hides only during search/select; shows "Next up" line with nearest upcoming anniversary when none today.

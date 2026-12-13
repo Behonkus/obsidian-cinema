@@ -28,17 +28,36 @@ const yearsAgoText = (n) => (n === 1 ? "1 year ago today" : `${n} years ago toda
 // Titles first released on today's date in earlier years
 export const OnThisDay = ({ movies, onOpen }) => {
   const [hidden, setHidden] = useState(() => !isEnabled() || localStorage.getItem(KEY) === todayKey());
-  const items = useMemo(() => {
+  const { items, next } = useMemo(() => {
     const now = new Date();
     const md = String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     const year = now.getFullYear();
-    return movies
-      .filter((m) => typeof m.release_date === "string" && m.release_date.slice(5, 10) === md && parseInt(m.release_date, 10) < year)
-      .map((m) => ({ m, ago: year - parseInt(m.release_date, 10) }))
-      .sort((a, b) => b.ago - a.ago);
+    const dated = movies.filter((m) => typeof m.release_date === "string" && /^\d{4}-\d{2}-\d{2}/.test(m.release_date) && parseInt(m.release_date, 10) < year);
+    const today = dated.filter((m) => m.release_date.slice(5, 10) === md)
+      .map((m) => ({ m, ago: year - parseInt(m.release_date, 10) })).sort((a, b) => b.ago - a.ago);
+    // Nearest upcoming anniversary, shown when nothing matches today
+    let best = null;
+    const start = new Date(year, now.getMonth(), now.getDate());
+    dated.forEach((m) => {
+      const [, mo, d] = m.release_date.slice(0, 10).split("-").map(Number);
+      let when = new Date(year, mo - 1, d);
+      if (when <= start) when = new Date(year + 1, mo - 1, d);
+      const days = Math.round((when - start) / 86400000);
+      if (!best || days < best.days) best = { m, days, when };
+    });
+    return { items: today, next: best };
   }, [movies]);
-  if (hidden || !items.length) return null;
+  if (hidden || (!items.length && !next)) return null;
   const hide = () => { localStorage.setItem(KEY, todayKey()); setHidden(true); };
+  if (!items.length) return (
+    <div className="mb-3 flex items-center gap-2 text-[11px] text-muted-foreground" data-testid="on-this-day-next">
+      <CalendarHeart className="w-3.5 h-3.5 text-amber-400/70" />
+      <span>On this day: nothing from your library today. Next up:</span>
+      <button type="button" onClick={() => onOpen(next.m)} className="text-amber-300 hover:underline" data-testid="on-this-day-next-btn">{next.m.title}</button>
+      <span>{next.days === 1 ? "tomorrow" : `on ${next.when.toLocaleDateString(undefined, { day: "numeric", month: "long" })} (in ${next.days} days)`}</span>
+      <button type="button" onClick={hide} className="p-0.5 rounded hover:bg-white/10" title="Hide for today" data-testid="on-this-day-hide"><X className="w-3 h-3" /></button>
+    </div>
+  );
   return (
     <div className="oc-otd mb-4 rounded-xl border border-amber-500/25 px-3 py-2 flex items-center gap-3" data-testid="on-this-day">
       <div className="flex items-center gap-2 shrink-0">
