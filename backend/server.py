@@ -2972,6 +2972,10 @@ CHANGELOG = [
     {
         "version": "1.7.9",
         "date": "2026-12",
+        "spotlight": [
+            {"title": "Meet the Franchise Vault", "text": "Every series you own in one place: what's complete, what's missing and what's coming next — then watch them in order.", "image": "/promo/franchise-vault.jpg"},
+            {"title": "Search by what happens", "text": "Switch on Smart and type \"ocean\", \"heist\" or \"fast cars\" — it finds films by their story, not just their title.", "image": "/promo/smart-search.jpg"},
+        ],
         "highlights": [
             "A small glowing reminder now shows when a Quick Filter is on (click it to see your whole library), and the active filter in the sidebar gets a pulsing yellow dot",
             "If a search finds nothing because a Quick Filter is on, the library tells you how many titles match outside the filter and shows them in one click",
@@ -3017,6 +3021,18 @@ CHANGELOG = [
             "Tiny genre-colour dots under each poster in the library grid, with the genre names on hover. Every genre has a built-in colour you can change in Manage genres",
             "Much lighter auto-update while copying files in: only the folder you are adding to is checked (not every library folder), it waits until copying pauses, and changes that arrive mid-check are bundled into one follow-up check",
             "Tidier notifications: bottom-right messages now stack neatly (up to 4 visible) above the status bar, clear after about 3.5 seconds and have a close button; the library update notice now sits in the toolbar beside the search bar so it never covers buttons",
+            "New Franchise Vault (Tools menu, the Franchises sidebar filter, or click a series name on any movie card): every movie series you own as fanned-out poster tiles with a progress ring and a gold Complete badge",
+            "Inside each franchise: all parts in release order, the ones you're missing faded and marked Missing, announced sequels marked Coming, a Binge Clock for the whole series, Watch in order and Franchise night (Lobby Mode with just that series)",
+            "Missing films list: one place showing every part you don't own yet across all your franchises",
+            "\"Next in series\" button on movie cards plays the following part you own; a new Franchises card on the Stats page shows your longest series, the one closest to complete and your biggest binge",
+            "Smart Search: switch on Smart in the search bar and describe what you want, like \"shark\", \"fast car movies\" or \"relationships with prisoners\"; it reads synopses, taglines, genres and TMDB story tags, understands related words and lists the best matches first (works offline)",
+            "Franchise and story information is gathered quietly in the background a few titles per second, with a small progress pill beside the search bar; it pauses while the library updates",
+            "On this day: a small banner shows titles in your library first released on today's date in past years, or the next anniversary coming up (switch it off in Settings › Library Management)",
+            "\"Mark as custom entry\" on No Match movie cards: keep the details and poster you've added and take the title off the No Match list in one click (with Undo)",
+            "Livelier Stats: numbers count up, colourful charts draw themselves in as you scroll to them, and Marathon Mode is now called Binge Clock",
+            "Posters tilt towards your mouse in every Visual Effects mode and press in the instant you click, so you always know a card is opening; open cards glow softly in the poster's colours",
+            "A short What's New tour introduces 1.7.9 the first time you open it (replay it from Settings › About)",
+            "Fixed: converting a No Match title to a custom entry now keeps a poster you had already added",
         ],
     },
     {

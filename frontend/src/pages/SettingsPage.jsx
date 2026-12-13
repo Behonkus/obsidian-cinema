@@ -1995,6 +1995,12 @@ export default function SettingsPage() {
                   </Button>
                 </div>
               </div>
+              <div className="mb-3 flex flex-wrap items-center gap-1.5" data-testid="settings-new-in-version">
+                <span className="text-xs font-semibold text-primary mr-1">New in v{packageJson.version}:</span>
+                {['Franchise Vault', 'Smart Search', 'On this day', 'Manage genres', 'Video-still posters', 'Lobby effects', 'Card flip & glow', 'Animated stats'].map(f => (
+                  <span key={f} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/20">{f}</span>
+                ))}
+              </div>
               <details className="group" data-testid="settings-feature-list">
                 <summary className="cursor-pointer select-none text-xs text-muted-foreground hover:text-foreground transition-colors list-none flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 transition-transform group-open:rotate-90" /> See everything Obsidian Cinema can do
@@ -2003,41 +2009,43 @@ export default function SettingsPage() {
                 <div>
                   <h4 className="font-medium text-foreground mb-2">Library</h4>
                   <ul className="space-y-1 text-muted-foreground">
-                    <li>• Scan local & network directories</li>
-                    <li>• TMDB posters, metadata & cast</li>
-                    <li>• Genre tags & filtering</li>
-                    <li>• System default player integration</li>
-                    <li>• 13 sorting options & poster sizes</li>
-                    <li>• Directory management & filtering</li>
-                    <li>• Individual file import</li>
+                    <li>• Scan local, USB & network folders (UNC paths)</li>
+                    <li>• Updates itself when files are added or removed</li>
+                    <li>• TMDB posters, metadata, cast & story tags</li>
+                    <li>• Movies, TV shows & multi-part titles</li>
+                    <li>• Folder types, groups & drive names</li>
+                    <li>• Pinned toolbar, 13 sorts & poster sizes</li>
+                    <li>• Quick filters with a clear reminder</li>
+                    <li>• Resizable sidebar</li>
+                    <li>• Plays in your default player</li>
                   </ul>
                 </div>
                 <div>
                   <h4 className="font-medium text-foreground mb-2">Smart Features</h4>
                   <ul className="space-y-1 text-muted-foreground">
-                    <li>• Smart TMDB matching with "Check Matches" review</li>
-                    <li>• Multi-part titles, whole TV shows & episode info</li>
-                    <li>• Folder types, TV Shows filter & stats by type</li>
-                    <li>• Automatic matching for new files</li>
-                    <li>• Director, runtime, age rating & IMDb links</li>
+                    <li>• Smart Search: find films by what happens</li>
+                    <li>• Franchise Vault: series, missing parts & watch in order</li>
+                    <li>• Match Helper, custom entries & Mark as custom entry</li>
+                    <li>• Auto-made posters & video-still posters</li>
+                    <li>• Manage genres: create, rename, merge, colours</li>
                     <li>• AI movie suggestions</li>
-                    <li>• Duplicate detection & management</li>
-                    <li>• Editable title, year, rating & synopsis</li>
-                    <li>• Cast display & bulk fetch</li>
-                    <li>• Search by title, year, actor & director</li>
-                    <li>• Collections & trash management</li>
+                    <li>• Duplicate detection & merging</li>
+                    <li>• Collections, favourites & 30-day trash</li>
                     <li>• Backup, export & restore</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">Stats & More</h4>
+                  <h4 className="font-medium text-foreground mb-2">Stats & Fun</h4>
                   <ul className="space-y-1 text-muted-foreground">
-                    <li>• Library stats & cast insights</li>
-                    <li>• Collection health tracking</li>
-                    <li>• 31 color themes (incl. Professional, Disco & Ice Cream)</li>
-                    <li>• In-app updates</li>
+                    <li>• Animated stats, charts & Binge Clock</li>
+                    <li>• Franchises, cast & director insights</li>
+                    <li>• On this day release anniversaries</li>
+                    <li>• Lobby Mode with effects, Coming Soon & clock</li>
+                    <li>• New Arrivals shelf & Pick something for me</li>
+                    <li>• Flip, zoom-pop or slide-up movie cards</li>
+                    <li>• 31 colour themes & visual effects</li>
+                    <li>• In-app updates & What's New tour</li>
                     <li>• MP4, MKV, AVI, MOV, WMV & more</li>
-                    <li>• UNC & network path support</li>
                   </ul>
                 </div>
               </div>

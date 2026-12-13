@@ -48,6 +48,16 @@ const MATCH_HELPER_TEMPLATE = () => ({
   target: "older",
   target_version: "1.7.8",
 });
+const V179_TEMPLATE = () => ({
+  ...EMPTY,
+  title: "1.7.9 is here: the Franchise Vault and Smart Search",
+  message: "See every movie series you own and what's missing, search by what happens (\"shark\", \"fast cars\"), plus livelier cards, stats and Lobby Mode",
+  tone: "update",
+  button_label: "Get 1.7.9",
+  button_url: RELEASES_URL,
+  target: "older",
+  target_version: "1.7.9",
+});
 const SHELF_TEMPLATE = () => ({
   ...EMPTY,
   title: "Meet the New Arrivals shelf",
@@ -180,6 +190,11 @@ export default function BannersAdmin() {
             {!editId && (
               <Button size="sm" variant="outline" onClick={() => setForm(MATCH_HELPER_TEMPLATE())} data-testid="banner-matchhelper-template-btn">
                 Use "Match Helper" template
+              </Button>
+            )}
+            {!editId && (
+              <Button size="sm" variant="outline" onClick={() => setForm(V179_TEMPLATE())} data-testid="banner-v179-template-btn">
+                Use "1.7.9 launch" template
               </Button>
             )}
           </div>

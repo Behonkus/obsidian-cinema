@@ -1,4 +1,53 @@
-# Obsidian Cinema — Marketing Materials (Updated v1.7.7)
+# Obsidian Cinema — Marketing Materials (Updated v1.7.9)
+
+---
+
+## v1.7.9 Launch Kit (hold until release day)
+
+**Release notes (GitHub draft body):** paste `docs/release_notes_v1.7.9.md` into the v1.7.9 draft release before clicking *Publish release*.
+
+**Release-day checklist**
+1. GitHub → Releases → v1.7.9 draft: paste the release notes, then click **Publish release** (existing users start updating within ~6 hours).
+2. Publish the website here (Deploy) so the new landing page, What's New section, promo images, User Guide and changelog go live.
+3. Admin → Banners → **Use "1.7.9 launch" template** → Save, to nudge users on older versions.
+4. Post the social / Reddit / email copy below.
+
+**In-app banner (older versions)**
+- Title: 1.7.9 is here: the Franchise Vault and Smart Search
+- Message: See every movie series you own and what's missing, search by what happens ("shark", "fast cars"), plus livelier cards, stats and Lobby Mode
+- Button: Get 1.7.9
+
+**Short post (X / Bluesky / Threads, 280 chars)**
+> Obsidian Cinema 1.7.9 is out 🎬 New Franchise Vault shows every movie series you own — and the sequels you're missing. Smart Search finds films by what happens ("shark", "fast cars"). Plus card flips, animated stats, Lobby effects & a genre manager. Free for Windows.
+
+**Facebook / Discord post**
+> Obsidian Cinema 1.7.9 is our biggest update yet.
+> • Franchise Vault — every series you own, progress rings, gold Complete badges, a Missing films list, Watch in order and Franchise night in Lobby Mode
+> • Smart Search — describe a film ("prison romance", "ocean") and it finds it by its story, offline
+> • On this day — films in your library released on today's date
+> • Movie cards that flip open and glow in the poster's colours, Compact/Comfortable sizes
+> • Manage genres with your own colours, video-still posters, livelier Lobby Mode and animated Stats
+> • Much lighter auto-update when copying lots of files
+> Update from inside the app, or download free at www.obsidiancinema.com
+
+**Reddit update post (r/software, r/htpc, r/datahoarder — follow each sub's self-promo rules)**
+> **Title:** Obsidian Cinema 1.7.9 — see every movie franchise you own (and the parts you're missing), plus search by plot
+>
+> Hi all — I make Obsidian Cinema, a free Windows app that turns the movie files you already own into a poster library (no server, no streaming, plays in your own player). 1.7.9 just landed:
+> - **Franchise Vault:** finds the series in your collection, shows which parts you own and which are missing, with a "Missing films" shopping list, Watch in order and Franchise night.
+> - **Smart Search:** type "shark" or "fast car movies" and it searches synopses and TMDB story tags, not just titles — works offline.
+> - **On this day**, a full **genre manager** with colours, **video-still posters**, flip-open movie cards and animated stats.
+> - Big libraries: copying in hundreds of files no longer re-checks every folder.
+> Free up to 500 files; Pro is a one-time $25. Feedback very welcome!
+
+**Email / newsletter**
+> Subject: Meet the Franchise Vault — Obsidian Cinema 1.7.9
+>
+> Hi there,
+> 1.7.9 is here, and it's our biggest update yet. The new **Franchise Vault** gathers every movie series in your library, shows how complete each one is and lists the parts you're missing. **Smart Search** lets you find films by what happens in them — try "heist" or "ocean". Movie cards now flip open, Stats come alive, Lobby Mode has new effects, and you can manage genres with your own colours.
+> The update installs itself within a few hours (or Settings → Check for updates). A short tour shows you around the first time you open it.
+> Enjoy the show,
+> The Obsidian Cinema team
 
 ---
 
@@ -44,6 +93,15 @@ Obsidian Cinema sits between a file manager and a full media server. Point it at
 - **Smarter matching (new in 1.7.7)** — titles with apostrophes, dashes or "&" (Ocean's Eleven, Spider-Man, Fast & Furious) are automatically retried in every spelling, so far more of your collection finds its posters and details.
 - **A library that updates itself (new in 1.7.7)** — drop new files into your folders and they appear automatically; the app also checks your folders each time it opens.
 - **"Just added" shelf (new in 1.7.7)** — your newest arrivals stand on a shelf above the library as DVD and Blu-ray case spines; hover to slide out the cover, or hit "Pick something for me" to let the shelf choose tonight's film.
+- **Match Helper (new in 1.7.8)** — explains why each title didn't match, offers a pick list of likely matches, and lets you make custom entries with your own or an auto-made poster.
+- **Franchise Vault (new in 1.7.9)** — every movie series you own with progress rings, gold Complete badges, a Missing films list, Binge Clock, Watch in order, Next in series and Franchise night in Lobby Mode.
+- **Smart Search (new in 1.7.9)** — describe a film ("shark", "fast car movies") and it searches synopses, taglines, genres and TMDB story tags, understanding related words. Works offline.
+- **On this day (new in 1.7.9)** — titles in your library released on today's date in past years.
+- **Manage genres (new in 1.7.9)** — create, rename, merge, remove and bulk-add genres, give each its own colour, see colour dots under posters, and keep hand-set genres through TMDB refreshes.
+- **Poster maker & video stills (new in 1.7.9)** — auto-make posters in Classic, Neon, Minimal or Retro with a tagline, or pick the best of six frames from the video itself.
+- **Flip-open movie cards (new in 1.7.9)** — flip, zoom-pop or slide-up openings, Compact/Comfortable sizes, poster-colour glow and a tidier layout.
+- **Livelier Lobby Mode & Stats (new in 1.7.9)** — dissolves, wipes, iris and zoom transitions you can pick, Coming Soon cards and a clock; count-up numbers and colourful animated charts.
+- **Calmer auto-update (new in 1.7.9)** — only the folder you copy into is checked, the start-up check waits until you pause, and an optional Quiet start.
 - **AI-powered recommendations** — personalized movie suggestions based on your viewing and browsing activity, powered by GPT-4o.
 - **One-click playback** in your default media player (VLC, MPC, Windows Media Player — your choice).
 - **Favorites** — star movies with an animated confetti burst. Persists across sessions and survives updates.
@@ -94,7 +152,7 @@ Obsidian Cinema scans your local and network drives, automatically fetches movie
 
 ### Key Facts
 - **Platform:** Windows (Electron-based desktop app)
-- **Version:** 1.7.7
+- **Version:** 1.7.9
 - **Price:** Free (500 of your own files, 3 collections) / Pro $25 one-time (no library limit)
 - **Data Source:** TMDB for posters, metadata, and cast data
 - **AI Engine:** GPT-4o for personalized movie recommendations
@@ -113,14 +171,17 @@ Obsidian Cinema scans your local and network drives, automatically fetches movie
 | Favorites | Star movies with animated confetti burst, persisted across sessions |
 | Collections | Custom movie groups, browsable from sidebar |
 | Sorting | 13 options including title, year, rating, file size, directory, date added |
-| Quick Filters | Missing posters, missing ratings, no year, favorites, recently added |
+| Quick Filters | Missing posters, ratings, year or genre, No Match, Custom Entries, Franchises, favorites, recently added |
 | Poster Sizes | Small, medium, large grid views |
-| Themes | 18 built-in themes + custom color picker (solid, pastel, rainbow) |
-| Statistics | Charts for decades, ratings, genres, collection health, fun stats, most viewed |
+| Themes | 31 built-in themes + custom color picker, card flips, poster glow |
+| Statistics | Animated charts for decades, ratings, genres, franchises, Binge Clock, collection health, most viewed |
+| Franchise Vault | Series you own, missing parts, Complete badges, watch in order |
+| Smart Search | Find films by plot and story tags, offline |
+| Genre Manager | Create, rename, merge, colour and bulk-add genres |
 | Backup & Restore | Full JSON export/import with timestamps, includes all data |
 | Daily Quotes | 179 rotating iconic movie quotes on the library page |
 | Trash | 30-day "Recently Deleted" with restore |
-| Poster Editor | Search TMDB, paste URL, or select local file |
+| Poster Editor | Search TMDB, paste URL, local file, auto-made styled posters, video stills |
 | Auto-Update | Download and install updates directly from Settings |
 | License Security | Machine-locked keys, server-validated on each launch |
 

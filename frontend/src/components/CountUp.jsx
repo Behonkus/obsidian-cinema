@@ -20,7 +20,7 @@ const parse = (v) => {
 };
 
 // Counts up from 0 once visible; non-numbers are shown as they are
-export function CountUp({ end, duration = 1800 }) {
+export function CountUp({ end, duration = 1800, grouping = true }) {
   const p = parse(end);
   const [ref, seen] = useInView();
   const [val, setVal] = useState(0);
@@ -40,7 +40,7 @@ export function CountUp({ end, duration = 1800 }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p && p.n, seen, duration]);
   if (!p) return <span>{end}</span>;
-  const text = val.toLocaleString(undefined, { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec });
+  const text = val.toLocaleString(undefined, { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec, useGrouping: grouping });
   return <span ref={ref} className={"tabular-nums " + (done ? "count-up-done" : "")}>{text}</span>;
 }
 

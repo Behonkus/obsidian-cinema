@@ -118,7 +118,7 @@ export function AverageMovieAge({ movies }) {
           <CalendarDays className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-2xl font-bold text-foreground"><CountUp end={avg} /></p>
+          <p className="text-2xl font-bold text-foreground"><CountUp end={avg} grouping={false} /></p>
           <p className="text-xs text-muted-foreground">Average release year</p>
           <p className="text-xs text-muted-foreground/70">~{avgAge} years old &middot; {label}</p>
         </div>

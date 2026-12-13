@@ -14,7 +14,6 @@ import {
   Zap,
   BarChart3,
   Palette,
-  Trash2,
   Search,
   ArrowRight,
   ChevronRight,
@@ -66,18 +65,18 @@ const FEATURES = [
   },
   {
     icon: SortAsc,
-    title: "Advanced Sorting & Filters",
-    desc: "13 sort options, quick filters for missing posters/ratings, favorites, and recently added movies.",
+    title: "Smart Search & Filters",
+    desc: "Describe a film (\"shark\", \"fast cars\") and Smart Search finds it by its story. Plus 13 sort options and quick filters.",
   },
   {
     icon: BarChart3,
     title: "Library Stats & Insights",
-    desc: "Charts by decade, rating distribution, genre breakdown, collection health, fun stats, and more.",
+    desc: "Animated charts by decade and rating, franchise progress, Binge Clock, cast insights, collection health and more.",
   },
   {
     icon: Palette,
     title: "Themes & Custom Colors",
-    desc: "18 built-in themes plus a custom color picker. Solid, pastel, animated rainbow — your style.",
+    desc: "31 built-in themes plus a custom color picker, card flips, poster glow and Lobby Mode effects — your style.",
   },
   {
     icon: FolderArchive,
@@ -85,14 +84,14 @@ const FEATURES = [
     desc: "Export your entire library to a file and restore it anytime. Never lose your collection data.",
   },
   {
-    icon: Trash2,
-    title: "Recently Deleted",
-    desc: "Removed a title from your library by mistake? Restore it from the trash within 30 days.",
+    icon: Grid3X3,
+    title: "Franchise Vault",
+    desc: "See every movie series you own, which parts you're missing, and watch them in order.",
   },
   {
     icon: Search,
-    title: "Manual Poster Editor",
-    desc: "Search TMDB, paste a URL, or pick a local image — full control over every poster.",
+    title: "Poster Editor & Maker",
+    desc: "Search TMDB, paste a URL, pick a local image, auto-make a styled poster, or grab a still from the video itself.",
   },
   {
     icon: Lock,

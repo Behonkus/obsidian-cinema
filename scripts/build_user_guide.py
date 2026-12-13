@@ -234,8 +234,10 @@ bullets(["<b>Search</b> by title, year or actor. Click <b>Smart</b> in the searc
          "Status chips appear while tasks run (e.g. \u201cEnriching 34%\u201d with a Pause button) or when drives are offline.",
          "The bar stays at the top of the screen as you scroll, and shrinks to one slim row after you scroll a little.",
          "Short messages appear in the bottom-right corner, stacked neatly above the status bar. They clear after a few seconds, or click \u00d7 to dismiss one."])
+shot("10-smart-search", "Smart Search: typing \u201cocean\u201d finds films by their story, not just their title")
 h2("Quick Filters (sidebar)")
-p("Favorites, No Poster, No Rating, No Year, No Genre, Recently Added and, when a drive is missing, Offline Drives.")
+p("Favorites, No Poster, No Rating, No Year, No Genre, No Match, Custom Entries, Franchises (once series are found), Recently Added and, when a drive is missing, Offline Drives. "
+  "The active filter gets a pulsing yellow dot, and a small reminder above the posters lets you clear it in one click.")
 h2("Posters and favourites")
 bullets(["Click a poster to open its details. Hover and click <b>Play</b> to start it straight away.",
          "Click the star to add a favourite.",
@@ -366,6 +368,7 @@ h2("Collections")
 p("Group titles into your own collections (for example \u201cChristmas\u201d or \u201cKids\u201d) from the <b>Collections</b> page or a "
   "title\u2019s details. Free accounts can create up to 3 collections; Pro is unlimited.")
 h2("Franchise Vault: sequels, prequels and series")
+shot("09-franchise-vault", "The Franchise Vault: progress rings, a gold Complete badge and highlights along the top")
 p("Every matched movie is checked in the background for the series it belongs to (for example \u201cAlien Collection\u201d). Open the "
   "<b>Franchise Vault</b> from <b>Tools</b>, from the <b>Franchises</b> quick filter in the sidebar (which shows just those films, grouped by series in release order), "
   "or by clicking the franchise name on any movie card.")
@@ -378,6 +381,7 @@ bullets(["<b>Tiles</b>: each franchise shows a fan of its posters and a progress
          "<b>Franchise night</b> starts Lobby Mode with just that series, in order.",
          "<b>Movies only</b>: series come from TMDB\u2019s movie collections, so TV shows never appear in the Vault, the Franchises filter, Next in series or the Stats card. TV shows are still checked in the background, but only for the story tags Smart Search uses."])
 p("While the app is fetching franchise and story information from TMDB, a small amber pill beside the search bar shows its progress (for example \u201cGetting franchise info from TMDB \u00b7 340/2,100\u201d) and warns that things may feel a little slower until it finishes. Its count includes your TV shows, because they are checked for story tags too, so it can be a little higher than your number of movies. It never covers buttons; click \u00d7 to hide it while it keeps working.")
+shot("11-franchise-detail", "Inside a franchise: parts in release order, a missing part faded, Binge Clock, Watch in order and Franchise night")
 p("The Stats page also has a <b>Franchises</b> card with the same highlights plus your biggest franchise binge.")
 h2("Stats")
 p("Numbers count up and the colourful charts draw themselves in as you scroll to them.")

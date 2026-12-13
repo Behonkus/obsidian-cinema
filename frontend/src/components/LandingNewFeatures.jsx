@@ -1,25 +1,25 @@
 import { motion } from "framer-motion";
-import { FolderSync, Library, Sparkles, Check } from "lucide-react";
+import { Library, Search, Sparkles, Check } from "lucide-react";
 import packageJson from "../../package.json";
 
 const FEATURES = [
   {
-    icon: FolderSync,
-    kicker: "Auto-updating library",
-    title: "Drop files in. They just appear.",
-    text: "Copy a new film into any of your library folders and Obsidian Cinema adds it on its own — posters, cast and ratings included. It also checks every folder each time it opens.",
-    points: ["No buttons to press, no folders to re-add", "Titles on disconnected drives are never removed", "Name files like Movie Title (2019).mkv for perfect matches"],
-    image: "/promo/auto-update.jpg",
-    alt: "Library updating automatically after three new files were dropped into a folder",
+    icon: Library,
+    kicker: "The Franchise Vault",
+    title: "Every series you own. Every part you're missing.",
+    text: "Obsidian Cinema finds the franchises in your collection and lays them out as fanned-out poster tiles — complete ones get a gold badge, and the parts you don't have yet are shown faded so you know exactly what to look for.",
+    points: ["Progress ring for every series", "Missing films list across all franchises", "Watch in order, or start a Franchise night in Lobby Mode"],
+    image: "/promo/franchise-vault.jpg",
+    alt: "Franchise Vault showing poster tiles with progress rings and Complete badges",
   },
   {
-    icon: Library,
-    kicker: "The New Arrivals shelf",
-    title: "Your newest arrivals, on the shelf.",
-    text: "Fresh additions stand above your library as DVD and Blu-ray cases. Hover one to slide it out and see the cover — or hit Pick something for me and let the shelf choose tonight's film.",
-    points: ["Blu-ray cases for your HD and 4K files", "Fold it away or tuck it into a side drawer", "Favours titles you haven't played yet"],
-    image: "/promo/shelf.jpg",
-    alt: "New Arrivals shelf showing DVD case spines with one cover slid out",
+    icon: Search,
+    kicker: "Smart Search",
+    title: "Search by what happens, not just the title.",
+    text: "Switch on Smart and describe what you're in the mood for — \"ocean\", \"heist\", \"fast cars\". It reads synopses, taglines, genres and story tags, understands related words, and puts the best matches first.",
+    points: ["Works offline, right on your PC", "Knows that cars also means racing and chases", "Typing a title still works as normal"],
+    image: "/promo/smart-search.jpg",
+    alt: "Smart Search results for a described theme",
   },
 ];
 
