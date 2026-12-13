@@ -98,7 +98,7 @@ import { DriveNameEditor } from "@/components/DriveNameEditor";
 import { HelpLink } from "@/components/HelpLink";
 import { ScanIssuesDialog } from "@/components/ScanIssuesDialog";
 import { FolderX } from "lucide-react";
-import { LibraryUpdateNotice } from "@/components/LibraryUpdateNotice";
+import { LibraryUpdateNotice, TmdbFetchNotice } from "@/components/LibraryUpdateNotice";
 import { GenreManager } from "@/components/GenreManager";
 import { enforceGenreRules, needsGenreUpkeep, allGenreNames, useGenreColors, chipStyle, isGenreLocked, genreColor } from "@/lib/genreStore";
 import { PosterBackdrop, setBackdropRgb } from "@/components/PosterBackdrop";
@@ -2668,6 +2668,7 @@ export default function LocalLibraryPage() {
           </div>
         </div>
         <LibraryUpdateNotice notice={scanNotice} size={movies.length} />
+        <TmdbFetchNotice tags={storyTags} busy={!!scanNotice} />
         {typedDirs.length > 0 && (
           <div className="basis-full order-last pt-2 border-t border-border/40" data-testid="library-type-row">
             <DirectoryDropdowns

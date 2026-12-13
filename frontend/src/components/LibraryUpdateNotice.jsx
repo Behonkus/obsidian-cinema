@@ -1,4 +1,5 @@
-import { Loader2, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { Loader2, CheckCircle2, CloudDownload, X } from "lucide-react";
 
 const BIG_LIBRARY = 1500;
 
@@ -15,6 +16,24 @@ export const LibraryUpdateNotice = ({ notice, size }) => {
           {done ? 'Library updated' : `Updating library${notice.total > 1 ? ` · ${Math.min(notice.done + 1, notice.total)}/${notice.total}` : ''}`}
         </p>
         <p className="text-[11px] text-muted-foreground truncate" title={sub} data-testid="library-update-sub">{sub}</p>
+      </div>
+    </div>
+  );
+};
+
+// Same spot, shown while franchise and story info is fetched from TMDB in the background
+export const TmdbFetchNotice = ({ tags, busy }) => {
+  const [hidden, setHidden] = useState(() => sessionStorage.getItem("oc_tmdb_notice_hidden") === "1");
+  if (busy || hidden || !tags || !tags.running || tags.total - tags.done < 25) return null;
+  const hide = () => { sessionStorage.setItem("oc_tmdb_notice_hidden", "1"); setHidden(true); };
+  return (
+    <div className="oc-chip-in min-w-0" role="status" aria-live="polite" data-testid="tmdb-fetch-notice">
+      <div className="flex items-center gap-2 h-8 rounded-full border border-amber-500/50 bg-amber-500/10 pl-2.5 pr-1.5 min-w-0"
+        title="Obsidian Cinema is asking TMDB which franchise each movie belongs to, and for its story tags (used by Smart Search). It runs a few titles per second and pauses while the library updates.">
+        <CloudDownload className="w-4 h-4 text-amber-400 shrink-0 animate-pulse" />
+        <p className="text-xs font-semibold whitespace-nowrap" data-testid="tmdb-fetch-title">Getting franchise info from TMDB · {tags.done.toLocaleString()}/{tags.total.toLocaleString()}</p>
+        <p className="text-[11px] text-muted-foreground truncate">may feel a little slower until done</p>
+        <button type="button" onClick={hide} className="shrink-0 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-white/10" title="Hide for now (it keeps working)" data-testid="tmdb-fetch-hide"><X className="w-3 h-3" /></button>
       </div>
     </div>
   );

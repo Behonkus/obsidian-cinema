@@ -376,6 +376,7 @@ bullets(["<b>Tiles</b>: each franchise shows a fan of its posters and a progress
          "<b>Binge Clock</b>: how long the parts you own take back-to-back.",
          "<b>Watch in order</b> plays the first part; on its movie card, <b>Next in series</b> plays the following one.",
          "<b>Franchise night</b> starts Lobby Mode with just that series, in order."])
+p("While the app is fetching franchise and story information from TMDB, a small amber pill beside the search bar shows its progress (for example \u201cGetting franchise info from TMDB \u00b7 340/2,100\u201d) and warns that things may feel a little slower until it finishes. It never covers buttons; click \u00d7 to hide it while it keeps working.")
 p("The Stats page also has a <b>Franchises</b> card with the same highlights plus your biggest franchise binge.")
 h2("Stats")
 p("Numbers count up and the colourful charts draw themselves in as you scroll to them.")
