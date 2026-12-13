@@ -1,15 +1,33 @@
 import { useMemo, useState } from "react";
 import { CalendarHeart, X } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { thumbUrl } from "@/lib/tmdbMatcher";
 
 const KEY = "obsidian_cinema_otd_hidden";
+const OFF_KEY = "obsidian_cinema_otd_off";
+const isEnabled = () => localStorage.getItem(OFF_KEY) !== "1";
+
+export const OnThisDaySetting = () => {
+  const [on, setOn] = useState(isEnabled);
+  const toggle = (v) => { setOn(v); if (v) localStorage.removeItem(OFF_KEY); else localStorage.setItem(OFF_KEY, "1"); };
+  return (
+    <div className="flex items-start gap-3 rounded-lg border border-border bg-secondary/30 p-3 mb-3" data-testid="on-this-day-setting">
+      <CalendarHeart className="w-4 h-4 mt-0.5 text-amber-400 shrink-0" />
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium">On this day</p>
+        <p className="text-xs text-muted-foreground">Show a small banner above New Arrivals for titles first released on today's date in past years.</p>
+      </div>
+      <Switch checked={on} onCheckedChange={toggle} data-testid="on-this-day-switch" />
+    </div>
+  );
+};
 const todayKey = () => new Date().toDateString();
 
 const yearsAgoText = (n) => (n === 1 ? "1 year ago today" : `${n} years ago today`);
 
 // Titles first released on today's date in earlier years
 export const OnThisDay = ({ movies, onOpen }) => {
-  const [hidden, setHidden] = useState(() => localStorage.getItem(KEY) === todayKey());
+  const [hidden, setHidden] = useState(() => !isEnabled() || localStorage.getItem(KEY) === todayKey());
   const items = useMemo(() => {
     const now = new Date();
     const md = String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");

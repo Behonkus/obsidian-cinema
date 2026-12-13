@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { openUserGuide } from "@/lib/userGuide";
+import { OnThisDaySetting } from "@/components/OnThisDay";
 import { TOUR_SLIDES, OPEN_TOUR_EVENT } from "@/lib/tourSlides";
 import packageJson from "../../package.json";
 import { HelpLink } from "@/components/HelpLink";
@@ -1437,6 +1438,7 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="px-4 pb-3">
               <AutoUpdateLibrarySetting />
+              <OnThisDaySetting />
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
               {/* Recently Deleted */}
               <div className="p-3 rounded-lg border border-border bg-secondary/30 space-y-2">
