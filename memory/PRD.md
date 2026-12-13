@@ -302,3 +302,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9 fix: Smart Search (i) explainer now renders in a portal (z-200) so the category/type row no longer covers it.
 - 1.7.9: Pop pack — CountUp (components/CountUp.jsx, in-view, decimals) on Stats/FunStats/TypeStats; charts draw in on scroll with rainbow/rating-ramp/gradient bars; poster tilt+light glare in both Full and Lite modes; instant press feedback (:active scale) for card-open responsiveness; breathing poster-colour aura behind details window; On This Day banner (components/OnThisDay.jsx, hide for today). Milestone confetti already existed (FunEffects useMilestone) — kept. Click-to-open measured ~130ms dev build on 3000 titles.
 - 1.7.9: Stats "Marathon Mode" card renamed "Binge Clock".
+- 1.7.9: Removed mouse-following light glare/sheen on posters (tilt kept).

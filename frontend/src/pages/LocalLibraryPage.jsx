@@ -290,8 +290,6 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
     var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     e.currentTarget.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
     e.currentTarget.style.setProperty('--ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
-    e.currentTarget.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-    e.currentTarget.style.setProperty('--my', (y * 100).toFixed(1) + '%');
   };
   var untilt = function(e) {
     e.currentTarget.style.setProperty('--rx', '0deg');
@@ -333,8 +331,6 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
           ) : (
             <Film className="w-12 h-12 text-primary/50" />
           )}
-          <div className="oc-sheen" />
-          <div className="oc-glare" />
           {showShimmer && <div className="poster-shimmer" />}
           {movie.needs_review && (
             <span className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded bg-amber-500/90 text-black text-[9px] font-bold" title="Uncertain match — open to verify" data-testid={`needs-review-badge-${movie.id}`}>CHECK</span>
