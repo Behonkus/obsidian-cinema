@@ -314,3 +314,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - RELEASE DAY steps: publish GitHub draft v1.7.9 with release notes → deploy website → Admin Banners "1.7.9 launch" template → post copy.
 - 1.7.9 fix (root cause): On This Day empty for libraries matched by older versions (no full release_date stored). Background TMDB pass (storyTags) now also fills release_date (movie release_date / TV first_air_date, date_checked flag), using /movie|tv/{id}?append=keywords; OnThisDay shows "collecting release dates" line while running.
 - 1.7.9: On This Day REMOVED completely at user request (component, setting, CSS, guide, changelog, tour, About, release notes, marketing). Guide screenshots re-taken without it.
+- 2026-12-13: v1.7.9 RELEASED publicly (GitHub release published, website deployed). Next desktop changes need a version bump in frontend/package.json (1.7.10 or 1.8.0) before Save to GitHub; workflow skips already-published versions.
