@@ -45,7 +45,7 @@ export function useFranchiseInfo(ids, apiKey) {
   useEffect(() => {
     const cache = readCache();
     const todo = ids.filter((id) => !cache[id] || Date.now() - cache[id].fetched_at > MAX_AGE);
-    if (!apiKey || !todo.length) return;
+    if (!apiKey || !todo.length) { setLoading(false); return; }
     let stop = false;
     setLoading(true);
     (async () => {
@@ -63,7 +63,7 @@ export function useFranchiseInfo(ids, apiKey) {
       }
       if (!stop) setLoading(false);
     })();
-    return () => { stop = true; };
+    return () => { stop = true; setLoading(false); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, apiKey]);
   return [info, loading];
