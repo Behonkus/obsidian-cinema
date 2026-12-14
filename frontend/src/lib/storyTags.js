@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tmdbGet, keywordsFrom } from "@/lib/tmdbMatcher";
 
-const BATCH = 40;
+const BATCH = 100;
 const GAP_MS = 350;
 
 // Story tags for every matched title, plus the franchise (TMDB collection) for movies

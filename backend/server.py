@@ -2974,6 +2974,7 @@ CHANGELOG = [
         "date": "2026-12",
         "highlights": [
             "Fixed: the Stats page could take a long time to open on large libraries with many franchises; it now opens in well under a second",
+            "Faster Franchise Vault on big collections: it opens instantly, shows franchises 60 at a time as you scroll, checks TMDB several times faster with a live progress count, and no longer slows the app while it works",
             "New: \"Merge this card into another\" — the Merge parts button on movie cards can now add the open card to another card as a part, as well as merging other cards into it",
         ],
     },

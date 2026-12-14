@@ -28,12 +28,12 @@ export const FranchiseSummary = ({ list, onPick }) => {
 };
 
 // Every released part you don't own yet, across all franchises
-export const MissingList = ({ list, onPick }) => {
+export const MissingList = ({ list, onPick, limit = 60, sentinel }) => {
   const rows = list.filter((f) => f.missing.length).sort((a, b) => a.missing.length - b.missing.length);
   if (!rows.length) return <p className="text-sm text-muted-foreground py-6 text-center" data-testid="franchise-missing-empty">Nothing missing. Every franchise checked so far is complete.</p>;
   return (
     <div className="space-y-2" data-testid="franchise-missing-list">
-      {rows.map((f) => (
+      {rows.slice(0, limit).map((f) => (
         <div key={f.id} className="rounded-lg border border-border bg-secondary/20 p-2">
           <button type="button" className="text-sm font-medium hover:text-primary" onClick={() => onPick(f.id)} data-testid={`franchise-missing-open-${f.id}`}>{f.name}</button>
           <span className="text-[11px] text-muted-foreground"> · {f.missing.length} missing</span>
@@ -42,6 +42,7 @@ export const MissingList = ({ list, onPick }) => {
           </div>
         </div>
       ))}
+      {rows.length > limit && <div ref={sentinel} className="h-8" />}
     </div>
   );
 };

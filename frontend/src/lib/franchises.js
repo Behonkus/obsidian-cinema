@@ -6,8 +6,14 @@ const MAX_AGE = 30 * 24 * 3600 * 1000;
 const today = () => new Date().toISOString().slice(0, 10);
 const byDate = (a, b) => String(a.release_date || "9999").localeCompare(String(b.release_date || "9999"));
 
-const readCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); } catch { return {}; } };
-const writeCache = (c) => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch { /* storage full */ } };
+// Parsed once per session and kept in memory; saved back to disk in batches
+let memCache = null;
+const readCache = () => {
+  if (!memCache) { try { memCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); } catch { memCache = {}; } }
+  return memCache;
+};
+const writeCache = () => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(memCache)); } catch { /* storage full */ } };
+const SAVE_EVERY = 25;
 
 // Owned movies grouped by TMDB collection, each list in release order
 export function groupFranchises(movies) {
@@ -40,31 +46,33 @@ export const readFranchiseCache = readCache;
 
 // Fetch full part lists from TMDB for franchises not cached (or older than 30 days), one at a time
 export function useFranchiseInfo(ids, apiKey) {
-  const [info, setInfo] = useState(readCache);
-  const [loading, setLoading] = useState(false);
+  const [info, setInfo] = useState(() => ({ ...readCache() }));
+  const [loading, setLoading] = useState(null);
   const key = ids.join(",");
   useEffect(() => {
     const cache = readCache();
     const todo = ids.filter((id) => !cache[id] || Date.now() - cache[id].fetched_at > MAX_AGE);
-    if (!apiKey || !todo.length) { setLoading(false); return; }
-    let stop = false;
-    setLoading(true);
+    if (!apiKey || !todo.length) { setLoading(null); return; }
+    let stop = false, fresh = 0, done = 0;
+    // Save and refresh the screen every SAVE_EVERY lookups instead of after each one
+    const publish = () => { if (fresh) { writeCache(); fresh = 0; } setInfo({ ...cache }); };
+    setLoading({ done: 0, total: todo.length });
     (async () => {
       for (const id of todo) {
         if (stop) break;
         const d = await tmdbGet(`/collection/${id}`, apiKey);
         if (d) {
-          const c = readCache();
-          c[id] = { name: d.name, poster_path: d.poster_path ? "https://image.tmdb.org/t/p/w500" + d.poster_path : null, fetched_at: Date.now(),
+          cache[id] = { name: d.name, poster_path: d.poster_path ? "https://image.tmdb.org/t/p/w500" + d.poster_path : null, fetched_at: Date.now(),
             parts: (d.parts || []).map((p) => ({ id: p.id, title: p.title, release_date: p.release_date || null, poster_path: p.poster_path ? "https://image.tmdb.org/t/p/w342" + p.poster_path : null })).sort(byDate) };
-          writeCache(c);
-          if (!stop) setInfo(c);
+          fresh++;
         }
-        await new Promise((r) => setTimeout(r, 250));
+        done++;
+        if (done % SAVE_EVERY === 0 && !stop) { publish(); setLoading({ done, total: todo.length }); }
+        await new Promise((r) => setTimeout(r, 120));
       }
-      if (!stop) setLoading(false);
+      if (!stop) { publish(); setLoading(null); }
     })();
-    return () => { stop = true; setLoading(false); };
+    return () => { stop = true; if (fresh) writeCache(); setLoading(null); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, apiKey]);
   return [info, loading];
