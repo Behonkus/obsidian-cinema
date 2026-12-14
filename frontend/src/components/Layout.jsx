@@ -345,7 +345,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
       className="fixed left-0 top-0 h-full bg-background/60 backdrop-blur-2xl border-r border-border z-50 flex flex-col py-6"
       data-testid="sidebar"
     >
-      {!collapsed && (
+      {!collapsed && desktopMode && (
         <div
           onPointerDown={onResizeStart}
           onDoubleClick={onResetWidth}
@@ -609,7 +609,10 @@ function useSidebarWidth() {
 
 export default function Layout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const sb = useSidebarWidth();
+  const desktopMode = typeof window !== 'undefined' && !!window.electronAPI?.isElectron?.();
+  const resizable = useSidebarWidth();
+  // Adjustable sidebar width is a desktop-app feature; the website keeps the standard width
+  const sb = desktopMode ? resizable : { ...resizable, width: SIDEBAR_DEFAULT, dragging: false };
   const sideW = sidebarCollapsed ? 80 : sb.width;
 
   return (

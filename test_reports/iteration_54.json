@@ -1,0 +1,26 @@
+{
+  "summary": "Tested the StatusBar web/desktop gating fix. The fix as submitted CRASHED every signed-in web page: Layout.jsx used `desktopMode`, which was declared only inside the Sidebar component (line ~312), so Layout threw 'ReferenceError: desktopMode is not defined' (React red error overlay; nothing rendered on /, /admin, /settings). The CRA build compiles with no no-undef error, so it was only visible at runtime. I fixed it by declaring `desktopMode` inside Layout(). After the fix: a free web user at / and the admin at /, /admin and /settings show no [data-testid=status-bar], no pb-7 padding, no fixed bottom bar and no page errors. Desktop regression (mocked electronAPI): the status bar shows on the Library page with the daily quote and v1.8.0, and pb-7 is applied. The signed-out landing badge reads 'Windows Desktop App · v1.7.10', and GET /api/latest-version returns {version:'1.7.10'}.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Layout.jsx", "issue": "FIXED by testing agent: `desktopMode` was not defined in the Layout scope (it was only in Sidebar), causing a ReferenceError that crashed all authenticated web and desktop pages.", "selector": "[data-testid=status-bar]", "priority": "CRITICAL"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Review the testing agent's one-line fix in Layout.jsx: `const desktopMode = typeof window !== 'undefined' && !!window.electronAPI?.isElectron?.();` inside Layout(). Consider hoisting it to a module-level helper shared with Sidebar.",
+    "Turn on the ESLint no-undef rule (or check the browser console) so undefined identifiers fail at compile time instead of at runtime."
+  ],
+  "critical_code_review_comments": [
+    "desktopMode is computed separately in several components. A single exported isDesktop() helper would prevent this kind of scope bug."
+  ],
+  "updated_files": ["/app/frontend/src/components/Layout.jsx"],
+  "success_rate": {"backend": "N/A", "frontend": "100% after fix (0% before fix: Layout crashed)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Desktop mode was simulated with an add_init_script Proxy for window.electronAPI. In that mock, the 'Could not save your library to disk' toast is an artifact of the async mock methods returning null; it is not an app bug. Web sessions used cookies session_token=test_free_session_token and test_admin_session_token.",
+  "rca of the issue": "Root cause: the fix referenced `desktopMode` in Layout(), but the variable was declared only as a local const inside Sidebar. Reproduction: sign in on the web and open / to get a ReferenceError overlay. Mitigation: declare desktopMode inside Layout (applied)."
+}
