@@ -36,6 +36,7 @@ export function franchiseStatus(f, info) {
 }
 
 export const getCachedFranchise = (id) => readCache()[id] || null;
+export const readFranchiseCache = readCache;
 
 // Fetch full part lists from TMDB for franchises not cached (or older than 30 days), one at a time
 export function useFranchiseInfo(ids, apiKey) {

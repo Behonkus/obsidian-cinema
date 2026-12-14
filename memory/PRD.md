@@ -316,3 +316,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.7.9: On This Day REMOVED completely at user request (component, setting, CSS, guide, changelog, tour, About, release notes, marketing). Guide screenshots re-taken without it.
 - 2026-12-13: v1.7.9 RELEASED publicly (GitHub release published, website deployed). Next desktop changes need a version bump in frontend/package.json (1.7.10 or 1.8.0) before Save to GitHub; workflow skips already-published versions.
 - 1.8.0 stream started: frontend/package.json bumped to 1.8.0 (private until user says "release day"). Public = 1.7.9.
+- 1.8.0 perf fix: Stats page slow on large libraries — FranchiseStatsCard re-parsed the whole franchise cache (localStorage JSON) once per franchise (O(n²)); now parses once (readFranchiseCache). Measured 8,000 titles / 600 franchises: Stats ready in ~0.43s (dev build).

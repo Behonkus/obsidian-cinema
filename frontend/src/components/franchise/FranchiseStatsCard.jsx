@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Library, Crown, Ruler, Target, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { CountUp } from "@/components/CountUp";
-import { groupFranchises, franchiseStatus, getCachedFranchise, formatBinge } from "@/lib/franchises";
+import { groupFranchises, franchiseStatus, readFranchiseCache, formatBinge } from "@/lib/franchises";
 import { franchiseHighlights } from "./FranchiseSummary";
 
 const Row = ({ icon: Icon, tone, label, children }) => (
@@ -17,7 +17,7 @@ const Row = ({ icon: Icon, tone, label, children }) => (
 // Stats card: franchises owned, complete, longest, closest to finishing and the biggest series binge
 export const FranchiseStatsCard = ({ movies }) => {
   const navigate = useNavigate();
-  const list = useMemo(() => [...groupFranchises(movies).values()].map((f) => franchiseStatus(f, getCachedFranchise(f.id))), [movies]);
+  const list = useMemo(() => { const cache = readFranchiseCache(); return [...groupFranchises(movies).values()].map((f) => franchiseStatus(f, cache[f.id] || null)); }, [movies]);
   if (!list.length) return null;
   const h = franchiseHighlights(list);
   const binge = [...list].sort((a, b) => b.minutes - a.minutes)[0];
