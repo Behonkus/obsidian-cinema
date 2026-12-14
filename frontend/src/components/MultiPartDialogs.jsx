@@ -158,10 +158,13 @@ export function MultiPartSuggestDialog({ open, onOpenChange, groups, onMerge, on
   );
 }
 
-// Manually choose other cards to merge into the current one
+// Merge other cards into this one, or this card into another one
 export function MergePickerDialog({ movie, movies, onClose, onMerge }) {
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState({});
+  const [mode, setMode] = useState('into-this');
+  const [targetId, setTargetId] = useState(null);
+  const intoOther = mode === 'into-other';
   const results = useMemo(() => {
     if (!movie) return [];
     const q = query.trim().toLowerCase();
@@ -169,34 +172,59 @@ export function MergePickerDialog({ movie, movies, onClose, onMerge }) {
     return movies.filter(m => m.id !== movie.id && ((m.title || '').toLowerCase().includes(q) || (m.file_name || '').toLowerCase().includes(q))).slice(0, 50);
   }, [movie, movies, query]);
   const pickedIds = Object.keys(picked).filter(k => picked[k]);
+  const target = intoOther && targetId ? movies.find(m => m.id === targetId) : null;
+  const reset = () => { setPicked({}); setQuery(''); setTargetId(null); setMode('into-this'); };
+  const close = () => { onClose(); reset(); };
+  const switchMode = (m) => { setMode(m); setPicked({}); setTargetId(null); };
+  const confirm = () => {
+    if (intoOther) onMerge(target, [movie.id]); else onMerge(movie, pickedIds);
+    reset();
+  };
+  const tab = (m, label) => (
+    <button type="button" onClick={() => switchMode(m)} data-testid={`merge-mode-${m}`}
+      className={'flex-1 h-8 rounded-md text-xs font-medium transition-colors ' + (mode === m ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:bg-secondary/60')}>{label}</button>
+  );
   return (
-    <Dialog open={!!movie} onOpenChange={(o) => { if (!o) { onClose(); setPicked({}); setQuery(''); } }}>
+    <Dialog open={!!movie} onOpenChange={(o) => { if (!o) close(); }}>
       <DialogContent className="max-w-lg" data-testid="merge-picker-dialog">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><Layers className="w-4 h-4 text-primary" />Merge parts into "{movie?.title}"</DialogTitle>
-          <DialogDescription>Search for the other parts and tick them. They will become parts of this card.</DialogDescription>
+          <DialogTitle className="flex items-center gap-2"><Layers className="w-4 h-4 text-primary" />{intoOther ? `Merge "${movie?.title}" into another card` : `Merge parts into "${movie?.title}"`}</DialogTitle>
+          <DialogDescription>
+            {intoOther ? 'Search for the card this one belongs to and pick it. This card becomes one of its parts and keeps that card\'s poster and details.'
+              : 'Search for the other parts and tick them. They will become parts of this card.'}
+          </DialogDescription>
         </DialogHeader>
+        <div className="flex gap-1 p-1 rounded-lg bg-secondary/30" data-testid="merge-mode-tabs">
+          {tab('into-this', 'Merge others into this card')}
+          {tab('into-other', 'Merge this card into another')}
+        </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Type a title or file name..." className="pl-8" data-testid="merge-picker-search" />
           {query && <button className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setQuery('')}><X className="w-4 h-4 text-muted-foreground" /></button>}
         </div>
         <div className="max-h-72 overflow-y-auto space-y-1 pr-1">
-          {results.map(m => (
-            <label key={m.id} className="flex items-center gap-2 p-2 rounded-md hover:bg-secondary/50 cursor-pointer" data-testid={`merge-pick-${m.id}`}>
-              <Checkbox checked={!!picked[m.id]} onCheckedChange={() => setPicked(p => ({ ...p, [m.id]: !p[m.id] }))} />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm truncate">{m.title}{m.year ? ' (' + m.year + ')' : ''}{isMultiPart(m) ? ' — ' + m.parts.length + ' parts' : ''}</p>
-                <p className="text-[11px] text-muted-foreground truncate">{m.file_name}</p>
-              </div>
-            </label>
-          ))}
+          {results.map(m => {
+            const on = intoOther ? targetId === m.id : !!picked[m.id];
+            const toggle = () => (intoOther ? setTargetId(on ? null : m.id) : setPicked(p => ({ ...p, [m.id]: !p[m.id] })));
+            return (
+              <label key={m.id} className={'flex items-center gap-2 p-2 rounded-md hover:bg-secondary/50 cursor-pointer ' + (on && intoOther ? 'bg-primary/10' : '')} data-testid={`merge-pick-${m.id}`}>
+                {intoOther
+                  ? <input type="radio" name="merge-target" checked={on} onChange={toggle} className="accent-[hsl(var(--primary))]" />
+                  : <Checkbox checked={on} onCheckedChange={toggle} />}
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm truncate">{m.title}{m.year ? ' (' + m.year + ')' : ''}{isMultiPart(m) ? ' — ' + m.parts.length + ' parts' : ''}</p>
+                  <p className="text-[11px] text-muted-foreground truncate">{m.file_name}</p>
+                </div>
+              </label>
+            );
+          })}
           {query.trim().length >= 2 && results.length === 0 && <p className="text-xs text-muted-foreground p-2">No matching cards</p>}
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => { onClose(); setPicked({}); setQuery(''); }}>Cancel</Button>
-          <Button disabled={pickedIds.length === 0} onClick={() => { onMerge(movie, pickedIds); setPicked({}); setQuery(''); }} data-testid="merge-picker-confirm-btn">
-            Merge {pickedIds.length > 0 ? pickedIds.length + ' ' : ''}into this card
+          <Button variant="outline" onClick={close}>Cancel</Button>
+          <Button disabled={intoOther ? !target : pickedIds.length === 0} onClick={confirm} data-testid="merge-picker-confirm-btn">
+            {intoOther ? (target ? `Merge into "${target.title}"` : 'Pick a card') : `Merge ${pickedIds.length > 0 ? pickedIds.length + ' ' : ''}into this card`}
           </Button>
         </DialogFooter>
       </DialogContent>

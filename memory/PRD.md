@@ -319,3 +319,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 1.8.0 perf fix: Stats page slow on large libraries — FranchiseStatsCard re-parsed the whole franchise cache (localStorage JSON) once per franchise (O(n²)); now parses once (readFranchiseCache). Measured 8,000 titles / 600 franchises: Stats ready in ~0.43s (dev build).
 - 2026-12-14: HOTFIX 1.7.10 prepared (package.json 1.7.10; only change = Stats franchise-card perf fix). CHANGELOG entry + docs/release_notes_v1.7.10.md. After user publishes 1.7.10, bump package.json back to 1.8.0.
 - 1.7.10: WhatsNewDialog/Settings use latestTourVersion() so 1.7.8→1.7.10 upgraders still get the 1.7.9 tour; 1.7.9→1.7.10 get the changelog dialog. Website deploy for 1.7.10 is safe (no 1.8.0 work yet).
+- 1.7.10: MergePickerDialog now has tabs "Merge others into this card" / "Merge this card into another" (radio pick target → mergeManual(target,[this])). Changelog, release notes, guide updated.

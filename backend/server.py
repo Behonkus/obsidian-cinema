@@ -2974,6 +2974,7 @@ CHANGELOG = [
         "date": "2026-12",
         "highlights": [
             "Fixed: the Stats page could take a long time to open on large libraries with many franchises; it now opens in well under a second",
+            "New: \"Merge this card into another\" — the Merge parts button on movie cards can now add the open card to another card as a part, as well as merging other cards into it",
         ],
     },
     {

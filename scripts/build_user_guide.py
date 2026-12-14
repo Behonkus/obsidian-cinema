@@ -315,7 +315,10 @@ bullets(["In a TV Shows folder each show becomes one card. Open it to see season
          "Files named Part 1, Part 2 (or CD1, CD2) are combined into one card; Play asks which part to start.",
          "Extras and bonus folders are kept with their show or film.",
          "<b>Tools \u203a Combine multi-part titles</b> suggests files that belong together. After Update Library, new episodes "
-         "for existing shows are offered for merging."])
+         "for existing shows are offered for merging.",
+         "<b>Merge by hand</b>: on any card, click the stacked-layers button next to Play. <b>Merge others into this card</b> lets you tick other cards to add as parts; "
+         "<b>Merge this card into another</b> lets you pick the card it belongs to, and this card becomes one of its parts (that card keeps its poster and details). "
+         "No files are moved, and <b>Split into separate cards</b> undoes it."])
 shot("06-tv-show", "A TV show\u2019s details window, scrolled to its seasons and episodes \u2013 each one can be played.")
 
 h1("Keeping your library up to date")

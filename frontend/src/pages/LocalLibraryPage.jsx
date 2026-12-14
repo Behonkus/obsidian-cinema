@@ -3744,7 +3744,7 @@ export default function LocalLibraryPage() {
                   {detailOffline ? <HardDrive className="w-3.5 h-3.5 mr-1.5" /> : <Play className="w-3.5 h-3.5 mr-1.5" />}
                   {detailOffline ? `Drive offline · ${driveLabel(rootOf(selectedMovie.file_path), driveNames)}` : isMultiPart(selectedMovie) ? 'Play a Part…' : 'Play (Default Player)'}
                 </Button>
-                <Button variant="outline" size="sm" className={(comfy ? 'h-10 w-10' : 'h-8 w-8') + ' p-0'} onClick={() => setMergeTarget(selectedMovie)} title="Merge other cards into this one as parts" data-testid="merge-parts-btn">
+                <Button variant="outline" size="sm" className={(comfy ? 'h-10 w-10' : 'h-8 w-8') + ' p-0'} onClick={() => setMergeTarget(selectedMovie)} title="Merge parts: merge other cards into this one, or this card into another" data-testid="merge-parts-btn">
                   <Layers className="w-3.5 h-3.5" />
                 </Button>
                 <div className="flex items-center gap-0.5 ml-auto" data-testid="detail-secondary-actions">
