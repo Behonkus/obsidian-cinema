@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import packageJson from "../../package.json";
 import {
   Film,
   HardDrive,
@@ -225,6 +225,11 @@ function TmdbSetupSection() {
 
 
 export default function LandingPage() {
+  // Show the newest published desktop version, never an unreleased draft
+  const [publicVersion, setPublicVersion] = useState(null);
+  useEffect(() => {
+    axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/latest-version`).then((r) => setPublicVersion(r.data.version)).catch(() => {});
+  }, []);
   const navigate = useNavigate();
 
   const handleLogin = () => {
@@ -299,7 +304,7 @@ export default function LandingPage() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-xs font-medium text-primary mb-6">
             <Monitor className="w-3.5 h-3.5" />
-            Windows Desktop App &middot; v{packageJson.version}
+            Windows Desktop App{publicVersion ? <> &middot; v{publicVersion}</> : null}
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-[Outfit] font-extrabold tracking-tight leading-[1.1]">

@@ -2656,6 +2656,26 @@ async def deactivate_license(request: Request, session_token: Optional[str] = Co
 
 GITHUB_REPO = "Behonkus/obsidian-cinema"
 
+_latest_version_cache = {"v": None, "at": 0.0}
+
+@api_router.get("/latest-version")
+async def latest_version():
+    """Newest PUBLISHED desktop version (drafts are invisible to this GitHub call)."""
+    import time
+    if _latest_version_cache["v"] and time.time() - _latest_version_cache["at"] < 600:
+        return {"version": _latest_version_cache["v"]}
+    try:
+        async with httpx.AsyncClient(timeout=8) as client_http:
+            resp = await client_http.get(f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest",
+                                         headers={"Accept": "application/vnd.github.v3+json"})
+        if resp.status_code == 200:
+            v = (resp.json().get("tag_name") or "").lstrip("v")
+            if v:
+                _latest_version_cache.update(v=v, at=time.time())
+    except Exception:
+        pass
+    return {"version": _latest_version_cache["v"]}
+
 @api_router.get("/download/windows")
 async def download_windows():
     """Redirect to the latest Windows installer from GitHub releases."""

@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Library, Search, Sparkles, Check } from "lucide-react";
-import packageJson from "../../package.json";
 
 const FEATURES = [
   {
@@ -52,7 +51,7 @@ export const LandingNewFeatures = () => (
     <div className="max-w-6xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-14">
         <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-primary/15 text-primary border border-primary/30">
-          <Sparkles className="w-3.5 h-3.5" /> New in v{packageJson.version}
+          <Sparkles className="w-3.5 h-3.5" /> New in v1.7.9
         </span>
         <h2 className="mt-4 text-base md:text-lg font-[Outfit] font-semibold text-muted-foreground">Less managing. More watching.</h2>
       </motion.div>
