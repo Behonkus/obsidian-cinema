@@ -1,0 +1,27 @@
+{
+  "summary": "Checked that the Download buttons show the version and file size. All requested checks passed. GET /api/latest-version returns 1.7.10, Obsidian-Cinema-Setup-v1.7.10.zip, 120699067 bytes and a 64-char sha256. /api/download/windows redirects to that same file (redirect checked, file not downloaded). Dashboard button for the free user reads 'Download for Windows v1.7.10 (115 MB)'. The modal shows the version, the button 'Download Installer v1.7.10 (115 MB)', the file info '· 115 MB', the file name, the GitHub repo and the SHA-256. The copy button changes to 'copied' and the clipboard holds the exact hash. On /upgrade the admin (pro) user sees 'Download v1.7.10 (115 MB)'. No page errors. status-bar and sidebar-resize-handle are absent on both pages.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "DownloadGuideModal step 1", "issue": "The post-download text still says 'The file is named Obsidian-Cinema-Setup.zip'. The real file is Obsidian-Cinema-Setup-v1.7.10.zip, so step 1 contradicts the new 'real installer' box. Use rel.file_name.", "selector": "[data-testid=download-step-1]", "priority": "LOW"},
+      {"component": "DownloadGuideModal", "issue": "The text 'Downloads a small zip file containing the installer' now sits next to '115 MB'. The word 'small' is misleading.", "selector": "[data-testid=download-version]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_latest_version_download_label.py", "/app/test_reports/pytest/pytest_iter56.xml"],
+  "action_items": [
+    "Optional: in step 1 after download, show rel.file_name instead of the hardcoded 'Obsidian-Cinema-Setup.zip'",
+    "Optional: drop the word 'small' from the modal's installer description"
+  ],
+  "critical_code_review_comments": [
+    "The latest-version cache is only refreshed on success. If GitHub fails after 10 minutes the old data is served again, which is acceptable.",
+    "/api/download/windows calls the GitHub API on every request and does not use _latest_release_cache. It could reuse the cache to avoid GitHub rate limits."
+  ],
+  "updated_files": ["/app/backend/tests/test_latest_version_download_label.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The download-windows-btn on /upgrade only appears for pro users, so it was tested with test_admin_session_token. The free user sees the pricing view there. The payment success view (success-download-btn) needs a paid Stripe session_id and was not reached. Its code uses the same downloadLabel(latestRel, 'Download for Windows') call as the dashboard. download-start-btn was not clicked, to avoid starting the 115 MB download."
+}

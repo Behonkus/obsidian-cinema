@@ -45,7 +45,7 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
               <div>
                 <p className="text-sm font-medium" data-testid="download-version">Windows Installer (.zip){rel ? ` · v${rel.version}` : ""}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Downloads a small zip file containing the installer. Just extract and run!
+                  Downloads a zip file containing the installer. Just extract and run!
                 </p>
               </div>
             </div>
@@ -79,7 +79,7 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
               number="1"
               icon={FolderOpen}
               title="Find the downloaded file"
-              desc="Check your Downloads folder. The file is named Obsidian-Cinema-Setup.zip"
+              desc={`Check your Downloads folder. The file is named ${(rel && rel.file_name) || "Obsidian-Cinema-Setup-v….zip"}`}
               active
             />
             <Step
