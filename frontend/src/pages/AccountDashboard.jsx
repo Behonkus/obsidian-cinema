@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLatestRelease, downloadLabel } from "@/lib/latestRelease";
+import { useLatestRelease, formatSize } from "@/lib/latestRelease";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -76,11 +76,11 @@ export default function AccountDashboard() {
       >
         <Card className="bg-gradient-to-r from-primary/10 via-purple-500/10 to-blue-500/10 border-primary/30" data-testid="download-card">
           <CardContent className="p-6 md:p-8">
-            <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg shadow-primary/25 shrink-0">
                 <Monitor className="w-8 h-8 text-white" />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <h2 className="text-xl font-semibold text-foreground">Obsidian Cinema Desktop App</h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   Scan your local drives, fetch movie posters from TMDB, and play movies with your default player. 
@@ -101,17 +101,22 @@ export default function AccountDashboard() {
                   </span>
                 </div>
               </div>
-              <div className="shrink-0 w-full md:w-auto">
+              <div className="shrink-0 w-full sm:w-auto flex flex-col items-center gap-1.5">
                 <Button
                   size="lg"
-                  className="w-full md:w-auto bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white gap-2"
+                  className="w-full sm:w-auto whitespace-nowrap bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white gap-2"
                   onClick={() => setShowDownloadGuide(true)}
                   data-testid="download-desktop-btn"
                 >
                   <Download className="w-5 h-5" />
-                  {downloadLabel(latestRel, "Download for Windows")}
+                  Download for Windows
                   <ChevronRight className="w-4 h-4" />
                 </Button>
+                {latestRel && (
+                  <p className="text-[11px] text-muted-foreground whitespace-nowrap" data-testid="download-desktop-meta">
+                    v{latestRel.version}{latestRel.size_bytes ? ` · ${formatSize(latestRel.size_bytes)}` : ""} · Windows 10/11
+                  </p>
+                )}
               </div>
             </div>
           </CardContent>
