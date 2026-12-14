@@ -6,19 +6,20 @@ import { ReleaseHighlights } from "./ReleaseHighlights";
 import { WhatsNewSpotlight } from "./WhatsNewSpotlight";
 import { compareVersions, fetchChangelog, releasesBetween, SEEN_KEY, WHATS_NEW_DONE_EVENT } from "@/lib/changelog";
 import { WhatsNewTour } from "./WhatsNewTour";
-import { TOUR_SLIDES, OPEN_TOUR_EVENT } from "@/lib/tourSlides";
+import { TOUR_SLIDES, OPEN_TOUR_EVENT, latestTourVersion } from "@/lib/tourSlides";
 import { openUserGuide } from "@/lib/userGuide";
 import packageJson from "../../package.json";
 
 const CURRENT = packageJson.version;
 // Captured at load, before the EULA screen overwrites its key with the new version
 const PREVIOUS = localStorage.getItem(SEEN_KEY) || localStorage.getItem("obsidian_cinema_eula_accepted");
+const TOUR_VERSION = latestTourVersion(CURRENT);
 
 export default function WhatsNewDialog() {
   const [open, setOpen] = useState(false);
   const [releases, setReleases] = useState([]);
   const [tourOpen, setTourOpen] = useState(false);
-  const slides = TOUR_SLIDES[CURRENT];
+  const slides = TOUR_SLIDES[TOUR_VERSION];
 
   useEffect(() => {
     const replay = () => slides && setTourOpen(true);
@@ -29,7 +30,7 @@ export default function WhatsNewDialog() {
   useEffect(() => {
     if (localStorage.getItem(SEEN_KEY) === CURRENT) return;
     if (!PREVIOUS || compareVersions(PREVIOUS, CURRENT) >= 0) { localStorage.setItem(SEEN_KEY, CURRENT); return; }
-    if (slides) { setTourOpen(true); return; }
+    if (slides && compareVersions(PREVIOUS, TOUR_VERSION) < 0) { setTourOpen(true); return; }
     fetchChangelog().then((all) => {
       const list = releasesBetween(all, PREVIOUS, CURRENT);
       setReleases(list.length ? list : [{ version: CURRENT, highlights: ["Bug fixes and improvements"] }]);
@@ -44,7 +45,7 @@ export default function WhatsNewDialog() {
     window.dispatchEvent(new Event(WHATS_NEW_DONE_EVENT));
   };
 
-  if (slides) return <WhatsNewTour open={tourOpen} version={CURRENT} slides={slides} onClose={close} onOpenGuide={() => openUserGuide()} />;
+  if (slides && (tourOpen || compareVersions(PREVIOUS || CURRENT, TOUR_VERSION) < 0)) return <WhatsNewTour open={tourOpen} version={TOUR_VERSION} slides={slides} onClose={close} onOpenGuide={() => openUserGuide()} />;
 
   const spotlight = releases.find(r => r.spotlight?.length)?.spotlight;
   return (

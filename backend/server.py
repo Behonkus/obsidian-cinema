@@ -2970,6 +2970,13 @@ async def admin_get_stats(request: Request, session_token: Optional[str] = Cooki
 
 CHANGELOG = [
     {
+        "version": "1.7.10",
+        "date": "2026-12",
+        "highlights": [
+            "Fixed: the Stats page could take a long time to open on large libraries with many franchises; it now opens in well under a second",
+        ],
+    },
+    {
         "version": "1.7.9",
         "date": "2026-12",
         "spotlight": [

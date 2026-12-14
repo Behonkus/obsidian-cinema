@@ -18,3 +18,8 @@ export const TOUR_SLIDES = {
 };
 
 export const OPEN_TOUR_EVENT = "obsidian-open-tour";
+
+// Newest tour at or below this version, so point releases (1.7.10) still offer the 1.7.9 tour
+const num = (v) => String(v).split(".").map(Number);
+const cmp = (a, b) => { const x = num(a), y = num(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
+export const latestTourVersion = (current) => Object.keys(TOUR_SLIDES).filter((v) => cmp(v, current) <= 0).sort(cmp).pop() || null;
