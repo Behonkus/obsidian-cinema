@@ -2656,25 +2656,30 @@ async def deactivate_license(request: Request, session_token: Optional[str] = Co
 
 GITHUB_REPO = "Behonkus/obsidian-cinema"
 
-_latest_version_cache = {"v": None, "at": 0.0}
+_latest_release_cache = {"data": None, "at": 0.0}
 
 @api_router.get("/latest-version")
 async def latest_version():
-    """Newest PUBLISHED desktop version (drafts are invisible to this GitHub call)."""
+    """Newest PUBLISHED desktop release and its website download file (drafts are invisible to this GitHub call)."""
     import time
-    if _latest_version_cache["v"] and time.time() - _latest_version_cache["at"] < 600:
-        return {"version": _latest_version_cache["v"]}
+    if _latest_release_cache["data"] and time.time() - _latest_release_cache["at"] < 600:
+        return _latest_release_cache["data"]
     try:
         async with httpx.AsyncClient(timeout=8) as client_http:
             resp = await client_http.get(f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest",
                                          headers={"Accept": "application/vnd.github.v3+json"})
         if resp.status_code == 200:
-            v = (resp.json().get("tag_name") or "").lstrip("v")
-            if v:
-                _latest_version_cache.update(v=v, at=time.time())
+            r = resp.json()
+            assets = r.get("assets", [])
+            pick = next((x for x in assets if x["name"].endswith(".zip")), None) or next((x for x in assets if x["name"].endswith(".exe")), None)
+            data = {"version": (r.get("tag_name") or "").lstrip("v") or None, "published_at": r.get("published_at"),
+                    "file_name": pick and pick["name"], "size_bytes": pick and pick["size"],
+                    "sha256": pick and (pick.get("digest") or "").replace("sha256:", "") or None}
+            if data["version"]:
+                _latest_release_cache.update(data=data, at=time.time())
     except Exception:
         pass
-    return {"version": _latest_version_cache["v"]}
+    return _latest_release_cache["data"] or {"version": None}
 
 @api_router.get("/download/windows")
 async def download_windows():

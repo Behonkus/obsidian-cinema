@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useLatestRelease, downloadLabel } from "@/lib/latestRelease";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -54,6 +55,7 @@ const PRO_FEATURES = [
 
 // License Key Card Component for Pro users
 function LicenseKeyCard({ user }) {
+  const latestRel = useLatestRelease();
   const [licenseData, setLicenseData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -160,7 +162,7 @@ function LicenseKeyCard({ user }) {
                 data-testid="download-windows-btn"
               >
                 <Download className="w-4 h-4" />
-                Download
+                {downloadLabel(latestRel)}
               </Button>
             </div>
           </div>
@@ -312,6 +314,7 @@ function LicenseKeyCard({ user }) {
 }
 
 export default function UpgradePage() {
+  const latestRel = useLatestRelease();
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -634,7 +637,7 @@ export default function UpgradePage() {
                       data-testid="success-download-btn"
                     >
                       <Download className="w-4 h-4" />
-                      Download for Windows
+                      {downloadLabel(latestRel, "Download for Windows")}
                     </Button>
                   </div>
                 </div>

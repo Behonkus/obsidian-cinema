@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useLatestRelease, downloadLabel, formatSize } from "@/lib/latestRelease";
 import { Download, FolderOpen, MousePointer, Shield, CheckCircle2, X } from "lucide-react";
 
 export function DownloadGuideModal({ open, onClose, onDownload }) {
+  const rel = useLatestRelease();
+  const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
   if (!open) return null;
@@ -40,7 +43,7 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
                 <Download className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-sm font-medium">Windows Installer (.zip)</p>
+                <p className="text-sm font-medium" data-testid="download-version">Windows Installer (.zip){rel ? ` · v${rel.version}` : ""}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   Downloads a small zip file containing the installer. Just extract and run!
                 </p>
@@ -53,11 +56,22 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
               data-testid="download-start-btn"
             >
               <Download className="w-5 h-5" />
-              Download Installer
+              {downloadLabel(rel, "Download Installer")}
             </Button>
-            <p className="text-[11px] text-center text-muted-foreground">
-              Windows 10/11 required · ~85 MB
+            <p className="text-[11px] text-center text-muted-foreground" data-testid="download-file-info">
+              Windows 10/11 (64-bit){rel && rel.size_bytes ? ` · ${formatSize(rel.size_bytes)}` : ""}
             </p>
+            {rel && rel.file_name && (
+              <div className="rounded-lg border border-border bg-secondary/20 p-3 text-[11px] text-muted-foreground space-y-1" data-testid="download-official-file">
+                <p className="flex items-center gap-1.5 text-foreground"><Shield className="w-3.5 h-3.5 text-green-400" /> How to know it's the real installer</p>
+                <p>The file is called <span className="font-mono text-foreground">{rel.file_name}</span> and comes from <span className="font-mono text-foreground">github.com/Behonkus/obsidian-cinema</span>.</p>
+                {rel.sha256 && (
+                  <p className="break-all">SHA-256: <span className="font-mono">{rel.sha256}</span>{" "}
+                    <button type="button" className="text-primary hover:underline" onClick={() => { navigator.clipboard.writeText(rel.sha256); setCopied(true); }} data-testid="download-copy-sha">{copied ? "copied" : "copy"}</button>
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <div className="p-6 space-y-3">

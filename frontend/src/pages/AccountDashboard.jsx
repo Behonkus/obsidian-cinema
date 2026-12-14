@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLatestRelease, downloadLabel } from "@/lib/latestRelease";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -29,6 +30,7 @@ import axios from "axios";
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export default function AccountDashboard() {
+  const latestRel = useLatestRelease();
   const { user, isPro } = useAuth();
   const navigate = useNavigate();
   const [licenseData, setLicenseData] = useState(null);
@@ -107,7 +109,7 @@ export default function AccountDashboard() {
                   data-testid="download-desktop-btn"
                 >
                   <Download className="w-5 h-5" />
-                  Download for Windows
+                  {downloadLabel(latestRel, "Download for Windows")}
                   <ChevronRight className="w-4 h-4" />
                 </Button>
               </div>
