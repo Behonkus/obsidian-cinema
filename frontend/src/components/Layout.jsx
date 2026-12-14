@@ -613,7 +613,7 @@ export default function Layout() {
   const sideW = sidebarCollapsed ? 80 : sb.width;
 
   return (
-    <div className="min-h-screen bg-background pb-7">
+    <div className={'min-h-screen bg-background' + (desktopMode ? ' pb-7' : '')}>
       <Sidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} width={sb.width} dragging={sb.dragging} onResizeStart={sb.start} onResetWidth={sb.reset} />
       
       <motion.main
@@ -628,7 +628,7 @@ export default function Layout() {
         </Suspense>
       </motion.main>
 
-      <StatusBar left={sideW} dragging={sb.dragging} />
+      {desktopMode && <StatusBar left={sideW} dragging={sb.dragging} />}
     </div>
   );
 }
