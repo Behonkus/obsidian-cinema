@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import {
   Wrench, ChevronDown, CheckSquare, FilePlus2, FileDown, Sparkles, Wand2, Pause,
   AlertTriangle, Layers, FileEdit, Loader2, ScanSearch, FolderPlus,
@@ -28,9 +29,9 @@ export const LibraryTools = (p) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="relative gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" title="Tools" data-testid="library-tools-btn">
+        <Button variant="outline" size="sm" className="relative gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" title={t("Tools")} data-testid="library-tools-btn">
           <Wrench className="w-4 h-4" />
-          <span className="text-xs oc-btn-label">Tools</span>
+          <span className="text-xs oc-btn-label">{t("Tools")}</span>
           <ChevronDown className="w-3 h-3 opacity-70" />
           {attention > 0 && (
             <span className="oc-attn absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-black text-[10px] font-bold flex items-center justify-center" data-testid="library-tools-badge">
@@ -40,43 +41,43 @@ export const LibraryTools = (p) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 max-h-[75vh] overflow-y-auto" data-testid="library-tools-menu">
-        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">Add to library</DropdownMenuLabel>
-        <Item icon={FolderPlus} tone="text-primary" label="Add folder…" hint="Add a folder of movies or shows from any drive or network share" onSelect={p.onAddFolder} testid="add-folder-btn" />
-        <Item icon={FilePlus2} label="Add files…" hint="Pick single video files, e.g. one film in Downloads" onSelect={p.onAddFiles} testid="add-files-btn" />
+        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Add to library")}</DropdownMenuLabel>
+        <Item icon={FolderPlus} tone="text-primary" label={t("Add folder…")} hint={t("Add a folder of movies or shows from any drive or network share")} onSelect={p.onAddFolder} testid="add-folder-btn" />
+        <Item icon={FilePlus2} label={t("Add files…")} hint={t("Pick single video files, e.g. one film in Downloads")} onSelect={p.onAddFiles} testid="add-files-btn" />
         <DropdownMenuSeparator />
         {attention > 0 && (
           <>
-            <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-amber-400">Needs your attention</DropdownMenuLabel>
-            {p.needsReview > 0 && <Item icon={AlertTriangle} tone="text-amber-400" label={p.reviewActive ? 'Show all titles' : 'Check uncertain matches'} hint="Titles whose match should be double-checked" count={p.needsReview} onSelect={p.onToggleReview} testid="needs-review-filter-btn" />}
-            {p.multipart > 0 && <Item icon={Layers} tone="text-amber-400" label="Combine multi-part titles" hint="Files that look like parts of one title" count={p.multipart} onSelect={p.onMultipart} testid="multipart-suggest-btn" />}
-            {p.mismatches > 0 && <Item icon={FileEdit} tone="text-amber-400" label="File names with a different year" hint="Rename files to match the correct year" count={p.mismatches} onSelect={p.onMismatches} testid="year-mismatch-chip" />}
+            <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-amber-400">{t("Needs your attention")}</DropdownMenuLabel>
+            {p.needsReview > 0 && <Item icon={AlertTriangle} tone="text-amber-400" label={p.reviewActive ? t("Show all titles") : t("Check uncertain matches")} hint={t("Titles whose match should be double-checked")} count={p.needsReview} onSelect={p.onToggleReview} testid="needs-review-filter-btn" />}
+            {p.multipart > 0 && <Item icon={Layers} tone="text-amber-400" label={t("Combine multi-part titles")} hint={t("Files that look like parts of one title")} count={p.multipart} onSelect={p.onMultipart} testid="multipart-suggest-btn" />}
+            {p.mismatches > 0 && <Item icon={FileEdit} tone="text-amber-400" label={t("File names with a different year")} hint={t("Rename files to match the correct year")} count={p.mismatches} onSelect={p.onMismatches} testid="year-mismatch-chip" />}
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground flex items-center justify-between">Metadata <HelpLink chapter="updating" label="Metadata tools" /></DropdownMenuLabel>
-        <Item icon={p.filling ? Loader2 : Wand2} spin={p.filling} label={p.fillLabel || (p.missingInfo ? 'Fill in missing info' : 'All info filled in')}
-          hint={`Posters, cast & details, ratings, years and genres in one go${p.missingSummary.posters ? ' · ' + p.missingSummary.posters + ' posters' : ''}${p.missingSummary.details ? ' · ' + p.missingSummary.details + ' details' : ''}`}
+        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground flex items-center justify-between">{t("Metadata")} <HelpLink chapter="updating" label={t("Metadata tools")} /></DropdownMenuLabel>
+        <Item icon={p.filling ? Loader2 : Wand2} spin={p.filling} label={p.fillLabel || (p.missingInfo ? t("Fill in missing info") : t("All info filled in"))}
+          hint={`${t('Posters, cast & details, ratings, years and genres in one go')}${p.missingSummary.posters ? ' · ' + p.missingSummary.posters + ' ' + t('posters') : ''}${p.missingSummary.details ? ' · ' + p.missingSummary.details + ' ' + t('details') : ''}`}
           count={p.missingInfo} onSelect={p.onFillMissing} disabled={p.filling || !p.missingInfo} testid="fill-missing-btn" />
-        {p.hasTitles && <Item icon={Tags} label="Manage genres" hint="Create, rename, merge or remove genres, and add one to many titles at once" onSelect={p.onGenres} testid="genre-manager-btn" />}
-        {p.hasTitles && <Item icon={Library} tone="text-amber-400" label="Franchise Vault"
-          hint={p.franchiseScan && p.franchiseScan.running ? `Finding your franchises… ${p.franchiseScan.done} of ${p.franchiseScan.total} titles checked` : "Sequels, prequels and series you own, what's missing, and watching them in order"}
+        {p.hasTitles && <Item icon={Tags} label={t("Manage genres")} hint={t("Create, rename, merge or remove genres, and add one to many titles at once")} onSelect={p.onGenres} testid="genre-manager-btn" />}
+        {p.hasTitles && <Item icon={Library} tone="text-amber-400" label={t("Franchise Vault")}
+          hint={p.franchiseScan && p.franchiseScan.running ? t('Finding your franchises… {done} of {total} titles checked', { done: p.franchiseScan.done, total: p.franchiseScan.total }) : t("Sequels, prequels and series you own, what's missing, and watching them in order")}
           count={p.franchiseCount || undefined} onSelect={p.onFranchises} testid="franchise-vault-btn" />}
-        {p.matchHelperCount > 0 && <Item icon={ScanSearch} tone="text-primary" label="Match Helper" hint="Why titles found no match, likely matches, retry all, or custom entries" count={p.matchHelperCount} onSelect={p.onMatchHelper} testid="match-helper-btn" />}
+        {p.matchHelperCount > 0 && <Item icon={ScanSearch} tone="text-primary" label={t("Match Helper")} hint={t("Why titles found no match, likely matches, retry all, or custom entries")} count={p.matchHelperCount} onSelect={p.onMatchHelper} testid="match-helper-btn" />}
         {p.showAutoFill && (
           <Item
             icon={p.bgEnrich ? Loader2 : (p.autoEnrich ? Sparkles : Pause)}
             spin={!!p.bgEnrich}
             tone={p.autoEnrich ? 'text-emerald-400' : undefined}
-            label={<span data-testid="auto-enrich-status">{p.bgEnrich ? 'Auto-filling ' + p.bgEnrich.done + '/' + p.bgEnrich.total : (p.autoEnrich ? 'Auto-fill on' : 'Auto-fill paused')}</span>}
-            hint={p.autoEnrich ? 'New files are matched and filled in quietly. Click to pause.' : 'Click to fill in missing details in the background'}
+            label={<span data-testid="auto-enrich-status">{p.bgEnrich ? t('Auto-filling {done}/{total}', { done: p.bgEnrich.done, total: p.bgEnrich.total }) : (p.autoEnrich ? t("Auto-fill on") : t("Auto-fill paused"))}</span>}
+            hint={p.autoEnrich ? t("New files are matched and filled in quietly. Click to pause.") : t("Click to fill in missing details in the background")}
             onSelect={(e) => { e.preventDefault(); p.onToggleAutoFill(); }}
             testid="auto-enrich-toggle"
           />
         )}
         <DropdownMenuSeparator />
-        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">Library</DropdownMenuLabel>
-        {p.hasTitles && <Item icon={CheckSquare} label="Select titles" hint="Pick several titles to move them to another category" onSelect={p.onSelect} testid="select-mode-btn" />}
-        {p.hasTitles && <Item icon={FileDown} label="Export list as PDF" hint="Print or share what's currently shown" onSelect={p.onPdf} testid="pdf-export-trigger" />}
+        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Library")}</DropdownMenuLabel>
+        {p.hasTitles && <Item icon={CheckSquare} label={t("Select titles")} hint={t("Pick several titles to move them to another category")} onSelect={p.onSelect} testid="select-mode-btn" />}
+        {p.hasTitles && <Item icon={FileDown} label={t("Export list as PDF")} hint={t("Print or share what's currently shown")} onSelect={p.onPdf} testid="pdf-export-trigger" />}
       </DropdownMenuContent>
     </DropdownMenu>
   );

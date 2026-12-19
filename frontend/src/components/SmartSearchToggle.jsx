@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { Sparkles, Info } from "lucide-react";
 import { Portal as HoverCardPortal } from "@radix-ui/react-hover-card";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card";
@@ -22,7 +23,7 @@ export const SmartSearchToggle = ({ on, onToggle, tags }) => (
   <div className="flex items-center gap-0.5 shrink-0">
     <button type="button" onClick={onToggle} aria-pressed={on} data-testid="smart-search-toggle"
       className={`h-6 px-2 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-[background-color,color,box-shadow] duration-200 ${on ? 'bg-primary text-primary-foreground shadow-[0_0_12px_hsl(var(--primary)/0.5)]' : 'bg-secondary text-muted-foreground hover:text-foreground'}`}>
-      <Sparkles className="w-3 h-3" /> Smart
+      <Sparkles className="w-3 h-3" /> {t("Smart")}
     </button>
     <HoverCard openDelay={150} closeDelay={100}>
       <HoverCardTrigger asChild>

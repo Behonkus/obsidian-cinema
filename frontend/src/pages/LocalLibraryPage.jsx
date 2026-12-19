@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue, memo } from "react";
+import { t } from "@/lib/i18n";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
@@ -202,19 +203,19 @@ const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
 // Sort options
 const SORT_OPTIONS = {
-  'title-asc':      { label: 'Title A → Z',         group: 'title' },
-  'title-desc':     { label: 'Title Z → A',         group: 'title' },
-  'year-desc':      { label: 'Year (Newest)',        group: 'year' },
-  'year-asc':       { label: 'Year (Oldest)',        group: 'year' },
-  'rating-desc':    { label: 'Rating (Highest)',     group: 'rating' },
-  'rating-asc':     { label: 'Rating (Lowest)',      group: 'rating' },
-  'added-desc':     { label: 'Recently Added',       group: 'added' },
-  'added-asc':      { label: 'First Added',          group: 'added' },
-  'directory':      { label: 'By Directory',         group: 'directory' },
-  'filename-asc':   { label: 'Filename A → Z',      group: 'filename' },
-  'filename-desc':  { label: 'Filename Z → A',      group: 'filename' },
-  'has-poster':     { label: 'Has Poster First',     group: 'misc' },
-  'no-poster':      { label: 'Missing Poster First', group: 'misc' },
+  'title-asc':      { label: t('Title A → Z'),         group: 'title' },
+  'title-desc':     { label: t('Title Z → A'),         group: 'title' },
+  'year-desc':      { label: t('Year (Newest)'),        group: 'year' },
+  'year-asc':       { label: t('Year (Oldest)'),        group: 'year' },
+  'rating-desc':    { label: t('Rating (Highest)'),     group: 'rating' },
+  'rating-asc':     { label: t('Rating (Lowest)'),      group: 'rating' },
+  'added-desc':     { label: t('Recently Added'),       group: 'added' },
+  'added-asc':      { label: t('First Added'),          group: 'added' },
+  'directory':      { label: t('By Directory'),         group: 'directory' },
+  'filename-asc':   { label: t('Filename A → Z'),      group: 'filename' },
+  'filename-desc':  { label: t('Filename Z → A'),      group: 'filename' },
+  'has-poster':     { label: t('Has Poster First'),     group: 'misc' },
+  'no-poster':      { label: t('Missing Poster First'), group: 'misc' },
 };
 
 // Grid size configurations
@@ -2514,13 +2515,13 @@ export default function LocalLibraryPage() {
             {directories.length > 0 && (
               <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => setShowDirManager(true)} data-testid="manage-dirs-btn" title="See your library folders, change their type, rescan or remove them">
                 <FolderCog className="w-4 h-4" />
-                <span className="text-xs oc-btn-label">Manage Folders</span>
+                <span className="text-xs oc-btn-label">{t("Manage Folders")}</span>
               </Button>
             )}
             {directories.length > 0 && (
               <Button variant="outline" size="sm" className="h-9 rounded-full px-4 gap-1.5 border-border/70 hover:border-primary/60 transition-colors" onClick={() => rescanAllDirectories()} disabled={isRescanning} data-testid="update-library-btn" title="Rescan all directories for changes">
                 <RefreshCw className={`w-4 h-4 ${isRescanning ? 'animate-spin' : ''}`} />
-                <span className="text-xs oc-btn-label">{isRescanning ? 'Scanning...' : 'Update Library'}</span>
+                <span className="text-xs oc-btn-label">{isRescanning ? t('Scanning...') : t('Update Library')}</span>
               </Button>
             )}
             {directories.length > 0 && <HelpLink chapter="updating" label="Keeping your library up to date" className="-ml-1" />}
@@ -2564,10 +2565,10 @@ export default function LocalLibraryPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48 max-h-80 overflow-y-auto">
-                <DropdownMenuLabel>Filter by Genre</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Filter by Genre")}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => setSelectedGenre(null)} className={!selectedGenre ? 'bg-accent' : ''}>
-                  All Genres
+                  {t("All Genres")}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 {availableGenres.map(([genre, count]) => (
@@ -2590,7 +2591,7 @@ export default function LocalLibraryPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">
-              <DropdownMenuLabel>Sort By</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("Sort By")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setSortBy('title-asc')} className={sortBy === 'title-asc' ? 'bg-accent' : ''}>
                 Title A → Z
@@ -2647,7 +2648,7 @@ export default function LocalLibraryPage() {
         <div className="relative flex-1 grow-[999] min-w-[14rem] max-w-[26rem] 2xl:max-w-[32rem] focus-within:max-w-[30rem] 2xl:focus-within:max-w-[36rem] transition-[max-width] duration-300">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder={smartOn ? 'Describe it: shark, fast cars, prison romance…' : 'Search titles, actors or years'}
+            placeholder={smartOn ? t('Describe it: shark, fast cars, prison romance…') : t('Search titles, actors or years')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 pr-36 h-8 text-sm rounded-full bg-secondary/50 border-transparent focus-visible:border-primary/50 focus-visible:ring-primary/30"
@@ -2687,7 +2688,7 @@ export default function LocalLibraryPage() {
         <div className="flex-1" />
         {scanIssues.length > 0 && (
           <button type="button" onClick={() => setShowScanIssues(true)} className="oc-chip-in h-7 px-2.5 rounded-full text-[11px] flex items-center gap-1.5 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-colors" title="Folders the last Update Library couldn't open" data-testid="scan-issues-chip">
-            <AlertTriangle className="w-3 h-3" /> {scanIssues.length} {scanIssues.length === 1 ? 'folder' : 'folders'} skipped
+            <AlertTriangle className="w-3 h-3" /> {t('Folders skipped: {n}', { n: scanIssues.length })}
           </button>
         )}
         {offlineRoots.size > 0 && (
@@ -2801,10 +2802,10 @@ export default function LocalLibraryPage() {
         <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Key className="w-5 h-5 text-amber-400" />
-            <span className="text-sm">Add your TMDB API key to fetch movie posters</span>
+            <span className="text-sm">{t("Add your TMDB API key to fetch movie posters")}</span>
           </div>
           <Button size="sm" variant="outline" onClick={() => navigate('/settings')}>
-            Add Key
+            {t('Add Key')}
           </Button>
         </div>
       )}

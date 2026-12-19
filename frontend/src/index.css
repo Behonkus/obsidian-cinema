@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Outfit:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Outfit:wght@400;600;800&family=Manrope:wght@400;600;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -46,6 +46,12 @@ body {
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', sans-serif;
 }
+
+/* Outfit has no Cyrillic letters; Ukrainian headings use a close match that does */
+html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3, html[lang="uk"] h4, html[lang="uk"] h5, html[lang="uk"] h6 {
+    font-family: 'Manrope', 'Outfit', sans-serif;
+}
+html[lang="uk"] .font-\[Outfit\] { font-family: 'Manrope', 'Outfit', sans-serif; }
 
 code {
     font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;

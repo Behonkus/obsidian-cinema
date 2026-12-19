@@ -1,8 +1,9 @@
 import { Filter, X } from "lucide-react";
+import { t } from "@/lib/i18n";
 
 export const QF_LABELS = {
-  favorites: "Favorites", "no-poster": "No Poster", "no-rating": "No Rating", "no-year": "No Year",
-  "no-genre": "No Genre", "no-match": "No Match", custom: "Custom Entries", franchises: "Franchises", recent: "Recently Added",
+  favorites: t("Favorites"), "no-poster": t("No Poster"), "no-rating": t("No Rating"), "no-year": t("No Year"),
+  "no-genre": t("No Genre"), "no-match": t("No Match"), custom: t("Custom Entries"), franchises: t("Franchises"), recent: t("Recently Added"),
 };
 
 // Gentle reminder that a sidebar Quick Filter is narrowing the library; click to clear it
@@ -13,7 +14,7 @@ export const FilterReminder = ({ filter, searching, shown, total, onClear }) => 
     <button
       type="button"
       onClick={onClear}
-      title={`Only showing ${label} (${shown} of ${total} titles). Click to show your whole library.`}
+      title={t('Only showing {label} ({shown} of {total} titles). Click to show your whole library.', { label, shown, total })}
       className="oc-chip-in oc-filter-remind group h-7 pl-2 pr-2.5 rounded-full border border-amber-400/40 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 text-[11px] flex items-center gap-1.5 transition-colors"
       data-testid="filter-reminder"
     >
@@ -23,7 +24,7 @@ export const FilterReminder = ({ filter, searching, shown, total, onClear }) => 
       </span>
       <Filter className="w-3 h-3" />
       <span data-testid="filter-reminder-text">
-        {searching ? `Searching only ${label}` : `${label} filter on`}
+        {searching ? t('Searching only {label}', { label }) : t('{label} filter on', { label })}
       </span>
       <span className="text-amber-200/60">· {shown}</span>
       <X className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />

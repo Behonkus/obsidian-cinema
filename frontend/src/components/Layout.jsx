@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback, Suspense } from "react";
+import { t } from "@/lib/i18n";
+import { LanguagePicker } from "@/components/LanguagePicker";
 import { Outlet, NavLink, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { openUserGuide } from "@/lib/userGuide";
@@ -117,7 +119,7 @@ function BackupStatus() {
     return (
       <div className="flex items-center gap-1.5 text-xs text-orange-400">
         <AlertTriangle className="w-3 h-3" />
-        <span>No backup yet</span>
+        <span>{t("No backup yet")}</span>
       </div>
     );
   }
@@ -128,7 +130,7 @@ function BackupStatus() {
   return (
     <div className="space-y-0.5">
       <div className="flex items-center justify-between text-xs">
-        <span className="text-muted-foreground">Last backup</span>
+        <span className="text-muted-foreground">{t("Last backup")}</span>
         <span className="text-foreground font-medium">{ago}</span>
       </div>
       <p className="text-[10px] text-muted-foreground/60">{formatted}</p>
@@ -208,7 +210,7 @@ function SidebarWidgets() {
       {icon}
       <span className="flex-1 text-left">{label}</span>
       {activeQf === qf && (
-        <span className="relative flex w-1.5 h-1.5" title="This filter is on" data-testid={`qf-active-dot-${qf}`}>
+        <span className="relative flex w-1.5 h-1.5" title={t("This filter is on")} data-testid={`qf-active-dot-${qf}`}>
           <span className="absolute inset-0 rounded-full bg-amber-400 animate-ping [animation-duration:2s]" />
           <span className="relative w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.9)]" />
         </span>
@@ -226,24 +228,24 @@ function SidebarWidgets() {
 
       {/* Quick Filters */}
       <div>
-        <p className="text-[10px] uppercase tracking-wider text-muted-foreground/50 mb-1.5 px-2">Quick Filters</p>
+        <p className="text-[10px] uppercase tracking-wider text-muted-foreground/50 mb-1.5 px-2">{t("Quick Filters")}</p>
         <div className="space-y-0.5">
-          {qfBtn("Favorites", <Star className="w-3.5 h-3.5" />, "favorites", stats.favCount)}
-          {qfBtn("No Poster", <ImageOff className="w-3.5 h-3.5" />, "no-poster", stats.noPoster)}
-          {qfBtn("No Rating", <StarOff className="w-3.5 h-3.5" />, "no-rating", stats.noRating)}
-          {qfBtn("No Year", <CalendarOff className="w-3.5 h-3.5" />, "no-year", stats.noYear)}
-          {qfBtn("No Genre", <TagsIcon className="w-3.5 h-3.5" />, "no-genre", stats.noGenre)}
-          {qfBtn("No Match", <SearchX className="w-3.5 h-3.5" />, "no-match", stats.noMatch)}
-          {stats.customCount > 0 && qfBtn("Custom Entries", <PenSquare className="w-3.5 h-3.5" />, "custom", stats.customCount)}
-          {stats.franchiseCount > 0 && qfBtn("Franchises", <LibraryIcon className="w-3.5 h-3.5 text-amber-400" />, "franchises", stats.franchiseCount)}
-          {qfBtn("Recently Added", <Clock className="w-3.5 h-3.5" />, "recent", stats.recentCount)}
-          {offline.titles > 0 && qfBtn("Offline Drives", <HardDrive className="w-3.5 h-3.5 text-amber-400" />, "offline", offline.titles)}
+          {qfBtn(t("Favorites"), <Star className="w-3.5 h-3.5" />, "favorites", stats.favCount)}
+          {qfBtn(t("No Poster"), <ImageOff className="w-3.5 h-3.5" />, "no-poster", stats.noPoster)}
+          {qfBtn(t("No Rating"), <StarOff className="w-3.5 h-3.5" />, "no-rating", stats.noRating)}
+          {qfBtn(t("No Year"), <CalendarOff className="w-3.5 h-3.5" />, "no-year", stats.noYear)}
+          {qfBtn(t("No Genre"), <TagsIcon className="w-3.5 h-3.5" />, "no-genre", stats.noGenre)}
+          {qfBtn(t("No Match"), <SearchX className="w-3.5 h-3.5" />, "no-match", stats.noMatch)}
+          {stats.customCount > 0 && qfBtn(t("Custom Entries"), <PenSquare className="w-3.5 h-3.5" />, "custom", stats.customCount)}
+          {stats.franchiseCount > 0 && qfBtn(t("Franchises"), <LibraryIcon className="w-3.5 h-3.5 text-amber-400" />, "franchises", stats.franchiseCount)}
+          {qfBtn(t("Recently Added"), <Clock className="w-3.5 h-3.5" />, "recent", stats.recentCount)}
+          {offline.titles > 0 && qfBtn(t("Offline Drives"), <HardDrive className="w-3.5 h-3.5 text-amber-400" />, "offline", offline.titles)}
         </div>
       </div>
 
       {/* Data Backup Status */}
       <div>
-        <p className="text-[10px] uppercase tracking-wider text-muted-foreground/50 mb-1.5 px-2">Data Backup</p>
+        <p className="text-[10px] uppercase tracking-wider text-muted-foreground/50 mb-1.5 px-2">{t("Data Backup")}</p>
         <div className="px-2 space-y-1">
           <BackupStatus />
         </div>
@@ -280,7 +282,7 @@ function FreeTierBadge() {
     >
       <div className="px-3 py-2 rounded-lg bg-secondary/50 border border-border/50 hover:border-amber-500/30 transition-colors space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-muted-foreground">Free Version</span>
+          <span className="text-xs font-medium text-muted-foreground">{t("Free Version")}</span>
           <span className="text-[10px] text-muted-foreground">{movieCount}/{FREE_LIMIT}</span>
         </div>
         <div className="w-full bg-secondary rounded-full h-1.5 overflow-hidden">
@@ -293,9 +295,9 @@ function FreeTierBadge() {
           />
         </div>
         <p className="text-[10px] text-muted-foreground">
-          {remaining > 0 ? `${remaining} movies remaining` : 'Limit reached'}
+          {remaining > 0 ? t('{n} movies remaining', { n: remaining }) : t('Limit reached')}
           {' — '}
-          <span className="text-amber-400 font-medium">Upgrade to Pro</span>
+          <span className="text-amber-400 font-medium">{t("Upgrade to Pro")}</span>
         </p>
       </div>
     </NavLink>
@@ -318,18 +320,18 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
   const isAdmin = user?.email === 'billrules@gmail.com';
   const baseNavItems = desktopMode 
     ? [
-        { path: "/", icon: Film, label: "Library" },
-        { path: "/stats", icon: BarChart3, label: "Stats" },
-        { path: "/collections", icon: FolderHeart, label: "Collections" },
-        { path: "/?lobby=1", icon: Tv, label: "Lobby Mode", lobby: true },
-        { path: "/settings", icon: Settings, label: "Settings" },
+        { path: "/", icon: Film, label: t("Library") },
+        { path: "/stats", icon: BarChart3, label: t("Stats") },
+        { path: "/collections", icon: FolderHeart, label: t("Collections") },
+        { path: "/?lobby=1", icon: Tv, label: t("Lobby Mode"), lobby: true },
+        { path: "/settings", icon: Settings, label: t("Settings") },
       ]
     : [
-        { path: "/", icon: Film, label: "Dashboard" },
-        { path: "/settings", icon: Settings, label: "Settings" },
+        { path: "/", icon: Film, label: t("Dashboard") },
+        { path: "/settings", icon: Settings, label: t("Settings") },
       ];
   const navItems = isAdmin
-    ? [...baseNavItems, { path: "/admin", icon: Shield, label: "Admin" }]
+    ? [...baseNavItems, { path: "/admin", icon: Shield, label: t("Admin") }]
     : baseNavItems;
 
   const handleLogout = async () => {
@@ -375,6 +377,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
                 </h1>
                 <p className="text-xs text-muted-foreground -mt-1">Cinema</p>
               </div>
+              <div className="ml-auto"><LanguagePicker /></div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -390,6 +393,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
         </Button>
       </div>
 
+      {collapsed && <div className="-mt-6 mb-4 flex justify-center"><LanguagePicker compact /></div>}
       {/* Navigation */}
       <nav className="flex-1 px-3 space-y-1">
         {navItems.map((item) => (
@@ -420,11 +424,11 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
             </AnimatePresence>
           </NavLink>
         ))}
-        <button type="button" onClick={openUserGuide} title="User Guide"
+        <button type="button" onClick={openUserGuide} title={t("User Guide")}
           className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition duration-200 text-muted-foreground hover:bg-white/5 hover:text-white ${collapsed ? "justify-center" : ""}`}
           data-testid="nav-user-guide">
           <BookOpen className="w-5 h-5 flex-shrink-0" />
-          {!collapsed && <span className="font-medium text-sm whitespace-nowrap overflow-hidden">User Guide</span>}
+          {!collapsed && <span className="font-medium text-sm whitespace-nowrap overflow-hidden">{t("User Guide")}</span>}
         </button>
 
         {/* Upgrade to Pro button (for free users) */}
