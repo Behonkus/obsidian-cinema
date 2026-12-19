@@ -1132,5 +1132,10 @@ const fr = {
   "Slow": "Lente",
   "Zoom-pop": "Zoom-pop",
   "Free tier organizes up to {v0} of your own files — {v1} new file{v2} not added. Upgrade to Pro to remove the limit!": "La version gratuite organise jusqu'à {v0} de tes fichiers — {v1} nouveau fichier{v2} non ajouté. Passe à Pro pour retirer la limite !",
+  "Appears in {n} films in your library": "Apparaît dans {n} films de ta bibliothèque",
+  "Directed {n} films in your library": "A réalisé {n} films de ta bibliothèque",
+  "Together in {n} films in your library": "Ensemble dans {n} films de ta bibliothèque",
+  "as {c}": "en {c}",
+  "{a} of {b} · ← → to flip · Space to play": "{a} sur {b} · ← → pour faire défiler · Espace pour lire",
 };
 export default fr;

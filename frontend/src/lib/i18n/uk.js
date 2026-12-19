@@ -1132,5 +1132,10 @@ const uk = {
   "Slide-up": "Висування",
   "Slow": "Повільно",
   "Zoom-pop": "Збільшення",
+  "Appears in {n} films in your library": "Зустрічається у {n} фільмах у твоїй бібліотеці",
+  "Directed {n} films in your library": "Зняв(ла) {n} фільм(ів) у твоїй бібліотеці",
+  "Together in {n} films in your library": "Разом у {n} фільмах у твоїй бібліотеці",
+  "as {c}": "як {c}",
+  "{a} of {b} · ← → to flip · Space to play": "{a} з {b} · ← → — гортати · Пробіл — дивитись",
 };
 export default uk;

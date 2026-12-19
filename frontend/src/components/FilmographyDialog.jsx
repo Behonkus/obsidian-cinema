@@ -50,7 +50,7 @@ const MissingFilms = ({ person, movies }) => {
       <div className="space-y-1">
         {state.films.map((f, i) => (
           <Row key={f.id} poster={f.poster} title={f.title} rating={f.rating} onClick={() => openTmdb(f.id)} testId={'filmography-missing-' + i}
-            sub={[f.year, f.character && 'as ' + f.character].filter(Boolean).join(' · ')}
+            sub={[f.year, f.character && tr('as {c}', { c: f.character })].filter(Boolean).join(' · ')}
             icon={<ExternalLink className="w-3 h-3 text-muted-foreground shrink-0" />} />
         ))}
       </div>
@@ -67,7 +67,8 @@ export const FilmographyDialog = ({ person, movies, onClose, onLeave }) => {
   }, [person, movies]);
   if (!person) return null;
   const title = person.role === 'pair' ? person.actor + ' & ' + person.director : person.name;
-  const label = person.role === 'director' ? 'Directed' : person.role === 'pair' ? 'Together' : 'Appears in';
+  const n = films.length;
+  const label = person.role === 'director' ? tr('Directed {n} films in your library', { n }) : person.role === 'pair' ? tr('Together in {n} films in your library', { n }) : tr('Appears in {n} films in your library', { n });
   const showInLibrary = () => {
     const q = person.role === 'pair'
       ? 'person=' + encodeURIComponent(person.actor) + '&role=pair&director=' + encodeURIComponent(person.director)
@@ -86,7 +87,7 @@ export const FilmographyDialog = ({ person, movies, onClose, onLeave }) => {
               : <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center"><Users className="w-5 h-5 text-muted-foreground" /></div>}
             <div className="min-w-0 flex-1">
               <DialogTitle className="truncate" data-testid="filmography-name">{title}</DialogTitle>
-              <DialogDescription data-testid="filmography-count">{label} {films.length} {films.length === 1 ? tr("film") : tr("films")} in your library</DialogDescription>
+              <DialogDescription data-testid="filmography-count">{label}</DialogDescription>
             </div>
           </div>
           {films.length > 0 && (
@@ -98,7 +99,7 @@ export const FilmographyDialog = ({ person, movies, onClose, onLeave }) => {
         <div className="max-h-[60vh] overflow-y-auto space-y-1 pr-1" data-testid="filmography-list">
           {films.map(({ movie, character }, i) => (
             <Row key={movie.id} poster={movie.poster_path} title={movie.title} rating={movie.rating} testId={'filmography-item-' + i}
-              sub={[movie.year, character && 'as ' + character].filter(Boolean).join(' · ')}
+              sub={[movie.year, character && tr('as {c}', { c: character })].filter(Boolean).join(' · ')}
               onClick={() => { onClose(); if (onLeave) onLeave(); navigate('/?open=' + encodeURIComponent(movie.id)); }} />
           ))}
           {person.role !== 'pair' && <MissingFilms person={person} movies={movies} />}

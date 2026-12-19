@@ -1034,7 +1034,7 @@ const de = {
   "Pick the type, choose any drive or network path, and scan every subfolder.": "Wähle den Typ, beliebiges Laufwerk oder Netzwerkpfad und scanne alle Unterordner.",
   "Pick what tonight's lobby display shows. It plays full screen; press Esc to leave.": "Wähle, was in der Lobby angezeigt wird. Läuft im Vollbild, Esc zum Beenden.",
   "Plot, cast, genres and ratings, tinted with the poster's colours, plus one-click Play.": "Handlung, Besetzung, Genres und Bewertungen, eingefärbt in Posterkolours plus Ein-Klick-Play.",
-  "Poster's colours": "Posterkolours",
+  "Poster's colours": "Posterfarben",
   "Quality Curator": "Qualitätskurator/in",
   "Removed from favorites": "Aus Favoriten entfernt",
   "Removed from watchlist": "Aus Watchlist entfernt",
@@ -1132,5 +1132,10 @@ const de = {
   "Slide-up": "Hochschieben",
   "Slow": "Langsam",
   "Zoom-pop": "Zoom-Pop",
+  "Appears in {n} films in your library": "Erscheint in {n} Filmen in deiner Bibliothek",
+  "Directed {n} films in your library": "Regie bei {n} Filmen in deiner Bibliothek",
+  "Together in {n} films in your library": "Gemeinsam in {n} Filmen in deiner Bibliothek",
+  "as {c}": "als {c}",
+  "{a} of {b} · ← → to flip · Space to play": "{a} von {b} · ← → blättern · Leertaste abspielen",
 };
 export default de;

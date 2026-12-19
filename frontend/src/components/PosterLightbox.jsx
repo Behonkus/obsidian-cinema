@@ -122,7 +122,7 @@ export const PosterLightbox = ({ movies, startMovie, onClose, onLobby, autoLobby
         <img key={m.id} src={thumbUrl(m.poster_path, 'original')} alt={m.title} className={'oc-lightbox-img rounded-xl shadow-2xl object-contain max-h-[72vh] max-w-[80vw]'} data-testid="poster-lightbox-img" />
         <figcaption className={'text-center transition-opacity duration-500' + hide}>
           <p className="text-xl font-bold font-[Outfit] text-white" data-testid="poster-lightbox-title">{m.title}{m.year ? <span className="text-white/60 font-normal"> ({m.year})</span> : null}</p>
-          {many && <p className="text-xs text-white/50 mt-1" data-testid="poster-lightbox-count">{(pos + 1).toLocaleString()} of {list.length.toLocaleString()} · ← → to flip · Space to play</p>}
+          {many && <p className="text-xs text-white/50 mt-1" data-testid="poster-lightbox-count">{tr('{a} of {b} · ← → to flip · Space to play', { a: (pos + 1).toLocaleString(), b: list.length.toLocaleString() })}</p>}
         </figcaption>
         {many && (
           <SlideshowControls className={'transition-opacity duration-500' + hide} playing={playing} onPlay={() => setPlaying(p => !p)}

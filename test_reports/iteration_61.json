@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only retest of the iteration_60 HIGH regressions in en/de/uk, using the harness (seeded localStorage + electronAPI proxy). All 6 items PASS and there were no page errors. (1) The TMDB key input renders type='password' in de/uk/en. (2) detail-density-toggle stores 'comfortable' and the card goes 512→672, then back to 'compact' (512), in de/uk like en. The Settings density pill also stores 'comfortable'. (3) ?person=Ridley Scott&role=director shows m1+m2 in de/uk. ?person=Sigourney Weaver&role=actor shows m1. The FilmographyDialog lists the director's 2 films and shows the actor's character '· as Ripley'. (4) Lobby picker: fx-random aria-pressed=true and lobby-fx-picker visible on open and on reopen. After clicking Simple fade, localStorage is 'fade' and fade-pressed=true on reopen. In the code, getLobbyFx() now returns literal 'fade'/'random', and the LobbyView:94 'fade' check matches. Fade playback itself was not watched visually. (5) Button variants and aria use literals again: the variant=\"default\"/\"outline\"/\"ghost\"/\"secondary\" sites listed in iter60 are all fixed, and 5 bg-primary buttons render in de/uk, the same as en. aria-pressed values are booleans. poster-lightbox-prev/next exist in de and Next moves Alien→Gladiator. (6) In Settings, Both/Opening/Closing/Off, Flip/Zoom-pop/Slide-up, Quick/Normal/Slow, Compact/Comfortable and the glow scale Off/Subtle/Vivid are translated in de (Beides/Öffnen/Schließen/Aus, Umklappen/Zoom-Pop/Hochschieben, Schnell/Normal/Langsam, Kompakt/Bequem, Aus/Dezent/Kräftig) and in uk. The keys are also present in es/fr. Grep audit of frontend/src for other tr() wrapping identifiers: every remaining lowercase tr(\"x\") is display text (title/titles, file/files, folder/folders, film/films, drive/drives, hours, more/less). There are no tr() results in variant/type/aria/data-testid/className/href/id props, setState calls, comparisons (=== tr), switch cases or localStorage writes. Only low-priority leftover English remains (below).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "FilmographyDialog (de/uk)", "issues": ["FilmographyDialog.jsx:70/89: 'Directed'/'Appears in'/'Together' + '... in your library' are not translated, e.g. 'Directed 2 Filme in your library'", "FilmographyDialog.jsx:53/101: 'as ' + character stays English ('1979 · as Ripley')", "The 'Close' button text is English"]},
+      {"screen": "PosterLightbox (de)", "issues": ["PosterLightbox.jsx:125: '1 of 4 · ← → to flip · Space to play' is not translated"]},
+      {"screen": "Settings effects (de)", "issues": ["de Glow colour option reads 'Posterkolours' (an English-German hybrid). It should be 'Posterfarben'.", "The de density hint says 'Komfortabel' but the pill says 'Bequem', so the wording is inconsistent. The flip hint uses the English 'Flip/Zoom-pop/Slide-up' but the pills are translated (same in uk).", "The Auto hint shows '3,000' in de/uk. Use a locale-aware number format, e.g. '3.000' in de.", "es 'Abriendo'/'Cerrando' (gerunds) would read better as 'Al abrir'/'Al cerrar'. de 'Öffnen'/'Schließen' is acceptable."]},
+      {"screen": "DirectoryDropdowns", "issues": ["categoryCountLabel uses cat.one ('Movie'/'TV Show'/'Documentary'/'Animation'), which is not translated, so the count of 1 stays English in non-en"]},
+      {"screen": "Carried over from iter60 (not rechecked)", "issues": ["uk plural forms, e.g. 'Старт · 4 постерів' and 'Обʼєднано 1 багаточастинних назв'", "The remaining English strings listed under iter60 design_issues"]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_iter60_functional.py", "/app/tests/i18n_iter61_extra.py"],
+  "action_items": [
+    "LOW: translate the FilmographyDialog label/'in your library'/'as '/Close strings and the PosterLightbox count/hint line",
+    "LOW: fix de 'Posterkolours' → 'Posterfarben' and make the density hint wording match the pill labels",
+    "LOW: translate DirectoryDropdowns cat.one (singular), and use locale number formatting in the Auto hint"
+  ],
+  "critical_code_review_comments": [
+    "Module-level tr() in effects.js, EffectsSetting.jsx, DirectoryDropdowns.jsx and PdfExportDialog.jsx runs once at import. That is fine only while a language change reloads the app; if a live language switch is ever added, these labels will be stale.",
+    "No remaining tr() is wrapping a non-display identifier (grep audit clean)."
+  ],
+  "updated_files": ["/app/tests/i18n_iter61_extra.py"],
+  "success_rate": {"backend": "N/A", "frontend": "100% (6/6 retest items in en/de/uk)"},
+  "seed_data_creation": "None. Only browser localStorage was seeded via init script.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run exec /app/tests/i18n_iter60_functional.py with g={'page':page,'LANG':..} and then await g['run_all'](). Next, exec /app/tests/i18n_iter61_extra.py in the same g and await g['run_extra'](), which covers the actor filter, the filmography dialogs, button variant counts and the Settings effects pills. Expected in all languages: density comfortable/672, director 2 cards, actor 1 card, input type password, lobby fx_random_pressed true with picker visible, and effects pills translated."
+}
