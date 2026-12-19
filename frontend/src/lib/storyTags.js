@@ -1,12 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { tmdbGet, keywordsFrom } from "@/lib/tmdbMatcher";
+import { currentLanguage } from "@/lib/i18n";
 
 const BATCH = 100;
 const GAP_MS = 350;
 
 // Story tags for every matched title, plus the franchise (TMDB collection) for movies
 // Also fills in full release dates for titles matched by older versions
-export const needsTags = (m) => !!m.tmdb_id && (!Array.isArray(m.keywords) || (m.media_type !== 'tv' && m.collection_id === undefined));
+// ...and re-fetches title, synopsis, tagline and poster in the app's language after the language is changed
+const langOf = (m) => m.meta_lang || 'en';
+export const needsTags = (m) => !!m.tmdb_id && (!Array.isArray(m.keywords) || (m.media_type !== 'tv' && m.collection_id === undefined) || (!m.custom_entry && langOf(m) !== currentLanguage));
+
+// Title, synopsis, tagline and poster in the app's language; titles the user renamed and their own posters are left alone
+function localized(m, d, tv) {
+  if (!d) return { meta_lang: currentLanguage };
+  const name = tv ? d.name : d.title;
+  const out = { meta_lang: currentLanguage };
+  if (d.overview) out.overview = d.overview;
+  if (d.tagline !== undefined) out.tagline = d.tagline || m.tagline || null;
+  if (name && m.tmdb_title && m.title === m.tmdb_title) { out.title = name; out.tmdb_title = name; }
+  if (d.poster_path && (!m.poster_path || String(m.poster_path).startsWith('https://image.tmdb.org/'))) out.poster_path = 'https://image.tmdb.org/t/p/w500' + d.poster_path;
+  return out;
+}
 
 // Quietly fetch TMDB story tags (keywords) for titles that don't have them yet, a few per second
 export function useStoryTags(movies, setMovies, apiKey, paused) {
@@ -35,8 +50,8 @@ export function useStoryTags(movies, setMovies, apiKey, paused) {
         if (d || meta.status === 404) {
           const c = !tv && d && d.belongs_to_collection;
           const date = (d && (tv ? d.first_air_date : d.release_date)) || m.release_date || null;
-          batch[m.id] = { tmdb_id: m.tmdb_id, data: tv ? { keywords: keywordsFrom(d), release_date: date, date_checked: true }
-            : { keywords: keywordsFrom(d), collection_id: c ? c.id : null, collection_name: c ? c.name : (m.collection_name || null), release_date: date, date_checked: true } };
+          batch[m.id] = { tmdb_id: m.tmdb_id, data: { ...(tv ? { keywords: keywordsFrom(d), release_date: date, date_checked: true }
+            : { keywords: keywordsFrom(d), collection_id: c ? c.id : null, collection_name: c ? c.name : (m.collection_name || null), release_date: date, date_checked: true }), ...localized(m, d, tv) } };
         }
         setProgress(p => ({ ...p, done: p.done + 1 }));
         if (Object.keys(batch).length >= BATCH) flush();

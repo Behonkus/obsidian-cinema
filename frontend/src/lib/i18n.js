@@ -31,3 +31,7 @@ export function setLanguage(code) {
   localStorage.setItem(KEY, code);
   window.location.reload();
 }
+export const tr = t;
+
+// TMDB language codes for movie details in the chosen language
+export const TMDB_LANGUAGE = { en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', uk: 'uk-UA' };

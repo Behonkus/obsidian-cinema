@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "./ui/dialog";
 import { Button } from "./ui/button";
+import { tr } from "@/lib/i18n";
 
 const SlideArt = ({ slide }) => {
   const Icon = slide.icon;
@@ -36,20 +37,20 @@ export const WhatsNewTour = ({ open, version, slides, onClose, onOpenGuide }) =>
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="sm:max-w-lg p-0 overflow-hidden gap-0 [&>button]:hidden" data-testid="whats-new-tour">
-        <DialogTitle className="sr-only">What's new in v{version}</DialogTitle>
-        <DialogDescription className="sr-only">A short tour of new features</DialogDescription>
-        <button onClick={onClose} className="absolute right-3 top-3 z-10 p-1.5 rounded-full bg-background/60 hover:bg-background transition-colors" data-testid="tour-skip-btn" aria-label="Skip tour">
+        <DialogTitle className="sr-only">{tr("What's new in v")}{version}</DialogTitle>
+        <DialogDescription className="sr-only">{tr("A short tour of new features")}</DialogDescription>
+        <button onClick={onClose} className="absolute right-3 top-3 z-10 p-1.5 rounded-full bg-background/60 hover:bg-background transition-colors" data-testid="tour-skip-btn" aria-label={tr("Skip tour")}>
           <X className="w-4 h-4" />
         </button>
         <AnimatePresence mode="wait">
           <motion.div key={i} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.25 }} data-testid={`tour-slide-${i}`}>
             <SlideArt slide={slide} />
             <div className="px-6 pt-5 pb-2 min-h-[11rem]">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold" data-testid="tour-version">What's new in v{version}</p>
-              <h3 className="text-xl font-bold mt-1" data-testid="tour-slide-title">{slide.title}</h3>
-              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{slide.text}</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold" data-testid="tour-version">{tr("What's new in v")}{version}</p>
+              <h3 className="text-xl font-bold mt-1" data-testid="tour-slide-title">{tr(slide.title)}</h3>
+              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{tr(slide.text)}</p>
               <div className="flex flex-wrap gap-1.5 mt-3">
-                {slide.points.map((p) => <span key={p} className="text-xs px-2.5 py-1 rounded-full bg-secondary/60 border border-border">{p}</span>)}
+                {slide.points.map((p) => <span key={p} className="text-xs px-2.5 py-1 rounded-full bg-secondary/60 border border-border">{tr(p)}</span>)}
               </div>
             </div>
           </motion.div>
@@ -62,14 +63,14 @@ export const WhatsNewTour = ({ open, version, slides, onClose, onOpenGuide }) =>
             ))}
           </div>
           <div className="flex gap-2">
-            {i > 0 && <Button size="sm" variant="ghost" onClick={() => go(-1)} data-testid="tour-back-btn"><ChevronLeft className="w-4 h-4" /> Back</Button>}
+            {i > 0 && <Button size="sm" variant="ghost" onClick={() => go(-1)} data-testid="tour-back-btn"><ChevronLeft className="w-4 h-4" /> {tr("Back")}</Button>}
             {slide.last ? (
               <>
-                <Button size="sm" variant="outline" onClick={() => { onOpenGuide(); onClose(); }} data-testid="tour-guide-btn">Open User Guide</Button>
-                <Button size="sm" onClick={onClose} data-testid="tour-done-btn">Let's go</Button>
+                <Button size="sm" variant="outline" onClick={() => { onOpenGuide(); onClose(); }} data-testid="tour-guide-btn">{tr("Open User Guide")}</Button>
+                <Button size="sm" onClick={onClose} data-testid="tour-done-btn">{tr("Let's go")}</Button>
               </>
             ) : (
-              <Button size="sm" onClick={() => go(1)} data-testid="tour-next-btn">Next <ChevronRight className="w-4 h-4" /></Button>
+              <Button size="sm" onClick={() => go(1)} data-testid="tour-next-btn">{tr("Next")} <ChevronRight className="w-4 h-4" /></Button>
             )}
           </div>
         </div>

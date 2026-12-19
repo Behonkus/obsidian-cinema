@@ -3,6 +3,7 @@ import { Gauge, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getEffectsPref, LITE_THRESHOLD } from "@/lib/effects";
+import { tr } from "@/lib/i18n";
 
 const LIB_KEY = 'obsidian_cinema_local_movies';
 const fmt = (ms) => (ms < 10 ? ms.toFixed(1) : ms.toFixed(0)) + ' ms';
@@ -56,25 +57,25 @@ export const PerformanceCheck = () => {
     <Card className="bg-card border-border h-full" data-testid="performance-check-card">
       <CardHeader className="pb-1 pt-3 px-4">
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-          <Gauge className="w-4 h-4 text-primary" /> How fast is my library?
+          <Gauge className="w-4 h-4 text-primary" /> {tr("How fast is my library?")}
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3 space-y-2">
-        {!r && <p className="text-xs text-muted-foreground">A two-second check of how quickly your library loads, searches, sorts and scrolls on this PC.</p>}
+        {!r && <p className="text-xs text-muted-foreground">{tr("A two-second check of how quickly your library loads, searches, sorts and scrolls on this PC.")}</p>}
         {r && (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5" data-testid="performance-results">
-              <Stat label="Load" value={fmt(r.load)} ms={r.load} fast={150} ok={600} testid="perf-load" />
-              <Stat label="Search" value={fmt(r.search)} ms={r.search} fast={16} ok={60} testid="perf-search" />
-              <Stat label="Sort" value={fmt(r.sort)} ms={r.sort} fast={50} ok={250} testid="perf-sort" />
-              <Stat label="Scroll" value={`${r.fps} fps`} ms={r.janky > 3 ? 999 : 60 - Math.min(r.fps, 60)} fast={12} ok={25} testid="perf-scroll" />
+              <Stat label={tr("Load")} value={fmt(r.load)} ms={r.load} fast={150} ok={600} testid="perf-load" />
+              <Stat label={tr("Search")} value={fmt(r.search)} ms={r.search} fast={16} ok={60} testid="perf-search" />
+              <Stat label={tr("Sort")} value={fmt(r.sort)} ms={r.sort} fast={50} ok={250} testid="perf-sort" />
+              <Stat label={tr("Scroll")} value={`${r.fps} fps`} ms={r.janky > 3 ? 999 : 60 - Math.min(r.fps, 60)} fast={12} ok={25} testid="perf-scroll" />
             </div>
             <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{r.count.toLocaleString()} titles · {r.mb.toFixed(1)} MB library. {tipFor(r)}</p>
           </>
         )}
         <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={run} disabled={busy} data-testid="perf-run-btn">
           {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Gauge className="w-3.5 h-3.5" />}
-          {busy ? 'Checking…' : r ? 'Check again' : 'Run speed check'}
+          {busy ? 'Checking…' : r ? tr("Check again") : tr("Run speed check")}
         </Button>
       </CardContent>
     </Card>

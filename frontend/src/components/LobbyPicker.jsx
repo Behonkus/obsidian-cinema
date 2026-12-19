@@ -4,6 +4,7 @@ import { getLobbyFx, setLobbyFx, getComingSoonOn, setComingSoonOn, recentlyAdded
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SPEEDS, getSlideshowSpeed, setSlideshowSpeed } from "@/components/SlideshowControls";
+import { tr } from "@/lib/i18n";
 
 const genreName = (g) => (typeof g === 'object' && g?.name ? g.name : String(g));
 
@@ -22,9 +23,9 @@ function buildPlaylists(movies, favorites, collections, currentView) {
     byGenre.get(n).push(m);
   }
   const quick = [
-    currentView && { id: 'view', label: 'Current view', icon: Layers, items: uniquePosters(currentView) },
-    { id: 'all', label: 'All titles', icon: Film, items: uniquePosters(movies) },
-    { id: 'fav', label: 'Favourites', icon: Heart, items: uniquePosters(movies.filter(m => favSet.has(m.id))) },
+    currentView && { id: 'view', label: tr("Current view"), icon: Layers, items: uniquePosters(currentView) },
+    { id: 'all', label: tr("All titles"), icon: Film, items: uniquePosters(movies) },
+    { id: 'fav', label: tr("Favourites"), icon: Heart, items: uniquePosters(movies.filter(m => favSet.has(m.id))) },
   ].filter(Boolean);
   const cols = collections.map(c => {
     const ids = new Set(c.movie_ids);
@@ -86,27 +87,27 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl" data-testid="lobby-picker">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><Tv className="w-5 h-5 text-primary" /> Lobby Mode</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><Tv className="w-5 h-5 text-primary" /> {tr("Lobby Mode")}</DialogTitle>
           <DialogDescription>Pick what tonight's lobby display shows. It plays full screen; press Esc to leave.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 max-h-[50vh] overflow-y-auto pr-1">
-          <Group title="Playlist" list={lists.quick} sel={chosen.id} onPick={setSel} />
-          <Group title="Collections" list={lists.cols} sel={chosen.id} onPick={setSel} />
-          <Group title="Genres" list={lists.genres} sel={chosen.id} onPick={setSel} />
+          <Group title={tr("Playlist")} list={lists.quick} sel={chosen.id} onPick={setSel} />
+          <Group title={tr("Collections")} list={lists.cols} sel={chosen.id} onPick={setSel} />
+          <Group title={tr("Genres")} list={lists.genres} sel={chosen.id} onPick={setSel} />
         </div>
         <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-border">
           <button type="button" onClick={() => setShuffle(s => !s)} aria-pressed={shuffle}
             className={'flex items-center gap-1.5 h-8 px-3 rounded-full border text-xs font-medium transition-colors ' + (shuffle ? 'bg-foreground text-background border-foreground' : 'border-border text-muted-foreground hover:text-foreground')}
-            data-testid="lobby-picker-shuffle"><Shuffle className="w-3.5 h-3.5" /> Shuffle</button>
-          <div className="flex items-center rounded-full border border-border p-0.5" role="group" aria-label="Seconds per poster">
+            data-testid="lobby-picker-shuffle"><Shuffle className="w-3.5 h-3.5" /> {tr("Shuffle")}</button>
+          <div className="flex items-center rounded-full border border-border p-0.5" role="group" aria-label={tr("Seconds per poster")}>
             {SPEEDS.map(s => (
               <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s}
                 className={'h-7 px-3 rounded-full text-xs font-medium transition-colors ' + (speed === s ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
                 data-testid={`lobby-picker-speed-${s}`}>{s}s</button>
             ))}
           </div>
-          <div className="flex items-center rounded-full border border-border p-0.5" role="group" aria-label="Poster transitions" title="How each poster arrives">
-            {[{ id: 'random', label: 'Random effects', icon: Sparkles }, { id: 'fade', label: 'Simple fade' }].map(o => (
+          <div className="flex items-center rounded-full border border-border p-0.5" role="group" aria-label={tr("Poster transitions")} title={tr("How each poster arrives")}>
+            {[{ id: 'random', label: tr("Random effects"), icon: Sparkles }, { id: 'fade', label: tr("Simple fade") }].map(o => (
               <button key={o.id} type="button" onClick={() => pickFx(o.id)} aria-pressed={fxMode === o.id}
                 className={'h-7 px-3 rounded-full text-xs font-medium transition-colors flex items-center gap-1 ' + (fxMode === o.id ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
                 data-testid={`lobby-picker-fx-${o.id}`}>{o.icon && <o.icon className="w-3 h-3" />}{o.label}</button>
@@ -115,15 +116,15 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
           <button type="button" onClick={() => { setComingSoonOn(!coming); setComing(!coming); }} aria-pressed={coming} disabled={!recentCount}
             title={recentCount ? `Mix in a "Coming Soon" card for the ${recentCount} title${recentCount === 1 ? '' : 's'} added this week, after every three posters` : 'Nothing added in the last 7 days'}
             className={'flex items-center gap-1.5 h-8 px-3 rounded-full border text-xs font-medium transition-colors disabled:opacity-40 ' + (coming && recentCount ? 'bg-amber-300 text-black border-amber-300' : 'border-border text-muted-foreground hover:text-foreground')}
-            data-testid="lobby-picker-coming-soon">Coming Soon{recentCount > 0 && <span className="opacity-60">{recentCount}</span>}</button>
+            data-testid="lobby-picker-coming-soon">{tr("Coming Soon")}{recentCount > 0 && <span className="opacity-60">{recentCount}</span>}</button>
           <Button className="ml-auto" onClick={start} disabled={!chosen.items.length} data-testid="lobby-picker-start">
-            <Tv className="w-4 h-4 mr-2" /> Start · {chosen.items.length.toLocaleString()} posters
+            <Tv className="w-4 h-4 mr-2" /> {tr("Start ·")} {chosen.items.length.toLocaleString()} posters
           </Button>
         </div>
         {fxMode === 'random' && (
           <div className="space-y-2 pt-2 border-t border-border oc-chip-in" data-testid="lobby-fx-picker">
-            <FxRow title="Arrivals" hint={fxSets.tx.length ? null : 'None ticked: posters will simply fade in'} items={LOBBY_TRANSITIONS} on={fxSets.tx} onToggle={(id) => toggleFx('tx', id)} kind="tx" />
-            <FxRow title="While on screen" hint={fxSets.mv.length ? null : 'None ticked: posters will stay still'} items={LOBBY_MOTIONS} on={fxSets.mv} onToggle={(id) => toggleFx('mv', id)} kind="mv" />
+            <FxRow title={tr("Arrivals")} hint={fxSets.tx.length ? null : 'None ticked: posters will simply fade in'} items={LOBBY_TRANSITIONS} on={fxSets.tx} onToggle={(id) => toggleFx('tx', id)} kind="tx" />
+            <FxRow title={tr("While on screen")} hint={fxSets.mv.length ? null : 'None ticked: posters will stay still'} items={LOBBY_MOTIONS} on={fxSets.mv} onToggle={(id) => toggleFx('mv', id)} kind="mv" />
           </div>
         )}
       </DialogContent>

@@ -7,16 +7,17 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter
 } from "@/components/ui/dialog";
 import { FileDown, List, LayoutGrid, Loader2 } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 const FIELD_OPTIONS = [
-  { id: 'title', label: 'Title', default: true },
-  { id: 'year', label: 'Year', default: true },
-  { id: 'rating', label: 'Rating', default: true },
-  { id: 'genres', label: 'Genres', default: true },
-  { id: 'file_name', label: 'File Name', default: false },
-  { id: 'file_path', label: 'File Path', default: false },
-  { id: 'cast', label: 'Cast (top 3)', default: false },
-  { id: 'overview', label: 'Synopsis', default: false },
+  { id: 'title', label: tr("Title"), default: true },
+  { id: 'year', label: tr("Year"), default: true },
+  { id: 'rating', label: tr("Rating"), default: true },
+  { id: 'genres', label: tr("Genres"), default: true },
+  { id: 'file_name', label: tr("File Name"), default: false },
+  { id: 'file_path', label: tr("File Path"), default: false },
+  { id: 'cast', label: tr("Cast (top 3)"), default: false },
+  { id: 'overview', label: tr("Synopsis"), default: false },
 ];
 
 function getFieldValue(movie, fieldId) {
@@ -220,19 +221,19 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <FileDown className="w-5 h-5 text-primary" />
-              Export PDF
+              {tr("Export PDF")}
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
             {/* Movie count */}
             <p className="text-sm text-muted-foreground">
-              Exporting <strong>{movies?.length || 0}</strong> movies as PDF
+              Exporting <strong>{movies?.length || 0}</strong> {tr("movies as PDF")}
             </p>
 
             {/* Layout choice */}
             <div>
-              <p className="text-xs font-medium text-muted-foreground mb-2">Layout</p>
+              <p className="text-xs font-medium text-muted-foreground mb-2">{tr("Layout")}</p>
               <div className="flex gap-2">
                 <Button
                   variant={layout === 'list' ? 'default' : 'outline'}
@@ -242,7 +243,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
                   data-testid="pdf-layout-list"
                 >
                   <List className="w-3.5 h-3.5 mr-1.5" />
-                  List
+                  {tr("List")}
                 </Button>
                 <Button
                   variant={layout === 'grid' ? 'default' : 'outline'}
@@ -252,7 +253,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
                   data-testid="pdf-layout-grid"
                 >
                   <LayoutGrid className="w-3.5 h-3.5 mr-1.5" />
-                  Grid with Posters
+                  {tr("Grid with Posters")}
                 </Button>
               </div>
             </div>
@@ -260,7 +261,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
             {/* Field selection (list mode only) */}
             {layout === 'list' && (
               <div>
-                <p className="text-xs font-medium text-muted-foreground mb-2">Columns to include</p>
+                <p className="text-xs font-medium text-muted-foreground mb-2">{tr("Columns to include")}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {FIELD_OPTIONS.map(function(f) {
                     var active = fields.includes(f.id);
@@ -296,13 +297,13 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
 
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={function() { setOpen(false); }} disabled={exporting}>
-              Cancel
+              {tr("Cancel")}
             </Button>
             <Button size="sm" onClick={handleExport} disabled={exporting || !movies?.length} data-testid="pdf-export-btn">
               {exporting ? (
-                <><Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> Generating...</>
+                <><Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> {tr("Generating...")}</>
               ) : (
-                <><FileDown className="w-3.5 h-3.5 mr-1.5" /> Export PDF</>
+                <><FileDown className="w-3.5 h-3.5 mr-1.5" /> {tr("Export PDF")}</>
               )}
             </Button>
           </DialogFooter>

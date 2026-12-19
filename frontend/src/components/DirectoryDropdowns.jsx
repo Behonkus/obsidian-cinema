@@ -5,14 +5,15 @@ import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { tr } from "@/lib/i18n";
 
 export const DIR_CATEGORIES_KEY = 'obsidian_cinema_dir_categories';
 
 export const DIR_CATEGORIES = [
-  { id: 'movies', label: 'Movies', one: 'Movie', icon: Film, cls: 'border-sky-500/50 text-sky-300 hover:bg-sky-500/15', active: 'bg-sky-500/25 border-sky-400 text-sky-100' },
-  { id: 'tv', label: 'TV Shows', one: 'TV Show', icon: Tv, cls: 'border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/15', active: 'bg-emerald-500/25 border-emerald-400 text-emerald-100' },
-  { id: 'docs', label: 'Documentaries', one: 'Documentary', icon: Leaf, cls: 'border-amber-500/50 text-amber-300 hover:bg-amber-500/15', active: 'bg-amber-500/25 border-amber-400 text-amber-100' },
-  { id: 'anim', label: 'Animations', one: 'Animation', icon: Sparkles, cls: 'border-fuchsia-500/50 text-fuchsia-300 hover:bg-fuchsia-500/15', active: 'bg-fuchsia-500/25 border-fuchsia-400 text-fuchsia-100' },
+  { id: 'movies', label: tr("Movies"), one: 'Movie', icon: Film, cls: 'border-sky-500/50 text-sky-300 hover:bg-sky-500/15', active: 'bg-sky-500/25 border-sky-400 text-sky-100' },
+  { id: 'tv', label: tr("TV Shows"), one: 'TV Show', icon: Tv, cls: 'border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/15', active: 'bg-emerald-500/25 border-emerald-400 text-emerald-100' },
+  { id: 'docs', label: tr("Documentaries"), one: 'Documentary', icon: Leaf, cls: 'border-amber-500/50 text-amber-300 hover:bg-amber-500/15', active: 'bg-amber-500/25 border-amber-400 text-amber-100' },
+  { id: 'anim', label: tr("Animations"), one: 'Animation', icon: Sparkles, cls: 'border-fuchsia-500/50 text-fuchsia-300 hover:bg-fuchsia-500/15', active: 'bg-fuchsia-500/25 border-fuchsia-400 text-fuchsia-100' },
 ];
 
 export function dirCategory(categories, dir) {
@@ -75,7 +76,7 @@ function CategoryDropdown({ cat, dirs, counts, catTotal, activeDirectory, active
           <>
             <DropdownMenuItem onClick={() => onPickCategory(cat.id)} data-testid={`dir-cat-all-${cat.id}`}>
               {activeCategory === cat.id ? <Check className="w-3.5 h-3.5 mr-2" /> : <Icon className="w-3.5 h-3.5 mr-2 opacity-60" />}
-              <span className="flex-1 font-medium">All {cat.label}</span>
+              <span className="flex-1 font-medium">{tr("All")} {cat.label}</span>
               <span className="text-[10px] text-muted-foreground ml-3">{total}</span>
             </DropdownMenuItem>
             {dirs.length > 0 && <DropdownMenuSeparator />}

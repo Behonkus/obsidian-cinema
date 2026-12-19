@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { DIR_CATEGORIES, DIR_CATEGORIES_KEY, cardCategory } from "@/components/DirectoryDropdowns";
 import { partsOf, isMultiPart } from "@/lib/multiPart";
+import { tr } from "@/lib/i18n";
 
 const EST_MOVIE_MIN = 88;
 const EST_EPISODE_MIN = 45;
@@ -92,7 +93,7 @@ export function TypeStats({ movies, directories }) {
                     <p className="text-[11px] text-muted-foreground">{s.titles === 1 ? 'title' : 'titles'}</p>
                   </div>
                   <div className="text-right">
-                    <p className={'text-xl font-bold ' + COLORS[cat.id].split(' ')[0]} data-testid={`type-stat-${cat.id}-hours`} title={estimated ? 'Includes estimates for titles without a known runtime' : 'Based on real runtimes'}>
+                    <p className={'text-xl font-bold ' + COLORS[cat.id].split(' ')[0]} data-testid={`type-stat-${cat.id}-hours`} title={estimated ? tr("Includes estimates for titles without a known runtime") : tr("Based on real runtimes")}>
                       {estimated ? '≈' : ''}<CountUp end={formatHours(s.minutes)} />
                     </p>
                     <p className="text-[11px] text-muted-foreground">hours{days >= 1 ? ' · ' + days.toFixed(1) + ' days' : ''}</p>

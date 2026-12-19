@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pencil, Check, X } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 // Inline nickname editor for a drive or network share
 export const DriveNameEditor = ({ root, name, onSave, testid }) => {
@@ -12,7 +13,7 @@ export const DriveNameEditor = ({ root, name, onSave, testid }) => {
         type="button"
         onClick={(e) => { e.stopPropagation(); setValue(name || ''); setEditing(true); }}
         className="group/dn inline-flex items-center gap-1.5 text-left min-w-0"
-        title="Give this drive a nickname"
+        title={tr("Give this drive a nickname")}
         data-testid={testid}
       >
         <span className={'truncate ' + (name ? 'font-semibold' : 'text-muted-foreground italic text-xs')}>{name || 'Add a nickname'}</span>
@@ -32,8 +33,8 @@ export const DriveNameEditor = ({ root, name, onSave, testid }) => {
         className="h-7 w-48 rounded-md bg-background border border-border px-2 text-xs focus:outline-none focus:border-primary/60"
         data-testid={testid + '-input'}
       />
-      <button type="submit" className="h-7 w-7 rounded-md hover:bg-secondary flex items-center justify-center text-emerald-400" title="Save" data-testid={testid + '-save'}><Check className="w-3.5 h-3.5" /></button>
-      <button type="button" onClick={() => setEditing(false)} className="h-7 w-7 rounded-md hover:bg-secondary flex items-center justify-center text-muted-foreground" title="Cancel"><X className="w-3.5 h-3.5" /></button>
+      <button type="submit" className="h-7 w-7 rounded-md hover:bg-secondary flex items-center justify-center text-emerald-400" title={tr("Save")} data-testid={testid + '-save'}><Check className="w-3.5 h-3.5" /></button>
+      <button type="button" onClick={() => setEditing(false)} className="h-7 w-7 rounded-md hover:bg-secondary flex items-center justify-center text-muted-foreground" title={tr("Cancel")}><X className="w-3.5 h-3.5" /></button>
     </form>
   );
 };

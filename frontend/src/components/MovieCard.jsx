@@ -4,6 +4,7 @@ import { Play, Copy, Star, Clock, Check, Heart, Bookmark, Eye } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import axios from "axios";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -29,10 +30,10 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
     try {
       await navigator.clipboard.writeText(movie.file_path);
       setCopied(true);
-      toast.success("Path copied to clipboard!");
+      toast.success(tr("Path copied to clipboard!"));
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      toast.error("Failed to copy path");
+      toast.error(tr("Failed to copy path"));
     }
   };
 
@@ -40,11 +41,11 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
     e.stopPropagation();
     if (window.electronAPI?.openPath) {
       window.electronAPI.openPath(movie.file_path);
-      toast.success("Opening with default player...");
+      toast.success(tr("Opening with default player..."));
     } else {
       // Web fallback: copy path
       navigator.clipboard.writeText(movie.file_path);
-      toast.info("Path copied — paste in your video player", {
+      toast.info(tr("Path copied — paste in your video player"), {
         action: {
           label: "Copy Path",
           onClick: () => handleCopyPath(e),
@@ -65,7 +66,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
       }
       toast.success(response.data.is_favorite ? "Added to favorites" : "Removed from favorites");
     } catch (err) {
-      toast.error("Failed to update favorite status");
+      toast.error(tr("Failed to update favorite status"));
     } finally {
       setIsUpdating(false);
     }
@@ -83,7 +84,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
       }
       toast.success(response.data.is_watchlist ? "Added to watchlist" : "Removed from watchlist");
     } catch (err) {
-      toast.error("Failed to update watchlist status");
+      toast.error(tr("Failed to update watchlist status"));
     } finally {
       setIsUpdating(false);
     }
@@ -101,7 +102,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
       }
       toast.success(response.data.watched ? "Marked as watched" : "Marked as unwatched");
     } catch (err) {
-      toast.error("Failed to update watched status");
+      toast.error(tr("Failed to update watched status"));
     } finally {
       setIsUpdating(false);
     }
@@ -150,7 +151,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
           )}
           {!movie.metadata_fetched && !movie.is_favorite && !movie.is_watchlist && !movie.watched && (
             <div className="px-2 py-1 rounded-full bg-orange-500/20 border border-orange-500/50">
-              <span className="text-xs text-orange-400">No metadata</span>
+              <span className="text-xs text-orange-400">{tr("No metadata")}</span>
             </div>
           )}
         </div>

@@ -2,6 +2,7 @@ import { ArrowLeft, Clock, Play, Projector, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProgressRing } from "./FranchiseTile";
 import { formatBinge } from "@/lib/franchises";
+import { tr } from "@/lib/i18n";
 
 const yearOf = (d) => (d ? d.slice(0, 4) : "TBA");
 
@@ -20,11 +21,11 @@ export const FranchiseDetail = ({ f, onBack, onOpenMovie, onPlay, onLobby }) => 
             {f.upcoming.length ? ` · ${f.upcoming.length} coming` : ""}
           </p>
         </div>
-        <div className="flex items-center gap-1.5 text-xs rounded-full border border-border px-3 py-1" title="Back-to-back running time of the parts you own" data-testid="franchise-binge-clock">
-          <Clock className="w-3.5 h-3.5 text-primary" /> Binge Clock: <span className="font-semibold">{formatBinge(f.minutes)}</span>
+        <div className="flex items-center gap-1.5 text-xs rounded-full border border-border px-3 py-1" title={tr("Back-to-back running time of the parts you own")} data-testid="franchise-binge-clock">
+          <Clock className="w-3.5 h-3.5 text-primary" /> {tr("Binge Clock:")} <span className="font-semibold">{formatBinge(f.minutes)}</span>
         </div>
-        <Button size="sm" className="h-8 gap-1.5" onClick={() => onPlay(f.owned[0])} data-testid="franchise-watch-order-btn"><Play className="w-3.5 h-3.5" /> Watch in order</Button>
-        <Button size="sm" variant="outline" className="h-8 gap-1.5" onClick={() => onLobby(f.owned)} data-testid="franchise-lobby-btn"><Projector className="w-3.5 h-3.5" /> Franchise night</Button>
+        <Button size="sm" className="h-8 gap-1.5" onClick={() => onPlay(f.owned[0])} data-testid="franchise-watch-order-btn"><Play className="w-3.5 h-3.5" /> {tr("Watch in order")}</Button>
+        <Button size="sm" variant="outline" className="h-8 gap-1.5" onClick={() => onLobby(f.owned)} data-testid="franchise-lobby-btn"><Projector className="w-3.5 h-3.5" /> {tr("Franchise night")}</Button>
       </div>
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
         {f.parts.map((p, i) => {
@@ -40,7 +41,7 @@ export const FranchiseDetail = ({ f, onBack, onOpenMovie, onPlay, onLobby }) => 
                 <span className="absolute top-1 left-1 text-[10px] font-bold rounded bg-black/70 px-1.5">{i + 1}</span>
                 {!own && (
                   <span className={`absolute inset-x-1 bottom-1 text-center text-[10px] font-semibold rounded px-1 py-0.5 ${upcoming ? "bg-sky-500/80 text-white" : "bg-black/75 text-amber-300"}`} data-testid={`franchise-missing-${p.id}`}>
-                    {upcoming ? <><CalendarClock className="inline w-3 h-3 mr-0.5" />Coming {yearOf(p.release_date)}</> : "Missing"}
+                    {upcoming ? <><CalendarClock className="inline w-3 h-3 mr-0.5" />{tr("Coming")} {yearOf(p.release_date)}</> : "Missing"}
                   </span>
                 )}
               </div>

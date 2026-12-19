@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { tr } from "@/lib/i18n";
 
 // Real app screenshots, taken with an invented sample library (original posters, made-up titles)
 const SHOTS = [
@@ -46,15 +47,15 @@ export const ScreenshotGallery = () => {
     <section className="relative py-20 md:py-24" data-testid="screenshot-gallery">
       <div className="max-w-6xl mx-auto px-6 flex flex-wrap items-end justify-between gap-4 mb-8">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="text-sm font-medium text-primary mb-2">See the real app</p>
-          <h2 className="font-[Outfit] text-2xl md:text-3xl font-bold">A look inside Obsidian Cinema</h2>
-          <p className="text-sm text-muted-foreground mt-2 max-w-xl">Actual screenshots of the app, shown with a sample library of made-up titles. Yours will show your own collection.</p>
+          <p className="text-sm font-medium text-primary mb-2">{tr("See the real app")}</p>
+          <h2 className="font-[Outfit] text-2xl md:text-3xl font-bold">{tr("A look inside Obsidian Cinema")}</h2>
+          <p className="text-sm text-muted-foreground mt-2 max-w-xl">{tr("Actual screenshots of the app, shown with a sample library of made-up titles. Yours will show your own collection.")}</p>
         </motion.div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => scrollBy(-1)} className="w-10 h-10 rounded-full border border-border hover:border-primary/60 hover:text-primary flex items-center justify-center transition-colors" aria-label="Previous screenshot" data-testid="gallery-prev">
+          <button type="button" onClick={() => scrollBy(-1)} className="w-10 h-10 rounded-full border border-border hover:border-primary/60 hover:text-primary flex items-center justify-center transition-colors" aria-label={tr("Previous screenshot")} data-testid="gallery-prev">
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <button type="button" onClick={() => scrollBy(1)} className="w-10 h-10 rounded-full border border-border hover:border-primary/60 hover:text-primary flex items-center justify-center transition-colors" aria-label="Next screenshot" data-testid="gallery-next">
+          <button type="button" onClick={() => scrollBy(1)} className="w-10 h-10 rounded-full border border-border hover:border-primary/60 hover:text-primary flex items-center justify-center transition-colors" aria-label={tr("Next screenshot")} data-testid="gallery-next">
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>

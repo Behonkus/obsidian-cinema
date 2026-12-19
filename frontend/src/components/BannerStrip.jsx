@@ -1,5 +1,6 @@
 import { Megaphone, PartyPopper, Rocket, AlertTriangle, X, ArrowRight, Clock } from "lucide-react";
 import { useCountdown } from "@/hooks/useCountdown";
+import { tr } from "@/lib/i18n";
 
 export const BANNER_TONES = {
   announce: { label: "Announcement", icon: Megaphone, rgb: "225 29 72", rgb2: "244 114 182" },
@@ -28,7 +29,7 @@ export const BannerStrip = ({ banner, onButton, onDismiss, testId = "news-banner
         </p>
         {left && (
           <span className="oc-banner-countdown shrink-0 flex items-center gap-1 h-7 px-2.5 rounded-full bg-black/30 border border-white/15 text-[11px] font-semibold text-white tabular-nums" data-testid={`${testId}-countdown`}>
-            <Clock className="w-3 h-3" /> Ends in {left}
+            <Clock className="w-3 h-3" /> {tr("Ends in")} {left}
           </span>
         )}
         {banner.button_label && banner.button_url && (
@@ -39,7 +40,7 @@ export const BannerStrip = ({ banner, onButton, onDismiss, testId = "news-banner
           </button>
         )}
         {banner.dismissible !== false && onDismiss && (
-          <button type="button" onClick={onDismiss} aria-label="Dismiss"
+          <button type="button" onClick={onDismiss} aria-label={tr("Dismiss")}
             className="shrink-0 p-1.5 rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-colors" data-testid={`${testId}-dismiss`}>
             <X className="w-4 h-4" />
           </button>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Star } from "lucide-react";
 import { thumbUrl } from "@/lib/tmdbMatcher";
+import { tr } from "@/lib/i18n";
 
 export const LOBBY_FX_KEY = 'obsidian_cinema_lobby_fx';
 export const getLobbyFx = () => (localStorage.getItem(LOBBY_FX_KEY) === 'fade' ? 'fade' : 'random');
@@ -18,11 +19,11 @@ export const recentlyAdded = (list) => {
 };
 
 export const LOBBY_TRANSITIONS = [
-  { id: 'fade', label: 'Fade' }, { id: 'dissolve', label: 'Dissolve' }, { id: 'wipe-left', label: 'Wipe left' }, { id: 'wipe-right', label: 'Wipe right' },
-  { id: 'wipe-up', label: 'Wipe up' }, { id: 'iris', label: 'Iris' }, { id: 'zoom-through', label: 'Zoom-through' }, { id: 'blinds', label: 'Blinds' },
+  { id: 'fade', label: tr("Fade") }, { id: 'dissolve', label: tr("Dissolve") }, { id: 'wipe-left', label: tr("Wipe left") }, { id: 'wipe-right', label: tr("Wipe right") },
+  { id: 'wipe-up', label: tr("Wipe up") }, { id: 'iris', label: tr("Iris") }, { id: 'zoom-through', label: tr("Zoom-through") }, { id: 'blinds', label: tr("Blinds") },
 ];
 export const LOBBY_MOTIONS = [
-  { id: 'zoom-in', label: 'Slow zoom in' }, { id: 'zoom-out', label: 'Slow zoom out' }, { id: 'pan-left', label: 'Pan left' }, { id: 'pan-right', label: 'Pan right' }, { id: 'drift-up', label: 'Drift up' },
+  { id: 'zoom-in', label: tr("Slow zoom in") }, { id: 'zoom-out', label: tr("Slow zoom out") }, { id: 'pan-left', label: tr("Pan left") }, { id: 'pan-right', label: tr("Pan right") }, { id: 'drift-up', label: tr("Drift up") },
 ];
 const SET_KEY = { tx: 'obsidian_cinema_lobby_tx_set', mv: 'obsidian_cinema_lobby_mv_set' };
 const ALL = { tx: LOBBY_TRANSITIONS.map(t => t.id), mv: LOBBY_MOTIONS.map(m => m.id) };
@@ -109,18 +110,18 @@ export const LobbyView = ({ movie, comingSoon = false, speed, idle, onWake, onEx
       <LobbyClock />
       {comingSoon && (
         <div key={'cs' + movie.id} className="oc-coming-soon absolute top-8 left-1/2 -translate-x-1/2 z-10 px-8 py-2.5 rounded-md border-2 border-amber-300/80 bg-black/60 text-amber-200 font-[Outfit] font-bold text-2xl tracking-[0.4em] uppercase" data-testid="lobby-coming-soon">
-          Coming Soon
+          {tr("Coming Soon")}
         </div>
       )}
       <div key={'b' + shown.id} className="oc-lobby-banner absolute bottom-8 left-10 max-w-[40vw] z-10" data-testid="lobby-banner">
-        <p className={'text-[11px] font-bold tracking-[0.35em] uppercase ' + (comingSoon ? 'text-amber-300' : 'text-primary')} data-testid="lobby-banner-label">{comingSoon ? 'Just added to the collection' : 'Now Showing'}</p>
+        <p className={'text-[11px] font-bold tracking-[0.35em] uppercase ' + (comingSoon ? 'text-amber-300' : 'text-primary')} data-testid="lobby-banner-label">{comingSoon ? tr("Just added to the collection") : tr("Now Showing")}</p>
         <p className="text-3xl font-bold font-[Outfit] text-white leading-tight mt-1" data-testid="lobby-title">{shown.title}</p>
         <p className="text-sm text-white/70 mt-1 flex items-center gap-2">
           {shown.year && <span>{shown.year}</span>}
           {rating > 0 && <span className="flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />{rating.toFixed(1)}</span>}
         </p>
       </div>
-      <button type="button" onClick={onExit} aria-label="Leave Lobby Mode"
+      <button type="button" onClick={onExit} aria-label={tr("Leave Lobby Mode")}
         className={'absolute top-5 right-5 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-opacity duration-500' + (idle ? ' opacity-0 pointer-events-none' : '')} data-testid="lobby-exit-btn">
         <X className="w-6 h-6 text-white" />
       </button>

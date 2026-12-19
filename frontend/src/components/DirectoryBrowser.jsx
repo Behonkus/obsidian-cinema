@@ -24,6 +24,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import axios from "axios";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -126,10 +127,10 @@ export default function DirectoryBrowser({ isOpen, onClose, onSelect }) {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <HardDrive className="w-5 h-5 text-primary" />
-            Select Directory
+            {tr("Select Directory")}
           </DialogTitle>
           <DialogDescription>
-            Browse and select a directory containing your movies
+            {tr("Browse and select a directory containing your movies")}
           </DialogDescription>
         </DialogHeader>
 
@@ -140,7 +141,7 @@ export default function DirectoryBrowser({ isOpen, onClose, onSelect }) {
             size="icon"
             className="h-8 w-8"
             onClick={loadDrives}
-            title="Go to drives"
+            title={tr("Go to drives")}
           >
             <Home className="w-4 h-4" />
           </Button>
@@ -158,7 +159,7 @@ export default function DirectoryBrowser({ isOpen, onClose, onSelect }) {
                 disabled={!parentPath && !currentPath}
               >
                 <ChevronLeft className="w-4 h-4 mr-1" />
-                Up
+                {tr("Up")}
               </Button>
             </>
           )}
@@ -183,8 +184,8 @@ export default function DirectoryBrowser({ isOpen, onClose, onSelect }) {
               {drives.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <HardDrive className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                  <p>No drives found</p>
-                  <p className="text-xs mt-1">The server may not have access to local drives</p>
+                  <p>{tr("No drives found")}</p>
+                  <p className="text-xs mt-1">{tr("The server may not have access to local drives")}</p>
                 </div>
               ) : (
                 drives.map((drive, i) => (
@@ -223,7 +224,7 @@ export default function DirectoryBrowser({ isOpen, onClose, onSelect }) {
               {items.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <Folder className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                  <p>This folder is empty</p>
+                  <p>{tr("This folder is empty")}</p>
                 </div>
               ) : (
                 items.map((item, i) => (
@@ -270,14 +271,14 @@ export default function DirectoryBrowser({ isOpen, onClose, onSelect }) {
         {/* Selected Path Display */}
         {selectedPath && (
           <div className="p-2 bg-primary/10 rounded-lg border border-primary/20">
-            <div className="text-xs text-muted-foreground mb-1">Selected:</div>
+            <div className="text-xs text-muted-foreground mb-1">{tr("Selected:")}</div>
             <div className="font-mono text-sm truncate">{selectedPath}</div>
           </div>
         )}
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            {tr("Cancel")}
           </Button>
           <Button 
             onClick={handleSelect} 

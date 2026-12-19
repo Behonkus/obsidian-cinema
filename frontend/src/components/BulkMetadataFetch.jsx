@@ -18,6 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -127,10 +128,10 @@ export default function BulkMetadataFetch({ isOpen, onClose, onComplete }) {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ImageIcon className="w-5 h-5 text-primary" />
-            Bulk Fetch Metadata
+            {tr("Bulk Fetch Metadata")}
           </DialogTitle>
           <DialogDescription>
-            Automatically find posters and metadata for all movies in your library
+            {tr("Automatically find posters and metadata for all movies in your library")}
           </DialogDescription>
         </DialogHeader>
 
@@ -141,11 +142,11 @@ export default function BulkMetadataFetch({ isOpen, onClose, onComplete }) {
                 <Sparkles className="w-8 h-8 text-primary" />
               </div>
               <p className="text-muted-foreground mb-4">
-                This will search TMDB for all movies that don't have metadata yet.
+                {tr("This will search TMDB for all movies that don't have metadata yet.")}
               </p>
               <Button onClick={startFetch} className="gap-2" data-testid="start-bulk-fetch-btn">
                 <RefreshCw className="w-4 h-4" />
-                Start Fetching
+                {tr("Start Fetching")}
               </Button>
             </div>
           )}
@@ -154,7 +155,7 @@ export default function BulkMetadataFetch({ isOpen, onClose, onComplete }) {
             <>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Progress</span>
+                  <span className="text-muted-foreground">{tr("Progress")}</span>
                   <span className="font-medium">{progress.current} / {progress.total}</span>
                 </div>
                 <Progress value={progressPercent} className="h-2" />
@@ -168,7 +169,7 @@ export default function BulkMetadataFetch({ isOpen, onClose, onComplete }) {
                 <div className="p-3 rounded-lg bg-secondary/30 border border-border">
                   <div className="flex items-center gap-2">
                     <RefreshCw className="w-4 h-4 animate-spin text-primary" />
-                    <span className="text-sm truncate">Searching: {currentMovie}</span>
+                    <span className="text-sm truncate">{tr("Searching:")} {currentMovie}</span>
                   </div>
                 </div>
               )}
@@ -195,7 +196,7 @@ export default function BulkMetadataFetch({ isOpen, onClose, onComplete }) {
                 <div className="flex justify-end gap-2">
                   <Button onClick={handleClose} className="gap-2">
                     <Check className="w-4 h-4" />
-                    Done
+                    {tr("Done")}
                   </Button>
                 </div>
               )}
@@ -207,10 +208,10 @@ export default function BulkMetadataFetch({ isOpen, onClose, onComplete }) {
               <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4">
                 <AlertCircle className="w-8 h-8 text-red-400" />
               </div>
-              <p className="text-red-400 mb-4">An error occurred while fetching metadata.</p>
+              <p className="text-red-400 mb-4">{tr("An error occurred while fetching metadata.")}</p>
               <div className="flex justify-center gap-2">
-                <Button variant="outline" onClick={handleClose}>Close</Button>
-                <Button onClick={startFetch}>Retry</Button>
+                <Button variant="outline" onClick={handleClose}>{tr("Close")}</Button>
+                <Button onClick={startFetch}>{tr("Retry")}</Button>
               </div>
             </div>
           )}

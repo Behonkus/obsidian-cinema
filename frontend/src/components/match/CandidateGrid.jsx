@@ -1,5 +1,6 @@
 import { Loader2, Check, Tv, Film } from "lucide-react";
 import { scoreLabel } from "@/lib/matchHelper";
+import { tr } from "@/lib/i18n";
 
 const TONE = { 'Very likely': 'bg-emerald-500/20 text-emerald-300', Possible: 'bg-amber-500/20 text-amber-300', 'Long shot': 'bg-secondary text-muted-foreground' };
 
@@ -15,7 +16,7 @@ function Candidate({ c, busy, onPick, i }) {
         <span className={'absolute top-1.5 left-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-full backdrop-blur ' + TONE[label]}>{label}</span>
         <span className="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/60">{c.media_type === 'tv' ? <Tv className="w-3 h-3" /> : <Film className="w-3 h-3" />}</span>
         <span className="absolute inset-x-0 bottom-0 py-1.5 text-center text-xs font-semibold bg-primary text-primary-foreground translate-y-full group-hover:translate-y-0 transition-transform">
-          {busy === c.id ? <Loader2 className="w-3.5 h-3.5 inline animate-spin" /> : <><Check className="w-3.5 h-3.5 inline mr-1" />This one</>}
+          {busy === c.id ? <Loader2 className="w-3.5 h-3.5 inline animate-spin" /> : <><Check className="w-3.5 h-3.5 inline mr-1" />{tr("This one")}</>}
         </span>
       </div>
       <div className="p-2">
@@ -30,12 +31,12 @@ function Candidate({ c, busy, onPick, i }) {
 export const CandidateGrid = ({ items, loading, busy, onPick }) => {
   if (loading) return (
     <div className="flex items-center gap-2 text-sm text-muted-foreground py-10 justify-center" data-testid="match-searching">
-      <Loader2 className="w-4 h-4 animate-spin" /> Searching several spellings…
+      <Loader2 className="w-4 h-4 animate-spin" /> {tr("Searching several spellings…")}
     </div>
   );
   if (!items.length) return (
     <p className="text-sm text-muted-foreground py-8 text-center" data-testid="match-no-candidates">
-      Nothing found. Try another spelling or the original title, or make it a custom entry.
+      {tr("Nothing found. Try another spelling or the original title, or make it a custom entry.")}
     </p>
   );
   return (

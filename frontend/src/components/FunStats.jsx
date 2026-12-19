@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/CountUp";
+import { tr } from "@/lib/i18n";
 
 const ACTIVITY_KEY = 'obsidian_cinema_activity';
 const BACKEND_API = process.env.REACT_APP_BACKEND_URL + '/api';
@@ -32,7 +33,7 @@ export function MostViewedMovies({ movies }) {
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2 text-muted-foreground">
             <Eye className="w-4 h-4 text-blue-400" />
-            <span className="text-sm font-medium">Most Viewed / Played</span>
+            <span className="text-sm font-medium">{tr("Most Viewed / Played")}</span>
           </div>
           <Button
             variant="ghost"
@@ -45,7 +46,7 @@ export function MostViewedMovies({ movies }) {
             data-testid="reset-activity-btn"
           >
             <RefreshCw className="w-3 h-3 mr-1" />
-            Reset
+            {tr("Reset")}
           </Button>
         </div>
         <div className="space-y-1.5">
@@ -91,7 +92,7 @@ export function BingeScore({ movies }) {
         </div>
         <div>
           <p className="text-2xl font-bold text-foreground"><CountUp end={views30} /></p>
-          <p className="text-xs text-muted-foreground">Movies browsed (30d)</p>
+          <p className="text-xs text-muted-foreground">{tr("Movies browsed (30d)")}</p>
           <p className="text-xs text-muted-foreground/70">{views7} in the last 7 days</p>
         </div>
       </CardContent>
@@ -119,7 +120,7 @@ export function AverageMovieAge({ movies }) {
         </div>
         <div>
           <p className="text-2xl font-bold text-foreground"><CountUp end={avg} grouping={false} /></p>
-          <p className="text-xs text-muted-foreground">Average release year</p>
+          <p className="text-xs text-muted-foreground">{tr("Average release year")}</p>
           <p className="text-xs text-muted-foreground/70">~{avgAge} years old &middot; {label}</p>
         </div>
       </CardContent>
@@ -140,18 +141,18 @@ export function TitleLengthRecords({ movies }) {
       <CardContent className="p-4 space-y-1.5 text-sm">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Type className="w-4 h-4 text-pink-400" />
-          <span className="text-sm font-medium">Title Records</span>
+          <span className="text-sm font-medium">{tr("Title Records")}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">Longest ({longest.title.length} chars)</span>
+          <span className="text-xs text-muted-foreground">{tr("Longest (")}{longest.title.length} chars)</span>
           <span className="font-medium text-xs truncate max-w-[60%] text-right">{longest.title}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">Shortest ({shortest.title.length} chars)</span>
+          <span className="text-xs text-muted-foreground">{tr("Shortest (")}{shortest.title.length} chars)</span>
           <span className="font-medium text-xs">{shortest.title}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">Average length</span>
+          <span className="text-xs text-muted-foreground">{tr("Average length")}</span>
           <span className="font-medium text-xs">{avgLen} chars</span>
         </div>
       </CardContent>
@@ -172,8 +173,8 @@ export function RarestDecade({ decadeData }) {
         </div>
         <div>
           <p className="text-2xl font-bold text-foreground">{rarest.name}</p>
-          <p className="text-xs text-muted-foreground">Your blind spot decade</p>
-          <p className="text-xs text-muted-foreground/70">Only {rarest.count} movie{rarest.count !== 1 ? 's' : ''}</p>
+          <p className="text-xs text-muted-foreground">{tr("Your blind spot decade")}</p>
+          <p className="text-xs text-muted-foreground/70">{tr("Only")} {rarest.count} movie{rarest.count !== 1 ? 's' : ''}</p>
         </div>
       </CardContent>
     </Card>
@@ -192,7 +193,7 @@ export function MarathonMode({ total, minutes }) {
       <CardContent className="p-4 h-full flex flex-col justify-center flex-wrap items-center gap-4 md:gap-6">
         <div className="flex items-center gap-2 text-muted-foreground">
           <Timer className="w-4 h-4 text-emerald-400" />
-          <span className="text-sm font-medium">Binge Clock</span>
+          <span className="text-sm font-medium">{tr("Binge Clock")}</span>
         </div>
         <p className="text-xs text-muted-foreground hidden md:block">{minutes ? "If you watched everything back-to-back (real runtimes, estimates where unknown):" : "If you watched every movie back-to-back (~88 min avg):"}</p>
         <div className="flex gap-6 text-sm">
@@ -249,7 +250,7 @@ export function RatingPersonality({ avgRating, movies }) {
         </div>
         <div>
           <p className="text-2xl font-bold text-foreground">{personality}</p>
-          <p className="text-xs text-muted-foreground">Your Rating Personality</p>
+          <p className="text-xs text-muted-foreground">{tr("Your Rating Personality")}</p>
           <p className="text-xs text-muted-foreground/70">{desc}</p>
         </div>
       </CardContent>
@@ -280,7 +281,7 @@ export function AlphabetCoverage({ movies }) {
       <CardContent className="p-4 pb-3">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <LetterText className="w-4 h-4 text-violet-400" />
-          <span className="text-sm font-medium">Alphabet Coverage</span>
+          <span className="text-sm font-medium">{tr("Alphabet Coverage")}</span>
           <span className="ml-auto text-xs font-normal">{26 - missing.length}/26</span>
         </div>
         <div className="flex flex-wrap gap-[3px]">
@@ -301,7 +302,7 @@ export function AlphabetCoverage({ movies }) {
           })}
         </div>
         {missing.length > 0 && (
-          <p className="text-[10px] text-muted-foreground mt-1.5">Missing: {missing.join(', ')}</p>
+          <p className="text-[10px] text-muted-foreground mt-1.5">{tr("Missing:")} {missing.join(', ')}</p>
         )}
       </CardContent>
     </Card>
@@ -387,14 +388,14 @@ export function SuggestForMe({ movies }) {
     <Card data-testid="suggest-for-me-card">
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
-          <Wand2 className="w-4 h-4 text-primary" /> Suggest For Me
+          <Wand2 className="w-4 h-4 text-primary" /> {tr("Suggest For Me")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        <p className="text-xs text-muted-foreground">AI-powered picks based on your viewing activity — the more you browse and play, the smarter it gets.</p>
+        <p className="text-xs text-muted-foreground">{tr("AI-powered picks based on your viewing activity — the more you browse and play, the smarter it gets.")}</p>
         <Button variant="outline" className="w-full gap-2" onClick={fetchSuggestions} disabled={loading} data-testid="suggest-for-me-btn">
           <Sparkles className={"w-4 h-4 " + (loading ? "animate-spin" : "")} />
-          {loading ? 'Analyzing your library...' : 'Suggest For Me'}
+          {loading ? tr("Analyzing your library...") : tr("Suggest For Me")}
         </Button>
         {error && !loading && (
           <p className="text-xs text-muted-foreground text-center">{error}</p>
@@ -419,7 +420,7 @@ export function SuggestForMe({ movies }) {
               );
             })}
             <Button variant="ghost" size="sm" className="w-full text-xs text-muted-foreground" onClick={fetchSuggestions} data-testid="suggest-refresh-btn">
-              <RefreshCw className="w-3 h-3 mr-1.5" /> Get new suggestions
+              <RefreshCw className="w-3 h-3 mr-1.5" /> {tr("Get new suggestions")}
             </Button>
           </div>
         )}

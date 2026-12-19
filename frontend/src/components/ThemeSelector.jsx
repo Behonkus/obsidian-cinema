@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { tr } from "@/lib/i18n";
 
 var STORAGE_KEY = 'obsidian_cinema_theme';
 
@@ -204,11 +205,11 @@ export default function ThemeSelector() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56 p-2">
-        <DropdownMenuLabel className="text-xs">Color Theme</DropdownMenuLabel>
+        <DropdownMenuLabel className="text-xs">{tr("Color Theme")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
         {/* Solid Colors */}
-        <p className="text-[10px] text-muted-foreground px-2 pt-1">Solid</p>
+        <p className="text-[10px] text-muted-foreground px-2 pt-1">{tr("Solid")}</p>
         <div className="grid grid-cols-6 gap-1.5 p-2">
           {solidThemes.map(function(theme) {
             var isActive = current === theme.id;
@@ -228,7 +229,7 @@ export default function ThemeSelector() {
         </div>
 
         {/* Pastels */}
-        <p className="text-[10px] text-muted-foreground px-2 pt-1">Pastel</p>
+        <p className="text-[10px] text-muted-foreground px-2 pt-1">{tr("Pastel")}</p>
         <div className="grid grid-cols-6 gap-1.5 p-2">
           {pastelThemes.map(function(theme) {
             var isActive = current === theme.id;
@@ -248,7 +249,7 @@ export default function ThemeSelector() {
         </div>
 
         {/* Professional / muted */}
-        <p className="text-[10px] text-muted-foreground px-2 pt-1">Professional</p>
+        <p className="text-[10px] text-muted-foreground px-2 pt-1">{tr("Professional")}</p>
         <div className="grid grid-cols-6 gap-1.5 p-2">
           {mutedThemes.map(function(theme) {
             var isActive = current === theme.id;
@@ -268,7 +269,7 @@ export default function ThemeSelector() {
         </div>
 
         {/* Special */}
-        <p className="text-[10px] text-muted-foreground px-2 pt-1">Special</p>
+        <p className="text-[10px] text-muted-foreground px-2 pt-1">{tr("Special")}</p>
         <div className="p-2">
           {specialThemes.map(function(theme) {
             var isActive = current === theme.id;

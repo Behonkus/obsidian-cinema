@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DIR_CATEGORIES } from "@/components/DirectoryDropdowns";
+import { tr } from "@/lib/i18n";
 
 // Four type pills: Movies / TV Shows / Documentaries / Animations
 export const ImportTypePicker = ({ value, onChange, testPrefix = "import-type" }) => (
   <div className="space-y-1.5" data-testid={testPrefix + "-picker"}>
-    <p className="text-xs text-muted-foreground">What's in here? <span className="text-primary">*</span></p>
+    <p className="text-xs text-muted-foreground">{tr("What's in here?")} <span className="text-primary">*</span></p>
     <div className="flex flex-wrap gap-2">
       {DIR_CATEGORIES.map(cat => {
         const Icon = cat.icon;
@@ -26,7 +27,7 @@ export const ImportTypePicker = ({ value, onChange, testPrefix = "import-type" }
         );
       })}
     </div>
-    <p className="text-[10px] text-muted-foreground/70">TV Shows, Documentaries and Animations group each show folder into one card.</p>
+    <p className="text-[10px] text-muted-foreground/70">{tr("TV Shows, Documentaries and Animations group each show folder into one card.")}</p>
   </div>
 );
 
@@ -38,13 +39,13 @@ export const ImportTypeDialog = ({ open, onOpenChange, onPick, dropCount, mode }
     <Dialog open={open} onOpenChange={close}>
       <DialogContent className="max-w-md" data-testid="files-type-dialog">
         <DialogHeader>
-          <DialogTitle>{mode === 'folders' && !dropCount ? 'Add folders as…' : 'Add files as…'}</DialogTitle>
+          <DialogTitle>{mode === 'folders' && !dropCount ? tr("Add folders as…") : tr("Add files as…")}</DialogTitle>
           <DialogDescription>{dropCount ? `Choose the type for the ${dropCount} dropped ${dropCount === 1 ? 'file' : 'files'}.` : mode === 'folders' ? "Choose the type for the folders you're about to pick. Every subfolder is included." : "Choose the type for the files you're about to pick."}</DialogDescription>
         </DialogHeader>
         <ImportTypePicker value={type} onChange={setType} testPrefix="files-type" />
         <DialogFooter>
-          <Button variant="outline" onClick={() => close(false)} data-testid="files-type-cancel">Cancel</Button>
-          <Button disabled={!type} onClick={() => { const t = type; close(false); onPick(t); }} data-testid="files-type-continue">{dropCount ? 'Add to library' : mode === 'folders' ? 'Choose folders' : 'Choose files'}</Button>
+          <Button variant="outline" onClick={() => close(false)} data-testid="files-type-cancel">{tr("Cancel")}</Button>
+          <Button disabled={!type} onClick={() => { const t = type; close(false); onPick(t); }} data-testid="files-type-continue">{dropCount ? 'Add to library' : mode === 'folders' ? tr("Choose folders") : tr("Choose files")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

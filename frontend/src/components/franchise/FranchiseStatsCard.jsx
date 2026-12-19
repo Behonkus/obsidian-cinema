@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CountUp } from "@/components/CountUp";
 import { groupFranchises, franchiseStatus, readFranchiseCache, formatBinge } from "@/lib/franchises";
 import { franchiseHighlights } from "./FranchiseSummary";
+import { tr } from "@/lib/i18n";
 
 const Row = ({ icon: Icon, tone, label, children }) => (
   <div className="flex items-center gap-2 text-xs">
@@ -25,19 +26,19 @@ export const FranchiseStatsCard = ({ movies }) => {
     <Card className="h-full" data-testid="franchise-stats-card">
       <CardContent className="p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-medium flex items-center gap-2"><Library className="w-4 h-4 text-amber-400" /> Franchises</span>
-          <button type="button" onClick={() => navigate("/?qf=franchises")} className="text-[11px] text-primary hover:underline" data-testid="franchise-stats-open">Open Franchise Vault</button>
+          <span className="text-sm font-medium flex items-center gap-2"><Library className="w-4 h-4 text-amber-400" /> {tr("Franchises")}</span>
+          <button type="button" onClick={() => navigate("/?qf=franchises")} className="text-[11px] text-primary hover:underline" data-testid="franchise-stats-open">{tr("Open Franchise Vault")}</button>
         </div>
         <div className="flex gap-6">
           <div><p className="text-2xl font-bold"><CountUp end={h.count} /></p><p className="text-[11px] text-muted-foreground">franchises</p></div>
           <div><p className="text-2xl font-bold text-amber-400"><CountUp end={h.complete} /></p><p className="text-[11px] text-muted-foreground">complete</p></div>
-          <div><p className="text-2xl font-bold"><CountUp end={list.reduce((n, f) => n + f.missing.length, 0)} /></p><p className="text-[11px] text-muted-foreground">parts missing</p></div>
+          <div><p className="text-2xl font-bold"><CountUp end={list.reduce((n, f) => n + f.missing.length, 0)} /></p><p className="text-[11px] text-muted-foreground">{tr("parts missing")}</p></div>
         </div>
         <div className="space-y-1.5">
-          {h.longest && <Row icon={Ruler} tone="text-sky-400" label="Longest series">{h.longest.name} ({h.longest.owned.length})</Row>}
-          {h.closest && <Row icon={Target} tone="text-emerald-400" label="Closest to complete">{h.closest.name} · {h.closest.missing.length} to go</Row>}
-          {binge && binge.minutes > 0 && <Row icon={Clock} tone="text-primary" label="Biggest franchise binge">{binge.name} · {formatBinge(binge.minutes)}</Row>}
-          {h.complete > 0 && <Row icon={Crown} tone="text-yellow-400" label="Completed">{list.filter((f) => f.complete).map((f) => f.name).slice(0, 3).join(", ")}{h.complete > 3 ? "…" : ""}</Row>}
+          {h.longest && <Row icon={Ruler} tone="text-sky-400" label={tr("Longest series")}>{h.longest.name} ({h.longest.owned.length})</Row>}
+          {h.closest && <Row icon={Target} tone="text-emerald-400" label={tr("Closest to complete")}>{h.closest.name} · {h.closest.missing.length} to go</Row>}
+          {binge && binge.minutes > 0 && <Row icon={Clock} tone="text-primary" label={tr("Biggest franchise binge")}>{binge.name} · {formatBinge(binge.minutes)}</Row>}
+          {h.complete > 0 && <Row icon={Crown} tone="text-yellow-400" label={tr("Completed")}>{list.filter((f) => f.complete).map((f) => f.name).slice(0, 3).join(", ")}{h.complete > 3 ? "…" : ""}</Row>}
         </div>
       </CardContent>
     </Card>

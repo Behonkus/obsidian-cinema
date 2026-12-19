@@ -2,6 +2,7 @@ import { t } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Sparkles, X, PanelTop, PanelRight, Dices } from "lucide-react";
 import { thumbUrl } from "@/lib/tmdbMatcher";
+import { tr } from "@/lib/i18n";
 
 const FOLD_KEY = "obsidian_cinema_just_added_folded";
 const MODE_KEY = "obsidian_cinema_just_added_mode";
@@ -133,7 +134,7 @@ export const JustAddedDrawer = ({ items, onOpen, onMode }) => {
   const pick = (m) => { setOpen(false); onOpen(m); };
   return (
     <>
-      <button type="button" onClick={show} className={`oc-drawer-tab ${open ? "oc-drawer-tab-hidden" : ""}`} data-testid="just-added-tab" aria-label="Open New Arrivals drawer">
+      <button type="button" onClick={show} className={`oc-drawer-tab ${open ? "oc-drawer-tab-hidden" : ""}`} data-testid="just-added-tab" aria-label={tr("Open New Arrivals drawer")}>
         <span className="oc-drawer-tab-stack" aria-hidden="true"><i /><i /><i /></span>
         <span className="oc-drawer-tab-label">{t("New Arrivals")}</span>
         {hasNew && <span className="oc-drawer-dot" data-testid="just-added-new-dot" />}
@@ -142,12 +143,12 @@ export const JustAddedDrawer = ({ items, onOpen, onMode }) => {
       <aside className={`oc-drawer ${open ? "oc-drawer-open" : ""}`} aria-hidden={!open} data-testid="just-added-drawer">
         <header className="oc-drawer-head">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.25em] text-primary/90">New arrivals</p>
+            <p className="text-[10px] uppercase tracking-[0.25em] text-primary/90">{tr("New arrivals")}</p>
             <h3 className="text-lg font-bold font-[Outfit] flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> {t("New Arrivals")} <span className="text-xs font-normal text-muted-foreground">{items.length}</span></h3>
           </div>
           <div className="flex items-center gap-1">
-            <button type="button" onClick={() => { setOpen(false); onMode("shelf"); }} title="Show as a shelf at the top of the library" className="oc-drawer-icon" data-testid="just-added-to-shelf"><PanelTop className="w-4 h-4" /></button>
-            <button type="button" onClick={() => setOpen(false)} title="Close" className="oc-drawer-icon" data-testid="just-added-close"><X className="w-4 h-4" /></button>
+            <button type="button" onClick={() => { setOpen(false); onMode("shelf"); }} title={tr("Show as a shelf at the top of the library")} className="oc-drawer-icon" data-testid="just-added-to-shelf"><PanelTop className="w-4 h-4" /></button>
+            <button type="button" onClick={() => setOpen(false)} title={tr("Close")} className="oc-drawer-icon" data-testid="just-added-close"><X className="w-4 h-4" /></button>
           </div>
         </header>
         <div className="oc-drawer-stack">

@@ -1,4 +1,5 @@
 import { Library, Crown, Ruler, Target } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 const Stat = ({ icon: Icon, tone, label, value, sub, onClick, testid }) => (
   <button type="button" disabled={!onClick} onClick={onClick} className="text-left rounded-lg border border-border bg-secondary/20 px-3 py-2 enabled:hover:bg-secondary/40" data-testid={testid}>
@@ -19,10 +20,10 @@ export const FranchiseSummary = ({ list, onPick }) => {
   const h = franchiseHighlights(list);
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-2" data-testid="franchise-summary">
-      <Stat icon={Library} tone="text-amber-400" label="Franchises" value={h.count} testid="franchise-stat-count" />
-      <Stat icon={Crown} tone="text-yellow-400" label="Complete" value={`${h.complete} of ${h.count}`} testid="franchise-stat-complete" />
-      <Stat icon={Ruler} tone="text-sky-400" label="Longest series" value={h.longest ? h.longest.name : "—"} sub={h.longest && `${h.longest.owned.length} owned`} onClick={h.longest && (() => onPick(h.longest.id))} testid="franchise-stat-longest" />
-      <Stat icon={Target} tone="text-emerald-400" label="Closest to complete" value={h.closest ? h.closest.name : "—"} sub={h.closest && `${h.closest.missing.length} to go`} onClick={h.closest && (() => onPick(h.closest.id))} testid="franchise-stat-closest" />
+      <Stat icon={Library} tone="text-amber-400" label={tr("Franchises")} value={h.count} testid="franchise-stat-count" />
+      <Stat icon={Crown} tone="text-yellow-400" label={tr("Complete")} value={`${h.complete} of ${h.count}`} testid="franchise-stat-complete" />
+      <Stat icon={Ruler} tone="text-sky-400" label={tr("Longest series")} value={h.longest ? h.longest.name : "—"} sub={h.longest && `${h.longest.owned.length} owned`} onClick={h.longest && (() => onPick(h.longest.id))} testid="franchise-stat-longest" />
+      <Stat icon={Target} tone="text-emerald-400" label={tr("Closest to complete")} value={h.closest ? h.closest.name : "—"} sub={h.closest && `${h.closest.missing.length} to go`} onClick={h.closest && (() => onPick(h.closest.id))} testid="franchise-stat-closest" />
     </div>
   );
 };
@@ -30,7 +31,7 @@ export const FranchiseSummary = ({ list, onPick }) => {
 // Every released part you don't own yet, across all franchises
 export const MissingList = ({ list, onPick, limit = 60, sentinel }) => {
   const rows = list.filter((f) => f.missing.length).sort((a, b) => a.missing.length - b.missing.length);
-  if (!rows.length) return <p className="text-sm text-muted-foreground py-6 text-center" data-testid="franchise-missing-empty">Nothing missing. Every franchise checked so far is complete.</p>;
+  if (!rows.length) return <p className="text-sm text-muted-foreground py-6 text-center" data-testid="franchise-missing-empty">{tr("Nothing missing. Every franchise checked so far is complete.")}</p>;
   return (
     <div className="space-y-2" data-testid="franchise-missing-list">
       {rows.slice(0, limit).map((f) => (

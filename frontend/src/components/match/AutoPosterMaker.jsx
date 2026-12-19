@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { makeAutoPoster, POSTER_STYLES } from "@/lib/matchHelper";
 import { grabStrip, stillThumb, makeStillPoster } from "@/lib/videoStill";
+import { tr } from "@/lib/i18n";
 
 const STYLE_KEY = 'obsidian_cinema_auto_poster_style';
 const canReadVideo = () => typeof window !== 'undefined' && !!window.electronAPI?.isElectron?.();
@@ -11,7 +12,7 @@ const canReadVideo = () => typeof window !== 'undefined' && !!window.electronAPI
 // Look + colour choice shared by the poster editor and Match Helper custom entries
 export function useAutoPoster(title, year, filePath) {
   const stillOk = !!filePath && canReadVideo();
-  const styles = useMemo(() => (stillOk ? [...POSTER_STYLES, { id: 'still', label: 'Video still' }] : POSTER_STYLES), [stillOk]);
+  const styles = useMemo(() => (stillOk ? [...POSTER_STYLES, { id: 'still', label: tr("Video still") }] : POSTER_STYLES), [stillOk]);
   const [shift, setShift] = useState(0);
   const [style, setStyle] = useState(() => {
     const saved = localStorage.getItem(STYLE_KEY) || 'classic';
@@ -91,11 +92,11 @@ export const PosterStyleControls = ({ ap }) => {
 
 export const PosterPreview = ({ ap, src, testid }) => (
   src
-    ? <img src={src} alt="Auto-made poster" className="w-28 aspect-[2/3] rounded-md object-cover shadow-lg shadow-black/40 oc-chip-in" key={ap.key} data-testid={testid} />
+    ? <img src={src} alt={tr("Auto-made poster")} className="w-28 aspect-[2/3] rounded-md object-cover shadow-lg shadow-black/40 oc-chip-in" key={ap.key} data-testid={testid} />
     : (
       <div className="w-28 aspect-[2/3] rounded-md bg-secondary/60 border border-border/60 flex flex-col items-center justify-center gap-2 text-[10px] text-muted-foreground text-center px-2" data-testid={testid + '-loading'}>
         {ap.still.loading ? <Loader2 className="w-5 h-5 animate-spin text-primary" /> : <Film className="w-5 h-5" />}
-        {ap.still.loading ? 'Picking a still from the video…' : 'No still yet'}
+        {ap.still.loading ? tr("Picking a still from the video…") : tr("No still yet")}
       </div>
     )
 );
@@ -110,10 +111,10 @@ export const AutoPosterMaker = ({ title, year, filePath, onUse }) => {
     <div className="flex gap-3 items-start" data-testid="auto-poster-maker">
       <PosterPreview ap={ap} src={src} testid="auto-poster-preview" />
       <div className="flex-1 space-y-2">
-        <p className="text-xs text-muted-foreground leading-snug">A poster drawn from the title{year ? ' and year' : ''}{ap.styles.length > POSTER_STYLES.length ? ', or from a still in the video (pick one of six)' : ''}. Great for home videos or anything without artwork.</p>
+        <p className="text-xs text-muted-foreground leading-snug">{tr("A poster drawn from the title")}{year ? ' and year' : ''}{ap.styles.length > POSTER_STYLES.length ? ', or from a still in the video (pick one of six)' : ''}. Great for home videos or anything without artwork.</p>
         <PosterStyleControls ap={ap} />
         <Button size="sm" className="h-8 text-xs gap-1.5 w-full" onClick={use} disabled={busy || !src} data-testid="auto-poster-use-btn">
-          <Check className="w-3 h-3" /> Use this poster
+          <Check className="w-3 h-3" /> {tr("Use this poster")}
         </Button>
       </div>
     </div>

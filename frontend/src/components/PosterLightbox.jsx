@@ -5,6 +5,7 @@ import { thumbUrl } from "@/lib/tmdbMatcher";
 import { SlideshowControls, getSlideshowSpeed, setSlideshowSpeed } from "@/components/SlideshowControls";
 import { LobbyView, getComingSoonOn, recentlyAdded } from "@/components/LobbyView";
 import { readLibrary } from "@/lib/libraryStore";
+import { tr } from "@/lib/i18n";
 
 const IDLE_MS = 2500;
 
@@ -110,10 +111,10 @@ export const PosterLightbox = ({ movies, startMovie, onClose, onLobby, autoLobby
 
   const hide = idle ? ' opacity-0 pointer-events-none' : ' opacity-100';
   return createPortal(
-    <div role="dialog" data-state="open" aria-label="Enlarged poster" onMouseMove={wake}
+    <div role="dialog" data-state="open" aria-label={tr("Enlarged poster")} onMouseMove={wake}
       className={'oc-lightbox fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm flex items-center justify-center p-6' + (idle ? ' cursor-none' : '')}
       onClick={onClose} data-testid="poster-lightbox" data-playing={playing}>
-      <button type="button" onClick={onClose} className={'absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-opacity duration-500' + hide} aria-label="Close" data-testid="poster-lightbox-close">
+      <button type="button" onClick={onClose} className={'absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-opacity duration-500' + hide} aria-label={tr("Close")} data-testid="poster-lightbox-close">
         <X className="w-6 h-6 text-white" />
       </button>
       {many && <NavButton side="left" onClick={() => go(-1)} hide={hide} />}
@@ -140,7 +141,7 @@ const NavButton = ({ side, onClick, hide }) => {
   return (
     <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }}
       className={'absolute top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 transition-opacity duration-500 ' + (side === 'left' ? 'left-5' : 'right-5') + hide}
-      aria-label={side === 'left' ? 'Previous poster' : 'Next poster'} data-testid={`poster-lightbox-${side === 'left' ? 'prev' : 'next'}`}>
+      aria-label={side === 'left' ? tr("Previous poster") : tr("Next poster")} data-testid={`poster-lightbox-${side === 'left' ? 'prev' : 'next'}`}>
       <Icon className="w-7 h-7 text-white" />
     </button>
   );

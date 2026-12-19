@@ -13,6 +13,7 @@ import { THEMES, applyTheme, THEME_STORAGE_KEY } from "@/components/ThemeSelecto
 import { useLicense } from "@/context/LicenseContext";
 import DailyQuote from "@/components/DailyQuote";
 import packageJson from "../../package.json";
+import { tr } from "@/lib/i18n";
 
 var QF_LABELS = {
   'no-poster': 'No Poster', 'no-rating': 'No Rating',
@@ -128,7 +129,7 @@ export default function StatusBar({ left, dragging }) {
           <button
             onClick={function() { setShowThemePicker(!showThemePicker); }}
             className="flex items-center gap-1 text-neutral-300 hover:text-white transition-colors"
-            title="Quick theme switch"
+            title={tr("Quick theme switch")}
             data-testid="statusbar-theme-toggle"
           >
             <Palette className="w-3 h-3 text-purple-400" />
@@ -180,7 +181,7 @@ export default function StatusBar({ left, dragging }) {
                 textShadow: '0 0 2px rgba(255,215,0,0.3)',
                 boxShadow: '0 0 6px rgba(255,215,0,0.25), inset 0 1px 0 rgba(255,255,255,0.3)',
               }}
-              title="Pro License Active"
+              title={tr("Pro License Active")}
               data-testid="statusbar-pro-badge"
             >
               PRO
@@ -190,7 +191,7 @@ export default function StatusBar({ left, dragging }) {
         )}
 
         {/* Version */}
-        <div className="flex items-center gap-1 text-neutral-400" title="Obsidian Cinema version">
+        <div className="flex items-center gap-1 text-neutral-400" title={tr("Obsidian Cinema version")}>
           <Monitor className="w-3 h-3 text-neutral-400" />
           <span>v{packageJson.version}</span>
         </div>

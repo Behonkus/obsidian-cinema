@@ -1,3 +1,4 @@
+import { currentLanguage, TMDB_LANGUAGE } from "@/lib/i18n";
 // Smart TMDB matching + rich metadata + rate-limited concurrent fetching
 const TMDB_API = 'https://api.themoviedb.org/3';
 const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
@@ -142,9 +143,13 @@ async function throttle() {
   lastRequests.push(Date.now());
 }
 
+// Title details, synopses, taglines and posters come in the app's language; searches stay in English so matching isn't affected
+const DETAIL_PATH = /^\/(movie|tv|collection)\/\d+$/;
+
 export async function tmdbGet(path, apiKey, params = {}, attempt = 0, meta = null) {
   await throttle();
-  const qs = new URLSearchParams({ api_key: apiKey, ...params }).toString();
+  const lang = DETAIL_PATH.test(path) && !params.language && TMDB_LANGUAGE[currentLanguage];
+  const qs = new URLSearchParams({ api_key: apiKey, ...(lang ? { language: lang } : {}), ...params }).toString();
   try {
     const resp = await fetch(`${TMDB_API}${path}?${qs}`);
     if (resp.status === 429 && attempt < 4) {
@@ -357,6 +362,7 @@ export async function fetchMovieDetails(tmdbId, apiKey, meta = null) {
     original_title: d.original_title || null,
     original_language: d.original_language || null,
     tmdb_title: d.title || null,
+    meta_lang: currentLanguage,
     collection_name: d.belongs_to_collection ? d.belongs_to_collection.name : null,
     collection_id: d.belongs_to_collection ? d.belongs_to_collection.id : null,
     studios: (d.production_companies || []).slice(0, 3).map(c => c.name),
@@ -409,6 +415,7 @@ export async function fetchTvDetails(tvId, apiKey, meta = null) {
     original_title: d.original_name || null,
     original_language: d.original_language || null,
     tmdb_title: d.name || null,
+    meta_lang: currentLanguage,
     collection_name: null,
     collection_id: null,
     studios: (d.networks || []).slice(0, 3).map(n => n.name),

@@ -5,6 +5,7 @@ import { groupFranchises, franchiseStatus, useFranchiseInfo } from "@/lib/franch
 import { FranchiseTile } from "./FranchiseTile";
 import { FranchiseDetail } from "./FranchiseDetail";
 import { FranchiseSummary, MissingList } from "./FranchiseSummary";
+import { tr } from "@/lib/i18n";
 
 const PAGE = 60;
 
@@ -44,9 +45,9 @@ export const FranchiseVault = ({ scan, open, onOpenChange, movies, apiKey, start
       <DialogContent className="max-w-6xl max-h-[88vh] overflow-y-auto" data-testid="franchise-vault">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Library className="w-5 h-5 text-amber-400" /> Franchise Vault
+            <Library className="w-5 h-5 text-amber-400" /> {tr("Franchise Vault")}
             <span className="text-xs font-normal text-muted-foreground">sequels, prequels &amp; series you own</span>
-            {loading && <span className="ml-auto mr-6 text-[11px] font-normal text-muted-foreground flex items-center gap-1" data-testid="franchise-loading"><Loader2 className="w-3 h-3 animate-spin" /> Checking TMDB for every part… {loading.done}/{loading.total}</span>}
+            {loading && <span className="ml-auto mr-6 text-[11px] font-normal text-muted-foreground flex items-center gap-1" data-testid="franchise-loading"><Loader2 className="w-3 h-3 animate-spin" /> {tr("Checking TMDB for every part…")} {loading.done}/{loading.total}</span>}
           </DialogTitle>
         </DialogHeader>
         {!list.length ? (

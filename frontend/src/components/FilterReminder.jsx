@@ -1,5 +1,6 @@
 import { Filter, X } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { tr } from "@/lib/i18n";
 
 export const QF_LABELS = {
   favorites: t("Favorites"), "no-poster": t("No Poster"), "no-rating": t("No Rating"), "no-year": t("No Year"),
@@ -36,7 +37,7 @@ export const FilterReminder = ({ filter, searching, shown, total, onClear }) => 
 export const OutsideFilterHint = ({ count, filter, search, onShow }) => (
   <div className="oc-chip-in flex flex-col items-center gap-3 py-14 text-center" data-testid="outside-filter-hint">
     <p className="text-sm text-muted-foreground">
-      No <span className="text-foreground">{QF_LABELS[filter] || 'filtered'}</span> titles match “{search}”.
+      No <span className="text-foreground">{QF_LABELS[filter] || 'filtered'}</span> {tr("titles match “")}{search}”.
     </p>
     <button
       type="button"

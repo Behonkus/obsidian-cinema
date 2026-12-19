@@ -1,4 +1,5 @@
 import { Check, Crown } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 // Ring that fills as more of the franchise is owned; gold when complete
 export const ProgressRing = ({ owned, total, complete, size = 40 }) => {
@@ -30,7 +31,7 @@ export const FranchiseTile = ({ f, onClick, index }) => {
         ))}
         {f.complete && (
           <span className="absolute -top-1 -right-1 z-10 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 text-black text-[10px] font-bold px-2 py-0.5 shadow-[0_0_12px_rgba(251,191,36,0.6)]" data-testid={`franchise-complete-${f.id}`}>
-            <Crown className="w-3 h-3" /> Complete
+            <Crown className="w-3 h-3" /> {tr("Complete")}
           </span>
         )}
       </div>

@@ -5,6 +5,7 @@ import { Button } from "./ui/button";
 import { ReleaseHighlights } from "./ReleaseHighlights";
 import { fetchChangelog, notesToList, releasesBetween, SEEN_KEY, WHATS_NEW_DONE_EVENT } from "@/lib/changelog";
 import packageJson from "../../package.json";
+import { tr } from "@/lib/i18n";
 
 const DISMISS_KEY = "obsidian_cinema_update_prompt_dismissed";
 const RECHECK_MS = 6 * 60 * 60 * 1000;
@@ -87,14 +88,14 @@ export default function UpdatePrompt() {
     <>
       {!dismissed && (
         <div className="fixed bottom-10 right-5 z-[60] w-80 rounded-xl border border-border bg-card/95 backdrop-blur-xl shadow-2xl p-4 animate-in slide-in-from-bottom-4 fade-in duration-300" data-testid="update-ready-notice">
-          <button type="button" onClick={later} className="absolute top-2 right-2 p-1 rounded text-muted-foreground hover:text-foreground" aria-label="Later" data-testid="update-ready-dismiss">
+          <button type="button" onClick={later} className="absolute top-2 right-2 p-1 rounded text-muted-foreground hover:text-foreground" aria-label={tr("Later")} data-testid="update-ready-dismiss">
             <X className="w-4 h-4" />
           </button>
           <p className="text-sm font-semibold flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /> v{info.version} is ready</p>
-          <p className="text-xs text-muted-foreground mt-1">Restart now to update, or it installs next time you close the app.</p>
+          <p className="text-xs text-muted-foreground mt-1">{tr("Restart now to update, or it installs next time you close the app.")}</p>
           <div className="flex gap-2 mt-3">
-            <Button size="sm" onClick={restart} data-testid="update-ready-restart-btn"><RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Restart to update</Button>
-            <Button size="sm" variant="ghost" onClick={() => setNotesOpen(true)} data-testid="update-ready-notes-btn">What's new</Button>
+            <Button size="sm" onClick={restart} data-testid="update-ready-restart-btn"><RefreshCw className="w-3.5 h-3.5 mr-1.5" /> {tr("Restart to update")}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setNotesOpen(true)} data-testid="update-ready-notes-btn">{tr("What's new")}</Button>
           </div>
         </div>
       )}
@@ -106,8 +107,8 @@ export default function UpdatePrompt() {
           </DialogHeader>
           <ReleaseHighlights releases={releases} testId="update-prompt-highlights" />
           <DialogFooter className="gap-2">
-            <Button variant="outline" onClick={later} data-testid="update-prompt-later-btn">Later</Button>
-            <Button onClick={restart} data-testid="update-prompt-install-btn"><RefreshCw className="w-4 h-4 mr-2" /> Restart to update</Button>
+            <Button variant="outline" onClick={later} data-testid="update-prompt-later-btn">{tr("Later")}</Button>
+            <Button onClick={restart} data-testid="update-prompt-install-btn"><RefreshCw className="w-4 h-4 mr-2" /> {tr("Restart to update")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -124,11 +125,11 @@ const UpdateErrorDialog = ({ info, current, errorMsg, onClose }) => (
       </DialogHeader>
       <div className="flex gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200" data-testid="update-prompt-error">
         <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
-        <p>The update couldn't download automatically. Download v{info.version} from the release page instead, then run the installer — your library and settings are kept.{errorMsg ? <span className="block opacity-60 mt-1">{errorMsg}</span> : null}</p>
+        <p>{tr("The update couldn't download automatically. Download v")}{info.version} from the release page instead, then run the installer — your library and settings are kept.{errorMsg ? <span className="block opacity-60 mt-1">{errorMsg}</span> : null}</p>
       </div>
       <DialogFooter className="gap-2">
-        <Button variant="outline" onClick={onClose} data-testid="update-prompt-later-btn">Later</Button>
-        <Button onClick={() => window.electronAPI.openExternal(RELEASES_URL)} data-testid="update-prompt-open-download-btn"><ExternalLink className="w-4 h-4 mr-2" /> Open download page</Button>
+        <Button variant="outline" onClick={onClose} data-testid="update-prompt-later-btn">{tr("Later")}</Button>
+        <Button onClick={() => window.electronAPI.openExternal(RELEASES_URL)} data-testid="update-prompt-open-download-btn"><ExternalLink className="w-4 h-4 mr-2" /> {tr("Open download page")}</Button>
       </DialogFooter>
     </DialogContent>
   </Dialog>

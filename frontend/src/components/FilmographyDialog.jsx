@@ -4,6 +4,7 @@ import { Film, Users, Library, Loader2, ExternalLink } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { filmography, pairFilmography, missingFilms } from "@/lib/peopleStats";
+import { tr } from "@/lib/i18n";
 
 const TMDB_KEY = 'obsidian_cinema_tmdb_key';
 
@@ -42,10 +43,10 @@ const MissingFilms = ({ person, movies }) => {
   }, [person, movies]);
   return (
     <div className="pt-3 border-t border-border/60" data-testid="filmography-missing">
-      <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5">Well-known films not in your library</p>
-      {state.loading && <p className="text-xs text-muted-foreground flex items-center gap-1.5" data-testid="filmography-missing-loading"><Loader2 className="w-3 h-3 animate-spin" /> Looking up TMDB…</p>}
-      {!state.loading && state.noKey && <p className="text-xs text-muted-foreground">Add your TMDB API key in Settings to see these.</p>}
-      {!state.loading && !state.noKey && state.films.length === 0 && <p className="text-xs text-muted-foreground" data-testid="filmography-missing-empty">You have all their well-known films.</p>}
+      <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5">{tr("Well-known films not in your library")}</p>
+      {state.loading && <p className="text-xs text-muted-foreground flex items-center gap-1.5" data-testid="filmography-missing-loading"><Loader2 className="w-3 h-3 animate-spin" /> {tr("Looking up TMDB…")}</p>}
+      {!state.loading && state.noKey && <p className="text-xs text-muted-foreground">{tr("Add your TMDB API key in Settings to see these.")}</p>}
+      {!state.loading && !state.noKey && state.films.length === 0 && <p className="text-xs text-muted-foreground" data-testid="filmography-missing-empty">{tr("You have all their well-known films.")}</p>}
       <div className="space-y-1">
         {state.films.map((f, i) => (
           <Row key={f.id} poster={f.poster} title={f.title} rating={f.rating} onClick={() => openTmdb(f.id)} testId={'filmography-missing-' + i}
@@ -90,7 +91,7 @@ export const FilmographyDialog = ({ person, movies, onClose, onLeave }) => {
           </div>
           {films.length > 0 && (
             <Button size="sm" variant="outline" className="h-8 text-xs self-start mt-2" onClick={showInLibrary} data-testid="filmography-show-library">
-              <Library className="w-3.5 h-3.5 mr-1" /> Show all in Library
+              <Library className="w-3.5 h-3.5 mr-1" /> {tr("Show all in Library")}
             </Button>
           )}
         </DialogHeader>

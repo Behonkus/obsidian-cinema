@@ -12,7 +12,7 @@ export default function EmptyState({ type = "no-movies" }) {
     "no-directories": {
       icon: FolderOpen,
       title: "No Directories Added",
-      description: "Add movie directories to start building your library",
+      description: tr("Add movie directories to start building your library"),
       action: {
         label: "Add Directory",
         onClick: () => navigate("/directories"),
@@ -21,7 +21,7 @@ export default function EmptyState({ type = "no-movies" }) {
     "no-movies": {
       icon: Film,
       title: "No Movies Found",
-      description: "Add directories and scan for movie files to populate your library",
+      description: tr("Add directories and scan for movie files to populate your library"),
       action: {
         label: "Manage Directories",
         onClick: () => navigate("/directories"),
@@ -30,7 +30,7 @@ export default function EmptyState({ type = "no-movies" }) {
     "no-results": {
       icon: Film,
       title: "No Results Found",
-      description: "Try adjusting your search or filters",
+      description: tr("Try adjusting your search or filters"),
       action: null,
     },
   };

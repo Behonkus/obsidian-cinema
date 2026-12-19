@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { partsOf, partLabel, partSection, isMultiPart } from "@/lib/multiPart";
+import { tr } from "@/lib/i18n";
 
 // Pick which part to play
 export function PartsPlayDialog({ movie, onClose, onPlayPart }) {
@@ -13,7 +14,7 @@ export function PartsPlayDialog({ movie, onClose, onPlayPart }) {
       <DialogContent className="max-w-md" data-testid="parts-play-dialog">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Layers className="w-4 h-4 text-primary" />{movie?.title}</DialogTitle>
-          <DialogDescription>Choose a part to play</DialogDescription>
+          <DialogDescription>{tr("Choose a part to play")}</DialogDescription>
         </DialogHeader>
         {movie && <PartsList movie={movie} onPlayPart={(p) => { onPlayPart(movie, p); onClose(); }} />}
       </DialogContent>
@@ -94,12 +95,12 @@ export function PartsList({ movie, onPlayPart, onSplit, onSeriesInfo, seriesLoad
       </div>
       {onSeriesInfo && (
         <Button size="sm" variant="outline" className="h-7 text-xs w-full" onClick={onSeriesInfo} disabled={seriesLoading} data-testid="series-info-btn">
-          <Tv className="w-3 h-3 mr-1.5" /> {seriesLoading ? 'Looking up series…' : (movie.media_type === 'tv' ? 'Refresh series & episode info' : 'Get series & episode info')}
+          <Tv className="w-3 h-3 mr-1.5" /> {seriesLoading ? 'Looking up series…' : (movie.media_type === 'tv' ? tr("Refresh series & episode info") : tr("Get series & episode info"))}
         </Button>
       )}
       {onSplit && (
         <Button size="sm" variant="outline" className="h-7 text-xs w-full" onClick={onSplit} data-testid="split-parts-btn">
-          <Scissors className="w-3 h-3 mr-1.5" /> Split into separate cards
+          <Scissors className="w-3 h-3 mr-1.5" /> {tr("Split into separate cards")}
         </Button>
       )}
     </div>
@@ -113,7 +114,7 @@ function SuggestionGroup({ group, checked, onToggle, onDismiss }) {
         <Checkbox checked={checked} onCheckedChange={onToggle} data-testid="multipart-group-checkbox" />
         <span className="text-sm font-medium flex-1 truncate">{group.title}</span>
         <span className="text-[10px] text-muted-foreground">{group.show || group.movieExtras ? group.members.reduce((t, m) => t + partsOf(m).length, 0) + (group.show ? ' files · whole show' : ' files · movie + extras') : group.members.length + ' parts'}</span>
-        <Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={onDismiss} data-testid="multipart-dismiss-btn">Not multi-part</Button>
+        <Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={onDismiss} data-testid="multipart-dismiss-btn">{tr("Not multi-part")}</Button>
       </div>
       <div className="mt-1.5 pl-6 space-y-0.5">
         {group.members.map(m => (
@@ -137,7 +138,7 @@ export function MultiPartSuggestDialog({ open, onOpenChange, groups, onMerge, on
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Layers className="w-4 h-4 text-primary" />{heading || "Multi-Part Titles Found"}</DialogTitle>
           <DialogDescription>
-            These files look like parts of the same title (numbered Part / CD / Episode in one folder, or a show's Season and Extras folders). Merged parts share one card and count as one movie. No files are moved or changed, and you can split them again anytime.
+            {tr("These files look like parts of the same title (numbered Part / CD / Episode in one folder, or a show's Season and Extras folders). Merged parts share one card and count as one movie. No files are moved or changed, and you can split them again anytime.")}
           </DialogDescription>
         </DialogHeader>
         <div className="max-h-[50vh] overflow-y-auto space-y-2 pr-1">
@@ -148,7 +149,7 @@ export function MultiPartSuggestDialog({ open, onOpenChange, groups, onMerge, on
           ))}
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Close</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>{tr("Close")}</Button>
           <Button disabled={selected.length === 0} onClick={() => onMerge(selected)} data-testid="multipart-merge-selected-btn">
             Merge {selected.length} {selected.length === 1 ? 'title' : 'titles'}
           </Button>
@@ -200,7 +201,7 @@ export function MergePickerDialog({ movie, movies, onClose, onMerge }) {
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Type a title or file name..." className="pl-8" data-testid="merge-picker-search" />
+          <Input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr("Type a title or file name...")} className="pl-8" data-testid="merge-picker-search" />
           {query && <button className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setQuery('')}><X className="w-4 h-4 text-muted-foreground" /></button>}
         </div>
         <div className="max-h-72 overflow-y-auto space-y-1 pr-1">
@@ -219,10 +220,10 @@ export function MergePickerDialog({ movie, movies, onClose, onMerge }) {
               </label>
             );
           })}
-          {query.trim().length >= 2 && results.length === 0 && <p className="text-xs text-muted-foreground p-2">No matching cards</p>}
+          {query.trim().length >= 2 && results.length === 0 && <p className="text-xs text-muted-foreground p-2">{tr("No matching cards")}</p>}
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={close}>Cancel</Button>
+          <Button variant="outline" onClick={close}>{tr("Cancel")}</Button>
           <Button disabled={intoOther ? !target : pickedIds.length === 0} onClick={confirm} data-testid="merge-picker-confirm-btn">
             {intoOther ? (target ? `Merge into "${target.title}"` : 'Pick a card') : `Merge ${pickedIds.length > 0 ? pickedIds.length + ' ' : ''}into this card`}
           </Button>

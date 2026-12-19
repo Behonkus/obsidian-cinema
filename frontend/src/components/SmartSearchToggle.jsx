@@ -2,19 +2,20 @@ import { t } from "@/lib/i18n";
 import { Sparkles, Info } from "lucide-react";
 import { Portal as HoverCardPortal } from "@radix-ui/react-hover-card";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card";
+import { tr } from "@/lib/i18n";
 
 const Explainer = ({ tags }) => (
   <div className="space-y-2 text-xs leading-relaxed" data-testid="smart-search-help">
-    <p className="font-semibold text-sm flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-primary" /> Smart Search</p>
-    <p className="text-muted-foreground">Describe what happens in a movie instead of its name. Smart Search looks through synopses, taglines, genres and TMDB story tags.</p>
+    <p className="font-semibold text-sm flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-primary" /> {tr("Smart Search")}</p>
+    <p className="text-muted-foreground">{tr("Describe what happens in a movie instead of its name. Smart Search looks through synopses, taglines, genres and TMDB story tags.")}</p>
     <ul className="space-y-0.5">
       <li>• <span className="text-foreground">shark</span></li>
-      <li>• <span className="text-foreground">fast car movies</span> (also finds racing and chases)</li>
-      <li>• <span className="text-foreground">relationships with prisoners</span></li>
+      <li>• <span className="text-foreground">{tr("fast car movies")}</span> {tr("(also finds racing and chases)")}</li>
+      <li>• <span className="text-foreground">{tr("relationships with prisoners")}</span></li>
     </ul>
-    <p className="text-muted-foreground">Best matches come first, and it works offline.</p>
+    <p className="text-muted-foreground">{tr("Best matches come first, and it works offline.")}</p>
     <p className="text-[11px] text-muted-foreground border-t border-border pt-2" data-testid="smart-search-tag-status">
-      {tags.running ? `Gathering story tags in the background: ${tags.done} of ${tags.total}` : tags.total ? 'Story tags are up to date.' : 'Story tags are gathered for matched titles once a TMDB key is set.'}
+      {tags.running ? `Gathering story tags in the background: ${tags.done} of ${tags.total}` : tags.total ? tr("Story tags are up to date.") : tr("Story tags are gathered for matched titles once a TMDB key is set.")}
     </p>
   </div>
 );
@@ -27,7 +28,7 @@ export const SmartSearchToggle = ({ on, onToggle, tags }) => (
     </button>
     <HoverCard openDelay={150} closeDelay={100}>
       <HoverCardTrigger asChild>
-        <button type="button" className="p-1 text-muted-foreground hover:text-foreground transition-colors" aria-label="What is Smart Search?" data-testid="smart-search-info">
+        <button type="button" className="p-1 text-muted-foreground hover:text-foreground transition-colors" aria-label={tr("What is Smart Search?")} data-testid="smart-search-info">
           <Info className="w-3.5 h-3.5" />
         </button>
       </HoverCardTrigger>

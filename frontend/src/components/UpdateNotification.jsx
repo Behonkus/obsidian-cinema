@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Download, RefreshCw, X, Sparkles, ArrowDownToLine, CheckCircle2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Progress } from "./ui/progress";
+import { tr } from "@/lib/i18n";
 
 // Check if running in Electron
 const isElectron = () => {
@@ -108,7 +109,7 @@ export default function UpdateNotification() {
             <div className="px-4 py-3 bg-gradient-to-r from-purple-500/20 to-blue-500/20 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-purple-400" />
-                <span className="font-medium text-sm">Update Available</span>
+                <span className="font-medium text-sm">{tr("Update Available")}</span>
               </div>
               <Button
                 variant="ghost"
@@ -126,7 +127,7 @@ export default function UpdateNotification() {
                 <>
                   <div className="space-y-1">
                     <p className="text-sm">
-                      <span className="text-muted-foreground">New version:</span>{' '}
+                      <span className="text-muted-foreground">{tr("New version:")}</span>{' '}
                       <span className="font-medium text-purple-400">v{updateData.version}</span>
                     </p>
                     {currentVersion && (
@@ -150,7 +151,7 @@ export default function UpdateNotification() {
                     size="sm"
                   >
                     <Download className="w-4 h-4 mr-2" />
-                    Download Update
+                    {tr("Download Update")}
                   </Button>
                 </>
               )}
@@ -159,13 +160,13 @@ export default function UpdateNotification() {
                 <>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Downloading...</span>
+                      <span className="text-muted-foreground">{tr("Downloading...")}</span>
                       <span className="font-medium">{Math.round(downloadProgress)}%</span>
                     </div>
                     <Progress value={downloadProgress} className="h-2" />
                   </div>
                   <p className="text-xs text-muted-foreground text-center">
-                    Please wait while the update downloads
+                    {tr("Please wait while the update downloads")}
                   </p>
                 </>
               )}
@@ -174,11 +175,11 @@ export default function UpdateNotification() {
                 <>
                   <div className="flex items-center gap-2 text-green-400">
                     <CheckCircle2 className="w-5 h-5" />
-                    <span className="font-medium">Update Ready!</span>
+                    <span className="font-medium">{tr("Update Ready!")}</span>
                   </div>
                   <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20">
                     <p className="text-xs text-amber-300">
-                      The app will close and reopen. This is normal — not a crash.
+                      {tr("The app will close and reopen. This is normal — not a crash.")}
                     </p>
                   </div>
                   <Button 
@@ -187,7 +188,7 @@ export default function UpdateNotification() {
                     size="sm"
                   >
                     <RefreshCw className="w-4 h-4 mr-2" />
-                    Restart & Update
+                    {tr("Restart & Update")}
                   </Button>
                 </>
               )}
@@ -195,9 +196,9 @@ export default function UpdateNotification() {
               {installing && (
                 <div className="flex flex-col items-center gap-2 py-3">
                   <RefreshCw className="w-6 h-6 animate-spin text-primary" />
-                  <span className="text-sm font-medium">Installing update...</span>
+                  <span className="text-sm font-medium">{tr("Installing update...")}</span>
                   <p className="text-xs text-muted-foreground text-center">
-                    The app will close and reopen. This is normal.
+                    {tr("The app will close and reopen. This is normal.")}
                   </p>
                 </div>
               )}
@@ -205,7 +206,7 @@ export default function UpdateNotification() {
               {updateStatus === 'checking' && (
                 <div className="flex items-center justify-center gap-2 py-2">
                   <RefreshCw className="w-4 h-4 animate-spin text-muted-foreground" />
-                  <span className="text-sm text-muted-foreground">Checking for updates...</span>
+                  <span className="text-sm text-muted-foreground">{tr("Checking for updates...")}</span>
                 </div>
               )}
 
@@ -248,7 +249,7 @@ export default function UpdateNotification() {
             {updateStatus === 'available' && (
               <div className="px-4 py-2 bg-secondary/20 border-t border-border">
                 <p className="text-xs text-muted-foreground text-center">
-                  You can continue using the app while downloading
+                  {tr("You can continue using the app while downloading")}
                 </p>
               </div>
             )}

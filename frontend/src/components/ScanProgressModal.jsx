@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -146,10 +147,10 @@ export default function ScanProgressModal({ isOpen, onClose, onComplete }) {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FolderSearch className="w-5 h-5 text-primary" />
-            Scan Directories
+            {tr("Scan Directories")}
           </DialogTitle>
           <DialogDescription>
-            Scanning your directories for movie files
+            {tr("Scanning your directories for movie files")}
           </DialogDescription>
         </DialogHeader>
 
@@ -160,11 +161,11 @@ export default function ScanProgressModal({ isOpen, onClose, onComplete }) {
                 <FolderSearch className="w-8 h-8 text-primary" />
               </div>
               <p className="text-muted-foreground mb-4">
-                Ready to scan all directories for new movies.
+                {tr("Ready to scan all directories for new movies.")}
               </p>
               <Button onClick={startScan} className="gap-2" data-testid="start-scan-btn">
                 <RefreshCw className="w-4 h-4" />
-                Start Scan
+                {tr("Start Scan")}
               </Button>
             </div>
           )}
@@ -173,7 +174,7 @@ export default function ScanProgressModal({ isOpen, onClose, onComplete }) {
             <>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Directories</span>
+                  <span className="text-muted-foreground">{tr("Directories")}</span>
                   <span className="font-medium">
                     {progress.directories_scanned} / {progress.directories_total || "..."}
                   </span>
@@ -197,13 +198,13 @@ export default function ScanProgressModal({ isOpen, onClose, onComplete }) {
                   <div className="text-2xl font-bold text-foreground">
                     {progress.files_found}
                   </div>
-                  <div className="text-xs text-muted-foreground">Files Found</div>
+                  <div className="text-xs text-muted-foreground">{tr("Files Found")}</div>
                 </div>
                 <div className="p-4 rounded-lg bg-green-500/10 text-center">
                   <div className="text-2xl font-bold text-green-400">
                     {progress.movies_added}
                   </div>
-                  <div className="text-xs text-muted-foreground">Movies Added</div>
+                  <div className="text-xs text-muted-foreground">{tr("Movies Added")}</div>
                 </div>
               </div>
 
@@ -223,16 +224,16 @@ export default function ScanProgressModal({ isOpen, onClose, onComplete }) {
               <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
                 <Check className="w-8 h-8 text-green-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Scan Complete!</h3>
+              <h3 className="text-lg font-semibold mb-2">{tr("Scan Complete!")}</h3>
               
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div className="p-4 rounded-lg bg-secondary/20 text-center">
                   <div className="text-2xl font-bold">{progress.files_found}</div>
-                  <div className="text-xs text-muted-foreground">Files Found</div>
+                  <div className="text-xs text-muted-foreground">{tr("Files Found")}</div>
                 </div>
                 <div className="p-4 rounded-lg bg-green-500/10 text-center">
                   <div className="text-2xl font-bold text-green-400">{progress.movies_added}</div>
-                  <div className="text-xs text-muted-foreground">New Movies</div>
+                  <div className="text-xs text-muted-foreground">{tr("New Movies")}</div>
                 </div>
               </div>
 
@@ -254,7 +255,7 @@ export default function ScanProgressModal({ isOpen, onClose, onComplete }) {
 
               <Button onClick={handleClose} className="gap-2">
                 <Check className="w-4 h-4" />
-                Done
+                {tr("Done")}
               </Button>
             </div>
           )}
@@ -264,10 +265,10 @@ export default function ScanProgressModal({ isOpen, onClose, onComplete }) {
               <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4">
                 <AlertCircle className="w-8 h-8 text-red-400" />
               </div>
-              <p className="text-red-400 mb-4">An error occurred during the scan.</p>
+              <p className="text-red-400 mb-4">{tr("An error occurred during the scan.")}</p>
               <div className="flex justify-center gap-2">
-                <Button variant="outline" onClick={handleClose}>Close</Button>
-                <Button onClick={startScan}>Retry</Button>
+                <Button variant="outline" onClick={handleClose}>{tr("Close")}</Button>
+                <Button onClick={startScan}>{tr("Retry")}</Button>
               </div>
             </div>
           )}

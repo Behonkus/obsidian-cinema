@@ -36,6 +36,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "sonner";
 import { HelpLink } from "@/components/HelpLink";
+import { tr } from "@/lib/i18n";
 
 var SKIP_NAMING_TIP_KEY = 'obsidian_cinema_skip_naming_tip';
 
@@ -72,7 +73,7 @@ function ScanningOverlay({ path, elapsed }) {
           <Loader2 className="w-10 h-10 text-primary mx-auto" />
         </motion.div>
         <div>
-          <p className="font-medium text-foreground">Scanning in progress</p>
+          <p className="font-medium text-foreground">{tr("Scanning in progress")}</p>
           <AnimatePresence mode="wait">
             <motion.p
               key={msgIndex}
@@ -86,7 +87,7 @@ function ScanningOverlay({ path, elapsed }) {
           </AnimatePresence>
         </div>
         <div className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
-          <span>Elapsed: {timeStr}</span>
+          <span>{tr("Elapsed:")} {timeStr}</span>
           <span className="w-1 h-1 rounded-full bg-muted-foreground" />
           <span className="font-mono truncate max-w-[200px]">{path}</span>
         </div>
@@ -169,7 +170,7 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
       setDrives(driveList);
     } catch (err) {
       console.error('Failed to get drives:', err);
-      toast.error('Failed to get drives');
+      toast.error(tr("Failed to get drives"));
     }
   };
 
@@ -196,14 +197,14 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
 
   var chooseWithWindows = async function() {
     try {
-      var res = await window.electronAPI.openFolderDialog({ properties: ['openDirectory', 'multiSelections'], title: 'Choose one or more folders with your movie files' });
+      var res = await window.electronAPI.openFolderDialog({ properties: ['openDirectory', 'multiSelections'], title: tr("Choose one or more folders with your movie files") });
       if (!res || res.canceled || !res.filePaths || !res.filePaths.length) return;
       var picks = res.filePaths;
       // Several picked: queue all but the last, open the last one
       if (picks.length > 1) setQueue(function(q) { return q.concat(picks.slice(0, -1).filter(function(d) { return q.indexOf(d) < 0; })); });
       navigateTo(picks[picks.length - 1]);
     } catch (err) {
-      toast.error('Could not open the Windows folder picker');
+      toast.error(tr("Could not open the Windows folder picker"));
     }
   };
 
@@ -218,7 +219,7 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
 
   var scanCurrentFolder = async function() {
     if (!targets.length) {
-      toast.error('Please select a folder first');
+      toast.error(tr("Please select a folder first"));
       return;
     }
 
@@ -231,9 +232,9 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
       }
 
       if (movies.length > 0) {
-        toast.success('Found ' + movies.length + ' video files in ' + scanElapsed + 's!');
+        toast.success(tr("Found ") + movies.length + ' video files in ' + scanElapsed + 's!');
       } else {
-        toast.info(targets.length > 1 ? 'No video files found in these folders.' : 'No video files found in this folder.');
+        toast.info(targets.length > 1 ? tr("No video files found in these folders.") : tr("No video files found in this folder."));
       }
 
       if (onMoviesFound && movies.length > 0) {
@@ -245,7 +246,7 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
       setQueue([]);
     } catch (err) {
       console.error('Scan failed:', err);
-      toast.error('Failed to scan folder');
+      toast.error(tr("Failed to scan folder"));
     } finally {
       setScanning(false);
     }
@@ -305,7 +306,7 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
 
   return (
     <>
-      {openSignal === undefined && <Button onClick={handleBrowseClick} className="oc-cta gap-2 h-9 rounded-full px-4 text-xs" data-testid={testId || "browse-local-drives-btn"} title="Browse local and network drives for a folder of your movie files">
+      {openSignal === undefined && <Button onClick={handleBrowseClick} className="oc-cta gap-2 h-9 rounded-full px-4 text-xs" data-testid={testId || "browse-local-drives-btn"} title={tr("Browse local and network drives for a folder of your movie files")}>
         <FolderOpen className="w-4 h-4" />
         {label || 'Add Folder'}
       </Button>}
@@ -314,15 +315,15 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
       <AlertDialog open={showNamingTip} onOpenChange={function(open) { if (!open) { setShowNamingTip(false); setNamingTipDontShow(false); } }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Naming Tip for Best Results</AlertDialogTitle>
+            <AlertDialogTitle>{tr("Naming Tip for Best Results")}</AlertDialogTitle>
             <AlertDialogDescription>
               For the best title import and poster fetch results, name your movie files as:
               <code className="block mt-2 mb-1 px-3 py-2 bg-secondary rounded text-sm font-mono text-foreground">
-                Movie Title (Year).ext
+                {tr("Movie Title (Year).ext")}
               </code>
               For example: <code className="px-1.5 py-0.5 bg-secondary rounded text-xs font-mono text-foreground">The Dark Knight (2008).mkv</code>
               <span className="block mt-2 text-muted-foreground">
-                Including the year in parentheses helps TMDB match the correct movie, especially for remakes or common titles.
+                {tr("Including the year in parentheses helps TMDB match the correct movie, especially for remakes or common titles.")}
               </span>
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -334,11 +335,11 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
               className="w-4 h-4 rounded border-border accent-primary"
               data-testid="skip-naming-tip-checkbox"
             />
-            <span className="text-xs text-muted-foreground">Don't show this again</span>
+            <span className="text-xs text-muted-foreground">{tr("Don't show this again")}</span>
           </label>
           <AlertDialogFooter>
             <AlertDialogAction onClick={confirmNamingTip} data-testid="confirm-naming-tip-btn">
-              Got it, continue
+              {tr("Got it, continue")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -349,11 +350,11 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <HardDrive className="w-5 h-5" />
-              Add Folders
-              <HelpLink chapter="adding" label="Adding your collection" />
+              {tr("Add Folders")}
+              <HelpLink chapter="adding" label={tr("Adding your collection")} />
             </DialogTitle>
             <DialogDescription>
-              Choose what the folders contain, pick one or more folders, then scan
+              {tr("Choose what the folders contain, pick one or more folders, then scan")}
             </DialogDescription>
           </DialogHeader>
 
@@ -361,11 +362,11 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
             {scanning && <ScanningOverlay path={targets.length > 1 ? targets.length + " folders" : (targets[0] || currentPath)} elapsed={scanElapsed} />}
 
             <div className={'rounded-lg p-3 border transition-colors ' + (importType ? 'border-border bg-secondary/30' : 'border-amber-500/50 bg-amber-500/5')} data-testid="scan-type-step">
-              <p className="text-xs font-medium mb-2 flex items-center gap-1">{importType ? 'Step 1 · Folder type' : 'Step 1 · Choose what this folder contains'} <HelpLink chapter="types" label="Folder types" /></p>
+              <p className="text-xs font-medium mb-2 flex items-center gap-1">{importType ? tr("Step 1 · Folder type") : tr("Step 1 · Choose what this folder contains")} <HelpLink chapter="types" label={tr("Folder types")} /></p>
               <ImportTypePicker value={importType} onChange={setImportType} testPrefix="scan-type" />
             </div>
 
-            <p className="text-xs font-medium">Step 2 · Pick the folder</p>
+            <p className="text-xs font-medium">{tr("Step 2 · Pick the folder")}</p>
             <form className="flex items-center gap-2 min-w-0" onSubmit={function(e) { e.preventDefault(); navigateTo(typedPath); }}>
               <Input
                 value={typedPath}
@@ -379,11 +380,11 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
                 Go <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Button>
               <Button type="button" variant="outline" size="sm" onClick={goUp} disabled={!currentPath || scanning} data-testid="browse-up-btn">
-                Up
+                {tr("Up")}
               </Button>
             </form>
             <Button type="button" variant="secondary" size="sm" className="w-full gap-2" onClick={chooseWithWindows} disabled={scanning} data-testid="choose-with-windows-btn">
-              <FolderSearch className="w-4 h-4" /> Choose with Windows…
+              <FolderSearch className="w-4 h-4" /> {tr("Choose with Windows…")}
             </Button>
 
             <ScrollArea className="h-[220px] border rounded-lg p-2">
@@ -393,7 +394,7 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
                 </div>
               ) : !currentPath ? (
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground mb-2">Select a drive:</p>
+                  <p className="text-sm text-muted-foreground mb-2">{tr("Select a drive:")}</p>
                   {driveButtons}
                 </div>
               ) : (
@@ -401,11 +402,11 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
                   {listError ? (
                     <div className="text-center py-8 space-y-1" data-testid="browse-error">
                       <p className="text-sm text-destructive">{listError}: <span className="font-mono">{currentPath}</span></p>
-                      <p className="text-xs text-muted-foreground">Check the path, or use Choose with Windows… Network drives may not show when the app runs as administrator.</p>
+                      <p className="text-xs text-muted-foreground">{tr("Check the path, or use Choose with Windows… Network drives may not show when the app runs as administrator.")}</p>
                     </div>
                   ) : items.length === 0 ? (
                     <p className="text-sm text-muted-foreground text-center py-8" data-testid="browse-empty">
-                      This folder is empty
+                      {tr("This folder is empty")}
                     </p>
                   ) : itemButtons}
                 </div>
@@ -421,16 +422,16 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
                     <div key={d} className="flex items-center gap-2 min-w-0" data-testid="browse-target">
                       <p className="font-mono text-xs truncate flex-1" title={d}>{d}</p>
                       {queued && (
-                        <button type="button" onClick={function() { setQueue(function(q) { return q.filter(function(x) { return x !== d; }); }); }} className="text-[10px] text-muted-foreground hover:text-destructive shrink-0" data-testid="browse-target-remove">Remove</button>
+                        <button type="button" onClick={function() { setQueue(function(q) { return q.filter(function(x) { return x !== d; }); }); }} className="text-[10px] text-muted-foreground hover:text-destructive shrink-0" data-testid="browse-target-remove">{tr("Remove")}</button>
                       )}
                     </div>
                   );
                 })}
                 <div className="flex items-center justify-between gap-2 pt-1">
-                  <p className="text-[10px] text-muted-foreground/70">All subfolders (seasons, extras…) are included.</p>
+                  <p className="text-[10px] text-muted-foreground/70">{tr("All subfolders (seasons, extras…) are included.")}</p>
                   {currentOk && (
                     <Button type="button" variant="ghost" size="sm" className="h-6 px-2 text-[11px] gap-1" onClick={queueCurrent} data-testid="browse-add-another">
-                      <FolderPlus className="w-3 h-3" /> Add another folder
+                      <FolderPlus className="w-3 h-3" /> {tr("Add another folder")}
                     </Button>
                   )}
                 </div>
@@ -440,7 +441,7 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
 
           <DialogFooter className="flex-col sm:flex-row gap-2 shrink-0">
             <Button variant="outline" onClick={function() { setIsOpen(false); setImportType(null); setQueue([]); }} disabled={scanning} className="w-full sm:w-auto">
-              Cancel
+              {tr("Cancel")}
             </Button>
             <Button 
               onClick={scanCurrentFolder}
@@ -451,12 +452,12 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
               {scanning ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  Scanning...
+                  {tr("Scanning...")}
                 </>
               ) : (
                 <>
                   <Search className="w-4 h-4" />
-                  {!importType ? 'Choose a type first' : (targets.length > 1 ? 'Scan ' + targets.length + ' folders' : importType !== 'movies' ? 'Scan for Shows' : 'Scan for Movies')}
+                  {!importType ? 'Choose a type first' : (targets.length > 1 ? 'Scan ' + targets.length + ' folders' : importType !== 'movies' ? tr("Scan for Shows") : tr("Scan for Movies"))}
                 </>
               )}
             </Button>

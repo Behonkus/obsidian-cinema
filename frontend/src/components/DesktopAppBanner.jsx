@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { tr } from "@/lib/i18n";
 
 export default function DesktopAppBanner({ onDismiss, isPro, hasLicense }) {
   return (
@@ -36,16 +37,16 @@ export default function DesktopAppBanner({ onDismiss, isPro, hasLicense }) {
             <div className="flex-1 space-y-3">
               <div className="flex items-center gap-2">
                 <h3 className="text-lg font-semibold text-foreground">
-                  Download the Desktop App
+                  {tr("Download the Desktop App")}
                 </h3>
                 <span className="px-2 py-0.5 text-xs font-medium bg-purple-500/20 text-purple-300 rounded-full">
-                  Recommended
+                  {tr("Recommended")}
                 </span>
               </div>
               
               <p className="text-sm text-muted-foreground">
-                Access your local movie collection directly. The desktop app can scan drives like 
-                <span className="font-mono text-purple-400 mx-1">C:\Movies</span>, 
+                {tr("Access your local movie collection directly. The desktop app can scan drives like")}
+                <span className="font-mono text-purple-400 mx-1">{tr("C:\\Movies")}</span>, 
                 <span className="font-mono text-purple-400 mx-1">D:\</span>, 
                 <span className="font-mono text-purple-400 mx-1">S:\</span>, 
                 and external USB drives.
@@ -58,8 +59,8 @@ export default function DesktopAppBanner({ onDismiss, isPro, hasLicense }) {
                     <HardDrive className="w-3 h-3 text-green-400" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-foreground">Local Drives</p>
-                    <p className="text-xs text-muted-foreground">Scan C:, D:, S:, USB</p>
+                    <p className="text-sm font-medium text-foreground">{tr("Local Drives")}</p>
+                    <p className="text-xs text-muted-foreground">{tr("Scan C:, D:, S:, USB")}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
@@ -67,8 +68,8 @@ export default function DesktopAppBanner({ onDismiss, isPro, hasLicense }) {
                     <FolderOpen className="w-3 h-3 text-green-400" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-foreground">Network Shares</p>
-                    <p className="text-xs text-muted-foreground">Access \\server\movies</p>
+                    <p className="text-sm font-medium text-foreground">{tr("Network Shares")}</p>
+                    <p className="text-xs text-muted-foreground">{tr("Access \\\\server\\movies")}</p>
                   </div>
                 </div>
               </div>
@@ -82,18 +83,18 @@ export default function DesktopAppBanner({ onDismiss, isPro, hasLicense }) {
                 onClick={() => window.location.href = '/upgrade'}
               >
                 <Download className="w-4 h-4" />
-                Download for Windows
+                {tr("Download for Windows")}
                 <ChevronRight className="w-4 h-4" />
               </Button>
               
               {isPro ? (
                 <p className="text-xs text-green-400 text-center flex items-center justify-center gap-1">
                   <Crown className="w-3 h-3" />
-                  Pro: No library size limit
+                  {tr("Pro: No library size limit")}
                 </p>
               ) : (
                 <p className="text-xs text-muted-foreground text-center">
-                  Free: up to 500 of your files • <span className="text-purple-400 cursor-pointer hover:underline" onClick={() => window.location.href = '/upgrade'}>Upgrade to remove the limit</span>
+                  Free: up to 500 of your files • <span className="text-purple-400 cursor-pointer hover:underline" onClick={() => window.location.href = '/upgrade'}>{tr("Upgrade to remove the limit")}</span>
                 </p>
               )}
             </div>
@@ -104,7 +105,7 @@ export default function DesktopAppBanner({ onDismiss, isPro, hasLicense }) {
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <Globe className="w-3 h-3" />
               <span>
-                <strong className="text-foreground">This web portal</strong> is for account management, payments, and license keys. 
+                <strong className="text-foreground">{tr("This web portal")}</strong> {tr("is for account management, payments, and license keys.")}
                 For scanning local movie files, use the desktop app.
               </span>
             </div>

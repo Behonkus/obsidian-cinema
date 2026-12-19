@@ -49,6 +49,7 @@ import {
   Cell,
   CartesianGrid,
 } from "recharts";
+import { tr } from "@/lib/i18n";
 
 const DIRS_KEY = 'obsidian_cinema_local_dirs';
 const TRASH_KEY = 'obsidian_cinema_trash';
@@ -88,7 +89,7 @@ function DecadeChart({ data }) {
   return (
     <Card>
       <CardHeader className="pb-1 pt-3 px-4">
-        <CardTitle className="text-sm font-medium text-muted-foreground">Movies by Decade</CardTitle>
+        <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Movies by Decade")}</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
         <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
@@ -110,7 +111,7 @@ function RatingChart({ data }) {
   return (
     <Card>
       <CardHeader className="pb-1 pt-3 px-4">
-        <CardTitle className="text-sm font-medium text-muted-foreground">Rating Distribution</CardTitle>
+        <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Rating Distribution")}</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
         <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
@@ -133,7 +134,7 @@ function FormatChart({ data }) {
   return (
     <Card className="h-full">
       <CardHeader className="pb-1 pt-3 px-4">
-        <CardTitle className="text-sm font-medium text-muted-foreground">File Formats</CardTitle>
+        <CardTitle className="text-sm font-medium text-muted-foreground">{tr("File Formats")}</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
         <div className="space-y-2.5">
@@ -165,7 +166,7 @@ function DirectoryChart({ data }) {
   return (
     <Card>
       <CardHeader className="pb-1 pt-3 px-4">
-        <CardTitle className="text-sm font-medium text-muted-foreground">Movies per Directory</CardTitle>
+        <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Movies per Directory")}</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
         <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
@@ -202,7 +203,7 @@ function TopRatedList({ movies }) {
       <CardContent className="p-4">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Trophy className="w-4 h-4 text-amber-400" />
-          <span className="text-sm font-medium">Top Rated</span>
+          <span className="text-sm font-medium">{tr("Top Rated")}</span>
         </div>
         <div className="space-y-1.5">{rows}</div>
       </CardContent>
@@ -226,7 +227,7 @@ function RecentList({ movies }) {
   return (
     <div className="pt-3 border-t border-border/50">
       <p className="text-xs font-medium text-muted-foreground mb-2 flex items-center gap-1">
-        <Clock className="w-3 h-3" /> Recently Added
+        <Clock className="w-3 h-3" /> {tr("Recently Added")}
       </p>
       {rows}
     </div>
@@ -253,7 +254,7 @@ function LowestRatedList({ movies }) {
       <CardContent className="p-4">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <ThumbsDown className="w-4 h-4 text-red-400" />
-          <span className="text-sm font-medium">Lowest Rated</span>
+          <span className="text-sm font-medium">{tr("Lowest Rated")}</span>
         </div>
         <div className="space-y-1.5">{rows}</div>
       </CardContent>
@@ -268,13 +269,13 @@ function GenreTotals({ data }) {
       <CardHeader className="pb-1 pt-3 px-4">
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
           <Tag className="w-3.5 h-3.5" />
-          Genre Totals
+          {tr("Genre Totals")}
           {data && data.length > 0 && <Badge variant="secondary" className="text-[10px] h-4 px-1.5">{data.length} genres</Badge>}
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
         {!data || data.length === 0 ? (
-          <p className="text-xs text-muted-foreground py-4 text-center">No genre data yet. Fetch metadata from TMDB to see genre stats.</p>
+          <p className="text-xs text-muted-foreground py-4 text-center">{tr("No genre data yet. Fetch metadata from TMDB to see genre stats.")}</p>
         ) : (
           <div className="space-y-1.5">
             {data.map((item, i) => {
@@ -300,7 +301,7 @@ function GrowthChart({ data }) {
   return (
     <Card>
       <CardHeader className="pb-1 pt-3 px-4">
-        <CardTitle className="text-sm font-medium text-muted-foreground">Library Growth</CardTitle>
+        <CardTitle className="text-sm font-medium text-muted-foreground">{tr("Library Growth")}</CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
         <DrawIn height={180}><ResponsiveContainer width="100%" height={180}>
@@ -342,12 +343,12 @@ function RandomPicker({ movies }) {
       <CardContent className="p-4 space-y-3 h-full flex flex-col">
         <div className="flex items-center gap-2 text-muted-foreground">
           <Dice5 className="w-4 h-4 text-purple-400" />
-          <span className="text-sm font-medium">What Should I Watch?</span>
+          <span className="text-sm font-medium">{tr("What Should I Watch?")}</span>
         </div>
         <div className="flex-1" />
         <Button variant="outline" className="w-full gap-2" onClick={rollRandom} disabled={spinning} data-testid="random-picker-btn">
           <Sparkles className={"w-4 h-4 " + (spinning ? 'animate-spin' : '')} />
-          {spinning ? 'Picking...' : 'Pick a Random Movie'}
+          {spinning ? tr("Picking...") : tr("Pick a Random Movie")}
         </Button>
         {pick && (
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-3 p-3 rounded-lg bg-primary/10 border border-primary/20">
@@ -375,7 +376,7 @@ function MostAppearingActors({ actors, onPick }) {
       <CardContent className="p-4">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Users className="w-4 h-4 text-blue-400" />
-          <span className="text-sm font-medium">Most Appearing Actors</span>
+          <span className="text-sm font-medium">{tr("Most Appearing Actors")}</span>
         </div>
         <div className="space-y-1.5">
         {actors.map(function(actor, i) {
@@ -405,7 +406,7 @@ function TopRatedActors({ actors, onPick }) {
       <CardContent className="p-4">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Star className="w-4 h-4 text-amber-400" />
-          <span className="text-sm font-medium">Top-Rated Actors</span>
+          <span className="text-sm font-medium">{tr("Top-Rated Actors")}</span>
         </div>
         <div className="space-y-1.5">
         {actors.map(function(actor, i) {
@@ -436,7 +437,7 @@ function GenreChameleons({ actors, onPick }) {
       <CardContent className="p-4">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Sparkles className="w-4 h-4 text-emerald-400" />
-          <span className="text-sm font-medium">Genre Chameleons</span>
+          <span className="text-sm font-medium">{tr("Genre Chameleons")}</span>
         </div>
         <div className="space-y-1.5">
         {actors.map(function(actor, i) {
@@ -738,13 +739,13 @@ export default function StatsPage() {
     return (
       <div className="p-6" data-testid="stats-page">
         <h1 className="text-2xl font-bold flex items-center gap-2 mb-6">
-          <BarChart3 className="w-6 h-6 text-primary" /> Library Stats
+          <BarChart3 className="w-6 h-6 text-primary" /> {tr("Library Stats")}
         </h1>
         <Card className="p-8">
           <div className="text-center space-y-3">
             <BarChart3 className="w-12 h-12 mx-auto text-muted-foreground/40" />
-            <h3 className="font-medium text-muted-foreground">No movies yet</h3>
-            <p className="text-sm text-muted-foreground">Scan some directories to see your library stats</p>
+            <h3 className="font-medium text-muted-foreground">{tr("No movies yet")}</h3>
+            <p className="text-sm text-muted-foreground">{tr("Scan some directories to see your library stats")}</p>
           </div>
         </Card>
       </div>
@@ -758,17 +759,17 @@ export default function StatsPage() {
     <div className="p-6 space-y-4" data-testid="stats-page">
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <BarChart3 className="w-6 h-6 text-primary" /> Library Stats
+          <BarChart3 className="w-6 h-6 text-primary" /> {tr("Library Stats")}
         </h1>
-        <p className="text-muted-foreground">Your collection at a glance</p>
+        <p className="text-muted-foreground">{tr("Your collection at a glance")}</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        <StatCard icon={Film} label="Total Media" value={stats.total} delay={0} />
-        <StatCard icon={FolderOpen} label="Directories" value={stats.dirCount} delay={0.03} color="text-amber-400" />
-        <StatCard icon={Image} label="Poster Coverage" value={stats.posterPct + '%'} sub={posterSub} delay={0.06} color="text-green-400" />
-        <StatCard icon={Star} label="Avg Rating" value={stats.avgRating ? stats.avgRating.toFixed(1) : '\u2014'} sub={ratingSub} delay={0.09} color="text-amber-400" />
-        <StatCard icon={FolderHeart} label="Collections" value={stats.collectionCount} sub={stats.totalInCollections + ' movies organized'} delay={0.12} color="text-purple-400" />
+        <StatCard icon={Film} label={tr("Total Media")} value={stats.total} delay={0} />
+        <StatCard icon={FolderOpen} label={tr("Directories")} value={stats.dirCount} delay={0.03} color="text-amber-400" />
+        <StatCard icon={Image} label={tr("Poster Coverage")} value={stats.posterPct + '%'} sub={posterSub} delay={0.06} color="text-green-400" />
+        <StatCard icon={Star} label={tr("Avg Rating")} value={stats.avgRating ? stats.avgRating.toFixed(1) : '\u2014'} sub={ratingSub} delay={0.09} color="text-amber-400" />
+        <StatCard icon={FolderHeart} label={tr("Collections")} value={stats.collectionCount} sub={stats.totalInCollections + ' movies organized'} delay={0.12} color="text-purple-400" />
       </div>
 
       <TypeStats movies={movies} directories={directories} />
@@ -781,7 +782,7 @@ export default function StatsPage() {
                 <CardContent className="p-4 flex items-center gap-3">
                   <Calendar className="w-5 h-5 text-cyan-400" />
                   <div>
-                    <p className="text-xs text-muted-foreground">Oldest in Library</p>
+                    <p className="text-xs text-muted-foreground">{tr("Oldest in Library")}</p>
                     <p className="font-medium text-sm">{stats.oldest.title} ({stats.oldest.year})</p>
                   </div>
                 </CardContent>
@@ -792,7 +793,7 @@ export default function StatsPage() {
                 <CardContent className="p-4 flex items-center gap-3">
                   <TrendingUp className="w-5 h-5 text-green-400" />
                   <div>
-                    <p className="text-xs text-muted-foreground">Last Added to Library</p>
+                    <p className="text-xs text-muted-foreground">{tr("Last Added to Library")}</p>
                     <p className="font-medium text-sm">{stats.newest.title} ({stats.newest.year})</p>
                   </div>
                 </CardContent>
@@ -856,15 +857,15 @@ export default function StatsPage() {
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <AlertCircle className="w-4 h-4 text-orange-400" />
-                <span className="text-sm font-medium">Collection Health</span>
+                <span className="text-sm font-medium">{tr("Collection Health")}</span>
               </div>
-              <HealthRow label="Missing Posters" count={stats.missingPosters} total={stats.total} color="text-orange-400" movieList={stats.missingPosterList} />
-              <HealthRow label="Missing Year" count={stats.missingYear} total={stats.total} color="text-yellow-400" movieList={stats.missingYearList} />
-              <HealthRow label="Missing Rating" count={stats.missingRating} total={stats.total} color="text-red-400" movieList={stats.missingRatingList} />
-              <HealthRow label="No Metadata" count={stats.missingMeta} total={stats.total} color="text-rose-400" movieList={stats.missingMetaList} />
+              <HealthRow label={tr("Missing Posters")} count={stats.missingPosters} total={stats.total} color="text-orange-400" movieList={stats.missingPosterList} />
+              <HealthRow label={tr("Missing Year")} count={stats.missingYear} total={stats.total} color="text-yellow-400" movieList={stats.missingYearList} />
+              <HealthRow label={tr("Missing Rating")} count={stats.missingRating} total={stats.total} color="text-red-400" movieList={stats.missingRatingList} />
+              <HealthRow label={tr("No Metadata")} count={stats.missingMeta} total={stats.total} color="text-rose-400" movieList={stats.missingMetaList} />
               <div className="pt-2 border-t border-border/50">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Data Completeness</span>
+                  <span className="text-muted-foreground">{tr("Data Completeness")}</span>
                   <span className="font-medium text-foreground">{stats.completeness}%</span>
                 </div>
                 <div className="w-full h-2 bg-secondary rounded-full mt-1.5 overflow-hidden">
@@ -892,7 +893,7 @@ export default function StatsPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
             <div className="flex items-center gap-2 pt-2">
               <Users className="w-5 h-5 text-blue-400" />
-              <h2 className="text-lg font-semibold">Cast Insights</h2>
+              <h2 className="text-lg font-semibold">{tr("Cast Insights")}</h2>
               <span className="text-xs text-muted-foreground">({stats.uniqueActors} actors across {stats.moviesWithCast} movies)</span>
             </div>
           </motion.div>

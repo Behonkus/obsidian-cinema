@@ -1,4 +1,5 @@
 import { glowFactor, accentRgb } from "@/lib/effects";
+import { tr } from "@/lib/i18n";
 
 const POSTER_RGB = [236, 72, 153];
 
@@ -24,7 +25,7 @@ export const GlowPreview = ({ glow, color }) => {
     >
       <div className="absolute top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full" style={{ background: 'radial-gradient(circle, #fde68a, #f97316 70%)' }} />
       <div className="absolute bottom-0 inset-x-0 h-8" style={{ background: 'linear-gradient(0deg, #0f172a, transparent)' }} />
-      <p className="absolute bottom-1.5 inset-x-0 text-center text-[7px] font-bold tracking-[0.2em] text-white">NEON TIDE</p>
+      <p className="absolute bottom-1.5 inset-x-0 text-center text-[7px] font-bold tracking-[0.2em] text-white">{tr("NEON TIDE")}</p>
     </div>
   </div>
   );
