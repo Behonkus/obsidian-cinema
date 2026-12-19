@@ -141,7 +141,7 @@ const NavButton = ({ side, onClick, hide }) => {
   return (
     <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }}
       className={'absolute top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 transition-opacity duration-500 ' + (side === 'left' ? 'left-5' : 'right-5') + hide}
-      aria-label={side === 'left' ? tr("Previous poster") : tr("Next poster")} data-testid={`poster-lightbox-${side === 'left' ? 'prev' : 'next'}`}>
+      aria-label={side === 'left' ? tr("Previous poster") : tr("Next poster")} data-testid={`poster-lightbox-${side === 'left' ? tr("prev") : tr("next")}`}>
       <Icon className="w-7 h-7 text-white" />
     </button>
   );

@@ -151,7 +151,7 @@ export function MultiPartSuggestDialog({ open, onOpenChange, groups, onMerge, on
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>{tr("Close")}</Button>
           <Button disabled={selected.length === 0} onClick={() => onMerge(selected)} data-testid="multipart-merge-selected-btn">
-            Merge {selected.length} {selected.length === 1 ? 'title' : 'titles'}
+            Merge {selected.length} {selected.length === 1 ? tr("title") : tr("titles")}
           </Button>
         </DialogFooter>
       </DialogContent>

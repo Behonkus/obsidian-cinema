@@ -86,7 +86,7 @@ export const FilmographyDialog = ({ person, movies, onClose, onLeave }) => {
               : <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center"><Users className="w-5 h-5 text-muted-foreground" /></div>}
             <div className="min-w-0 flex-1">
               <DialogTitle className="truncate" data-testid="filmography-name">{title}</DialogTitle>
-              <DialogDescription data-testid="filmography-count">{label} {films.length} {films.length === 1 ? 'film' : 'films'} in your library</DialogDescription>
+              <DialogDescription data-testid="filmography-count">{label} {films.length} {films.length === 1 ? tr("film") : tr("films")} in your library</DialogDescription>
             </div>
           </div>
           {films.length > 0 && (

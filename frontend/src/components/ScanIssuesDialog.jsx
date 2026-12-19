@@ -14,7 +14,7 @@ const REASONS = {
   ETIMEDOUT: "Timed out — the network drive didn't respond",
   EHOSTUNREACH: "Network drive not reachable",
 };
-const reasonOf = (i) => REASONS[i.code] || (i.root ? "Couldn't be opened — is the drive connected?" : "Couldn't be read");
+const reasonOf = (i) => REASONS[i.code] || (i.root ? tr("Couldn't be opened — is the drive connected?") : tr("Couldn't be read"));
 
 const IssueRow = ({ i, onSkip }) => (
   <div className="p-3 rounded-lg bg-secondary/40 border border-border/50 space-y-1" data-testid="scan-issue-row">
@@ -29,7 +29,7 @@ const IssueRow = ({ i, onSkip }) => (
     </div>
     <p className="text-xs text-muted-foreground pl-6">{reasonOf(i)}</p>
     <div className="flex items-center justify-between gap-2 pl-6">
-      <p className="text-[11px] text-muted-foreground/80">{i.kept ? `${i.kept} ${i.kept === 1 ? 'file' : 'files'} from here kept in your library` : 'No library titles inside — safe to ignore if it holds no media'}</p>
+      <p className="text-[11px] text-muted-foreground/80">{i.kept ? `${i.kept} ${i.kept === 1 ? tr("file") : tr("files")} from here kept in your library` : 'No library titles inside — safe to ignore if it holds no media'}</p>
       {!i.root && (
         <button type="button" onClick={() => onSkip(i.path)} className="text-[11px] text-amber-300 hover:text-amber-200 shrink-0 underline-offset-2 hover:underline" title={tr("Never scan this folder again (undo in Manage Directories)")} data-testid="scan-issue-skip">
           {tr("Always skip this folder")}

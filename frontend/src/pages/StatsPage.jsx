@@ -962,7 +962,7 @@ function HealthRow({ label, count, total, color, movieList }) {
               className="text-xs text-primary hover:underline pl-2 pt-1"
               onClick={function(e) { e.stopPropagation(); setShowAll(false); }}
             >
-              Show less
+              {tr("Show less")}
             </button>
           )}
         </div>

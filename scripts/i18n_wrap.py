@@ -53,7 +53,7 @@ def wrap(src):
             return m.group(0)
         n += 1
         return '%s{tr(%s)}' % (indent, q(text.strip()))
-    src = re.sub(r'(?<=[\w"\'}/\]]>\n)([ \t]+)([A-Za-z][^<>{}\n`=;]*?)(?=\n[ \t]*(<|\{))', own_line, src)
+    src = re.sub(r'(?<=[>}]\n)([ \t]+)([A-Za-z][^<>{}\n`=;]*?)(?=\n[ \t]*(<|\{))', own_line, src)
     # text after a tag at the end of a line: <Icon /> Search TMDB
     def line_end(m):
         nonlocal n
@@ -79,7 +79,7 @@ def wrap(src):
             return m.group(0)
         n += 1
         return '%s%s' % (m.group(1), 'tr(%s)' % q(m.group(3).replace("\\'", "'")))
-    src = re.sub(r"(\b(label|desc|hint|title|description|subtitle|sub|text|tip): )'((?:[^'\\\n]|\\.)*[A-Za-z](?:[^'\\\n]|\\.)*)'", field, src)
+    src = re.sub(r"(\b(label|desc|hint|title|description|subtitle|sub|text|tip|personality): )'((?:[^'\\\n]|\\.)*[A-Za-z](?:[^'\\\n]|\\.)*)'", field, src)
     # attributes
     def attr(m):
         nonlocal n

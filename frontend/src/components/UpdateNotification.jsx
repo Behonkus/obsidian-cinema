@@ -226,7 +226,7 @@ export default function UpdateNotification() {
                       size="sm"
                       className="flex-1"
                     >
-                      Try Again
+                      {tr("Try Again")}
                     </Button>
                     <Button
                       onClick={() => {
@@ -238,7 +238,7 @@ export default function UpdateNotification() {
                       size="sm"
                       className="flex-1"
                     >
-                      Manual Download
+                      {tr("Manual Download")}
                     </Button>
                   </div>
                 </div>

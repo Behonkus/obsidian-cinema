@@ -14,7 +14,7 @@ export default function EmptyState({ type = "no-movies" }) {
       title: "No Directories Added",
       description: tr("Add movie directories to start building your library"),
       action: {
-        label: "Add Directory",
+        label: tr("Add Directory"),
         onClick: () => navigate("/directories"),
       },
     },
@@ -23,7 +23,7 @@ export default function EmptyState({ type = "no-movies" }) {
       title: "No Movies Found",
       description: tr("Add directories and scan for movie files to populate your library"),
       action: {
-        label: "Manage Directories",
+        label: tr("Manage Directories"),
         onClick: () => navigate("/directories"),
       },
     },

@@ -88,7 +88,7 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
       <DialogContent className="max-w-xl" data-testid="lobby-picker">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Tv className="w-5 h-5 text-primary" /> {tr("Lobby Mode")}</DialogTitle>
-          <DialogDescription>Pick what tonight's lobby display shows. It plays full screen; press Esc to leave.</DialogDescription>
+          <DialogDescription>{tr("Pick what tonight's lobby display shows. It plays full screen; press Esc to leave.")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 max-h-[50vh] overflow-y-auto pr-1">
           <Group title={tr("Playlist")} list={lists.quick} sel={chosen.id} onPick={setSel} />

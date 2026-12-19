@@ -21,6 +21,8 @@ if (typeof document !== "undefined") document.documentElement.lang = currentLang
 export function t(text, vars) {
   const dict = DICTS[currentLanguage];
   let out = (dict && dict[text]) || text;
+  // Keep the key's leading/trailing spaces, which translations tend to drop
+  if (out !== text) out = text.match(/^\s*/)[0] + out.trim() + text.match(/\s*$/)[0];
   if (vars) Object.keys(vars).forEach((k) => { out = out.split(`{${k}}`).join(vars[k]); });
   return out;
 }

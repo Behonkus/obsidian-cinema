@@ -436,7 +436,7 @@ function SynopsisText({ text, onEdit, lines = 3 }) {
         <Edit2 className="inline w-3 h-3 ml-1 -mt-0.5 opacity-0 group-hover:opacity-50" />
       </p>
       {(long || open) && (
-        <button type="button" onClick={() => setOpen(o => !o)} className="text-xs text-primary hover:underline mt-0.5" data-testid="synopsis-more-btn">{open ? 'less' : 'more'}</button>
+        <button type="button" onClick={() => setOpen(o => !o)} className="text-xs text-primary hover:underline mt-0.5" data-testid="synopsis-more-btn">{open ? tr("less") : tr("more")}</button>
       )}
     </div>
   );
@@ -584,7 +584,7 @@ export default function LocalLibraryPage() {
     setDirCategories(nextCats);
     localStorage.setItem(DIR_CATEGORIES_KEY, JSON.stringify(nextCats));
     setFileDirToRemove(null);
-    toast.success(tr("Removed ") + count + (count === 1 ? ' title' : ' titles') + ' from your library');
+    toast.success(tr('Removed {n} titles from your library', { n: count }));
   };
   const [favorites, setFavorites] = useState(() => {
     try { return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || []; } catch { return []; }
@@ -841,6 +841,13 @@ export default function LocalLibraryPage() {
     if (!movie.rating && d.rating) { keep.rating = d.rating; keep.rating_source = null; }
     if (!movie.year && d.year) keep.year = d.year;
     if ((!movie.genres || movie.genres.length === 0) && d.genres.length) keep.genres = d.genres;
+    // Details arrived in a different language than the card has: switch synopsis, tagline, TMDB poster and an un-renamed title over
+    if (d.meta_lang !== (movie.meta_lang || 'en')) {
+      if (d.overview) keep.overview = d.overview;
+      if (d.tagline) keep.tagline = d.tagline;
+      if (d.poster_path && (!movie.poster_path || String(movie.poster_path).startsWith('https://image.tmdb.org/'))) keep.poster_path = d.poster_path;
+      if (movie.tmdb_title && movie.title === movie.tmdb_title && d.tmdb_title) keep.title = d.tmdb_title;
+    }
     return keep;
   };
 
@@ -925,7 +932,7 @@ export default function LocalLibraryPage() {
     const data = { custom_entry: true, match_method: 'custom', needs_review: false, metadata_updated_at: Date.now() };
     setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...data } : m));
     setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...data } : prev);
-    toast.success('"' + movie.title + '" is now a custom entry', { action: { label: tr("Undo"), onClick: () => {
+    toast.success(tr('"{v0}" is now a custom entry', { v0: movie.title }), { action: { label: tr("Undo"), onClick: () => {
       setMovies(prev => prev.map(m => m.id === movie.id ? { ...m, ...before } : m));
       setSelectedMovie(prev => prev && prev.id === movie.id ? { ...prev, ...before } : prev);
     } } });
@@ -1297,9 +1304,9 @@ export default function LocalLibraryPage() {
     setCastFetchProgress(100);
     setFetchingCast(false);
     const failed = done - enriched - gone;
-    toast.success(tr("Full details added for ") + enriched + ' of ' + done + ' titles');
+    toast.success(tr('Full details added for {a} of {b} titles', { a: enriched, b: done }));
     if (gone > 0) toast.warning(tr("{v0} {v1} a TMDB match that no longer exists — find {v2} under Tools › Check uncertain matches and use Fix Match", { v0: gone, v1: gone === 1 ? 'title has' : 'titles have', v2: gone === 1 ? 'it' : 'them' }), { duration: 12000 });
-    if (failed > 0) toast.error(tr("{v0} {v1} couldn't be reached on TMDB — check your internet connection and TMDB key, then try again", { v0: failed, v1: failed === 1 ? 'title' : 'titles' }), { duration: 10000 });
+    if (failed > 0) toast.error(tr("{v0} {v1} couldn't be reached on TMDB — check your internet connection and TMDB key, then try again", { v0: failed, v1: failed === 1 ? tr("title") : tr("titles") }), { duration: 10000 });
   };
 
 
@@ -1330,7 +1337,7 @@ export default function LocalLibraryPage() {
     }
     if (auto) {
       bgStopRef.current = true;
-      toast.info(tr("Auto-matching ") + moviesNeedingPosters.length + ' new ' + (moviesNeedingPosters.length === 1 ? 'title' : 'titles') + ' with TMDB…');
+      toast.info(tr('Auto-matching {n} new titles with TMDB…', { n: moviesNeedingPosters.length }));
     }
 
     fetchAbortRef.current = false;
@@ -1416,7 +1423,7 @@ export default function LocalLibraryPage() {
     if (uniqueNewMovies.length === 0) { toast.info(tr("No new video files found — they may already be in your library")); return; }
     setMovies(prev => { const known = allLibraryPaths(prev); return [...prev, ...uniqueNewMovies.filter(m => !known.has(m.file_path))]; });
     queueAutoMatch(uniqueNewMovies);
-    toast.success(tr("Added {v0} new {v1} to library", { v0: uniqueNewMovies.length, v1: uniqueNewMovies.length === 1 ? 'file' : 'files' }));
+    toast.success(tr("Added {v0} new {v1} to library", { v0: uniqueNewMovies.length, v1: uniqueNewMovies.length === 1 ? tr("file") : tr("files") }));
     // One-time tip: from now on, just drop files into these folders
     if (fresh.length && !localStorage.getItem(FOLDER_TIP_KEY)) {
       localStorage.setItem(FOLDER_TIP_KEY, '1');
@@ -1661,7 +1668,7 @@ export default function LocalLibraryPage() {
       setScanIssues(detailed);
       if (detailed.length > 0 && !quiet) {
         const n = detailed.length;
-        toast.warning(tr("{v0} {v1} couldn't be opened — any titles in them were kept.", { v0: n, v1: n === 1 ? 'folder' : 'folders' }), {
+        toast.warning(tr("{v0} {v1} couldn't be opened — any titles in them were kept.", { v0: n, v1: n === 1 ? tr("folder") : tr("folders") }), {
           duration: 12000,
           action: { label: tr("Show which"), onClick: () => setShowScanIssues(true) },
         });
@@ -1763,7 +1770,7 @@ export default function LocalLibraryPage() {
     toast.success(tr("Movie moved to Recently Deleted"), {
       description: tr("You can restore it within 30 days"),
       action: {
-        label: "Undo",
+        label: tr("Undo"),
         onClick: () => {
           if (movie) {
             setMovies(prev => [...prev, movie]);
@@ -1929,7 +1936,7 @@ export default function LocalLibraryPage() {
     }));
     const n = idSet.size;
     const label = cat ? (DIR_CATEGORIES.find(c => c.id === cat) || {}).label : "their folder's type";
-    toast.success(tr("Moved ") + n + (n === 1 ? ' title' : ' titles') + ' to ' + label);
+    toast.success(tr('Moved {n} titles to {label}', { n, label }));
   }, [dirCategories, typedDirs]);
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
@@ -1945,7 +1952,7 @@ export default function LocalLibraryPage() {
   const personDirector = searchParams.get('director');
   const personIds = useMemo(() => {
     if (!personParam) return null;
-    const films = personRole === 'pair' ? pairFilmography(movies, personParam, personDirector) : filmography(movies, personParam, personRole === 'director' ? 'director' : 'actor');
+    const films = personRole === 'pair' ? pairFilmography(movies, personParam, personDirector) : filmography(movies, personParam, personRole === 'director' ? tr("director") : tr("actor"));
     return new Set(films.map(f => f.movie.id));
   }, [personParam, personRole, personDirector, movies]);
   const clearPersonFilter = () => {
@@ -2112,7 +2119,7 @@ export default function LocalLibraryPage() {
     setMovies(prev => prev.filter(m => !removeIds.has(m.id) || byId[m.id]).map(m => byId[m.id] || m));
     setShowMultiPart(false);
     setAutoMultiKeys(null);
-    toast.success(tr("Merged ") + groups.length + ' multi-part ' + (groups.length === 1 ? 'title' : 'titles') + ' into single cards');
+    toast.success(tr("Merged ") + groups.length + ' multi-part ' + (groups.length === 1 ? tr("title") : tr("titles")) + ' into single cards');
     // Series cards: add episode names for newly merged episodes
     Object.values(byId).forEach(async (card) => {
       if (card.media_type !== 'tv' || !card.tmdb_id || !tmdbApiKey) return;
@@ -2147,7 +2154,7 @@ export default function LocalLibraryPage() {
     const cards = splitParts(movie);
     setMovies(prev => prev.flatMap(m => m.id === movie.id ? cards : [m]));
     setSelectedMovie(null);
-    toast.success(tr("Split into ") + cards.length + ' separate cards');
+    toast.success(tr('Split into {n} separate cards', { n: cards.length }));
   };
 
   const playPart = (movie, part) => {
@@ -2405,7 +2412,7 @@ export default function LocalLibraryPage() {
     // Failed renames stay in the list so they can be retried
     setYearMismatches(prev => prev.filter(p => !done.has(p.id)));
     setShowMismatches(false);
-    if (ok) toast.success(tr("Renamed ") + ok + (ok === 1 ? ' file' : ' files'));
+    if (ok) toast.success(tr('Renamed files: {n}', { n: ok }));
     if (failed.length) toast.error(tr("Could not rename: ") + failed.slice(0, 3).join('; '));
   };
   useEffect(() => {
@@ -2503,7 +2510,7 @@ export default function LocalLibraryPage() {
       )}
 
       {/* Title row and library bar stay pinned while scrolling */}
-      <div className={'oc-sticky-head sticky top-0 z-30 -mx-6 px-6 bg-background/90 backdrop-blur-md ' + (compactBar ? 'oc-compact flex items-center gap-3 py-2 border-b border-border/40 shadow-lg shadow-black/30' : 'pt-3 pb-3 space-y-4')} data-testid="library-sticky-header" data-compact={compactBar ? 'true' : 'false'}>
+      <div className={'oc-sticky-head sticky top-0 z-30 -mx-6 px-6 bg-background/90 backdrop-blur-md ' + (compactBar ? 'oc-compact flex items-center gap-3 py-2 border-b border-border/40 shadow-lg shadow-black/30' : 'pt-3 pb-3 space-y-4')} data-testid="library-sticky-header" data-compact={compactBar ? tr("true") : tr("false")}>
       <LibraryHeader
         catCounts={libraryCounts.catCounts}
         total={movies.length}
@@ -2559,7 +2566,7 @@ export default function LocalLibraryPage() {
           {availableGenres.length > 0 && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant={selectedGenre ? "default" : "outline"} size="sm" className="gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="genre-dropdown">
+                <Button variant={selectedGenre ? tr("default") : tr("outline")} size="sm" className="gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="genre-dropdown">
                   <Tag className="w-3.5 h-3.5" />
                   <span className="text-xs">{selectedGenre || tr('Genre')}</span>
                   <ChevronDown className="w-3 h-3" />
@@ -2701,7 +2708,7 @@ export default function LocalLibraryPage() {
             data-testid="offline-drives-chip"
           >
             <HardDrive className="w-3 h-3" />
-            {offlineRoots.size} {offlineRoots.size === 1 ? 'drive' : 'drives'} offline · {offlineTitleCount}
+            {offlineRoots.size} {offlineRoots.size === 1 ? tr("drive") : tr("drives")} offline · {offlineTitleCount}
             {quickFilter === 'offline' && <X className="w-3 h-3 ml-0.5" />}
           </button>
         )}
@@ -2768,7 +2775,7 @@ export default function LocalLibraryPage() {
         {personParam && (
           <div className="flex items-center gap-1 text-sm" data-testid="person-filter-chip">
             <span className="px-2.5 py-1 rounded-full bg-primary/15 text-primary text-xs">
-              {personRole === 'pair' ? personParam + ' & ' + personDirector : personParam} · {personIds ? personIds.size : 0} {personIds && personIds.size === 1 ? 'film' : 'films'}
+              {personRole === 'pair' ? personParam + ' & ' + personDirector : personParam} · {personIds ? personIds.size : 0} {personIds && personIds.size === 1 ? tr("film") : tr("films")}
             </span>
             <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={clearPersonFilter} data-testid="person-filter-clear">
               <X className="w-3 h-3 mr-1" /> {tr("Show all")}
@@ -2793,7 +2800,7 @@ export default function LocalLibraryPage() {
             className="text-amber-400 border-amber-400/30 hover:bg-amber-400/10"
             data-testid="abort-fetch-btn"
           >
-            Pause — Save Progress
+            {tr("Pause — Save Progress")}
           </Button>
         </div>
       )}
@@ -2846,18 +2853,18 @@ export default function LocalLibraryPage() {
         <div className="flex flex-wrap items-center gap-2" data-testid="collections-filter">
           <FolderHeart className="w-4 h-4 text-muted-foreground" />
           <Button
-            variant={activeCollection === null ? "default" : "outline"}
+            variant={activeCollection === null ? tr("default") : tr("outline")}
             size="sm"
             className="h-7 text-xs rounded-full px-3"
             onClick={() => setActiveCollection(null)}
             data-testid="collection-filter-all"
           >
-            All Movies
+            {tr("All Movies")}
           </Button>
           {collections.map(col => (
             <Button
               key={col.id}
-              variant={activeCollection === col.id ? "default" : "outline"}
+              variant={activeCollection === col.id ? tr("default") : tr("outline")}
               size="sm"
               className="h-7 text-xs rounded-full px-3 gap-1.5"
               onClick={() => setActiveCollection(activeCollection === col.id ? null : col.id)}
@@ -2992,7 +2999,7 @@ export default function LocalLibraryPage() {
                       <DriveNameEditor root={root} name={driveNames[root]} onSave={setDriveName} testid={`drive-name-${root.replace(/[^a-zA-Z0-9]/g, '')}`} />
                       <span className="font-mono text-xs text-muted-foreground">{root}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">{list.length} {list.length === 1 ? 'title' : 'titles'} · plug in {driveNames[root] ? `"${driveNames[root]}"` : 'this drive'} (or wake your NAS) to play them</p>
+                    <p className="text-xs text-muted-foreground">{list.length} {list.length === 1 ? tr("title") : tr("titles")} · plug in {driveNames[root] ? `"${driveNames[root]}"` : 'this drive'} (or wake your NAS) to play them</p>
                   </div>
                 </div>
                 <div className={`grid ${GRID_SIZES[gridSize].cols} ${GRID_SIZES[gridSize].gap}`}>
@@ -3109,7 +3116,7 @@ export default function LocalLibraryPage() {
           <Card className={'oc-detail oc-flip-front w-full max-h-[90vh] overflow-y-auto relative ' + (comfy ? 'oc-comfy ' : '') + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
             <CardContent className={(comfy ? 'p-7 space-y-5' : 'p-5 space-y-3.5') + ' relative'}>
               <button
-                onClick={() => setCardDensity(comfy ? 'compact' : 'comfortable')}
+                onClick={() => setCardDensity(comfy ? tr("compact") : tr("comfortable"))}
                 className="absolute top-3.5 right-11 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors z-10"
                 title={comfy ? tr("Switch to Compact card") : tr("Switch to Comfortable card")}
                 data-testid="detail-density-toggle"
@@ -3334,7 +3341,7 @@ export default function LocalLibraryPage() {
                       data-testid="edit-rating-btn"
                     >
                       <p className="text-amber-400">
-                        ★ {selectedMovie.rating ? selectedMovie.rating.toFixed(1) : 'No rating'}
+                        ★ {selectedMovie.rating ? selectedMovie.rating.toFixed(1) : tr('No rating')}
                         {selectedMovie.rating > 0 && <RatingSourceTag source={selectedMovie.rating_source} full />}
                       </p>
                       <Edit2 className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -3552,7 +3559,7 @@ export default function LocalLibraryPage() {
                     isElectron() && { id: 'local', icon: FolderOpen, label: tr("Local File"), open: browseLocalImage },
                     { id: 'auto', icon: Wand2, label: tr("Auto-make"), open: () => setPosterMode('auto') },
                   ].filter(Boolean).map(t => (
-                    <Button key={t.id} variant={posterMode === t.id ? 'default' : 'ghost'} size="sm"
+                    <Button key={t.id} variant={posterMode === t.id ? tr("default") : tr("ghost")} size="sm"
                       className="h-7 px-2 text-[11px] gap-1 [&_svg]:size-3"
                       onClick={() => (posterMode === t.id ? setPosterMode(null) : t.open())}
                       data-testid={'poster-' + t.id + '-tab'}>
@@ -3742,7 +3749,7 @@ export default function LocalLibraryPage() {
               )}
 
               <div className="flex flex-wrap items-center gap-2">
-                <Button size="sm" className={(comfy ? 'h-10 px-6 text-sm ' : 'h-8 px-4 text-xs ') + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? 'secondary' : 'default'} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
+                <Button size="sm" className={(comfy ? 'h-10 px-6 text-sm ' : 'h-8 px-4 text-xs ') + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? tr("secondary") : tr("default")} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
                   {detailOffline ? <HardDrive className="w-3.5 h-3.5 mr-1.5" /> : <Play className="w-3.5 h-3.5 mr-1.5" />}
                   {detailOffline ? `Drive offline · ${driveLabel(rootOf(selectedMovie.file_path), driveNames)}` : isMultiPart(selectedMovie) ? tr("Play a Part…") : tr("Play (Default Player)")}
                 </Button>
@@ -3820,7 +3827,7 @@ export default function LocalLibraryPage() {
               }}
               data-testid="confirm-remove-movie-btn"
             >
-              Remove from Library
+              {tr("Remove from Library")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -3845,7 +3852,7 @@ export default function LocalLibraryPage() {
               onClick={clearLibrary}
               data-testid="confirm-clear-library-btn"
             >
-              Clear Library
+              {tr("Clear Library")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -3870,7 +3877,7 @@ export default function LocalLibraryPage() {
               onClick={emptyTrash}
               data-testid="confirm-empty-trash-btn"
             >
-              Empty Trash
+              {tr("Empty Trash")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -3943,7 +3950,7 @@ export default function LocalLibraryPage() {
                   >
                     {DIR_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                   </select>
-                  <span className="text-xs text-muted-foreground shrink-0">{count} {count === 1 ? 'title' : 'titles'}</span>
+                  <span className="text-xs text-muted-foreground shrink-0">{count} {count === 1 ? tr("title") : tr("titles")}</span>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -3991,7 +3998,7 @@ export default function LocalLibraryPage() {
                         >
                           {DIR_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                         </select>
-                        <span className="text-xs text-muted-foreground shrink-0" data-testid={'file-dir-count-' + i}>{count} {count === 1 ? 'title' : 'titles'}</span>
+                        <span className="text-xs text-muted-foreground shrink-0" data-testid={'file-dir-count-' + i}>{count} {count === 1 ? tr("title") : tr("titles")}</span>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -4015,7 +4022,7 @@ export default function LocalLibraryPage() {
             const titles = movies.filter(m => picks.some(d => inDir(m.file_path, d))).length;
             return (
               <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-destructive/10 border border-destructive/30 oc-chip-in shrink-0" data-testid="dir-bulk-bar">
-                <span className="text-xs flex-1" data-testid="dir-bulk-count">{picks.length} {picks.length === 1 ? 'folder' : 'folders'} ticked · {titles} {titles === 1 ? 'title' : 'titles'}</span>
+                <span className="text-xs flex-1" data-testid="dir-bulk-count">{picks.length} {picks.length === 1 ? tr("folder") : tr("folders")} ticked · {titles} {titles === 1 ? tr("title") : tr("titles")}</span>
                 {picks.length < directories.length && <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([...directories])} data-testid="dir-bulk-all">{tr("Tick all")}</Button>}
                 <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([])} data-testid="dir-bulk-clear">{tr("Clear")}</Button>
                 <Button size="sm" className="h-7 text-xs gap-1 bg-destructive text-destructive-foreground hover:bg-destructive/90"
@@ -4053,7 +4060,7 @@ export default function LocalLibraryPage() {
                     <HardDrive className="w-4 h-4 text-muted-foreground shrink-0" />
                     <span className="font-mono text-xs w-28 truncate shrink-0" title={root}>{root}</span>
                     <div className="flex-1 min-w-0 text-sm"><DriveNameEditor root={root} name={driveNames[root]} onSave={setDriveName} testid={`drive-mgr-name-${id}`} /></div>
-                    <span className="text-xs text-muted-foreground shrink-0">{off ? 'offline · ' : ''}{n} {n === 1 ? 'title' : 'titles'}</span>
+                    <span className="text-xs text-muted-foreground shrink-0">{off ? 'offline · ' : ''}{n} {n === 1 ? tr("title") : tr("titles")}</span>
                   </div>
                 );
               })}
@@ -4084,7 +4091,7 @@ export default function LocalLibraryPage() {
               onClick={() => removeFileDir(fileDirToRemove)}
               data-testid="file-dir-remove-confirm"
             >
-              Remove
+              {tr("Remove")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -4160,7 +4167,7 @@ export default function LocalLibraryPage() {
               disabled={!dirNewPath.trim() || dirNewPath.trim() === dirToRename}
               data-testid="confirm-rename-dir-btn"
             >
-              Update Path
+              {tr("Update Path")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

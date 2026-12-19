@@ -234,6 +234,12 @@ bullets(["<b>Search</b> by title, year or actor. Click <b>Smart</b> in the searc
          "The bar stays at the top of the screen as you scroll, and shrinks to one slim row after you scroll a little.",
          "Short messages appear in the bottom-right corner, stacked neatly above the status bar. They clear after a few seconds, or click \u00d7 to dismiss one."])
 shot("10-smart-search", "Smart Search: typing \u201cocean\u201d finds films by their story, not just their title")
+h2("Language")
+p("Click the flag in the top bar to switch Obsidian Cinema between English, Deutsch, Espa\u00f1ol, Fran\u00e7ais and \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430. English is the default, and your choice is remembered.")
+bullets(["The menus, movie cards, Settings, Stats, Lobby Mode, Franchise Vault, dialogs, messages and the What\u2019s New tour all follow the language you pick.",
+         "<b>Movie details follow it too</b>: titles, synopses, taglines and posters come from TMDB in that language when TMDB has them. If it doesn\u2019t, the English details stay.",
+         "After you switch, your library updates quietly in the background, a few titles per second. A small pill in the corner shows the progress.",
+         "Titles you renamed yourself, custom entries and posters you picked or made yourself are never replaced. Genre names stay as they are so your genre filters keep working."])
 h2("Quick Filters (sidebar)")
 p("Favorites, No Poster, No Rating, No Year, No Genre, No Match, Custom Entries, Franchises (once series are found), Recently Added and, when a drive is missing, Offline Drives. "
   "The active filter gets a pulsing yellow dot, and a small reminder above the posters lets you clear it in one click.")

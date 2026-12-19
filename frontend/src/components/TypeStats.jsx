@@ -90,7 +90,7 @@ export function TypeStats({ movies, directories }) {
                 <div className="flex items-end justify-between gap-2">
                   <div>
                     <p className="text-2xl font-bold" data-testid={`type-stat-${cat.id}-titles`}><CountUp end={s.titles} /></p>
-                    <p className="text-[11px] text-muted-foreground">{s.titles === 1 ? 'title' : 'titles'}</p>
+                    <p className="text-[11px] text-muted-foreground">{s.titles === 1 ? tr("title") : tr("titles")}</p>
                   </div>
                   <div className="text-right">
                     <p className={'text-xl font-bold ' + COLORS[cat.id].split(' ')[0]} data-testid={`type-stat-${cat.id}-hours`} title={estimated ? tr("Includes estimates for titles without a known runtime") : tr("Based on real runtimes")}>
@@ -100,7 +100,7 @@ export function TypeStats({ movies, directories }) {
                   </div>
                 </div>
                 <p className="text-[10px] text-muted-foreground/80" data-testid={`type-stat-${cat.id}-sub`}>
-                  {s.files.toLocaleString()} {s.files === 1 ? 'file' : 'files'}
+                  {s.files.toLocaleString()} {s.files === 1 ? tr("file") : tr("files")}
                   {s.episodes > 0 ? ' · ' + s.episodes.toLocaleString() + (s.episodes === 1 ? ' episode' : ' episodes') : ''}
                   {s.minutes > 0 ? ' · ' + knownPct + '% real runtimes' : ''}
                 </p>

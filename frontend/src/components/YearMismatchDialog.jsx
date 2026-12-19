@@ -23,7 +23,7 @@ export const YearMismatchDialog = ({ items, onClose, onRename, onIgnore, ignored
       <DialogContent className="max-w-2xl" data-testid="year-mismatch-dialog">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><FileEdit className="w-4 h-4 text-primary" /> {tr("File names with a different year")}</DialogTitle>
-          <DialogDescription>{items.length} {items.length === 1 ? 'file name has' : 'file names have'} a year that differs from the release year found online.</DialogDescription>
+          <DialogDescription>{items.length} {items.length === 1 ? tr("file name has") : tr("file names have")} a year that differs from the release year found online.</DialogDescription>
         </DialogHeader>
         <div className="flex gap-2 p-3 rounded-md border border-amber-500/40 bg-amber-500/10 text-xs" data-testid="year-mismatch-notice">
           <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
@@ -54,7 +54,7 @@ export const YearMismatchDialog = ({ items, onClose, onRename, onIgnore, ignored
         <DialogFooter className="sm:items-center">
           {ignoredCount > 0 && (
             <button type="button" onClick={onResetIgnored} className="mr-auto text-[11px] text-muted-foreground hover:text-foreground underline" data-testid="year-mismatch-reset-ignored">
-              {ignoredCount} {ignoredCount === 1 ? 'file is' : 'files are'} set to never rename · Allow again
+              {ignoredCount} {ignoredCount === 1 ? tr("file is") : tr("files are")} set to never rename · Allow again
             </button>
           )}
           <Button variant="outline" onClick={onClose} disabled={busy} data-testid="year-mismatch-later">{tr("Not now")}</Button>

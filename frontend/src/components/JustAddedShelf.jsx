@@ -8,9 +8,9 @@ const FOLD_KEY = "obsidian_cinema_just_added_folded";
 const MODE_KEY = "obsidian_cinema_just_added_mode";
 const SEEN_KEY = "obsidian_cinema_just_added_seen";
 export const SHELF_MODES = [
-  { id: "shelf", label: "Top of library" },
-  { id: "drawer", label: "Side drawer" },
-  { id: "off", label: "Hidden" },
+  { id: "shelf", label: tr("Top of library") },
+  { id: "drawer", label: tr("Side drawer") },
+  { id: "off", label: tr("Hidden") },
 ];
 export const getShelfMode = () => localStorage.getItem(MODE_KEY) || "shelf";
 export const setShelfMode = (m) => localStorage.setItem(MODE_KEY, m);

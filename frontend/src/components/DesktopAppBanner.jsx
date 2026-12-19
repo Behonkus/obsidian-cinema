@@ -106,7 +106,7 @@ export default function DesktopAppBanner({ onDismiss, isPro, hasLicense }) {
               <Globe className="w-3 h-3" />
               <span>
                 <strong className="text-foreground">{tr("This web portal")}</strong> {tr("is for account management, payments, and license keys.")}
-                For scanning local movie files, use the desktop app.
+                {tr("For scanning local movie files, use the desktop app.")}
               </span>
             </div>
           </div>

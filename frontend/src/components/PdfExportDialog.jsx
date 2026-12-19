@@ -236,7 +236,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
               <p className="text-xs font-medium text-muted-foreground mb-2">{tr("Layout")}</p>
               <div className="flex gap-2">
                 <Button
-                  variant={layout === 'list' ? 'default' : 'outline'}
+                  variant={layout === 'list' ? tr("default") : tr("outline")}
                   size="sm"
                   onClick={function() { setLayout('list'); }}
                   className="flex-1 text-xs"
@@ -246,7 +246,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
                   {tr("List")}
                 </Button>
                 <Button
-                  variant={layout === 'grid' ? 'default' : 'outline'}
+                  variant={layout === 'grid' ? tr("default") : tr("outline")}
                   size="sm"
                   onClick={function() { setLayout('grid'); }}
                   className="flex-1 text-xs"
@@ -268,7 +268,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
                     return (
                       <Badge
                         key={f.id}
-                        variant={active ? 'default' : 'outline'}
+                        variant={active ? tr("default") : tr("outline")}
                         className={'cursor-pointer text-xs ' + (f.id === 'title' && active ? 'opacity-70 cursor-not-allowed' : '')}
                         onClick={function() { toggleField(f.id); }}
                         data-testid={'pdf-field-' + f.id}

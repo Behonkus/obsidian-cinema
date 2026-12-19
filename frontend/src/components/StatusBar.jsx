@@ -80,7 +80,7 @@ export default function StatusBar({ left, dragging }) {
       {/* Left section */}
       <div className="flex items-center gap-3">
         {/* Online/Offline */}
-        <div className="flex items-center gap-1" title={online ? "Online — TMDB available" : "Offline — TMDB unavailable"}>
+        <div className="flex items-center gap-1" title={online ? tr("Online — TMDB available") : tr("Offline — TMDB unavailable")}>
           {online ? (
             <Wifi className="w-3 h-3 text-green-400" />
           ) : (

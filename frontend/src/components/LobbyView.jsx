@@ -4,7 +4,7 @@ import { thumbUrl } from "@/lib/tmdbMatcher";
 import { tr } from "@/lib/i18n";
 
 export const LOBBY_FX_KEY = 'obsidian_cinema_lobby_fx';
-export const getLobbyFx = () => (localStorage.getItem(LOBBY_FX_KEY) === 'fade' ? 'fade' : 'random');
+export const getLobbyFx = () => (localStorage.getItem(LOBBY_FX_KEY) === 'fade' ? tr("fade") : tr("random"));
 export const setLobbyFx = (v) => localStorage.setItem(LOBBY_FX_KEY, v);
 const COMING_KEY = 'obsidian_cinema_lobby_coming_soon';
 export const getComingSoonOn = () => localStorage.getItem(COMING_KEY) !== 'off';

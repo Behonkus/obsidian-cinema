@@ -46,14 +46,14 @@ export const FranchiseVault = ({ scan, open, onOpenChange, movies, apiKey, start
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Library className="w-5 h-5 text-amber-400" /> {tr("Franchise Vault")}
-            <span className="text-xs font-normal text-muted-foreground">sequels, prequels &amp; series you own</span>
+            <span className="text-xs font-normal text-muted-foreground">{tr("sequels, prequels & series you own")}</span>
             {loading && <span className="ml-auto mr-6 text-[11px] font-normal text-muted-foreground flex items-center gap-1" data-testid="franchise-loading"><Loader2 className="w-3 h-3 animate-spin" /> {tr("Checking TMDB for every part…")} {loading.done}/{loading.total}</span>}
           </DialogTitle>
         </DialogHeader>
         {!list.length ? (
           <p className="text-sm text-muted-foreground py-10 text-center" data-testid="franchise-empty">{scan && scan.running
-            ? `Finding your franchises… ${scan.done} of ${scan.total} matched titles checked so far. Series appear here as they're found.`
-            : "No franchises found yet. Matched movies are checked for their series in the background, so they'll appear here once found."}</p>
+            ? tr("Finding your franchises… {done} of {total} matched titles checked so far. Series appear here as they're found.", { done: scan.done, total: scan.total })
+            : tr("No franchises found yet. Matched movies are checked for their series in the background, so they'll appear here once found.")}</p>
         ) : current ? (
           <FranchiseDetail f={current} onBack={() => setOpenId(null)} onOpenMovie={onOpenMovie} onPlay={onPlay} onLobby={onLobby} />
         ) : (

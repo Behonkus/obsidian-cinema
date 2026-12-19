@@ -3,10 +3,10 @@ import { useCountdown } from "@/hooks/useCountdown";
 import { tr } from "@/lib/i18n";
 
 export const BANNER_TONES = {
-  announce: { label: "Announcement", icon: Megaphone, rgb: "225 29 72", rgb2: "244 114 182" },
-  celebrate: { label: "Celebration", icon: PartyPopper, rgb: "245 158 11", rgb2: "236 72 153" },
-  update: { label: "New version", icon: Rocket, rgb: "20 184 166", rgb2: "56 189 248" },
-  warning: { label: "Heads up", icon: AlertTriangle, rgb: "234 179 8", rgb2: "249 115 22" },
+  announce: { label: tr("Announcement"), icon: Megaphone, rgb: "225 29 72", rgb2: "244 114 182" },
+  celebrate: { label: tr("Celebration"), icon: PartyPopper, rgb: "245 158 11", rgb2: "236 72 153" },
+  update: { label: tr("New version"), icon: Rocket, rgb: "20 184 166", rgb2: "56 189 248" },
+  warning: { label: tr("Heads up"), icon: AlertTriangle, rgb: "234 179 8", rgb2: "249 115 22" },
 };
 
 // Visual strip shared by the app and the Admin preview

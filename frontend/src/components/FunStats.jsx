@@ -195,11 +195,11 @@ export function MarathonMode({ total, minutes }) {
           <Timer className="w-4 h-4 text-emerald-400" />
           <span className="text-sm font-medium">{tr("Binge Clock")}</span>
         </div>
-        <p className="text-xs text-muted-foreground hidden md:block">{minutes ? "If you watched everything back-to-back (real runtimes, estimates where unknown):" : "If you watched every movie back-to-back (~88 min avg):"}</p>
+        <p className="text-xs text-muted-foreground hidden md:block">{minutes ? tr("If you watched everything back-to-back (real runtimes, estimates where unknown):") : tr("If you watched every movie back-to-back (~88 min avg):")}</p>
         <div className="flex gap-6 text-sm">
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={Number(hours)} /></p>
-            <p className="text-[10px] text-muted-foreground">hours</p>
+            <p className="text-[10px] text-muted-foreground">{tr("hours")}</p>
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={days} /></p>
@@ -231,15 +231,15 @@ export function RatingPersonality({ avgRating, movies }) {
 
   var personality, emoji, desc;
   if (spread > 2.5) {
-    personality = "Eclectic Explorer"; emoji = "text-purple-400"; desc = "Wide range of ratings — you watch everything!";
+    personality = tr("Eclectic Explorer"); emoji = "text-purple-400"; desc = "Wide range of ratings — you watch everything!";
   } else if (highPct > 70) {
-    personality = "Blockbuster Fan"; emoji = "text-amber-400"; desc = highPct + "% of your rated movies are 7+";
+    personality = tr("Blockbuster Fan"); emoji = "text-amber-400"; desc = highPct + "% of your rated movies are 7+";
   } else if (lowPct > 30) {
-    personality = "Hidden Gem Hunter"; emoji = "text-emerald-400"; desc = "You dig into low-rated films others skip";
+    personality = tr("Hidden Gem Hunter"); emoji = "text-emerald-400"; desc = "You dig into low-rated films others skip";
   } else if (avgRating > 7) {
-    personality = "Quality Curator"; emoji = "text-blue-400"; desc = "Average rating " + avgRating.toFixed(1) + " — you pick winners";
+    personality = tr("Quality Curator"); emoji = "text-blue-400"; desc = "Average rating " + avgRating.toFixed(1) + " — you pick winners";
   } else {
-    personality = "Open-Minded Viewer"; emoji = "text-cyan-400"; desc = "A healthy mix of highs and lows";
+    personality = tr("Open-Minded Viewer"); emoji = "text-cyan-400"; desc = "A healthy mix of highs and lows";
   }
 
   return (

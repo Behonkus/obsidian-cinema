@@ -232,7 +232,7 @@ export default function LocalDirectoryBrowser({ onMoviesFound, label, testId, op
       }
 
       if (movies.length > 0) {
-        toast.success(tr("Found ") + movies.length + ' video files in ' + scanElapsed + 's!');
+        toast.success(tr('Found {n} video files in {s}s!', { n: movies.length, s: scanElapsed }));
       } else {
         toast.info(targets.length > 1 ? tr("No video files found in these folders.") : tr("No video files found in this folder."));
       }

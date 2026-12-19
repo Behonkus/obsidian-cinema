@@ -46,7 +46,7 @@ export const OutsideFilterHint = ({ count, filter, search, onShow }) => (
       data-testid="outside-filter-show-btn"
     >
       <Filter className="w-3.5 h-3.5" />
-      Found {count} {count === 1 ? 'title' : 'titles'} outside this filter — show {count === 1 ? 'it' : 'them'}?
+      Found {count} {count === 1 ? tr("title") : tr("titles")} outside this filter — show {count === 1 ? 'it' : 'them'}?
     </button>
   </div>
 );

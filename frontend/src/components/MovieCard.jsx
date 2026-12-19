@@ -47,7 +47,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
       navigator.clipboard.writeText(movie.file_path);
       toast.info(tr("Path copied — paste in your video player"), {
         action: {
-          label: "Copy Path",
+          label: tr("Copy Path"),
           onClick: () => handleCopyPath(e),
         },
       });
@@ -64,7 +64,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
       if (onUpdate) {
         onUpdate({ ...movie, is_favorite: response.data.is_favorite });
       }
-      toast.success(response.data.is_favorite ? "Added to favorites" : "Removed from favorites");
+      toast.success(response.data.is_favorite ? tr("Added to favorites") : tr("Removed from favorites"));
     } catch (err) {
       toast.error(tr("Failed to update favorite status"));
     } finally {
@@ -82,7 +82,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
       if (onUpdate) {
         onUpdate({ ...movie, is_watchlist: response.data.is_watchlist });
       }
-      toast.success(response.data.is_watchlist ? "Added to watchlist" : "Removed from watchlist");
+      toast.success(response.data.is_watchlist ? tr("Added to watchlist") : tr("Removed from watchlist"));
     } catch (err) {
       toast.error(tr("Failed to update watchlist status"));
     } finally {
@@ -100,7 +100,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
       if (onUpdate) {
         onUpdate({ ...movie, watched: response.data.watched });
       }
-      toast.success(response.data.watched ? "Marked as watched" : "Marked as unwatched");
+      toast.success(response.data.watched ? tr("Marked as watched") : tr("Marked as unwatched"));
     } catch (err) {
       toast.error(tr("Failed to update watched status"));
     } finally {

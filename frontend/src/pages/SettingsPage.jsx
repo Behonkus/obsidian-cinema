@@ -264,7 +264,7 @@ function DuplicateDetector() {
                       onClick={function() { dismissGroup(group.key); }}
                       data-testid={'dismiss-dup-' + gi}
                     >
-                      Dismiss
+                      {tr("Dismiss")}
                     </Button>
                   </div>
                   {group.movies.map(function(m, mi) {
@@ -840,13 +840,13 @@ export default function SettingsPage() {
               {/* API Key Input */}
               <div className="space-y-2">
                 <Label htmlFor="tmdb-key">
-                  {settings?.tmdb_configured ? "Update API Key" : "Enter API Key"}
+                  {settings?.tmdb_configured ? tr("Update API Key") : tr("Enter API Key")}
                 </Label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
                     <Input
                       id="tmdb-key"
-                      type={showKey ? "text" : "password"}
+                      type={showKey ? tr("text") : tr("password")}
                       placeholder={tr("Enter your TMDB API key")}
                       value={tmdbKey}
                       onChange={(e) => {
@@ -899,7 +899,7 @@ export default function SettingsPage() {
                   ) : (
                     <CheckCircle className="w-4 h-4 mr-2" />
                   )}
-                  Test Key
+                  {tr("Test Key")}
                 </Button>
                 <Button
                   onClick={handleSaveKey}
@@ -912,7 +912,7 @@ export default function SettingsPage() {
                   ) : (
                     <Save className="w-4 h-4 mr-2" />
                   )}
-                  Save Key
+                  {tr("Save Key")}
                 </Button>
               </div>
               
@@ -977,7 +977,7 @@ export default function SettingsPage() {
                       onClick={() => navigate('/activate')}
                       data-testid="manage-license-btn"
                     >
-                      Manage License
+                      {tr("Manage License")}
                     </Button>
                   </div>
                 ) : (
@@ -1569,7 +1569,7 @@ export default function SettingsPage() {
                     localStorage.setItem('obsidian_cinema_local_movies', JSON.stringify(updated)); window.dispatchEvent(new Event('oc-library-updated'));
                     setCastFetching(false);
                     setCastStatusText('Done! Cast fetched for ' + fetched + ' of ' + need.length + ' movies.');
-                    toast.success(tr("Cast fetched for ") + fetched + ' movies');
+                    toast.success(tr('Cast fetched for {n} movies', { n: fetched }));
                   }}
                   data-testid="settings-fetch-cast-btn"
                 >
@@ -1643,7 +1643,7 @@ export default function SettingsPage() {
                     localStorage.setItem('obsidian_cinema_local_movies', JSON.stringify(updated)); window.dispatchEvent(new Event('oc-library-updated'));
                     setGenreFetching(false);
                     setGenreStatusText('Done! Genres fetched for ' + fetched + ' of ' + need.length + ' movies.');
-                    toast.success(tr("Genres fetched for ") + fetched + ' movies');
+                    toast.success(tr('Genres fetched for {n} movies', { n: fetched }));
                   }}
                   data-testid="settings-fetch-genre-btn"
                 >
@@ -1697,7 +1697,7 @@ export default function SettingsPage() {
                   onClick={function() { setShowResetConfirm(true); }}
                   data-testid="settings-clear-library-btn"
                 >
-                  Reset Library Database
+                  {tr("Reset Library Database")}
                 </Button>
               </div>
 
@@ -1928,7 +1928,7 @@ export default function SettingsPage() {
                         onClick={function() { setShowRestoreConfirm(1); }}
                         data-testid="restore-backup-1"
                       >
-                        Restore
+                        {tr("Restore")}
                       </Button>
                     </div>
                   ) : (
@@ -1997,7 +1997,7 @@ export default function SettingsPage() {
               <div className="mb-3 flex flex-wrap items-center gap-1.5" data-testid="settings-new-in-version">
                 <span className="text-xs font-semibold text-primary mr-1">{tr("New in v")}{packageJson.version}:</span>
                 {['Franchise Vault', 'Smart Search', 'Manage genres', 'Video-still posters', 'Lobby effects', 'Card flip & glow', 'Animated stats'].map(f => (
-                  <span key={f} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/20">{f}</span>
+                  <span key={f} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/20">{tr(f)}</span>
                 ))}
               </div>
               <details className="group" data-testid="settings-feature-list">
@@ -2077,7 +2077,7 @@ export default function SettingsPage() {
               }}
               data-testid="confirm-reset-library-btn"
             >
-              Yes, Reset Everything
+              {tr("Yes, Reset Everything")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -2113,7 +2113,7 @@ export default function SettingsPage() {
               }}
               data-testid="confirm-clear-posters-btn"
             >
-              Clear Posters
+              {tr("Clear Posters")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -2140,7 +2140,7 @@ export default function SettingsPage() {
               }}
               data-testid="confirm-clear-collections-btn"
             >
-              Delete All
+              {tr("Delete All")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

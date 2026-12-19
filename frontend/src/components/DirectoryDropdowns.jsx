@@ -99,14 +99,14 @@ export function DirectoryDropdowns({ directories, categories, counts, catCounts,
   return (
     <div className="flex flex-wrap items-center gap-2" data-testid="directory-filter">
             <Button
-        variant={!activeDirectory && !activeCategory ? "default" : "outline"}
+        variant={!activeDirectory && !activeCategory ? tr("default") : tr("outline")}
         size="sm"
         className="relative h-7 text-xs rounded-full px-3"
         onClick={onClearAll}
         data-testid="dir-filter-all"
       >
         {!activeDirectory && !activeCategory && <motion.span layoutId="oc-active-filter" className="absolute inset-0 rounded-full shadow-[0_0_18px_-4px_hsl(var(--primary))]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-        All
+        {tr("All")}
         <Badge variant="secondary" className="h-4 px-1 text-[10px] ml-1">{totalCount}</Badge>
       </Button>
       {DIR_CATEGORIES.map(cat => ({ cat, dirs: directories.filter(d => dirCategory(categories, d) === cat.id) }))

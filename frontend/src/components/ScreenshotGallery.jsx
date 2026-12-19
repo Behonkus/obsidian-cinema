@@ -6,12 +6,12 @@ import { tr } from "@/lib/i18n";
 
 // Real app screenshots, taken with an invented sample library (original posters, made-up titles)
 const SHOTS = [
-  { id: "library", title: "Your library as a poster wall", desc: "Counts per type, one-click Update Library, a Tools menu for adding folders, and a filter bar that stays in view." },
-  { id: "details", title: "Rich details for every title", desc: "Plot, cast, genres and ratings, tinted with the poster's colours, plus one-click Play." },
-  { id: "tv-show", title: "Whole TV shows in one card", desc: "Seasons and episodes grouped automatically, each episode ready to play." },
-  { id: "add-folder", title: "Add folders in three steps", desc: "Pick the type, choose any drive or network path, and scan every subfolder." },
-  { id: "drives", title: "Every drive, even offline ones", desc: "Name your drives and see at a glance which ones need plugging in." },
-  { id: "stats", title: "Stats about your collection", desc: "Hours per type, decades, ratings and more, all from the files you own." },
+  { id: "library", title: "Your library as a poster wall", desc: tr("Counts per type, one-click Update Library, a Tools menu for adding folders, and a filter bar that stays in view.") },
+  { id: "details", title: "Rich details for every title", desc: tr("Plot, cast, genres and ratings, tinted with the poster's colours, plus one-click Play.") },
+  { id: "tv-show", title: "Whole TV shows in one card", desc: tr("Seasons and episodes grouped automatically, each episode ready to play.") },
+  { id: "add-folder", title: "Add folders in three steps", desc: tr("Pick the type, choose any drive or network path, and scan every subfolder.") },
+  { id: "drives", title: "Every drive, even offline ones", desc: tr("Name your drives and see at a glance which ones need plugging in.") },
+  { id: "stats", title: "Stats about your collection", desc: tr("Hours per type, decades, ratings and more, all from the files you own.") },
 ];
 
 const EDGE = "max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem))";

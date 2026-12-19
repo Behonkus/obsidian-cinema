@@ -40,7 +40,7 @@ export const ImportTypeDialog = ({ open, onOpenChange, onPick, dropCount, mode }
       <DialogContent className="max-w-md" data-testid="files-type-dialog">
         <DialogHeader>
           <DialogTitle>{mode === 'folders' && !dropCount ? tr("Add folders as…") : tr("Add files as…")}</DialogTitle>
-          <DialogDescription>{dropCount ? `Choose the type for the ${dropCount} dropped ${dropCount === 1 ? 'file' : 'files'}.` : mode === 'folders' ? "Choose the type for the folders you're about to pick. Every subfolder is included." : "Choose the type for the files you're about to pick."}</DialogDescription>
+          <DialogDescription>{dropCount ? `Choose the type for the ${dropCount} dropped ${dropCount === 1 ? tr("file") : tr("files")}.` : mode === 'folders' ? tr("Choose the type for the folders you're about to pick. Every subfolder is included.") : tr("Choose the type for the files you're about to pick.")}</DialogDescription>
         </DialogHeader>
         <ImportTypePicker value={type} onChange={setType} testPrefix="files-type" />
         <DialogFooter>

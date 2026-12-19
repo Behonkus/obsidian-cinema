@@ -16,7 +16,7 @@ const OPTIONS = [
 const glowLabel = (v) => (v === 0 ? 'Off' : v < 35 ? 'Subtle' : v < 70 ? tr("Soft") : tr("Vivid"));
 
 const COLOR_OPTIONS = [
-  { id: 'poster', label: "Poster's colours" },
+  { id: 'poster', label: tr("Poster's colours") },
   { id: 'accent', label: tr("Accent theme colour") },
 ];
 
