@@ -63,13 +63,8 @@ export function LicenseProvider({ children }) {
               }
             }).catch((err) => {
               console.error('License background validation error:', err);
-              const lastVal = parseInt(localStorage.getItem('obsidian_cinema_last_validation') || '0', 10);
-              const daysSince = (Date.now() - lastVal) / (1000 * 60 * 60 * 24);
-              if (!lastVal || daysSince > 7) {
-                setLicenseStatus('expired_offline');
-                localStorage.setItem('obsidian_cinema_is_pro', 'false');
-                window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: false, status: 'expired_offline' } }));
-              }
+              // Server unreachable: an activated key stays Pro offline indefinitely
+              localStorage.setItem('obsidian_cinema_is_pro', 'true');
             });
             
             // Usage ping (fire-and-forget)
@@ -135,7 +130,6 @@ export function LicenseProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const OFFLINE_GRACE_DAYS = 7;
   const LAST_VALIDATION_KEY = 'obsidian_cinema_last_validation';
 
   const validateLicenseWithServer = useCallback(async (licenseKey, deviceId) => {
@@ -180,25 +174,13 @@ export function LicenseProvider({ children }) {
       }
     } catch (err) {
       console.error('License validation error:', err);
-      // Server unreachable — check offline grace period
+      // Server unreachable (offline, or the server is gone): a key that was activated stays Pro indefinitely.
+      // Pro is only removed when the server actually answers that the key was cancelled or doesn't exist.
       if (licenseKey) {
-        const lastValidation = parseInt(localStorage.getItem(LAST_VALIDATION_KEY) || '0', 10);
-        const daysSinceValidation = (Date.now() - lastValidation) / (1000 * 60 * 60 * 24);
-        
-        if (lastValidation > 0 && daysSinceValidation <= OFFLINE_GRACE_DAYS) {
-          // Within grace period — trust local license
-          setLicenseStatus('valid');
-          localStorage.setItem('obsidian_cinema_is_pro', 'true');
-          window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: true, status: 'valid' } }));
-          return true;
-        } else {
-          // Grace period expired or never validated — degrade to free
-          console.warn('Offline grace period expired — degrading to free tier');
-          setLicenseStatus('expired_offline');
-          localStorage.setItem('obsidian_cinema_is_pro', 'false');
-          window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: false, status: 'expired_offline' } }));
-          return false;
-        }
+        setLicenseStatus('valid');
+        localStorage.setItem('obsidian_cinema_is_pro', 'true');
+        window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: true, status: 'valid' } }));
+        return true;
       }
       setLicenseStatus('invalid');
       return false;

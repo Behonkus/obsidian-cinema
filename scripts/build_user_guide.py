@@ -418,6 +418,8 @@ steps(["Buy Pro on the website (one-time $25). Your license key is emailed to yo
        "In the app open <b>Settings \u203a License</b> (or the activation page) and enter the key.",
        "The free limits are removed immediately."])
 p("Each license is linked to one PC. To move it to a new PC, deactivate it on the old PC first, or contact support.")
+p("<b>Works offline.</b> Activation needs the internet once. After that Pro keeps working with no internet connection, for as long as you like. "
+  "When the app is online it checks the key quietly in the background; Pro is only switched off if the key is cancelled (for example after a refund).")
 
 h1("Troubleshooting")
 def faq(q, a):
