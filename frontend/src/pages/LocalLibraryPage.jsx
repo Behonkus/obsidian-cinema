@@ -2594,48 +2594,48 @@ export default function LocalLibraryPage() {
               <DropdownMenuLabel>{t("Sort By")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setSortBy('title-asc')} className={sortBy === 'title-asc' ? 'bg-accent' : ''}>
-                Title A → Z
+                {SORT_OPTIONS['title-asc'].label}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('title-desc')} className={sortBy === 'title-desc' ? 'bg-accent' : ''}>
-                Title Z → A
+                {SORT_OPTIONS['title-desc'].label}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setSortBy('year-desc')} className={sortBy === 'year-desc' ? 'bg-accent' : ''}>
-                Year (Newest)
+                {SORT_OPTIONS['year-desc'].label}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('year-asc')} className={sortBy === 'year-asc' ? 'bg-accent' : ''}>
-                Year (Oldest)
+                {SORT_OPTIONS['year-asc'].label}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setSortBy('rating-desc')} className={sortBy === 'rating-desc' ? 'bg-accent' : ''}>
-                Rating (Highest)
+                {SORT_OPTIONS['rating-desc'].label}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('rating-asc')} className={sortBy === 'rating-asc' ? 'bg-accent' : ''}>
-                Rating (Lowest)
+                {SORT_OPTIONS['rating-asc'].label}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setSortBy('added-desc')} className={sortBy === 'added-desc' ? 'bg-accent' : ''}>
-                Recently Added
+                {SORT_OPTIONS['added-desc'].label}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('added-asc')} className={sortBy === 'added-asc' ? 'bg-accent' : ''}>
-                First Added
+                {SORT_OPTIONS['added-asc'].label}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setSortBy('directory')} className={sortBy === 'directory' ? 'bg-accent' : ''}>
-                By Directory
+                {SORT_OPTIONS['directory'].label}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('filename-asc')} className={sortBy === 'filename-asc' ? 'bg-accent' : ''}>
-                Filename A → Z
+                {SORT_OPTIONS['filename-asc'].label}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('filename-desc')} className={sortBy === 'filename-desc' ? 'bg-accent' : ''}>
-                Filename Z → A
+                {SORT_OPTIONS['filename-desc'].label}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setSortBy('has-poster')} className={sortBy === 'has-poster' ? 'bg-accent' : ''}>
-                Has Poster First
+                {SORT_OPTIONS['has-poster'].label}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSortBy('no-poster')} className={sortBy === 'no-poster' ? 'bg-accent' : ''}>
-                Missing Poster First
+                {SORT_OPTIONS['no-poster'].label}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

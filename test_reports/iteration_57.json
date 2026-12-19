@@ -1,0 +1,30 @@
+{
+  "summary": "Tested the multi-language feature (phase 1) in the browser at 1920x1080 with a mocked window.electronAPI. 8 of the 9 requested items pass: the default is English, the picker shows a UK flag and 'EN', and the menu lists 5 languages with drawn SVG flags and a check mark on the current one. Switching to DE, ES, FR or UK reloads the app, sets html lang, writes localStorage obsidian_cinema_language and keeps the choice after a page reload. The sidebar, quick filters, backup and free-version text, Tools button and menu, search placeholder, 'Local Library' header, TMDB banner and New Arrivals shelf are all translated. The German 'No Poster' reminder reads exactly 'Filter „Ohne Poster“ aktiv'. In Ukrainian the h1 font is Manrope. The collapsed sidebar shows a flag-only picker that opens its menu. Switching back to English restores all text. There was no red error overlay and nothing overflowed: the Tools menu stays 320px wide in every language and long German labels fit. ONE BUG: the sort dropdown's menu items are hard-coded English in every language. Only the trigger label, which comes from SORT_OPTIONS, and the 'Sort By' heading are translated.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LocalLibraryPage sort dropdown menu (~lines 2596-2650)", "issue": "Each DropdownMenuItem has a hard-coded English literal ('Title A → Z', 'Year (Newest)', 'Recently Added', ...) instead of SORT_OPTIONS[key].label or t(...). Result: in DE/ES/FR/UK the menu still lists English options while the trigger shows e.g. 'Zuletzt hinzugefügt'. This misses the requirement that sort labels be translated (e.g. 'Zuletzt hinzugefügt', 'Titel A → Z').", "selector": "[data-testid=sort-dropdown] menu items", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Layout nav", "issues": ["Nav data-testids come from the translated label (nav-${item.label...}), so they change per language, e.g. nav-bibliothek or Cyrillic ids. This breaks test selectors and any code that targets nav-library or nav-settings. Use a stable key instead."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "LocalLibraryPage sort menu: render the items from SORT_OPTIONS (key -> label), e.g. Object.entries(SORT_OPTIONS).map(...) with separators between groups, or wrap each literal in t(). Add data-testid=sort-option-{key} at the same time.",
+    "Layout.jsx: base the nav data-testid on a stable non-translated key, not item.label."
+  ],
+  "critical_code_review_comments": [
+    "LanguagePicker: the UK flag SVG uses a fixed clipPath id 'ocuk'. When the trigger flag and the menu flag render together the id is duplicated. It works now, but an id per instance (useId) is safer.",
+    "i18n: SORT_OPTIONS and nav labels are built when the module loads, so changing language must reload the page. That is already done and documented, which is fine.",
+    "All 4 dictionaries have the same 101 keys (checked with diff).",
+    "Console shows only the expected 401s from /api/auth/me (not signed in in the browser preview). There are no JS errors."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "89% (8/9 feature items; sort menu items not translated)"},
+  "seed_data_creation": "None. The library was mocked through the init script.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "add_init_script must be followed by page.reload(), because the tool navigates before the script is registered. Quick-filter section titles are uppercase in CSS, so innerText returns 'SCHNELLFILTER'. Testids used: language-picker-btn, language-picker-menu, language-option-{code}, library-tools-btn, library-tools-menu, sort-dropdown, movie-search-input, qf-no-poster, filter-reminder-text, toggle-sidebar-btn. Still English, which is expected in phase 1: the status-bar filter chip ('No Poster') and 'Powered by TMDB'."
+}
