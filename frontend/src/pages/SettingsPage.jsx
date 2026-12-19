@@ -846,7 +846,7 @@ export default function SettingsPage() {
                   <div className="relative flex-1">
                     <Input
                       id="tmdb-key"
-                      type={showKey ? tr("text") : tr("password")}
+                      type={showKey ? "text" : "password"}
                       placeholder={tr("Enter your TMDB API key")}
                       value={tmdbKey}
                       onChange={(e) => {

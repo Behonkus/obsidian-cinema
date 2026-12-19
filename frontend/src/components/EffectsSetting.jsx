@@ -13,7 +13,7 @@ const OPTIONS = [
   { id: 'lite', label: tr("Lite"), hint: tr("Simple hover only, smoothest on older PCs") },
 ];
 
-const glowLabel = (v) => (v === 0 ? 'Off' : v < 35 ? 'Subtle' : v < 70 ? tr("Soft") : tr("Vivid"));
+const glowLabel = (v) => (v === 0 ? tr("Off") : v < 35 ? tr("Subtle") : v < 70 ? tr("Soft") : tr("Vivid"));
 
 const COLOR_OPTIONS = [
   { id: 'poster', label: tr("Poster's colours") },
@@ -27,7 +27,7 @@ const GlowColorPicker = ({ value, onPick }) => (
       {COLOR_OPTIONS.map(o => (
         <button key={o.id} type="button" onClick={() => onPick(o.id)} data-testid={`glow-color-${o.id}`}
           className={'px-3 h-7 rounded-full text-xs font-medium transition-colors ' + (value === o.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
-          {tr(o.label)}
+          {o.label}
         </button>
       ))}
     </div>
@@ -50,7 +50,7 @@ const GlowPresets = ({ glow, color, onPick }) => (
       return (
         <button key={p.id} type="button" onClick={() => onPick(p)} data-testid={`glow-preset-${p.id}`} aria-pressed={on}
           className={'px-3 h-7 rounded-full border text-xs font-medium transition-colors ' + (on ? 'bg-primary border-primary text-primary-foreground' : 'border-border text-muted-foreground hover:text-foreground hover:border-primary/50')}>
-          {tr(p.label)}
+          {p.label}
         </button>
       );
     })}
@@ -91,7 +91,7 @@ const ShelfModePicker = () => {
         {SHELF_MODES.map(o => (
           <button key={o.id} type="button" onClick={() => pick(o.id)} data-testid={`shelf-mode-${o.id}`}
             className={'px-3 h-7 rounded-full text-xs font-medium transition-colors ' + (mode === o.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
-            {tr(o.label)}
+            {o.label}
           </button>
         ))}
       </div>
@@ -105,7 +105,7 @@ const Pills = ({ items, value, onPick, prefix }) => (
     {items.map(o => (
       <button key={o.id} type="button" onClick={() => onPick(o.id)}
         className={'px-3 h-6 rounded-full text-[11px] font-medium transition-colors ' + (value === o.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
-        data-testid={`${prefix}-${o.id}`}>{tr(o.label)}</button>
+        data-testid={`${prefix}-${o.id}`}>{o.label}</button>
     ))}
   </div>
 );
@@ -161,7 +161,7 @@ export const EffectsSetting = () => {
               className={'px-4 h-7 rounded-full text-xs font-medium transition-colors ' + (pref === o.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
               data-testid={`effects-option-${o.id}`}
             >
-              {tr(o.label)}
+              {o.label}
             </button>
           ))}
         </div>

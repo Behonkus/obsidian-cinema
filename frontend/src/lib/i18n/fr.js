@@ -1120,5 +1120,17 @@ const fr = {
   "{n} posters cached locally": "{n} affiches en cache local",
   "{n} posters cached. Clearing removes URLs only — movies and metadata remain.": "{n} affiches en cache. Vider supprime juste les URL — films et infos restent.",
   "{n}% real runtimes": "{n} % durées réelles",
+  "Both": "Les deux",
+  "Closing": "Fermeture",
+  "Comfortable": "Confortable",
+  "Compact": "Compact",
+  "Flip": "Retourner",
+  "Normal": "Normal",
+  "Opening": "Ouverture",
+  "Quick": "Rapide",
+  "Slide-up": "Glissement vers le haut",
+  "Slow": "Lente",
+  "Zoom-pop": "Zoom-pop",
+  "Free tier organizes up to {v0} of your own files — {v1} new file{v2} not added. Upgrade to Pro to remove the limit!": "La version gratuite organise jusqu'à {v0} de tes fichiers — {v1} nouveau fichier{v2} non ajouté. Passe à Pro pour retirer la limite !",
 };
 export default fr;

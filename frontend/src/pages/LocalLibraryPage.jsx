@@ -1952,7 +1952,7 @@ export default function LocalLibraryPage() {
   const personDirector = searchParams.get('director');
   const personIds = useMemo(() => {
     if (!personParam) return null;
-    const films = personRole === 'pair' ? pairFilmography(movies, personParam, personDirector) : filmography(movies, personParam, personRole === 'director' ? tr("director") : tr("actor"));
+    const films = personRole === 'pair' ? pairFilmography(movies, personParam, personDirector) : filmography(movies, personParam, personRole === 'director' ? "director" : "actor");
     return new Set(films.map(f => f.movie.id));
   }, [personParam, personRole, personDirector, movies]);
   const clearPersonFilter = () => {
@@ -2510,7 +2510,7 @@ export default function LocalLibraryPage() {
       )}
 
       {/* Title row and library bar stay pinned while scrolling */}
-      <div className={'oc-sticky-head sticky top-0 z-30 -mx-6 px-6 bg-background/90 backdrop-blur-md ' + (compactBar ? 'oc-compact flex items-center gap-3 py-2 border-b border-border/40 shadow-lg shadow-black/30' : 'pt-3 pb-3 space-y-4')} data-testid="library-sticky-header" data-compact={compactBar ? tr("true") : tr("false")}>
+      <div className={'oc-sticky-head sticky top-0 z-30 -mx-6 px-6 bg-background/90 backdrop-blur-md ' + (compactBar ? 'oc-compact flex items-center gap-3 py-2 border-b border-border/40 shadow-lg shadow-black/30' : 'pt-3 pb-3 space-y-4')} data-testid="library-sticky-header" data-compact={compactBar ? "true" : "false"}>
       <LibraryHeader
         catCounts={libraryCounts.catCounts}
         total={movies.length}
@@ -2566,7 +2566,7 @@ export default function LocalLibraryPage() {
           {availableGenres.length > 0 && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant={selectedGenre ? tr("default") : tr("outline")} size="sm" className="gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="genre-dropdown">
+                <Button variant={selectedGenre ? "default" : "outline"} size="sm" className="gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="genre-dropdown">
                   <Tag className="w-3.5 h-3.5" />
                   <span className="text-xs">{selectedGenre || tr('Genre')}</span>
                   <ChevronDown className="w-3 h-3" />
@@ -2853,7 +2853,7 @@ export default function LocalLibraryPage() {
         <div className="flex flex-wrap items-center gap-2" data-testid="collections-filter">
           <FolderHeart className="w-4 h-4 text-muted-foreground" />
           <Button
-            variant={activeCollection === null ? tr("default") : tr("outline")}
+            variant={activeCollection === null ? "default" : "outline"}
             size="sm"
             className="h-7 text-xs rounded-full px-3"
             onClick={() => setActiveCollection(null)}
@@ -2864,7 +2864,7 @@ export default function LocalLibraryPage() {
           {collections.map(col => (
             <Button
               key={col.id}
-              variant={activeCollection === col.id ? tr("default") : tr("outline")}
+              variant={activeCollection === col.id ? "default" : "outline"}
               size="sm"
               className="h-7 text-xs rounded-full px-3 gap-1.5"
               onClick={() => setActiveCollection(activeCollection === col.id ? null : col.id)}
@@ -3116,7 +3116,7 @@ export default function LocalLibraryPage() {
           <Card className={'oc-detail oc-flip-front w-full max-h-[90vh] overflow-y-auto relative ' + (comfy ? 'oc-comfy ' : '') + (detailRgb ? 'oc-detail-on' : '')} style={detailRgb ? { '--oc-r': detailRgb[0], '--oc-g': detailRgb[1], '--oc-b': detailRgb[2] } : undefined} onClick={(e) => e.stopPropagation()} data-testid="movie-detail-card" data-rgb={detailRgb ? detailRgb.join(',') : ''}>
             <CardContent className={(comfy ? 'p-7 space-y-5' : 'p-5 space-y-3.5') + ' relative'}>
               <button
-                onClick={() => setCardDensity(comfy ? tr("compact") : tr("comfortable"))}
+                onClick={() => setCardDensity(comfy ? "compact" : "comfortable")}
                 className="absolute top-3.5 right-11 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors z-10"
                 title={comfy ? tr("Switch to Compact card") : tr("Switch to Comfortable card")}
                 data-testid="detail-density-toggle"
@@ -3559,7 +3559,7 @@ export default function LocalLibraryPage() {
                     isElectron() && { id: 'local', icon: FolderOpen, label: tr("Local File"), open: browseLocalImage },
                     { id: 'auto', icon: Wand2, label: tr("Auto-make"), open: () => setPosterMode('auto') },
                   ].filter(Boolean).map(t => (
-                    <Button key={t.id} variant={posterMode === t.id ? tr("default") : tr("ghost")} size="sm"
+                    <Button key={t.id} variant={posterMode === t.id ? "default" : "ghost"} size="sm"
                       className="h-7 px-2 text-[11px] gap-1 [&_svg]:size-3"
                       onClick={() => (posterMode === t.id ? setPosterMode(null) : t.open())}
                       data-testid={'poster-' + t.id + '-tab'}>
@@ -3749,7 +3749,7 @@ export default function LocalLibraryPage() {
               )}
 
               <div className="flex flex-wrap items-center gap-2">
-                <Button size="sm" className={(comfy ? 'h-10 px-6 text-sm ' : 'h-8 px-4 text-xs ') + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? tr("secondary") : tr("default")} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
+                <Button size="sm" className={(comfy ? 'h-10 px-6 text-sm ' : 'h-8 px-4 text-xs ') + (detailOffline ? 'opacity-60' : 'oc-play-glow')} variant={detailOffline ? "secondary" : "default"} onClick={() => playMovie(selectedMovie)} data-testid="detail-play-btn">
                   {detailOffline ? <HardDrive className="w-3.5 h-3.5 mr-1.5" /> : <Play className="w-3.5 h-3.5 mr-1.5" />}
                   {detailOffline ? `Drive offline · ${driveLabel(rootOf(selectedMovie.file_path), driveNames)}` : isMultiPart(selectedMovie) ? tr("Play a Part…") : tr("Play (Default Player)")}
                 </Button>

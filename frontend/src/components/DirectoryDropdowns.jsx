@@ -99,7 +99,7 @@ export function DirectoryDropdowns({ directories, categories, counts, catCounts,
   return (
     <div className="flex flex-wrap items-center gap-2" data-testid="directory-filter">
             <Button
-        variant={!activeDirectory && !activeCategory ? tr("default") : tr("outline")}
+        variant={!activeDirectory && !activeCategory ? "default" : "outline"}
         size="sm"
         className="relative h-7 text-xs rounded-full px-3"
         onClick={onClearAll}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { tr } from "@/lib/i18n";
 
 export const EFFECTS_KEY = 'obsidian_cinema_effects';
 export const LITE_THRESHOLD = 3000;
@@ -14,21 +15,21 @@ export const setGlowPref = (v) => localStorage.setItem(GLOW_KEY, String(v));
 export const glowFactor = (v) => (v / 100) * 1.5;
 
 export const FLIP_KEY = 'obsidian_cinema_card_flip';
-export const FLIP_MODES = [{ id: 'both', label: 'Both' }, { id: 'in', label: 'Opening' }, { id: 'out', label: 'Closing' }, { id: 'off', label: 'Off' }];
+export const FLIP_MODES = [{ id: 'both', label: tr("Both") }, { id: 'in', label: tr("Opening") }, { id: 'out', label: tr("Closing") }, { id: 'off', label: tr("Off") }];
 export const getFlipMode = () => { const v = localStorage.getItem(FLIP_KEY); return v === 'off' || v === 'in' || v === 'out' ? v : 'both'; };
 export const setFlipMode = (v) => localStorage.setItem(FLIP_KEY, v);
 export const FLIP_SPEED_KEY = 'obsidian_cinema_card_flip_speed';
-export const FLIP_SPEEDS = [{ id: 'quick', label: 'Quick', factor: 0.6 }, { id: 'normal', label: 'Normal', factor: 1 }, { id: 'slow', label: 'Slow', factor: 1.6 }];
+export const FLIP_SPEEDS = [{ id: 'quick', label: tr("Quick"), factor: 0.6 }, { id: 'normal', label: tr("Normal"), factor: 1 }, { id: 'slow', label: tr("Slow"), factor: 1.6 }];
 export const getFlipSpeed = () => localStorage.getItem(FLIP_SPEED_KEY) || 'normal';
 export const setFlipSpeed = (v) => localStorage.setItem(FLIP_SPEED_KEY, v);
 export const FLIP_STYLE_KEY = 'obsidian_cinema_card_open_style';
-export const FLIP_STYLES = [{ id: 'flip', label: 'Flip' }, { id: 'zoom', label: 'Zoom-pop' }, { id: 'slide', label: 'Slide-up' }];
+export const FLIP_STYLES = [{ id: 'flip', label: tr("Flip") }, { id: 'zoom', label: tr("Zoom-pop") }, { id: 'slide', label: tr("Slide-up") }];
 export const getFlipStyle = () => { const v = localStorage.getItem(FLIP_STYLE_KEY); return v === 'zoom' || v === 'slide' ? v : 'flip'; };
 export const setFlipStyle = (v) => localStorage.setItem(FLIP_STYLE_KEY, v);
 export const flipFactor = () => (FLIP_SPEEDS.find(s => s.id === getFlipSpeed()) || FLIP_SPEEDS[1]).factor;
 
 export const DENSITY_KEY = 'obsidian_cinema_card_density';
-export const DENSITIES = [{ id: 'compact', label: 'Compact' }, { id: 'comfortable', label: 'Comfortable' }];
+export const DENSITIES = [{ id: 'compact', label: tr("Compact") }, { id: 'comfortable', label: tr("Comfortable") }];
 export const getCardDensity = () => (localStorage.getItem(DENSITY_KEY) === 'comfortable' ? 'comfortable' : 'compact');
 export const setCardDensity = (v) => { localStorage.setItem(DENSITY_KEY, v); window.dispatchEvent(new Event('oc-density')); };
 export const useCardDensity = () => {

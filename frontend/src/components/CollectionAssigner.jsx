@@ -23,7 +23,7 @@ export function CollectionAssigner({
           return (
             <Button
               key={col.id}
-              variant={isIn ? tr("default") : tr("outline")}
+              variant={isIn ? "default" : "outline"}
               size="sm"
               className="h-7 text-xs rounded-full gap-1"
               onClick={() => {

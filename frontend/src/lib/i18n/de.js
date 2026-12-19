@@ -1121,5 +1121,16 @@ const de = {
   "{n} posters cached locally": "{n} Poster lokal gespeichert",
   "{n} posters cached. Clearing removes URLs only — movies and metadata remain.": "{n} Poster gespeichert. Löschen entfernt nur URLs — Filme & Metadaten bleiben.",
   "{n}% real runtimes": "{n}% echte Laufzeiten",
+  "Both": "Beides",
+  "Closing": "Schließen",
+  "Comfortable": "Bequem",
+  "Compact": "Kompakt",
+  "Flip": "Umklappen",
+  "Normal": "Normal",
+  "Opening": "Öffnen",
+  "Quick": "Schnell",
+  "Slide-up": "Hochschieben",
+  "Slow": "Langsam",
+  "Zoom-pop": "Zoom-Pop",
 };
 export default de;

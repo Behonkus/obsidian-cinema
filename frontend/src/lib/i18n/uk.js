@@ -1121,5 +1121,16 @@ const uk = {
   "{n} posters cached locally": "{n} постерів збережено локально",
   "{n} posters cached. Clearing removes URLs only — movies and metadata remain.": "{n} постерів збережено. Очищення видалить лише URL — фільми та метадані залишаться.",
   "{n}% real runtimes": "{n}% реальних тривалостей",
+  "Both": "Обидва",
+  "Closing": "Закриття",
+  "Comfortable": "Зручно",
+  "Compact": "Компактно",
+  "Flip": "Перевертання",
+  "Normal": "Звичайно",
+  "Opening": "Відкриття",
+  "Quick": "Швидко",
+  "Slide-up": "Висування",
+  "Slow": "Повільно",
+  "Zoom-pop": "Збільшення",
 };
 export default uk;
