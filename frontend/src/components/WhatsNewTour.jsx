@@ -37,7 +37,7 @@ export const WhatsNewTour = ({ open, version, slides, onClose, onOpenGuide }) =>
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="sm:max-w-lg p-0 overflow-hidden gap-0 [&>button]:hidden" data-testid="whats-new-tour">
-        <DialogTitle className="sr-only">{tr("What's new in v")}{version}</DialogTitle>
+        <DialogTitle className="sr-only">{tr("What's new in v{v}", { v: version })}</DialogTitle>
         <DialogDescription className="sr-only">{tr("A short tour of new features")}</DialogDescription>
         <button onClick={onClose} className="absolute right-3 top-3 z-10 p-1.5 rounded-full bg-background/60 hover:bg-background transition-colors" data-testid="tour-skip-btn" aria-label={tr("Skip tour")}>
           <X className="w-4 h-4" />
@@ -46,7 +46,7 @@ export const WhatsNewTour = ({ open, version, slides, onClose, onOpenGuide }) =>
           <motion.div key={i} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.25 }} data-testid={`tour-slide-${i}`}>
             <SlideArt slide={slide} />
             <div className="px-6 pt-5 pb-2 min-h-[11rem]">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold" data-testid="tour-version">{tr("What's new in v")}{version}</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold" data-testid="tour-version">{tr("What's new in v{v}", { v: version })}</p>
               <h3 className="text-xl font-bold mt-1" data-testid="tour-slide-title">{tr(slide.title)}</h3>
               <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{tr(slide.text)}</p>
               <div className="flex flex-wrap gap-1.5 mt-3">

@@ -114,17 +114,17 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
             ))}
           </div>
           <button type="button" onClick={() => { setComingSoonOn(!coming); setComing(!coming); }} aria-pressed={coming} disabled={!recentCount}
-            title={recentCount ? `Mix in a "Coming Soon" card for the ${recentCount} title${recentCount === 1 ? '' : 's'} added this week, after every three posters` : 'Nothing added in the last 7 days'}
+            title={recentCount ? tr('Mix in a "Coming Soon" card for the {n} titles added this week, after every three posters', { n: recentCount }) : tr('Nothing added in the last 7 days')}
             className={'flex items-center gap-1.5 h-8 px-3 rounded-full border text-xs font-medium transition-colors disabled:opacity-40 ' + (coming && recentCount ? 'bg-amber-300 text-black border-amber-300' : 'border-border text-muted-foreground hover:text-foreground')}
             data-testid="lobby-picker-coming-soon">{tr("Coming Soon")}{recentCount > 0 && <span className="opacity-60">{recentCount}</span>}</button>
           <Button className="ml-auto" onClick={start} disabled={!chosen.items.length} data-testid="lobby-picker-start">
-            <Tv className="w-4 h-4 mr-2" /> {tr("Start ·")} {chosen.items.length.toLocaleString()} posters
+            <Tv className="w-4 h-4 mr-2" /> {tr("Start · {n} posters", { n: chosen.items.length.toLocaleString() })}
           </Button>
         </div>
         {fxMode === 'random' && (
           <div className="space-y-2 pt-2 border-t border-border oc-chip-in" data-testid="lobby-fx-picker">
-            <FxRow title={tr("Arrivals")} hint={fxSets.tx.length ? null : 'None ticked: posters will simply fade in'} items={LOBBY_TRANSITIONS} on={fxSets.tx} onToggle={(id) => toggleFx('tx', id)} kind="tx" />
-            <FxRow title={tr("While on screen")} hint={fxSets.mv.length ? null : 'None ticked: posters will stay still'} items={LOBBY_MOTIONS} on={fxSets.mv} onToggle={(id) => toggleFx('mv', id)} kind="mv" />
+            <FxRow title={tr("Arrivals")} hint={fxSets.tx.length ? null : tr('None ticked: posters will simply fade in')} items={LOBBY_TRANSITIONS} on={fxSets.tx} onToggle={(id) => toggleFx('tx', id)} kind="tx" />
+            <FxRow title={tr("While on screen")} hint={fxSets.mv.length ? null : tr('None ticked: posters will stay still')} items={LOBBY_MOTIONS} on={fxSets.mv} onToggle={(id) => toggleFx('mv', id)} kind="mv" />
           </div>
         )}
       </DialogContent>

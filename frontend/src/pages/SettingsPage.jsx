@@ -936,7 +936,7 @@ export default function SettingsPage() {
               {settings?.cached_posters > 0 && (
                 <div className="pt-2 text-sm text-muted-foreground">
                   <HardDrive className="w-3 h-3 inline mr-1" />
-                  {settings.cached_posters} posters cached locally
+                  {tr('{n} posters cached locally', { n: settings.cached_posters })}
                 </div>
               )}
             </CardContent>
@@ -1464,7 +1464,7 @@ export default function SettingsPage() {
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {collectionsList.length > 0
                       ? `${collectionsList.length} collection${collectionsList.length > 1 ? 's' : ''} in your library.`
-                      : 'No collections created.'}
+                      : tr('No collections created.')}
                   </p>
                 </div>
                 {collectionsList.length > 0 && (
@@ -1519,7 +1519,7 @@ export default function SettingsPage() {
                         var withCast = all.filter(function(m) { return m.cast && m.cast.length > 0; }).length;
                         var needCast = all.filter(function(m) { return m.tmdb_id && (!m.cast || m.cast.length === 0); }).length;
                         if (needCast > 0) return withCast + ' movies have cast data. ' + needCast + ' can be fetched from TMDB.';
-                        if (withCast > 0) return 'All ' + withCast + ' movies with TMDB data have cast info.';
+                        if (withCast > 0) return tr('All {n} movies with TMDB data have cast info.', { n: withCast });
                         return 'No cast data available. Fetch posters first to get TMDB IDs.';
                       })()
                     }
@@ -1578,7 +1578,7 @@ export default function SettingsPage() {
                   ) : (
                     <Users className="w-4 h-4 mr-2" />
                   )}
-                  {castFetching ? 'Fetching... (' + castProgress + '/' + castTotal + ')' : 'Fetch Cast Data'}
+                  {castFetching ? tr('Fetching... ({a}/{b})', { a: castProgress, b: castTotal }) : tr('Fetch Cast Data')}
                 </Button>
               </div>
 
@@ -1595,7 +1595,7 @@ export default function SettingsPage() {
                         var withGenre = all.filter(function(m) { return m.genres && m.genres.length > 0; }).length;
                         var needGenre = all.filter(function(m) { return m.tmdb_id && (!m.genres || m.genres.length === 0); }).length;
                         if (needGenre > 0) return withGenre + ' movies have genre data. ' + needGenre + ' can be fetched from TMDB.';
-                        if (withGenre > 0) return 'All ' + withGenre + ' movies with TMDB data have genre info.';
+                        if (withGenre > 0) return tr('All {n} movies with TMDB data have genre info.', { n: withGenre });
                         return 'No genre data available. Fetch posters first to get TMDB IDs.';
                       })()
                     }
@@ -1652,7 +1652,7 @@ export default function SettingsPage() {
                   ) : (
                     <Tag className="w-4 h-4 mr-2" />
                   )}
-                  {genreFetching ? 'Fetching... (' + genreProgress + '/' + genreTotal + ')' : 'Fetch Genre Data'}
+                  {genreFetching ? tr('Fetching... ({a}/{b})', { a: genreProgress, b: genreTotal }) : tr('Fetch Genre Data')}
                 </Button>
               </div>
 
@@ -1662,7 +1662,7 @@ export default function SettingsPage() {
                   <p className="font-medium text-foreground text-sm">{tr("Poster Cache")}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {posterCount > 0
-                      ? `${posterCount} posters cached. Clearing removes URLs only — movies and metadata remain.`
+                      ? tr('{n} posters cached. Clearing removes URLs only — movies and metadata remain.', { n: posterCount })
                       : 'No poster data cached.'}
                   </p>
                 </div>
@@ -1675,7 +1675,7 @@ export default function SettingsPage() {
                     data-testid="settings-clear-posters-btn"
                   >
                     <Trash2 className="w-4 h-4 mr-2" />
-                    Clear All Posters ({posterCount})
+                    {tr('Clear All Posters ({n})', { n: posterCount })}
                   </Button>
                 )}
               </div>
@@ -1883,7 +1883,7 @@ export default function SettingsPage() {
                     <FolderArchive className="w-4 h-4" /> {tr("Backup & Restore")}
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Export saves a file to <strong className="text-foreground">{tr("Downloads")}</strong> — use Import to restore anytime.
+                    {tr('Export saves a file to Downloads — use Import to restore anytime.')}
                   </p>
                 </div>
 
@@ -1995,9 +1995,9 @@ export default function SettingsPage() {
                 </div>
               </div>
               <div className="mb-3 flex flex-wrap items-center gap-1.5" data-testid="settings-new-in-version">
-                <span className="text-xs font-semibold text-primary mr-1">{tr("New in v")}{packageJson.version}:</span>
-                {['Franchise Vault', 'Smart Search', 'Manage genres', 'Video-still posters', 'Lobby effects', 'Card flip & glow', 'Animated stats'].map(f => (
-                  <span key={f} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/20">{tr(f)}</span>
+                <span className="text-xs font-semibold text-primary mr-1">{tr("New in v{v}:", { v: packageJson.version })}</span>
+                {[tr('Franchise Vault'), tr('Smart Search'), tr('Manage genres'), tr('Video-still posters'), tr('Lobby effects'), tr('Card flip & glow'), tr('Animated stats')].map(f => (
+                  <span key={f} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/20">{f}</span>
                 ))}
               </div>
               <details className="group" data-testid="settings-feature-list">

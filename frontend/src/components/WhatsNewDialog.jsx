@@ -54,7 +54,7 @@ export default function WhatsNewDialog() {
       <DialogContent className={spotlight ? "sm:max-w-2xl max-h-[90vh] overflow-y-auto" : "sm:max-w-lg"} data-testid="whats-new-dialog">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2" data-testid="whats-new-title">
-            <PartyPopper className="w-5 h-5 text-primary" /> {tr("What's new in v")}{CURRENT}
+            <PartyPopper className="w-5 h-5 text-primary" /> {tr("What's new in v{v}", { v: CURRENT })}
           </DialogTitle>
           <DialogDescription>{tr("You've been updated. Here's what changed:")}</DialogDescription>
         </DialogHeader>

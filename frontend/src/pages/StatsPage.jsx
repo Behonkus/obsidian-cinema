@@ -752,8 +752,8 @@ export default function StatsPage() {
     );
   }
 
-  var posterSub = stats.posterCount + ' of ' + stats.total;
-  var ratingSub = 'from ' + (stats.total - stats.missingRating) + ' rated';
+  var posterSub = tr('{a} of {b}', { a: stats.posterCount, b: stats.total });
+  var ratingSub = tr('from {n} rated', { n: stats.total - stats.missingRating });
 
   return (
     <div className="p-6 space-y-4" data-testid="stats-page">
@@ -769,7 +769,7 @@ export default function StatsPage() {
         <StatCard icon={FolderOpen} label={tr("Directories")} value={stats.dirCount} delay={0.03} color="text-amber-400" />
         <StatCard icon={Image} label={tr("Poster Coverage")} value={stats.posterPct + '%'} sub={posterSub} delay={0.06} color="text-green-400" />
         <StatCard icon={Star} label={tr("Avg Rating")} value={stats.avgRating ? stats.avgRating.toFixed(1) : '\u2014'} sub={ratingSub} delay={0.09} color="text-amber-400" />
-        <StatCard icon={FolderHeart} label={tr("Collections")} value={stats.collectionCount} sub={stats.totalInCollections + ' movies organized'} delay={0.12} color="text-purple-400" />
+        <StatCard icon={FolderHeart} label={tr("Collections")} value={stats.collectionCount} sub={tr('{n} movies organized', { n: stats.totalInCollections })} delay={0.12} color="text-purple-400" />
       </div>
 
       <TypeStats movies={movies} directories={directories} />
@@ -894,7 +894,7 @@ export default function StatsPage() {
             <div className="flex items-center gap-2 pt-2">
               <Users className="w-5 h-5 text-blue-400" />
               <h2 className="text-lg font-semibold">{tr("Cast Insights")}</h2>
-              <span className="text-xs text-muted-foreground">({stats.uniqueActors} actors across {stats.moviesWithCast} movies)</span>
+              <span className="text-xs text-muted-foreground">{tr('({a} actors across {b} movies)', { a: stats.uniqueActors, b: stats.moviesWithCast })}</span>
             </div>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-3">

@@ -96,13 +96,13 @@ export function TypeStats({ movies, directories }) {
                     <p className={'text-xl font-bold ' + COLORS[cat.id].split(' ')[0]} data-testid={`type-stat-${cat.id}-hours`} title={estimated ? tr("Includes estimates for titles without a known runtime") : tr("Based on real runtimes")}>
                       {estimated ? '≈' : ''}<CountUp end={formatHours(s.minutes)} />
                     </p>
-                    <p className="text-[11px] text-muted-foreground">hours{days >= 1 ? ' · ' + days.toFixed(1) + ' days' : ''}</p>
+                    <p className="text-[11px] text-muted-foreground">{tr("hours")}{days >= 1 ? ' · ' + tr('{n} days', { n: days.toFixed(1) }) : ''}</p>
                   </div>
                 </div>
                 <p className="text-[10px] text-muted-foreground/80" data-testid={`type-stat-${cat.id}-sub`}>
                   {s.files.toLocaleString()} {s.files === 1 ? tr("file") : tr("files")}
-                  {s.episodes > 0 ? ' · ' + s.episodes.toLocaleString() + (s.episodes === 1 ? ' episode' : ' episodes') : ''}
-                  {s.minutes > 0 ? ' · ' + knownPct + '% real runtimes' : ''}
+                  {s.episodes > 0 ? ' · ' + tr('{n} episodes', { n: s.episodes.toLocaleString() }) : ''}
+                  {s.minutes > 0 ? ' · ' + tr('{n}% real runtimes', { n: knownPct }) : ''}
                 </p>
               </CardContent>
             </Card>

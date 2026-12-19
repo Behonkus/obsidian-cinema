@@ -93,7 +93,7 @@ export function BingeScore({ movies }) {
         <div>
           <p className="text-2xl font-bold text-foreground"><CountUp end={views30} /></p>
           <p className="text-xs text-muted-foreground">{tr("Movies browsed (30d)")}</p>
-          <p className="text-xs text-muted-foreground/70">{views7} in the last 7 days</p>
+          <p className="text-xs text-muted-foreground/70">{tr("{n} in the last 7 days", { n: views7 })}</p>
         </div>
       </CardContent>
     </Card>
@@ -144,11 +144,11 @@ export function TitleLengthRecords({ movies }) {
           <span className="text-sm font-medium">{tr("Title Records")}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">{tr("Longest (")}{longest.title.length} chars)</span>
+          <span className="text-xs text-muted-foreground">{tr("Longest ({n} chars)", { n: longest.title.length })}</span>
           <span className="font-medium text-xs truncate max-w-[60%] text-right">{longest.title}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">{tr("Shortest (")}{shortest.title.length} chars)</span>
+          <span className="text-xs text-muted-foreground">{tr("Shortest ({n} chars)", { n: shortest.title.length })}</span>
           <span className="font-medium text-xs">{shortest.title}</span>
         </div>
         <div className="flex items-center justify-between">

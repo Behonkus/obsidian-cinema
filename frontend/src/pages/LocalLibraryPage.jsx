@@ -2119,7 +2119,7 @@ export default function LocalLibraryPage() {
     setMovies(prev => prev.filter(m => !removeIds.has(m.id) || byId[m.id]).map(m => byId[m.id] || m));
     setShowMultiPart(false);
     setAutoMultiKeys(null);
-    toast.success(tr("Merged ") + groups.length + ' multi-part ' + (groups.length === 1 ? tr("title") : tr("titles")) + ' into single cards');
+    toast.success(tr("Merged {n} multi-part titles into single cards", { n: groups.length }));
     // Series cards: add episode names for newly merged episodes
     Object.values(byId).forEach(async (card) => {
       if (card.media_type !== 'tv' || !card.tmdb_id || !tmdbApiKey) return;
@@ -2147,7 +2147,7 @@ export default function LocalLibraryPage() {
     setMovies(prev => prev.filter(m => !idSet.has(m.id) && m.id !== target.id || m.id === merged.id).map(m => m.id === merged.id ? merged : m));
     setSelectedMovie(merged);
     setMergeTarget(null);
-    toast.success('"' + merged.title + '" now has ' + merged.parts.length + ' parts');
+    toast.success(tr('"{title}" now has {n} parts', { title: merged.title, n: merged.parts.length }));
   };
 
   const splitMovie = (movie) => {
