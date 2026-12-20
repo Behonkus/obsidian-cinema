@@ -41,17 +41,17 @@ const OFFER_KEY = "obsidian_cinema_pending_offer";
 
 // Free tier feature list
 const FREE_FEATURES = [
-  "Organize up to 500 of your own files",
-  "Up to 3 collections",
-  "Basic features"
+  tr("Organize up to 500 of your own files"),
+  tr("Up to 3 collections"),
+  tr("Basic features")
 ];
 
 // Pro tier feature list
 const PRO_FEATURES = [
-  "No limit on library size",
-  "Unlimited collections",
-  "Priority support",
-  "Early access to new features"
+  tr("No limit on library size"),
+  tr("Unlimited collections"),
+  tr("Priority support"),
+  tr("Early access to new features")
 ];
 
 // License Key Card Component for Pro users
@@ -438,9 +438,9 @@ export default function UpgradePage() {
       
       if (response.data.valid) {
         setAppliedDiscount(response.data);
-        toast.success(`$${response.data.discount} discount applied!`);
+        toast.success(tr('${n} discount applied!', { n: response.data.discount }));
       } else {
-        toast.error(response.data.message || "Invalid referral code");
+        toast.error(response.data.message || tr("Invalid referral code"));
         setAppliedDiscount(null);
       }
     } catch (err) {
@@ -655,7 +655,7 @@ export default function UpgradePage() {
                   <div className="flex-1">
                     <h3 className="font-semibold text-foreground mb-1">{tr("Activate Pro in the app")}</h3>
                     <p className="text-sm text-muted-foreground">
-                      Open Obsidian Cinema. On the Activation page (first launch) or go to <strong>Settings &gt; License &gt; Enter License Key</strong>, paste your key, and hit Activate.
+                      {tr('Open Obsidian Cinema. On the Activation page (first launch) or go to Settings > License > Enter License Key, paste your key, and hit Activate.')}
                     </p>
                   </div>
                 </div>
@@ -719,7 +719,7 @@ export default function UpgradePage() {
             {tr("One-time Payment")}
           </Badge>
           <h1 className="text-4xl md:text-5xl font-bold font-[Outfit] text-foreground mb-3">
-            Upgrade to <span className="text-amber-400">{tr("Pro")}</span>
+            {tr("Upgrade to")} <span className="text-amber-400">{tr("Pro")}</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
             {tr("Manage a library of any size and unlimited collections with a single payment. Obsidian Cinema organizes and plays your own files — it does not provide movies.")}
@@ -776,7 +776,7 @@ export default function UpgradePage() {
                 <CardDescription>{tr("Basic features for getting started")}</CardDescription>
                 <div className="mt-4">
                   <span className="text-4xl font-bold">$0</span>
-                  <span className="text-muted-foreground ml-2">forever</span>
+                  <span className="text-muted-foreground ml-2">{tr("forever")}</span>
                 </div>
               </CardHeader>
               <CardContent>
@@ -833,12 +833,12 @@ export default function UpgradePage() {
                     <div className="flex items-baseline gap-2">
                       <span className="text-4xl font-bold text-amber-400">${displayPrice}</span>
                       <span className="text-xl text-muted-foreground line-through" data-testid="upgrade-original-price">${basePrice}</span>
-                      <span className="text-muted-foreground">one-time</span>
+                      <span className="text-muted-foreground">{tr("one-time")}</span>
                     </div>
                   ) : (
                     <>
                       <span className="text-4xl font-bold text-amber-400">${displayPrice}</span>
-                      <span className="text-muted-foreground ml-2">one-time</span>
+                      <span className="text-muted-foreground ml-2">{tr("one-time")}</span>
                     </>
                   )}
                 </div>
@@ -866,7 +866,7 @@ export default function UpgradePage() {
                   ) : (
                     <>
                       <Crown className="w-4 h-4 mr-2" />
-                      Upgrade to Pro {offer ? `- Save ${offer.percent}%!` : appliedDiscount?.valid && `- Save $${appliedDiscount.discount}!`}
+                      {tr('Upgrade to Pro')} {offer ? tr('- Save {n}%!', { n: offer.percent }) : appliedDiscount?.valid && tr('- Save ${n}!', { n: appliedDiscount.discount })}
                     </>
                   )}
                 </Button>

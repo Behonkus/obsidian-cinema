@@ -16,7 +16,7 @@ export const DriveNameEditor = ({ root, name, onSave, testid }) => {
         title={tr("Give this drive a nickname")}
         data-testid={testid}
       >
-        <span className={'truncate ' + (name ? 'font-semibold' : 'text-muted-foreground italic text-xs')}>{name || 'Add a nickname'}</span>
+        <span className={'truncate ' + (name ? 'font-semibold' : 'text-muted-foreground italic text-xs')}>{name || tr('Add a nickname')}</span>
         <Pencil className="w-3 h-3 shrink-0 text-muted-foreground opacity-60 group-hover/dn:opacity-100" />
       </button>
     );

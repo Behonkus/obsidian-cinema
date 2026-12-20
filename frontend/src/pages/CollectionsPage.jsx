@@ -67,14 +67,14 @@ const isElectron = () => {
 
 // Preset colors for collections
 const COLORS = [
-  { name: "Red", value: "#e11d48" },
-  { name: "Orange", value: "#ea580c" },
-  { name: "Yellow", value: "#ca8a04" },
-  { name: "Green", value: "#16a34a" },
-  { name: "Teal", value: "#0d9488" },
-  { name: "Blue", value: "#2563eb" },
-  { name: "Purple", value: "#9333ea" },
-  { name: "Pink", value: "#db2777" },
+  { name: tr("Red"), value: "#e11d48" },
+  { name: tr("Orange"), value: "#ea580c" },
+  { name: tr("Yellow"), value: "#ca8a04" },
+  { name: tr("Green"), value: "#16a34a" },
+  { name: tr("Teal"), value: "#0d9488" },
+  { name: tr("Blue"), value: "#2563eb" },
+  { name: tr("Purple"), value: "#9333ea" },
+  { name: tr("Pink"), value: "#db2777" },
 ];
 
 export default function CollectionsPage() {
@@ -391,14 +391,14 @@ export default function CollectionsPage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={(e) => {
+                          <DropdownMenuItem data-testid={`collection-edit-${collection.id}`} onClick={(e) => {
                             e.stopPropagation();
                             openEditDialog(collection);
                           }}>
                             <Edit2 className="w-4 h-4 mr-2" />
                             {tr("Edit")}
                           </DropdownMenuItem>
-                          <DropdownMenuItem 
+                          <DropdownMenuItem data-testid={`collection-delete-${collection.id}`}
                             className="text-destructive"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -408,7 +408,7 @@ export default function CollectionsPage() {
                             <Trash2 className="w-4 h-4 mr-2" />
                             {tr("Delete")}
                           </DropdownMenuItem>
-                          <DropdownMenuItem
+                          <DropdownMenuItem data-testid={`collection-pdf-${collection.id}`}
                             onClick={(e) => {
                               e.stopPropagation();
                               var saved = localStorage.getItem(STORAGE_KEY);
@@ -428,7 +428,7 @@ export default function CollectionsPage() {
                   <CardContent>
                     <Badge variant="secondary" className="flex items-center gap-1 w-fit">
                       <Film className="w-3 h-3" />
-                      {collection.movie_ids?.length || 0} movies
+                      {tr('{n} movies', { n: collection.movie_ids?.length || 0 })}
                     </Badge>
                   </CardContent>
                 </Card>
@@ -510,8 +510,7 @@ export default function CollectionsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{tr("Delete Collection?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This will delete the collection "{deletingCollection?.name}". 
-              Movies will not be deleted, only removed from this collection.
+              {tr('This will delete the collection "{name}". Movies will not be deleted, only removed from this collection.', { name: deletingCollection?.name || '' })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

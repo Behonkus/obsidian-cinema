@@ -453,7 +453,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
                   exit={{ opacity: 0, width: 0 }}
                   className="font-medium text-sm whitespace-nowrap overflow-hidden"
                 >
-                  Upgrade to Pro
+                  {t("Upgrade to Pro")}
                 </motion.span>
               )}
             </AnimatePresence>
@@ -535,7 +535,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
                 <>
                   <DropdownMenuItem onClick={() => navigate("/upgrade")} className="text-amber-400">
                     <Crown className="w-4 h-4 mr-2" />
-                    Upgrade to Pro
+                    {t("Upgrade to Pro")}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                 </>

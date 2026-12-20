@@ -8,6 +8,21 @@ import { toast } from "sonner";
 import { Key, CheckCircle2, AlertCircle, ExternalLink, Copy, Loader2, Film, Sparkles } from "lucide-react";
 import { tr } from "@/lib/i18n";
 
+// Licence server replies, listed so the translator includes them
+export const LICENSE_MESSAGES = [
+  tr("Invalid license key. Please check and try again."),
+  tr("License activated successfully! Enjoy Obsidian Cinema Pro."),
+  tr("License deactivated. You can now activate it on another device."),
+  tr("License has been deactivated"),
+  tr("License is activated on a different device"),
+  tr("License is not currently activated on any device"),
+  tr("License key generated! Use this key to activate the desktop app."),
+  tr("License key not found"),
+  tr("No license key found. Pro subscription required."),
+  tr("This license is already activated on another device. Please deactivate it first or contact support."),
+  tr("This license key has been deactivated. Please contact support."),
+];
+
 export default function LicenseActivationPage() {
   const navigate = useNavigate();
   const { license, licenseStatus, activateLicense, deactivateLicense, machineId, isDesktopApp, setFreeTier } = useLicense();
@@ -26,11 +41,11 @@ export default function LicenseActivationPage() {
 
     if (result.success) {
       localStorage.setItem('obsidian_cinema_is_pro', 'true');
-      toast.success(result.message);
+      toast.success(tr(result.message || ''));
       setLicenseKey("");
       navigate("/");
     } else {
-      toast.error(result.message);
+      toast.error(tr(result.message || ''));
     }
   };
 
@@ -47,9 +62,9 @@ export default function LicenseActivationPage() {
   const handleDeactivate = async () => {
     const result = await deactivateLicense();
     if (result.success) {
-      toast.success(result.message);
+      toast.success(tr(result.message || ''));
     } else {
-      toast.error(result.message);
+      toast.error(tr(result.message || ''));
     }
   };
 
@@ -231,7 +246,7 @@ export default function LicenseActivationPage() {
               onClick={openPurchasePage}
             >
               <ExternalLink className="w-4 h-4 mr-2" />
-              Get a license key ($25)
+              {tr('Get a license key ($25)')}
             </Button>
           </div>
         </CardContent>

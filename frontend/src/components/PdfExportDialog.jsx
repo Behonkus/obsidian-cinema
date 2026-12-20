@@ -48,7 +48,7 @@ function getFieldValue(movie, fieldId) {
   switch (fieldId) {
     case 'title': return movie.title || movie.file_name || tr('Untitled');
     case 'year': return movie.year || '—';
-    case 'rating': return movie.tmdb_rating ? num1(movie.tmdb_rating) : '—';
+    case 'rating': return (movie.rating || movie.tmdb_rating) ? num1(movie.rating || movie.tmdb_rating) : '—';
     case 'genres': return (movie.genres || []).map(function(g) { return tg(typeof g === 'object' && g.name ? g.name : String(g)); }).join(', ') || '—';
     case 'file_name': return movie.file_name || '—';
     case 'file_path': return movie.file_path || '—';
@@ -179,7 +179,7 @@ async function generateGridPDF(movies, fields, listTitle, setProgress, fonts) {
     doc.setTextColor(100);
     var sub = '';
     if (movies[i].year) sub += movies[i].year;
-    if (movies[i].tmdb_rating) sub += (sub ? '  |  ' : '') + num1(movies[i].tmdb_rating) + '/10';
+    if (movies[i].rating || movies[i].tmdb_rating) sub += (sub ? '  |  ' : '') + num1(movies[i].rating || movies[i].tmdb_rating) + '/10';
     if (sub) doc.text(sub, x + cellW / 2, y + posterH + 10, { align: 'center' });
     
     // Footer on each page
@@ -311,7 +311,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  Loading posters... {progress}%
+                  {tr('Loading posters... {n}%', { n: progress })}
                 </div>
                 <div className="w-full bg-secondary rounded-full h-1.5 overflow-hidden">
                   <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: progress + '%' }} />

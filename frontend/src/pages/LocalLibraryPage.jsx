@@ -2505,7 +2505,7 @@ export default function LocalLibraryPage() {
           autoOpen
           onClose={() => setShowPdf(false)}
           movies={filteredMovies}
-          listTitle={activeCollection ? tr('Collection') : (activeDirectory ? activeDirectory.split(/[\\/]/).pop() : (activeCategory ? tr('All {c}', { c: tr((DIR_CATEGORIES.find(c => c.id === activeCategory) || {}).label || '') }) : tr('My Movie Library')))}
+          listTitle={activeCollection ? tr('Collection') : (activeDirectory ? activeDirectory.split(/[\\/]/).pop() : (activeCategory ? ((DIR_CATEGORIES.find(c => c.id === activeCategory) || {}).all || '') : tr('My Movie Library')))}
         />
       )}
 

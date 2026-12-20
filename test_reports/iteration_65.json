@@ -1,0 +1,77 @@
+{
+  "summary": "Frontend-only testing of v1.8.0 i18n round: Collections / Manage Folders / License activation / Upgrade pages in de, es, fr, uk (+en). Also tested local decade labels, the translated PDF export and the language welcome tip. Decade labels: PASS in all 5 languages. Welcome tip: PASS. PDF export: works in en/de/es/fr/uk, List and Grid, from both the library and a collection. No crash, Noto Sans is embedded (Identity-H with ToUnicode), and Cyrillic, umlauts and accents render and can be extracted. One functional bug found: the Rating column / grid rating is always '—' for library movies. Collection create/rename/delete works in de/es/fr/uk with Unicode names. The translated pages still contain several untranslated English strings, plus a few awkward translations.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PdfExportDialog getFieldValue + generateGridPDF", "issue": "Rating comes from movie.tmdb_rating, but library movies store the score in movie.rating (LocalLibraryPage shows ★ 8,0 from movie.rating). So every row prints '—' in the Rating column and the grid shows no '/10'. Only a movie with an injected tmdb_rating showed '8,0'. tmdb_rating appears nowhere else in src. Fix: use movie.rating ?? movie.tmdb_rating in both places (lines 51 and 182).", "selector": "[data-testid=pdf-export-btn]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Collections (CollectionsPage.jsx)", "issues": [
+        "Collection card badge is hardcoded English: '{collection.movie_ids?.length || 0} movies' (line 431). Shows '3 movies' in all languages. Use tr('{n} movies', {n}); the plural forms already exist.",
+        "Delete dialog body is hardcoded English (lines 513-514): 'This will delete the collection \"X\". Movies will not be deleted, only removed from this collection.'",
+        "Color swatch tooltips (COLORS[].name 'Red','Orange',...) are not translated (title attribute).",
+        "uk: 'Edit Collection' = 'Редагувати Колекцію'. Should be 'Редагувати колекцію' (no mid-sentence capital).",
+        "Collection card ⋮ menu items have no data-testid (edit / delete / export pdf)."
+      ]},
+      {"screen": "Library: Manage Folders dialog / folder-type dropdowns", "issues": [
+        "DriveNameEditor.jsx:19 placeholder 'Add a nickname' is untranslated (visible in the Drives section in all languages).",
+        "DirectoryDropdowns.jsx:73 empty-state 'No folders set as {cat.label} yet. Choose a type for each folder with the Manage Folders button.' is untranslated.",
+        "DirectoryDropdowns '{tr(\"All\")} {cat.label}' builds bad grammar: es 'Todo Películas' (should be 'Todas las películas'), fr 'Tout Films' ('Tous les films'), uk 'Усі Фільми' (capital Ф), de 'Alle Filme' is fine. Use a dedicated key like 'All {c}' with per-language phrasing and a lower-case category.",
+        "es category 'Series TV' should be 'Series de TV'."
+      ]},
+      {"screen": "License activation (#/activate and desktop #/upgrade, LicenseActivationPage.jsx)", "issues": [
+        "Link 'Get a license key ($25)' (line 234) is hardcoded English in every language.",
+        "toast.success/error(result.message) shows the raw message from electron/backend, which is probably English.",
+        "uk: 'Обери як будеш користуватись застосунком' needs a comma ('Обери, як ...'). 'Повний доступ до локального диску' should be 'диска'.",
+        "fr: 'Active la licence Pro' as a button label reads better as an infinitive: 'Activer la licence Pro'."
+      ]},
+      {"screen": "Web UpgradePage (/upgrade, free web user)", "issues": [
+        "Heading 'Upgrade to <Pro>' (line 722) is hardcoded English.",
+        "The CTA 'Upgrade to Pro {- Save X%!}' (line 869) is hardcoded English.",
+        "Price suffixes 'forever' (line 779) and 'one-time' (lines 836/841) are hardcoded English.",
+        "Plan feature lists (lines 44-54: 'Organize up to 500 of your own files', 'Up to 3 collections', 'Basic features', 'No limit on library size', 'Unlimited collections', 'Priority support', 'Early access to new features') are rendered without tr().",
+        "Step 3 text 'Open Obsidian Cinema. On the Activation page ... paste your key, and hit Activate.' (line 658) is hardcoded English.",
+        "Toast `$X discount applied!` (line 441) and the fallback 'Invalid referral code' are untranslated.",
+        "uk: nouns are capitalized mid-sentence: 'Назад до Бібліотеки', 'Керуй Бібліотекою ... Колекціями', 'Файли в Бібліотеці'. Should be lower case.",
+        "Web sidebar nav item 'Upgrade to Pro' (Layout.jsx ~456) is hardcoded. The web AccountDashboard ('Welcome back', 'Subscription', 'Account', the desktop app card...) is fully English. It is out of this request's scope, but users see it next to a translated sidebar."
+      ]},
+      {"screen": "PDF export", "issues": [
+        "'Loading posters... {progress}%' in PdfExportDialog.jsx:314 is hardcoded English (shown during Grid export).",
+        "uk title 'My Movie Library' = 'Моя Бібліотека фільмів'. Should be 'Моя бібліотека фільмів'. es 'Mi Biblioteca de Películas' uses English title case; should be 'Mi biblioteca de películas'.",
+        "Dialog close button sr-only text 'Close' is untranslated (shadcn DialogContent). This applies to all dialogs (a11y only)."
+      ]}
+    ]
+  },
+  "passed_tests": [
+    "Decade chart ticks: en 1980s/1990s/2000s, de 1980er, es Años 1980, fr Années 1980, uk 1980-ті. The rarest-decade card shows the same labels ('2000er | Dein Jahrzehnt mit den größten Lücken | Nur 2 Filme', uk '2000-ті | Твоє незнайоме десятиліття | Лише 2 фільми').",
+    "PDF List + Grid in de/uk/es/fr/en: download fired with no page errors. Header '33 Filme | Erstellt am 20.12.2026' / '33 фільми | Згенеровано 20.12.2026' / '33 movies | Generated 12/20/2026'. Footer 'Seite 1' / 'Сторінка 1..3' / 'Page 1'. Column headers translated. Genres via tg() (Жахи, Фантастика, Бойовик, Komödie, Terror, Ciencia ficción). num1 gives 8,0 (de/fr/uk) and 8.0 (en). 'Тіні забутих предків' and 'Über den Dächern – Café' extract and render correctly (rasterized with PyMuPDF). File names: meine_filmbibliothek.pdf, моя_бібліотека_фільмів.pdf, mi_biblioteca_de_películas.pdf, ma_bibliothèque_de_films.pdf, testколекція_über.pdf (Unicode kept).",
+    "Collections in de/es/fr/uk: create (Cyrillic name) → stored + toast translated; rename to 'TEST_Umbenannt Ä' → persisted; delete → removed. Menu items translated. No overflow detected.",
+    "Language tip: shown when both keys are absent, at x=152 (expanded) / x=23 (collapsed), 256px wide, all corners on top (not clipped), also at 768px. navigator uk-UA → 'Перейти на українську'; de-AT → 'Auf Deutsch wechseln'; en-US → no switch button. 'Got it', ✕ and opening the language menu each dismiss it and set the seen key; it stays hidden after reload. The switch sets language=uk, html lang=uk, the nav is Ukrainian after the reload and the tip is gone. With a language chosen and the seen key removed, the tip does not show.",
+    "Activation page de/es/fr/uk: no clipping in the narrow card. The key input is in place and the activate button is disabled until a key is entered."
+  ],
+  "test_report_links": ["/app/tests/i18n_iter65_pages_pdf_tip.py"],
+  "action_items": [
+    "HIGH: PdfExportDialog: use movie.rating (fall back to tmdb_rating) for the Rating column and the grid '/10' line. Today every library movie prints '—'.",
+    "Translate CollectionsPage card '{n} movies' (use the existing plural key) and the delete-dialog body. Also the COLORS tooltip names.",
+    "Translate DriveNameEditor 'Add a nickname' and the DirectoryDropdowns empty-state hint. Fix the 'All' + category grammar (es 'Todas las películas', fr 'Tous les films', uk 'Усі фільми').",
+    "Translate LicenseActivationPage 'Get a license key ($25)'.",
+    "Web UpgradePage: wrap the heading, CTA, 'forever'/'one-time', the FREE/PRO feature arrays, the step-3 text, the referral toasts and the Layout web nav 'Upgrade to Pro' in tr().",
+    "PdfExportDialog: translate 'Loading posters... {progress}%'.",
+    "Wording fixes: uk 'Редагувати колекцію', 'Моя бібліотека фільмів', lower-case Бібліотека/Колекції mid-sentence in the Upgrade texts, 'локального диска', comma in 'Обери, як'. es 'Mi biblioteca de películas', 'Series de TV'. fr 'Activer la licence Pro'.",
+    "DirectoriesPage.jsx is lazy-imported in App.js but never routed (/directories renders LocalLibraryPage). It is dead code: remove it or route it."
+  ],
+  "critical_code_review_comments": [
+    "PdfExportDialog reads a non-existent field (tmdb_rating), so the 'ratings via num1' feature can never show for real library data.",
+    "FIELD_OPTIONS labels are evaluated with tr() at module import. That is fine only because a language switch always reloads; note it if live switching is ever added.",
+    "LicenseActivationPage shows result.message unguarded; a null result (e.g. an IPC failure) would throw a TypeError.",
+    "UpgradePage.jsx (891 lines) and LocalLibraryPage.jsx (>3900 lines) exceed the size guideline."
+  ],
+  "updated_files": ["/app/tests/i18n_iter65_pages_pdf_tip.py"],
+  "success_rate": {"backend": "N/A", "frontend": "80% (decades, tip, PDF rendering and collections CRUD pass; PDF rating bug; ~20 untranslated strings across the 4 pages)"},
+  "seed_data_creation": "None in the DB. The library and collections live in the browser (sessionStorage/localStorage mock via init script), and TMDB is mocked via page.route. The web Upgrade page used the existing test_free_session_token, read-only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use g={'page':page,'LANG':'de'}. Exec /app/tests/i18n_iter62_plurals_numbers.py, then /app/tests/i18n_iter65_pages_pdf_tip.py, then await g['run65']() (one language per call). It saves PDFs to /tmp/iter65_<lang>_<source>_<layout>.pdf; check them with pdftotext -layout. For the language tip, use LANG='en' and await g['tip_tests']() (it mocks navigator.language via sessionStorage 'oc_navlang'). Web UpgradePage: add the cookie session_token=test_free_session_token, set localStorage language, reload, then click the 'Upgrade to Pro' nav (/upgrade). The desktop #/upgrade renders LicenseActivationPage.",
+  "rca of the issue": "PDF rating: PdfExportDialog.getFieldValue('rating') and generateGridPDF check movie.tmdb_rating. The library schema (LocalLibraryPage ~417, 841, 1009) stores the score as movie.rating. Reproduce: Library > Tools > Export list as PDF > List > Export, then pdftotext: the Rating column is all '—' while the cards show ★ 8,0. Fix: const r = movie.rating || movie.tmdb_rating."
+}
