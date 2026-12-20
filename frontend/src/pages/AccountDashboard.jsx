@@ -62,7 +62,7 @@ export default function AccountDashboard() {
         animate={{ opacity: 1, y: 0 }}
       >
         <h1 className="text-3xl md:text-4xl font-bold font-[Outfit] tracking-tight text-foreground">
-          Welcome back, {user?.name?.split(' ')[0] || 'there'}
+          {user?.name ? tr('Welcome back, {name}', { name: user.name.split(' ')[0] }) : tr('Welcome back')}
         </h1>
         <p className="text-muted-foreground mt-1">
           {tr("Manage your account and download the desktop app")}
@@ -84,8 +84,7 @@ export default function AccountDashboard() {
               <div className="flex-1 min-w-0">
                 <h2 className="text-xl font-semibold text-foreground">{tr("Obsidian Cinema Desktop App")}</h2>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Scan your local drives, fetch movie posters from TMDB, and play movies with your default player. 
-                  Works with C:\, D:\, network shares, and USB drives.
+                  {tr('Scan your local drives, fetch movie posters from TMDB, and play movies with your default player. Works with drives like C: and D:, network shares, and USB drives.')}
                 </p>
                 <div className="flex flex-wrap gap-4 mt-3">
                   <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -269,8 +268,7 @@ export default function AccountDashboard() {
       >
         <Globe className="w-4 h-4 shrink-0" />
         <span>
-          This web portal is for account management, payments, and license keys. 
-          To scan and manage your movie library, download and use the <strong className="text-foreground">{tr("desktop app")}</strong>.
+          {tr('This web portal is for account management, payments, and license keys. To scan and manage your movie library, download and use the desktop app.')}
         </span>
       </motion.div>
 

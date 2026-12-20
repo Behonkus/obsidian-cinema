@@ -130,8 +130,8 @@ const fadeUp = {
 function TmdbSetupSection() {
   const [open, setOpen] = useState(false);
   const steps = [
-    { num: "1", text: <>Go to <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">{tr("themoviedb.org")}</a> {tr("and create a free account.")}</> },
-    { num: "2", text: <>After logging in, navigate to <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Settings &gt; API</a>.</> },
+    { num: "1", text: <>{tr("Go to")} <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">{tr("themoviedb.org")}</a> {tr("and create a free account.")}</> },
+    { num: "2", text: <>{tr("After logging in, navigate to")} <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">{tr("Settings > API")}</a>.</> },
     { num: "3", text: tr("Click \"Create\" or \"Request an API Key\" and select \"Developer\".") },
     { num: "4", text: tr("Accept the terms of use.") },
     { num: "5", lines: [
@@ -307,7 +307,7 @@ export default function LandingPage() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-xs font-medium text-primary mb-6">
             <Monitor className="w-3.5 h-3.5" />
-            Windows Desktop App{publicVersion ? <> &middot; v{publicVersion}</> : null}
+            {tr("Windows Desktop App")}{publicVersion ? <> &middot; v{publicVersion}</> : null}
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-[Outfit] font-extrabold tracking-tight leading-[1.1]">
@@ -588,7 +588,7 @@ export default function LandingPage() {
             {tr("Download the User Guide (PDF)")}
           </a>
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Obsidian Cinema. All rights reserved.
+            &copy; {new Date().getFullYear()} Obsidian Cinema. {tr("All rights reserved.")}
           </p>
         </div>
       </footer>

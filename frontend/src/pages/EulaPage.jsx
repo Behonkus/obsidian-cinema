@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Shield } from "lucide-react";
-import { tr } from "@/lib/i18n";
+import { tr, currentLanguage } from "@/lib/i18n";
 
 const EULA_TEXT = `END USER LICENSE AGREEMENT (EULA)
 Obsidian Cinema — Desktop Application
@@ -116,6 +116,7 @@ export default function EulaPage({ appVersion, onAccept }) {
             onScrollCapture={handleScroll}
             data-testid="eula-scroll-area"
           >
+            {currentLanguage !== "en" && <p className="text-xs text-amber-400 mb-3" data-testid="eula-english-note">{tr("The agreement below is in English, which is the binding version.")}</p>}
             <pre className="text-xs text-muted-foreground whitespace-pre-wrap font-sans leading-relaxed">
               {EULA_TEXT}
             </pre>

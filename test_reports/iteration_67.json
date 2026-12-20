@@ -1,0 +1,62 @@
+{
+  "summary": "Frontend-only test of the v1.8.0 requests: the translated website (landing page /), the signed-in Account dashboard, consistent prices, and the 1.8.0 What's New tour, in en/de/es/fr/uk. I ran Playwright at 1920 and 390 px wide and did a static check of dictionary keys. WORKS: the flag picker sits before Sign In, the menu shows the language names in their own language, and the tip offers navigator.language ('Auf Deutsch wechseln'; switching saves de, sets html lang=de and marks the tip as seen). The hero, features, steps, screenshots, 'Neu in', pricing, FAQ and footer link are translated. Prices: $0/$25 in en; 0 $/25 $ in de/es/fr/uk on the landing page, the dashboard 'Upgrade to Pro — 25 $', the web Upgrade page (including the ?offer=UPGRADE20 view: 20 $ with 25 $ struck through, 'Save 20%!') and the desktop License page ('Get a license key (25 $)'). The version badge shows v1.7.10. The Pro and Free dashboards are mostly translated. The tour has 5 slides, translated in uk/de, with the language names kept as English/Deutsch/Español/Français/Українська; the 1.7.9 tour still exists. The EULA page chrome is translated. No layout overflow at 390 px in any language (the es nav is tight but fits). No page errors. The desktop library still renders. FAILS: the last tour slide has no finish button (tourSlides.js lacks last:true), and a few hard-coded English strings remain (see action_items).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "lib/tourSlides.js 1.8.0 last slide ('That's the tour')", "issue": "This slide has no `last: true`, unlike 1.7.9. So the final slide shows 'Next' (it does nothing) instead of 'Open User Guide' + 'Let's go' (tour-guide-btn / tour-done-btn). The user is stuck on the slide. The X button (tour-skip-btn) is also invisible, because DialogContent's `[&>button]:hidden` hides it as well. The only ways out are Esc or clicking outside, and onClose (which sets the seen version) only runs that way. Verified in uk and de.", "selector": "[data-testid=tour-next-btn] on [data-testid=tour-slide-4]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Landing page (all 4 languages)", "issues": [
+        "LandingPage.jsx:133 TMDB step 1: the words 'Go to' before the link are hard-coded English",
+        "LandingPage.jsx:134 TMDB step 2: 'After logging in, navigate to Settings > API.' is fully hard-coded English",
+        "LandingPage.jsx:310 hero badge: 'Windows Desktop App' is hard-coded English",
+        "LandingPage.jsx:591 footer: '© 2026 Obsidian Cinema. All rights reserved.' is hard-coded English",
+        "LanguagePicker tip: 'Choose your language here' and 'Got it' are hard-coded English (fine for a first visit in en, but they are not translated)",
+        "de: the plan name 'Free' stays English, while es/fr/uk translate it (Gratis/Gratuit/Безкоштовно). Inconsistent."
+      ]},
+      {"screen": "Account dashboard (AccountDashboard.jsx), all 4 languages", "issues": [
+        "Line 65: 'Welcome back, {name}' is hard-coded English (the 'there' fallback is too)",
+        "Lines 87-88: the download card description 'Scan your local drives, fetch movie posters from TMDB... USB drives.' is hard-coded English",
+        "Lines 272-273: the footer note 'This web portal is for account management...' is English, with a translated word inserted. The result is broken mixed sentences, e.g. es '...download and use the aplicación de escritorio.' and uk '...use the десктопний додаток.'",
+        "DownloadGuideModal: the button 'Download Installer v1.7.10 (115 MB)' stays English. downloadLabel(rel, \"Download Installer\") passes an untranslated base."
+      ]},
+      {"screen": "Web Upgrade page with an offer", "issues": [
+        "UpgradePage.jsx:822 offer badge: '{percent}% off — special offer' is hard-coded English in all languages",
+        "de/fr: the percent shows as '20%'. Local style is '20 %' (Intl gives that), so it is not 'the same local way' as the prices.",
+        "uk: '- Збережи {n}%!' means 'keep/store', the wrong sense. It should be 'Заощадь {n}%!'. '- Зеконом {p}!' is non-standard; use 'Заощадь {p}!'."
+      ]},
+      {"screen": "Desktop Settings → About", "issues": ["The 'New in v1.8.0:' chips (SettingsPage.jsx:1999) still list the 1.7.9 features (Franchise Vault, Smart Search, ...). They should mention the 5 languages, movie details in your language and Pro offline, ready for release day."]},
+      {"screen": "Translation wording", "issues": [
+        "de tour: 'Willkommen zu 1.8.0' should read 'Willkommen bei 1.8.0' / 'Willkommen in Version 1.8.0'",
+        "uk tour: 'Посібник у налаштування → Про програму' has wrong case ('у налаштуваннях'), and the slide text says 'Про застосунок'. Inconsistent.",
+        "uk tour: 'Оновлення тихо у фоновому режимі' is awkward; suggest 'Оновлюється тихо у фоні'",
+        "uk dashboard: 'Керуй аккаунтом' has a double к (should be 'акаунтом'). 'Мережеві шари' is slang; use 'Мережеві папки'. The app is called both 'застосунок' and 'додаток'.",
+        "uk landing: the FAQ says 'довідник користувача' while the nav and answer say 'Посібник'. Inconsistent."
+      ]},
+      {"screen": "EULA page", "issues": ["The legal body is English in all languages (acceptable), but it says 'By clicking \"I Accept\"' while the button reads 'Ich akzeptiere' / 'J’accepte'"]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_iter67_landing.py", "/app/tests/i18n_iter67_account.py", "/app/tests/i18n_iter67_tour_desktop.py", "/app/tests/i18n_iter67_keycheck.mjs", "/app/tests/i18n_iter67_tourkeys.mjs"],
+  "action_items": [
+    "HIGH: add `last: true` to the 1.8.0 'That's the tour' slide in lib/tourSlides.js. Optionally stop `[&>button]:hidden` from hiding tour-skip-btn (exempt it or rename the class).",
+    "Wrap the remaining landing strings in tr(): TMDB steps 1 ('Go to') and 2, the hero 'Windows Desktop App' badge, the footer '© {year} Obsidian Cinema. All rights reserved.', and the tip 'Choose your language here' / 'Got it'.",
+    "AccountDashboard: translate 'Welcome back, {name}', the download card description, and the whole web-portal note sentence (one key, not English plus an inserted word).",
+    "DownloadGuideModal: pass tr('Download Installer') to downloadLabel, or translate it inside.",
+    "UpgradePage: translate '{n}% off — special offer'. Consider formatting the percent locally (Intl percent style) in the badge and in 'Save {n}%'.",
+    "Fix the uk wording: Заощадь instead of Збережи/Зеконом, акаунтом, Мережеві папки, у налаштуваннях, one name for the app. de: 'Willkommen bei 1.8.0'. Decide whether de keeps 'Free' or uses 'Kostenlos'.",
+    "Settings → About: update the 'New in v1.8.0' chips for the 1.8.0 release."
+  ],
+  "critical_code_review_comments": [
+    "LoginPage.jsx is imported in App.js but no route renders it (/login shows LandingPage). Its translation cannot be reached in the UI; the static key check passes.",
+    "UpgradePage referral path is dead code: no input sets referralCode, so the '{p} discount applied!' toast and the 'Save {p}!' CTA can never show. If it were reachable, displayPrice ignores appliedDiscount, so the page would show '25 $' next to a struck-through '25 $'.",
+    "LandingNewFeatures hard-codes 'New in v1.7.9'. That is fine today (the latest published release is 1.7.10), but it must be bumped by hand on release day."
+  ],
+  "updated_files": ["/app/tests/i18n_iter67_landing.py", "/app/tests/i18n_iter67_account.py", "/app/tests/i18n_iter67_tour_desktop.py", "/app/tests/i18n_iter67_keycheck.mjs", "/app/tests/i18n_iter67_tourkeys.mjs"],
+  "success_rate": {"backend": "N/A", "frontend": "85%"},
+  "test_credentials": "test_free_session_token (free web user) and test_admin_session_token (Pro admin) from /app/memory/test_credentials.md, set as the session_token cookie",
+  "seed_data_creation": "None. The desktop library was mocked through the init script and localStorage. The offer view used the existing UPGRADE20 code read-only (?offer=UPGRADE20); no checkout was started.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Landing: exec i18n_iter67_landing.py with g={'page','LANG','W'}, then set_lang(base, lang), landing(base) and tip(base). Override navigator.language with an init script to test the switch offer. Web dashboard: exec i18n_iter67_account.py, then login(base[, token]), dashboard(base) and upgrade(base). Use page.context.clear_cookies() before switching tokens. Upgrade with an offer: base+'upgrade?offer=UPGRADE20'. Desktop tour: exec iter62, then iter65, then i18n_iter67_tour_desktop.py; base=await g['setup'](); then tour(base) and activate(base). To show the EULA, run INIT with the eula_accepted setItem removed, in a new page. Static check: node /app/tests/i18n_iter67_keycheck.mjs. Its only reported misses are backslash-escaping artifacts, not real gaps."
+}

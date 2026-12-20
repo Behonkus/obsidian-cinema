@@ -57,7 +57,7 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
               data-testid="download-start-btn"
             >
               <Download className="w-5 h-5" />
-              {downloadLabel(rel, "Download Installer")}
+              {downloadLabel(rel, tr("Download Installer"))}
             </Button>
             <p className="text-[11px] text-center text-muted-foreground" data-testid="download-file-info">
               Windows 10/11 (64-bit){rel && rel.size_bytes ? ` · ${formatSize(rel.size_bytes)}` : ""}

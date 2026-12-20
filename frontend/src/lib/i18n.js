@@ -69,6 +69,9 @@ export const trnWord = (n, one, other) => trn(n, one, other).replace(n.toLocaleS
 // US-dollar prices in the local style ($25, 25 $), whole amounts without cents
 export const price = (x) => Number(x).toLocaleString(undefined, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", minimumFractionDigits: Number(x) % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
+// Percentages in the local style (20%, 20 %)
+export const pct = (x) => (Number(x) / 100).toLocaleString(undefined, { style: "percent", maximumFractionDigits: 1 });
+
 // One decimal in the chosen language style (7.5 / 7,5)
 export const num1 = (x) => Number(x).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 

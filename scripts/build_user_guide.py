@@ -238,6 +238,7 @@ h2("Language")
 p("Click the flag in the top bar to switch Obsidian Cinema between English, Deutsch, Espa\u00f1ol, Fran\u00e7ais and \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430. English is the default, and your choice is remembered.")
 bullets(["The menus, movie cards, Settings, Stats, Lobby Mode, Franchise Vault, dialogs, messages and the What\u2019s New tour all follow the language you pick.",
          "<b>Movie details follow it too</b>: titles, synopses, taglines and posters come from TMDB in that language when TMDB has them. If it doesn\u2019t, the English details stay.",
+         "The Obsidian Cinema website and your online account page offer the same five languages from the flag in their top bar.",
          "On first launch a small tip under the flag points you to it, and offers your computer\u2019s language in one click.",
          "After you switch, your library updates quietly in the background, a few titles per second. A small pill in the corner shows the progress.",
          "Titles you renamed yourself, custom entries and posters you picked or made yourself are never replaced. Genre names are shown in your language too, while your genre filters, colours and genre manager keep working exactly as before.",

@@ -34,7 +34,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import axios from "axios";
-import { tr, price } from "@/lib/i18n";
+import { tr, price, pct } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const OFFER_KEY = "obsidian_cinema_pending_offer";
@@ -819,7 +819,7 @@ export default function UpgradePage() {
                   {offer && (
                     <div className="mb-2 flex items-center gap-2 flex-wrap">
                       <Badge className="bg-gradient-to-r from-pink-500 to-amber-500 text-white border-0" data-testid="upgrade-offer-badge">
-                        {offer.percent}% off — special offer
+                        {tr('{p} off — special offer', { p: pct(offer.percent) })}
                       </Badge>
                       {offerLeft && (
                         <span className="text-xs font-semibold text-pink-300 tabular-nums" data-testid="upgrade-offer-countdown">{tr("Ends in")} {offerLeft}</span>
@@ -866,7 +866,7 @@ export default function UpgradePage() {
                   ) : (
                     <>
                       <Crown className="w-4 h-4 mr-2" />
-                      {tr('Upgrade to Pro')} {offer ? tr('- Save {n}%!', { n: offer.percent }) : appliedDiscount?.valid && tr('- Save {p}!', { p: price(appliedDiscount.discount) })}
+                      {tr('Upgrade to Pro')} {offer ? tr('- Save {p}!', { p: pct(offer.percent) }) : appliedDiscount?.valid && tr('- Save {p}!', { p: price(appliedDiscount.discount) })}
                     </>
                   )}
                 </Button>

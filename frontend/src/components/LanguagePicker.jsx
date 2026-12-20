@@ -32,8 +32,8 @@ const LanguageTip = ({ onClose }) => {
   return (
     <div role="dialog" className="absolute left-0 top-full mt-2 z-50 w-64 rounded-lg border border-primary/40 bg-popover p-3 shadow-xl oc-chip-in" data-testid="language-tip">
       <span className="absolute -top-1.5 left-3 w-3 h-3 rotate-45 bg-popover border-l border-t border-primary/40" />
-      <button type="button" onClick={onClose} className="absolute right-1.5 top-1.5 p-1 text-muted-foreground hover:text-foreground" aria-label="Close" data-testid="language-tip-close"><X className="w-3.5 h-3.5" /></button>
-      <p className="text-sm font-semibold pr-5">Choose your language here</p>
+      <button type="button" onClick={onClose} className="absolute right-1.5 top-1.5 p-1 text-muted-foreground hover:text-foreground" aria-label={t("Close")} data-testid="language-tip-close"><X className="w-3.5 h-3.5" /></button>
+      <p className="text-sm font-semibold pr-5">{t("Choose your language here")}</p>
       <p className="text-[11px] text-muted-foreground mt-0.5">Sprache · Idioma · Langue · Мова</p>
       <div className="flex gap-1.5 mt-2">{LANGUAGES.map((l) => <Flag key={l.code} code={l.code} />)}</div>
       <div className="flex items-center gap-2 mt-3">
@@ -42,7 +42,7 @@ const LanguageTip = ({ onClose }) => {
             <Flag code={sys} className="w-4 h-3" />{SWITCH[sys]}
           </button>
         )}
-        <button type="button" onClick={onClose} className="text-xs text-muted-foreground hover:text-foreground px-1.5 py-1.5" data-testid="language-tip-ok">Got it</button>
+        <button type="button" onClick={onClose} className="text-xs text-muted-foreground hover:text-foreground px-1.5 py-1.5" data-testid="language-tip-ok">{t("Got it")}</button>
       </div>
     </div>
   );
