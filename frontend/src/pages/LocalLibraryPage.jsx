@@ -116,7 +116,7 @@ import { Expand, SearchCheck, FolderCog, PenSquare, Library } from "lucide-react
 import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
 import { SmartSearchToggle } from "@/components/SmartSearchToggle";
 import { smartScores } from "@/lib/smartSearch";
-import { useStoryTags } from "@/lib/storyTags";
+import { useStoryTags, localPoster } from "@/lib/storyTags";
 import { FranchiseVault } from "@/components/franchise/FranchiseVault";
 import { nextInSeries } from "@/lib/franchises";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -845,7 +845,7 @@ export default function LocalLibraryPage() {
     if (d.meta_lang !== (movie.meta_lang || 'en')) {
       if (d.overview) keep.overview = d.overview;
       if (d.tagline) keep.tagline = d.tagline;
-      if (d.poster_path && (!movie.poster_path || String(movie.poster_path).startsWith('https://image.tmdb.org/'))) keep.poster_path = d.poster_path;
+      Object.assign(keep, localPoster(movie, d.poster_path));
       if (movie.tmdb_title && movie.title === movie.tmdb_title && d.tmdb_title) keep.title = d.tmdb_title;
     }
     return keep;
@@ -1003,7 +1003,7 @@ export default function LocalLibraryPage() {
   const updateMoviePoster = (movieId, posterPath, metadata) => {
     setMovies(prev => prev.map(m => {
       if (m.id !== movieId) return m;
-      const updated = { ...m, poster_path: posterPath };
+      const updated = { ...m, poster_path: posterPath, poster_custom: !!posterPath, poster_en: null };
       if (metadata) {
         if (metadata.overview) updated.overview = metadata.overview;
         if (metadata.rating) updated.rating = metadata.rating;
@@ -1013,7 +1013,7 @@ export default function LocalLibraryPage() {
       return updated;
     }));
     if (selectedMovie && selectedMovie.id === movieId) {
-      const updated = { ...selectedMovie, poster_path: posterPath };
+      const updated = { ...selectedMovie, poster_path: posterPath, poster_custom: !!posterPath, poster_en: null };
       if (metadata) {
         if (metadata.overview) updated.overview = metadata.overview;
         if (metadata.rating) updated.rating = metadata.rating;

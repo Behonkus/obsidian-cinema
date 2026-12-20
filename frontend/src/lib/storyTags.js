@@ -19,8 +19,17 @@ function localized(m, d, tv) {
   if (d.overview) out.overview = d.overview;
   if (d.tagline !== undefined) out.tagline = d.tagline || m.tagline || null;
   if (name && m.tmdb_title && m.title === m.tmdb_title) { out.title = name; out.tmdb_title = name; }
-  if (d.poster_path && (!m.poster_path || String(m.poster_path).startsWith('https://image.tmdb.org/'))) out.poster_path = 'https://image.tmdb.org/t/p/w500' + d.poster_path;
+  Object.assign(out, localPoster(m, d.poster_path && 'https://image.tmdb.org/t/p/w500' + d.poster_path));
   return out;
+}
+
+// Posters the user picked are never replaced; the English poster is kept aside so switching back restores it exactly
+export function localPoster(m, url) {
+  const isTmdb = !m.poster_path || String(m.poster_path).startsWith('https://image.tmdb.org/');
+  if (m.poster_custom || !isTmdb) return {};
+  if (currentLanguage === 'en') return m.poster_en ? { poster_path: m.poster_en, poster_en: null } : url ? { poster_path: url } : {};
+  if (!url) return {};
+  return langOf(m) === 'en' && m.poster_path && !m.poster_en ? { poster_path: url, poster_en: m.poster_path } : { poster_path: url };
 }
 
 // Quietly fetch TMDB story tags (keywords) for titles that don't have them yet, a few per second
