@@ -44,6 +44,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import axios from "axios";
+import { num1 } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -376,7 +377,7 @@ export default function MovieDetailModal({ movie, isOpen, onClose, onUpdate }) {
                   {movie.rating > 0 && (
                     <span className="flex items-center gap-1">
                       <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                      {movie.rating.toFixed(1)}
+                      {num1(movie.rating)}
                     </span>
                   )}
                   {movie.release_date && (

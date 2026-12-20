@@ -593,8 +593,8 @@ function computeStats(movies, directories, trashedMovies) {
   var growthData = [];
   for (i = 0; i < growthKeys.length; i++) {
     var parts2 = growthKeys[i].split('-');
-    var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    growthData.push({ name: monthNames[parseInt(parts2[1], 10) - 1] + ' ' + parts2[0].slice(2), added: growthMap[growthKeys[i]] });
+    var monthName = new Date(2000, parseInt(parts2[1], 10) - 1, 1).toLocaleDateString(undefined, { month: 'short' });
+    growthData.push({ name: monthName + ' ' + parts2[0].slice(2), added: growthMap[growthKeys[i]] });
   }
 
   // Total estimated watch time (assume 2hr per movie)

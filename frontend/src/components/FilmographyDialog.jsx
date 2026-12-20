@@ -4,7 +4,7 @@ import { Film, Users, Library, Loader2, ExternalLink } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { filmography, pairFilmography, missingFilms } from "@/lib/peopleStats";
-import { tr } from "@/lib/i18n";
+import { tr, num1 } from "@/lib/i18n";
 
 const TMDB_KEY = 'obsidian_cinema_tmdb_key';
 
@@ -19,7 +19,7 @@ const Row = ({ poster, title, sub, rating, onClick, testId, icon }) => (
       <p className="text-sm font-medium truncate">{title}</p>
       <p className="text-xs text-muted-foreground truncate">{sub}</p>
     </div>
-    {rating ? <span className="text-xs text-amber-400 shrink-0">★ {rating.toFixed(1)}</span> : null}
+    {rating ? <span className="text-xs text-amber-400 shrink-0">★ {num1(rating)}</span> : null}
     {icon}
   </button>
 );

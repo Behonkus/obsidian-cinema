@@ -1171,5 +1171,12 @@ const de = {
   "{n} chars": "{n} Zeichen",
   "{n} films": "{n} Filme",
   "{n} removed": "{n} entfernt",
+  "Need at least 2 movies": "Mindestens 2 Filme nötig",
+  "Only {n} movies": "Nur {n} Filme",
+  "Year removed": "Jahr entfernt",
+  "Year updated to {y}": "Jahr auf {y} aktualisiert",
+  "{n} hours": "{n} Stunden",
+  "{n} months": "{n} Monate",
+  "{n} weeks": "{n} Wochen",
 };
 export default de;

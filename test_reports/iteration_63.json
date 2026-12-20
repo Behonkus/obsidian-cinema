@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only retest of the iteration_62 leftovers in v1.8.0 i18n, using the iter62 harness plus new extras (/app/tests/i18n_iter63_retest.py, i18n_iter63_retest2.py, i18n_iter63_plural_sanity.mjs). Browser runs: de, uk, fr, en. es was covered only by the node render check. Every requested fix PASSES. Avg Rating StatCard shows '7,9' in de, uk and fr. Ratings are localized everywhere tested: library card '★ 8,0', detail '★ 9,0'→'★ 6,5', Stats stars ★ 7,0/7,2/7,9/8,4/9,0, Top directors '★ 7,9'. The Rating toast is translated: de 'Bewertung: 6,5', fr 'Note définie sur 6,5', en 'Rating set to 6.5'. Lobby genre playlists use tg(): uk Жахи 1, Бойовик 4, Комедія 21; de Komödie 21. Genre Manager merge items are translated in uk and de, and the save label reads 'Mit Action zusammenführen' / \"Об'єднати з Бойовик\". The store still keeps English names. The GenreDots tooltip reads 'Бойовик · Драма · Комедія' / 'Action · Drama · Komödie'. DirectorInsights shows '(17 Regisseure in 21 Filmen)' / '(17 режисерів у 21 фільмах)' and '5 Filme' / '5 фільмів'. Characters show as '7 Zeichen' / '7 символів'. The update notice shows 'Bibliothek aktualisiert', 'Bibliothèque mise à jour' and 'Tout est à jour', and en shows 'Library updated' / 'Everything is up to date'. Dates follow the language: de and uk 20.12.2026 (toLocaleString '20.12.2026, 14:05:00'), fr 20/12/2026, en 12/20/2026, and an explicit 'en-US' argument is respected. Stats dates show 20.12.2026 in de. Plurals: no placeholders are dropped in any form (0 problems), no percent keys are pluralised, and '{n} in the last 7 days' is not pluralised (fr '1 au cours des 7 derniers jours', de '1 in den letzten 7 Tagen'). uk forms 1/2/4/5/21 are correct: постер/постери/постери/постерів/постер, назва/назви/назв, жанр/жанри/жанрів. en shows 'Start · 1 poster' and renders '1 genre'. CountUp in de animates 0 → 364 → 666 → … → 1.040 → 1.065 → 1.068 h, 44,5 / 6,4 / 1,5, and count-up-done is set on all 4. No page errors were seen. A few new or leftover minor strings are listed below.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FunStats.jsx:177 rarest decade card", "issue": "The text is built as `{tr('Only')} {count} movie{s}`, so de shows 'Nur 2 movies' and fr 'Seulement 2 movies' on the Stats page. Use trn(count,'movie','movies') or a '{n} movies' key.", "selector": "[data-testid=stats-page]", "priority": "MEDIUM"},
+      {"component": "FunStats.jsx:296 decade bar tooltip, FunStats.jsx:328 'Need at least 2 movies'", "issue": "Hardcoded English: the tooltip `l + ': ' + count + ' movies'` and the error string.", "selector": "n/a", "priority": "LOW"},
+      {"component": "LocalLibraryPage.jsx:3240/3262 Year edit toast", "issue": "`Year updated to ${parsed}` / 'Year removed' are not passed through tr(), while the Rating toast now is.", "selector": "edit year", "priority": "LOW"},
+      {"component": "Remaining rating.toFixed(1)", "issue": "These still show '8.0' in de/uk/fr/es: LobbyView.jsx:121, MovieDetailModal.jsx:379, FilmographyDialog.jsx:22, and PdfExportDialog.jsx:27/158. Use num1.", "selector": "n/a", "priority": "LOW"},
+      {"component": "English 's' plural hacks", "issue": "These are inside tr() templates or untranslated toasts that add an English 's': LocalLibraryPage.jsx:1663 'new file{v2}', 2338 'unmatched title{v1}', 2347 `Matched ... more title(s) · still unmatched` (no tr at all), and 3867 'This will permanently remove {n} movie(s)…' (no tr).", "selector": "n/a", "priority": "LOW"},
+      {"component": "Stats Library Growth chart axis", "issue": "Month labels stay English ('Jan 70', 'Dec 26') in de/fr/uk because of the chart tick formatter. This is known and low priority.", "selector": "[data-testid=stats-page]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Stats (uk/fr)", "issues": ["uk Binge Clock still shows '1 068 години'. It should be 'годин' because the unit is not pluralised by value (known from iter62).", "fr percent spacing is inconsistent. 'NN %' with a space comes from the dict, but '64%' and '100% de tes films' have no space.", "'Binge Clock' stays in English in de/uk/fr."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_iter62_plurals_numbers.py", "/app/tests/i18n_iter63_retest.py", "/app/tests/i18n_iter63_retest2.py", "/app/tests/i18n_iter63_plural_sanity.mjs"],
+  "action_items": [
+    "FunStats.jsx:177: replace `movie{s}` with trn(rarest.count,'movie','movies') (de 'Nur 2 movies' is visible on Stats)",
+    "Translate the FunStats tooltip/error, the Year updated/removed toasts, the 'Matched N more titles' toast and the Recently Deleted confirm text, and drop the English {v2}/{v1} 's' plural hacks",
+    "Use num1 for the remaining ratings: LobbyView, MovieDetailModal, FilmographyDialog, PdfExport",
+    "Optional: localize the Library Growth axis month labels (pass LOCALE to the tick formatter); pluralise the hours/days units in Binge Clock"
+  ],
+  "critical_code_review_comments": [
+    "Date.prototype toLocale* is now patched globally like Number. This works, and passing an explicit locale is still respected (verified 'en-US' → 12/20/2026).",
+    "countOf() picks the first numeric var when there is no {n}, so '({a} directors across {b} films)' agrees with a. For uk with b=1 this would read 'у 1 фільмах'. Only cosmetic, because the key has no plural forms.",
+    "StatCard receives a num1 string for Avg Rating, so that value is static and does not CountUp. This is intended and fine."
+  ],
+  "updated_files": ["/app/tests/i18n_iter63_retest.py", "/app/tests/i18n_iter63_retest2.py", "/app/tests/i18n_iter63_plural_sanity.mjs"],
+  "success_rate": {"backend": "N/A", "frontend": "100% of the requested retest items pass; 6 new or leftover LOW–MEDIUM strings found"},
+  "seed_data_creation": "None in the DB. The library is seeded only in the browser (localStorage, sessionStorage and the electronAPI proxy).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use g={'page':page,'LANG':'de'} and exec the iter62 harness, then iter63_retest.py and call await g['run_all'](), then await g['extras'](). Alternatively exec iter62 + iter63_retest2.py and call await g['extras2']() alone; it sets up its own init and covers the notice, the rating toast and CountUp. Run one language per browser_automation call, because init scripts stack across languages. Run node /app/tests/i18n_iter63_plural_sanity.mjs for the static plural checks."
+}

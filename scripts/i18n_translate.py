@@ -19,7 +19,7 @@ def collect():
                 keys.add(json.loads(lit) if lit[0] == '"' else lit[1:-1].replace("\\'", "'"))
             except Exception:
                 pass
-        for m in re.finditer(r'\btrn\([^,]+,\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\)', s):
+        for m in re.finditer(r'\btrn(?:Word)?\([^,]+,\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\)', s):
             keys.add("{n} " + json.loads('"' + m.group(2) + '"'))
     tour = open(SRC + "/lib/tourSlides.js", encoding="utf-8").read()
     for m in re.finditer(r'(?:title|text): "((?:[^"\\]|\\.)*)"', tour):

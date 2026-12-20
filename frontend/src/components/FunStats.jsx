@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/CountUp";
-import { tr, num1 } from "@/lib/i18n";
+import { tr, num1, trn, trnWord } from "@/lib/i18n";
 
 const ACTIVITY_KEY = 'obsidian_cinema_activity';
 const BACKEND_API = process.env.REACT_APP_BACKEND_URL + '/api';
@@ -174,7 +174,7 @@ export function RarestDecade({ decadeData }) {
         <div>
           <p className="text-2xl font-bold text-foreground">{rarest.name}</p>
           <p className="text-xs text-muted-foreground">{tr("Your blind spot decade")}</p>
-          <p className="text-xs text-muted-foreground/70">{tr("Only")} {rarest.count} movie{rarest.count !== 1 ? 's' : ''}</p>
+          <p className="text-xs text-muted-foreground/70">{tr("Only {n} movies", { n: rarest.count })}</p>
         </div>
       </CardContent>
     </Card>
@@ -199,19 +199,19 @@ export function MarathonMode({ total, minutes }) {
         <div className="flex gap-6 text-sm">
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={Number(hours)} /></p>
-            <p className="text-[10px] text-muted-foreground">{tr("hours")}</p>
+            <p className="text-[10px] text-muted-foreground">{trnWord(Number(hours), "hour", "hours")}</p>
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={days} /></p>
-            <p className="text-[10px] text-muted-foreground">{tr("days")}</p>
+            <p className="text-[10px] text-muted-foreground">{trnWord(Number(days), "day", "days")}</p>
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={weeks} /></p>
-            <p className="text-[10px] text-muted-foreground">{tr("weeks")}</p>
+            <p className="text-[10px] text-muted-foreground">{trnWord(Number(weeks), "week", "weeks")}</p>
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={months} /></p>
-            <p className="text-[10px] text-muted-foreground">{tr("months")}</p>
+            <p className="text-[10px] text-muted-foreground">{trnWord(Number(months), "month", "months")}</p>
           </div>
         </div>
         <p className="text-[10px] text-muted-foreground/60 ml-auto">{minutes ? tr("{n} titles · real runtimes", { n: total }) : tr("{n} movies at ~88 min avg", { n: total })}</p>
@@ -293,7 +293,7 @@ export function AlphabetCoverage({ movies }) {
                 key={l}
                 className="w-6 h-6 flex items-center justify-center rounded text-[10px] font-mono"
                 style={{ backgroundColor: count > 0 ? 'hsl(var(--primary) / ' + intensity + ')' : 'hsl(var(--muted))' }}
-                title={l + ': ' + count + ' movies'}
+                title={l + ': ' + trn(count, 'movie', 'movies')}
                 data-testid={'alpha-' + l}
               >
                 <span className={count > 0 ? 'text-foreground' : 'text-muted-foreground/50'}>{l}</span>
@@ -325,7 +325,7 @@ export function SuggestForMe({ movies }) {
         var a = activity[m.id] || { views: 0, plays: 0 };
         return { movie: m, score: (a.plays || 0) * 3 + (a.views || 0) };
       }).filter(function(s) { return s.movie.title || s.movie.file_name; });
-      if (allScored.length < 2) { setError('Need at least 2 movies'); setLoading(false); return; }
+      if (allScored.length < 2) { setError(tr('Need at least 2 movies')); setLoading(false); return; }
       allScored.sort(function(a, b) { return b.score - a.score; });
       var interacted = allScored.filter(function(s) { return s.score > 0; });
       var seed;

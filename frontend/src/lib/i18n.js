@@ -62,6 +62,9 @@ export function trn(n, one, other) {
   return n.toLocaleString() + " " + t(n === 1 ? one : other);
 }
 
+// Just the unit word for a count shown separately ("годин" under 1 068)
+export const trnWord = (n, one, other) => trn(n, one, other).replace(n.toLocaleString(), "").trim();
+
 // One decimal in the chosen language style (7.5 / 7,5)
 export const num1 = (x) => Number(x).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 

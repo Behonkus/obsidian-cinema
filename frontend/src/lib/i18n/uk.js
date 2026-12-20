@@ -1171,5 +1171,12 @@ const uk = {
   "{n} chars": "{n} символів",
   "{n} films": "{n} фільмів",
   "{n} removed": "Видалено: {n}",
+  "Need at least 2 movies": "Потрібно щонайменше 2 фільми",
+  "Only {n} movies": "Лише {n} фільм(и)",
+  "Year removed": "Рік видалено",
+  "Year updated to {y}": "Рік оновлено на {y}",
+  "{n} hours": "{n} год",
+  "{n} months": "{n} міс",
+  "{n} weeks": "{n} тиж",
 };
 export default uk;
