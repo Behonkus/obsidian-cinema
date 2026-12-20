@@ -33,6 +33,10 @@ const plurals = {
    "one": "Directed {n} film in your library",
    "other": "Directed {n} films in your library"
   },
+  "Exporting {n} movies as PDF": {
+   "one": "Exporting {n} movie as PDF",
+   "other": "Exporting {n} movies as PDF"
+  },
   "Folders skipped: {n}": {
    "one": "Folder skipped: {n}",
    "other": "Folders skipped: {n}"
@@ -195,6 +199,14 @@ const plurals = {
    "one": "\"{title}\" hat jetzt {n} Teil",
    "other": "\"{title}\" hat jetzt {n} Teile"
   },
+  "All {n} movies with TMDB data have cast info.": {
+   "one": "Alle {n} Filme mit TMDB-Daten haben Besetzungsinfo.",
+   "other": "Alle {n} Filme mit TMDB-Daten haben Besetzungsinfos."
+  },
+  "All {n} movies with TMDB data have genre info.": {
+   "one": "Alle {n} Filme mit TMDB-Daten haben Genre-Info.",
+   "other": "Alle {n} Filme mit TMDB-Daten haben Genre-Infos."
+  },
   "Appears in {n} films in your library": {
    "one": "Erscheint in {n} Film in deiner Bibliothek",
    "other": "Erscheint in {n} Filmen in deiner Bibliothek"
@@ -207,9 +219,17 @@ const plurals = {
    "one": "Besetzung für {n} Film abgerufen",
    "other": "Besetzung für {n} Filme abgerufen"
   },
+  "Clear All Posters ({n})": {
+   "one": "Poster löschen ({n})",
+   "other": "Alle Poster löschen ({n})"
+  },
   "Directed {n} films in your library": {
    "one": "Regie bei {n} Film in deiner Bibliothek",
    "other": "Regie bei {n} Filmen in deiner Bibliothek"
+  },
+  "Exporting {n} movies as PDF": {
+   "one": "{n} Film als PDF exportieren",
+   "other": "{n} Filme als PDF exportieren"
   },
   "Folders skipped: {n}": {
    "one": "Übersprungener Ordner: {n}",
@@ -307,10 +327,6 @@ const plurals = {
    "one": "noch {n} Film frei",
    "other": "noch {n} Filme frei"
   },
-  "{n} titles · real runtimes": {
-   "one": "{n} Titel · echte Laufzeit",
-   "other": "{n} Titel · echte Laufzeiten"
-  },
   "{n} weeks": {
    "one": "{n} Woche",
    "other": "{n} Wochen"
@@ -353,6 +369,10 @@ const plurals = {
    "one": "Dirigió {n} película de tu biblioteca",
    "other": "Dirigió {n} películas de tu biblioteca"
   },
+  "Exporting {n} movies as PDF": {
+   "one": "Exportando {n} película como PDF",
+   "other": "Exportando {n} películas como PDF"
+  },
   "Folders skipped: {n}": {
    "one": "Carpeta omitida: {n}",
    "other": "Carpetas omitidas: {n}"
@@ -366,7 +386,7 @@ const plurals = {
    "other": "Efectos completos, más ligeros a partir de {n} títulos"
   },
   "Genres fetched for {n} movies": {
-   "one": "Géneros obtenidos para {n} película",
+   "one": "Género obtenido para {n} película",
    "other": "Géneros obtenidos para {n} películas"
   },
   "Longest ({n} chars)": {
@@ -498,7 +518,7 @@ const plurals = {
    "other": "{n} carteles guardados localmente"
   },
   "{n} posters cached. Clearing removes URLs only — movies and metadata remain.": {
-   "one": "{n} cartel en caché. Al borrar solo se elimina la URL — la película y metadatos siguen.",
+   "one": "{n} cartel en caché. Al borrar solo se eliminan las URLs — la película y metadatos siguen.",
    "other": "{n} carteles en caché. Al borrar solo se eliminan las URLs — las películas y metadatos siguen."
   },
   "{n} removed": {
@@ -555,6 +575,10 @@ const plurals = {
    "one": "A réalisé {n} film de ta bibliothèque",
    "other": "A réalisé {n} films de ta bibliothèque"
   },
+  "Exporting {n} movies as PDF": {
+   "one": "Exportation de {n} film en PDF",
+   "other": "Exportation de {n} films en PDF"
+  },
   "Folders skipped: {n}": {
    "one": "Dossier ignoré : {n}",
    "other": "Dossiers ignorés : {n}"
@@ -570,10 +594,6 @@ const plurals = {
   "Genres fetched for {n} movies": {
    "one": "Genre récupéré pour {n} film",
    "other": "Genres récupérés pour {n} films"
-  },
-  "Longest ({n} chars)": {
-   "one": "Le plus long ({n} caractère)",
-   "other": "Le plus long ({n} car.)"
   },
   "Merged {n} multi-part titles into single cards": {
    "one": "{n} titre en plusieurs parties fusionné en une seule carte",
@@ -598,10 +618,6 @@ const plurals = {
   "Renamed files: {n}": {
    "one": "Fichier renommé : {n}",
    "other": "Fichiers renommés : {n}"
-  },
-  "Shortest ({n} chars)": {
-   "one": "Le plus court ({n} caractère)",
-   "other": "Le plus court ({n} car.)"
   },
   "Show all {n} movies": {
    "one": "Afficher le {n} film",
@@ -708,7 +724,7 @@ const plurals = {
    "other": "{n} titres"
   },
   "{n} titles · real runtimes": {
-   "one": "{n} titre · durée réelle",
+   "one": "{n} titre · durées réelles",
    "other": "{n} titres · durées réelles"
   },
   "{n} weeks": {
@@ -728,13 +744,13 @@ const plurals = {
    "other": "«{title}» тепер має {n} частини"
   },
   "All {n} movies with TMDB data have cast info.": {
-   "one": "У всьому {n} фільмі з даними TMDB є інформація про акторів.",
+   "one": "У всіх {n} фільмі з даними TMDB є інформація про акторів.",
    "few": "У всіх {n} фільмах з даними TMDB є інформація про акторів.",
    "many": "У всіх {n} фільмах з даними TMDB є інформація про акторів.",
    "other": "У всіх {n} фільмах з даними TMDB є інформація про акторів."
   },
   "All {n} movies with TMDB data have genre info.": {
-   "one": "У всьому {n} фільмі з даними TMDB є інформація про жанри.",
+   "one": "У всіх {n} фільмі з даними TMDB є інформація про жанри.",
    "few": "У всіх {n} фільмах з даними TMDB є інформація про жанри.",
    "many": "У всіх {n} фільмах з даними TMDB є інформація про жанри.",
    "other": "У всіх {n} фільмах з даними TMDB є інформація про жанри."
@@ -761,7 +777,13 @@ const plurals = {
    "one": "Зняв(ла) {n} фільм у твоїй бібліотеці",
    "few": "Зняв(ла) {n} фільми у твоїй бібліотеці",
    "many": "Зняв(ла) {n} фільмів у твоїй бібліотеці",
-   "other": "Зняв(ла) {n} фільму у твоїй бібліотеці"
+   "other": "Зняв(ла) {n} фільма у твоїй бібліотеці"
+  },
+  "Exporting {n} movies as PDF": {
+   "one": "Експорт {n} фільму у PDF",
+   "few": "Експорт {n} фільмів у PDF",
+   "many": "Експорт {n} фільмів у PDF",
+   "other": "Експорт {n} фільму у PDF"
   },
   "Folders skipped: {n}": {
    "one": "Пропущено папку: {n}",
@@ -779,7 +801,7 @@ const plurals = {
    "one": "Усі ефекти, легкі при понад {n} назві",
    "few": "Усі ефекти, легкі при понад {n} назвах",
    "many": "Усі ефекти, легкі при понад {n} назвах",
-   "other": "Усі ефекти, легкі при понад {n} назві"
+   "other": "Усі ефекти, легкі при понад {n} назви"
   },
   "Genres fetched for {n} movies": {
    "one": "Жанри отримано для {n} фільму",
@@ -796,7 +818,7 @@ const plurals = {
   "Merged {n} multi-part titles into single cards": {
    "one": "Обʼєднано {n} багаточастинну назву в одну картку",
    "few": "Обʼєднано {n} багаточастинні назви в одні картки",
-   "many": "Обʼєднано {n} багаточастинних назв в одні картки",
+   "many": "Обʼєднано {n} багаточастинних назв у одні картки",
    "other": "Обʼєднано {n} багаточастинної назви в одну картку"
   },
   "Mix in a \"Coming Soon\" card for the {n} titles added this week, after every three posters": {
@@ -815,7 +837,7 @@ const plurals = {
    "one": "Лише {n} фільм",
    "few": "Лише {n} фільми",
    "many": "Лише {n} фільмів",
-   "other": "Лише {n} фільму"
+   "other": "Лише {n} фільма"
   },
   "Removed {n} titles from your library": {
    "one": "Видалено {n} назву з бібліотеки",
@@ -827,7 +849,7 @@ const plurals = {
    "one": "Перейменовано файл: {n}",
    "few": "Перейменовано файли: {n}",
    "many": "Перейменовано файлів: {n}",
-   "other": "Перейменовано файли: {n}"
+   "other": "Перейменовано файла: {n}"
   },
   "Shortest ({n} chars)": {
    "one": "Найкоротше ({n} символ)",
@@ -839,7 +861,7 @@ const plurals = {
    "one": "Показати всі {n} фільм",
    "few": "Показати всі {n} фільми",
    "many": "Показати всі {n} фільмів",
-   "other": "Показати всі {n} фільму"
+   "other": "Показати всі {n} фільма"
   },
   "Split into {n} separate cards": {
    "one": "Розділити на {n} окрему картку",
@@ -887,7 +909,7 @@ const plurals = {
    "one": "{n} назва файлу має",
    "few": "{n} назви файлів мають",
    "many": "{n} назв файлів мають",
-   "other": "{n} назви файлу мають"
+   "other": "{n} назви файлу має"
   },
   "{n} files": {
    "one": "{n} файл",
@@ -905,7 +927,7 @@ const plurals = {
    "one": "{n} фільм",
    "few": "{n} фільми",
    "many": "{n} фільмів",
-   "other": "{n} фільму"
+   "other": "{n} фільма"
   },
   "{n} folder": {
    "one": "{n} папка",
@@ -925,12 +947,6 @@ const plurals = {
    "many": "{n} жанрів",
    "other": "{n} жанра"
   },
-  "{n} hours": {
-   "one": "{n} година",
-   "few": "{n} години",
-   "many": "{n} годин",
-   "other": "{n} години"
-  },
   "{n} months": {
    "one": "{n} місяць",
    "few": "{n} місяці",
@@ -941,25 +957,25 @@ const plurals = {
    "one": "{n} фільм",
    "few": "{n} фільми",
    "many": "{n} фільмів",
-   "other": "{n} фільму"
+   "other": "{n} фільма"
   },
   "{n} movies at ~88 min avg": {
    "one": "{n} фільм по ~88 хв в середньому",
    "few": "{n} фільми по ~88 хв в середньому",
    "many": "{n} фільмів по ~88 хв в середньому",
-   "other": "{n} фільму по ~88 хв в середньому"
+   "other": "{n} фільма по ~88 хв в середньому"
   },
   "{n} movies organized": {
    "one": "{n} фільм впорядковано",
    "few": "{n} фільми впорядковано",
    "many": "{n} фільмів впорядковано",
-   "other": "{n} фільму впорядковано"
+   "other": "{n} фільма впорядковано"
   },
   "{n} movies remaining": {
    "one": "залишився фільм: {n}",
    "few": "залишилось фільми: {n}",
    "many": "залишилось фільмів: {n}",
-   "other": "залишилось фільму: {n}"
+   "other": "залишилось фільма: {n}"
   },
   "{n} posters cached locally": {
    "one": "{n} постер збережено локально",
@@ -980,7 +996,7 @@ const plurals = {
    "other": "{n} назви"
   },
   "{n} titles · real runtimes": {
-   "one": "{n} назва · реальні хронометражі",
+   "one": "{n} назва · реальний хронометраж",
    "few": "{n} назви · реальні хронометражі",
    "many": "{n} назв · реальні хронометражі",
    "other": "{n} назви · реальні хронометражі"

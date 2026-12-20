@@ -1,5 +1,6 @@
 // Ukrainian
 const uk = {
+  "{d}s": "{d}-ті",
   "Language": "Мова",
   "Library": "Бібліотека",
   "Stats": "Статистика",
@@ -1332,5 +1333,13 @@ const uk = {
   "• Organize up to 500 of your own files": "• Організуй до 500 власних файлів",
   "• Run the .exe file and follow the wizard": "• Запусти .exe файл і дотримуйся інструкцій майстра",
   "• Up to 3 collections": "• До 3 колекцій",
+  "All {c}": "Всі {c}",
+  "Collection": "Колекція",
+  "Exporting {n} movies as PDF": "Експорт {n} фільмів у PDF",
+  "Generated {d}": "Згенеровано {d}",
+  "My Movie Library": "Моя Бібліотека фільмів",
+  "My Movie List": "Мій список фільмів",
+  "Page {n}": "Сторінка {n}",
+  "Untitled": "Без назви",
 };
 export default uk;

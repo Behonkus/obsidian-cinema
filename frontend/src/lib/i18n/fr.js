@@ -1,5 +1,6 @@
 // French
 const fr = {
+  "{d}s": "Années {d}",
   "Language": "Langue",
   "Library": "Bibliothèque",
   "Stats": "Statistiques",
@@ -1331,5 +1332,14 @@ const fr = {
   "• Organize up to 500 of your own files": "• Organise jusqu'à 500 de tes fichiers",
   "• Run the .exe file and follow the wizard": "• Lance le fichier .exe et suis l'assistant",
   "• Up to 3 collections": "• Jusqu'à 3 collections",
+  "All {c}": "Tous ({c})",
+  "Collection": "Collection",
+  "Exporting {n} movies as PDF": "Exportation de {n} films en PDF",
+  "Generated {d}": "Généré le {d}",
+  "My Movie Library": "Ma bibliothèque de films",
+  "My Movie List": "Ma liste de films",
+  "Page {n}": "Page {n}",
+  "Untitled": "Sans titre",
+  "• Click \"Scan\" to add your files to the library": "• Clique sur « Scanner » pour ajouter tes fichiers à la bibliothèque",
 };
 export default fr;

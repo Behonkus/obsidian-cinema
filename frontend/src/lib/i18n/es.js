@@ -1,5 +1,6 @@
 // Spanish
 const es = {
+  "{d}s": "Años {d}",
   "Language": "Idioma",
   "Library": "Biblioteca",
   "Stats": "Estadísticas",
@@ -1332,5 +1333,13 @@ const es = {
   "• Organize up to 500 of your own files": "• Organiza hasta 500 archivos propios",
   "• Run the .exe file and follow the wizard": "• Ejecuta el archivo .exe y sigue el asistente",
   "• Up to 3 collections": "• Hasta 3 colecciones",
+  "All {c}": "Todo {c}",
+  "Collection": "Colección",
+  "Exporting {n} movies as PDF": "Exportando {n} películas como PDF",
+  "Generated {d}": "Generado {d}",
+  "My Movie Library": "Mi Biblioteca de Películas",
+  "My Movie List": "Mi Lista de Películas",
+  "Page {n}": "Página {n}",
+  "Untitled": "Sin título",
 };
 export default es;

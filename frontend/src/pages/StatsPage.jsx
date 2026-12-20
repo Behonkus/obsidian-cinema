@@ -490,7 +490,7 @@ function computeStats(movies, directories, trashedMovies) {
   var decKeys = Object.keys(decadesMap);
   decKeys.sort();
   var decadeData = [];
-  for (i = 0; i < decKeys.length; i++) decadeData.push({ name: decKeys[i], count: decadesMap[decKeys[i]] });
+  for (i = 0; i < decKeys.length; i++) decadeData.push({ name: tr('{d}s', { d: decKeys[i].slice(0, -1) }), count: decadesMap[decKeys[i]] });
 
   var rBuckets = [0, 0, 0, 0, 0];
   for (i = 0; i < withRatings.length; i++) {

@@ -17,6 +17,7 @@ const DICTS = { de, es, fr, uk };
 const KEY = "obsidian_cinema_language";
 
 const saved = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
+export const hasChosenLanguage = LANGUAGES.some((l) => l.code === saved);
 export const currentLanguage = LANGUAGES.some((l) => l.code === saved) ? saved : "en";
 if (typeof document !== "undefined") document.documentElement.lang = currentLanguage;
 

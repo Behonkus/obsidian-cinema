@@ -1,5 +1,6 @@
 // German
 const de = {
+  "{d}s": "{d}er",
   "Language": "Sprache",
   "Library": "Bibliothek",
   "Stats": "Statistiken",
@@ -1332,5 +1333,13 @@ const de = {
   "• Organize up to 500 of your own files": "• Organisiere bis zu 500 eigene Dateien",
   "• Run the .exe file and follow the wizard": "• Führe die .exe-Datei aus und folge dem Assistenten",
   "• Up to 3 collections": "• Bis zu 3 Sammlungen",
+  "All {c}": "Alle {c}",
+  "Collection": "Sammlung",
+  "Exporting {n} movies as PDF": "{n} Filme als PDF exportieren",
+  "Generated {d}": "Erstellt am {d}",
+  "My Movie Library": "Meine Film-Bibliothek",
+  "My Movie List": "Meine Filmliste",
+  "Page {n}": "Seite {n}",
+  "Untitled": "Unbenannt",
 };
 export default de;

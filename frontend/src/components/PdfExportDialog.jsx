@@ -7,7 +7,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter
 } from "@/components/ui/dialog";
 import { FileDown, List, LayoutGrid, Loader2 } from "lucide-react";
-import { tr } from "@/lib/i18n";
+import { tr, tg, num1 } from "@/lib/i18n";
 
 const FIELD_OPTIONS = [
   { id: 'title', label: tr("Title"), default: true },
@@ -20,12 +20,36 @@ const FIELD_OPTIONS = [
   { id: 'overview', label: tr("Synopsis"), default: false },
 ];
 
+// Noto Sans covers Latin and Cyrillic, so umlauts, accents and Ukrainian titles print correctly
+var fontData = null;
+async function loadFonts() {
+  if (fontData) return fontData;
+  var toB64 = async function(name) {
+    var buf = await (await fetch('./fonts/' + name)).arrayBuffer();
+    var bytes = new Uint8Array(buf), bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  };
+  fontData = { normal: await toB64('NotoSans-Regular.ttf'), bold: await toB64('NotoSans-Bold.ttf') };
+  return fontData;
+}
+function newDoc(fonts) {
+  var doc = new jsPDF('portrait', 'mm', 'a4');
+  doc.addFileToVFS('NotoSans-Regular.ttf', fonts.normal);
+  doc.addFont('NotoSans-Regular.ttf', 'noto', 'normal');
+  doc.addFileToVFS('NotoSans-Bold.ttf', fonts.bold);
+  doc.addFont('NotoSans-Bold.ttf', 'noto', 'bold');
+  doc.setFont('noto', 'normal');
+  return doc;
+}
+var subtitle = function(n) { return tr('{n} movies', { n: n }) + '  |  ' + tr('Generated {d}', { d: new Date().toLocaleDateString() }); };
+
 function getFieldValue(movie, fieldId) {
   switch (fieldId) {
-    case 'title': return movie.title || movie.file_name || 'Untitled';
+    case 'title': return movie.title || movie.file_name || tr('Untitled');
     case 'year': return movie.year || '—';
-    case 'rating': return movie.tmdb_rating ? Number(movie.tmdb_rating).toFixed(1) : '—';
-    case 'genres': return (movie.genres || []).join(', ') || '—';
+    case 'rating': return movie.tmdb_rating ? num1(movie.tmdb_rating) : '—';
+    case 'genres': return (movie.genres || []).map(function(g) { return tg(typeof g === 'object' && g.name ? g.name : String(g)); }).join(', ') || '—';
     case 'file_name': return movie.file_name || '—';
     case 'file_path': return movie.file_path || '—';
     case 'cast': return (movie.cast || []).slice(0, 3).map(function(c) { return c.name || c; }).join(', ') || '—';
@@ -51,18 +75,18 @@ async function loadImageAsDataUrl(url) {
   });
 }
 
-function generateListPDF(movies, fields, listTitle) {
-  var doc = new jsPDF('portrait', 'mm', 'a4');
+function generateListPDF(movies, fields, listTitle, fonts) {
+  var doc = newDoc(fonts);
   var pageW = doc.internal.pageSize.getWidth();
   
   // Title
   doc.setFontSize(18);
-  doc.setFont('helvetica', 'bold');
+  doc.setFont('noto', 'bold');
   doc.text(listTitle, pageW / 2, 18, { align: 'center' });
   doc.setFontSize(9);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont('noto', 'normal');
   doc.setTextColor(120);
-  doc.text(movies.length + ' movies  |  Generated ' + new Date().toLocaleDateString(), pageW / 2, 25, { align: 'center' });
+  doc.text(subtitle(movies.length), pageW / 2, 25, { align: 'center' });
   doc.setTextColor(0);
 
   var headers = fields.map(function(f) { return FIELD_OPTIONS.find(function(o) { return o.id === f; })?.label || f; });
@@ -74,7 +98,7 @@ function generateListPDF(movies, fields, listTitle) {
     startY: 30,
     head: [headers],
     body: body,
-    styles: { fontSize: 8, cellPadding: 2 },
+    styles: { font: 'noto', fontSize: 8, cellPadding: 2 },
     headStyles: { fillColor: [180, 30, 60], textColor: 255, fontStyle: 'bold', fontSize: 8 },
     alternateRowStyles: { fillColor: [245, 245, 245] },
     margin: { left: 10, right: 10 },
@@ -83,15 +107,15 @@ function generateListPDF(movies, fields, listTitle) {
       doc.setFontSize(7);
       doc.setTextColor(150);
       doc.text('Obsidian Cinema', 10, doc.internal.pageSize.getHeight() - 6);
-      doc.text('Page ' + doc.internal.getNumberOfPages(), pageW - 10, doc.internal.pageSize.getHeight() - 6, { align: 'right' });
+      doc.text(tr('Page {n}', { n: String(doc.internal.getNumberOfPages()) }), pageW - 10, doc.internal.pageSize.getHeight() - 6, { align: 'right' });
     }
   });
 
   return doc;
 }
 
-async function generateGridPDF(movies, fields, listTitle, setProgress) {
-  var doc = new jsPDF('portrait', 'mm', 'a4');
+async function generateGridPDF(movies, fields, listTitle, setProgress, fonts) {
+  var doc = newDoc(fonts);
   var pageW = doc.internal.pageSize.getWidth();
   var pageH = doc.internal.pageSize.getHeight();
   var margin = 10;
@@ -103,12 +127,12 @@ async function generateGridPDF(movies, fields, listTitle, setProgress) {
   
   // Title
   doc.setFontSize(18);
-  doc.setFont('helvetica', 'bold');
+  doc.setFont('noto', 'bold');
   doc.text(listTitle, pageW / 2, 18, { align: 'center' });
   doc.setFontSize(9);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont('noto', 'normal');
   doc.setTextColor(120);
-  doc.text(movies.length + ' movies  |  Generated ' + new Date().toLocaleDateString(), pageW / 2, 25, { align: 'center' });
+  doc.text(subtitle(movies.length), pageW / 2, 25, { align: 'center' });
   doc.setTextColor(0);
 
   var startY = 32;
@@ -143,26 +167,26 @@ async function generateGridPDF(movies, fields, listTitle, setProgress) {
     
     // Title below poster
     doc.setFontSize(7);
-    doc.setFont('helvetica', 'bold');
+    doc.setFont('noto', 'bold');
     doc.setTextColor(0);
-    var title = (movies[i].title || movies[i].file_name || 'Untitled');
+    var title = (movies[i].title || movies[i].file_name || tr('Untitled'));
     if (title.length > 25) title = title.substring(0, 24) + '...';
     doc.text(title, x + cellW / 2, y + posterH + 5, { align: 'center', maxWidth: cellW - 2 });
     
     // Year + rating
     doc.setFontSize(6);
-    doc.setFont('helvetica', 'normal');
+    doc.setFont('noto', 'normal');
     doc.setTextColor(100);
     var sub = '';
     if (movies[i].year) sub += movies[i].year;
-    if (movies[i].tmdb_rating) sub += (sub ? '  |  ' : '') + Number(movies[i].tmdb_rating).toFixed(1) + '/10';
+    if (movies[i].tmdb_rating) sub += (sub ? '  |  ' : '') + num1(movies[i].tmdb_rating) + '/10';
     if (sub) doc.text(sub, x + cellW / 2, y + posterH + 10, { align: 'center' });
     
     // Footer on each page
     doc.setFontSize(7);
     doc.setTextColor(150);
     doc.text('Obsidian Cinema', 10, pageH - 6);
-    doc.text('Page ' + doc.internal.getNumberOfPages(), pageW - 10, pageH - 6, { align: 'right' });
+    doc.text(tr('Page {n}', { n: String(doc.internal.getNumberOfPages()) }), pageW - 10, pageH - 6, { align: 'right' });
   }
   
   return doc;
@@ -192,17 +216,18 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
     setExporting(true);
     setProgress(0);
     
-    var title = listTitle || 'My Movie List';
+    var title = listTitle || tr('My Movie List');
     var doc;
     
     try {
       if (layout === 'grid') {
-        doc = await generateGridPDF(movies, fields, title, setProgress);
+        var fonts = await loadFonts();
+        doc = await generateGridPDF(movies, fields, title, setProgress, fonts);
       } else {
-        doc = generateListPDF(movies, fields, title);
+        doc = generateListPDF(movies, fields, title, await loadFonts());
       }
       
-      var fileName = title.replace(/[^a-zA-Z0-9 ]/g, '').replace(/\s+/g, '_').toLowerCase();
+      var fileName = title.replace(/[^\p{L}\p{N} ]/gu, '').trim().replace(/\s+/g, '_').toLowerCase() || 'movies';
       doc.save(fileName + '.pdf');
     } catch (e) {
       console.error('PDF export failed:', e);
@@ -228,7 +253,7 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
           <div className="space-y-4">
             {/* Movie count */}
             <p className="text-sm text-muted-foreground">
-              Exporting <strong>{movies?.length || 0}</strong> {tr("movies as PDF")}
+              {tr('Exporting {n} movies as PDF', { n: movies?.length || 0 })}
             </p>
 
             {/* Layout choice */}

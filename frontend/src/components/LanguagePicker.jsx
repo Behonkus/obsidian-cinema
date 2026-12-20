@@ -1,5 +1,6 @@
-import { Check } from "lucide-react";
-import { LANGUAGES, currentLanguage, setLanguage, t } from "@/lib/i18n";
+import { useState } from "react";
+import { Check, X } from "lucide-react";
+import { LANGUAGES, currentLanguage, setLanguage, t, hasChosenLanguage } from "@/lib/i18n";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -21,10 +22,39 @@ export const Flag = ({ code, className = "w-5 h-3.5" }) => (
   </span>
 );
 
+const TIP_KEY = "obsidian_cinema_language_tip_seen";
+const SWITCH = { de: "Auf Deutsch wechseln", es: "Cambiar a español", fr: "Passer en français", uk: "Перейти на українську" };
+const systemLang = () => (typeof navigator !== "undefined" ? (navigator.language || "").slice(0, 2).toLowerCase() : "");
+
+// First-launch bubble pointing at the flag; offers the system language in one click
+const LanguageTip = ({ onClose }) => {
+  const sys = systemLang() === "ua" ? "uk" : systemLang();
+  return (
+    <div role="dialog" className="absolute left-0 top-full mt-2 z-50 w-64 rounded-lg border border-primary/40 bg-popover p-3 shadow-xl oc-chip-in" data-testid="language-tip">
+      <span className="absolute -top-1.5 left-3 w-3 h-3 rotate-45 bg-popover border-l border-t border-primary/40" />
+      <button type="button" onClick={onClose} className="absolute right-1.5 top-1.5 p-1 text-muted-foreground hover:text-foreground" aria-label="Close" data-testid="language-tip-close"><X className="w-3.5 h-3.5" /></button>
+      <p className="text-sm font-semibold pr-5">Choose your language here</p>
+      <p className="text-[11px] text-muted-foreground mt-0.5">Sprache · Idioma · Langue · Мова</p>
+      <div className="flex gap-1.5 mt-2">{LANGUAGES.map((l) => <Flag key={l.code} code={l.code} />)}</div>
+      <div className="flex items-center gap-2 mt-3">
+        {SWITCH[sys] && (
+          <button type="button" onClick={() => { onClose(); setLanguage(sys); }} className="flex items-center gap-1.5 text-xs font-medium rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 hover:bg-primary/90 transition-colors" data-testid="language-tip-switch">
+            <Flag code={sys} className="w-4 h-3" />{SWITCH[sys]}
+          </button>
+        )}
+        <button type="button" onClick={onClose} className="text-xs text-muted-foreground hover:text-foreground px-1.5 py-1.5" data-testid="language-tip-ok">Got it</button>
+      </div>
+    </div>
+  );
+};
+
 export const LanguagePicker = ({ compact }) => {
   const cur = LANGUAGES.find((l) => l.code === currentLanguage);
+  const [tip, setTip] = useState(() => !hasChosenLanguage && !localStorage.getItem(TIP_KEY));
+  const closeTip = () => { localStorage.setItem(TIP_KEY, "1"); setTip(false); };
   return (
-    <DropdownMenu>
+    <div className="relative">
+    <DropdownMenu onOpenChange={(o) => { if (o && tip) closeTip(); }}>
       <DropdownMenuTrigger asChild>
         <button type="button" title={t("Language") + ": " + cur.name}
           className="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-white/5 transition-colors" data-testid="language-picker-btn">
@@ -44,5 +74,7 @@ export const LanguagePicker = ({ compact }) => {
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+    {tip && <LanguageTip onClose={closeTip} />}
+    </div>
   );
 };
