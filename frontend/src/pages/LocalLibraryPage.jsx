@@ -116,7 +116,7 @@ import { Expand, SearchCheck, FolderCog, PenSquare, Library } from "lucide-react
 import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
 import { SmartSearchToggle } from "@/components/SmartSearchToggle";
 import { smartScores } from "@/lib/smartSearch";
-import { useStoryTags, applyLocalized } from "@/lib/storyTags";
+import { useStoryTags, applyLocalized, englishTitle } from "@/lib/storyTags";
 import { FranchiseVault } from "@/components/franchise/FranchiseVault";
 import { nextInSeries } from "@/lib/franchises";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -874,8 +874,8 @@ export default function LocalLibraryPage() {
     }
     const data = { ...d, match_confidence: 1, match_method: 'manual', needs_review: false };
     if (!data.poster_path) data.poster_path = result.poster;
-    setMovies(prev => prev.map(m => m.id === id ? applyCardUpdate(m, data) : m));
-    setSelectedMovie(prev => prev && prev.id === id ? applyCardUpdate(prev, data) : prev);
+    setMovies(prev => prev.map(m => m.id === id ? applyCardUpdate({ ...m, title: englishTitle(m) }, data) : m));
+    setSelectedMovie(prev => prev && prev.id === id ? applyCardUpdate({ ...prev, title: englishTitle(prev) }, data) : prev);
     toast.success(tr("Matched to \"") + (result.name || result.title || 'movie') + (result.year ? ' (' + result.year + ')' : '') + '"');
     return true;
   };
@@ -1148,6 +1148,7 @@ export default function LocalLibraryPage() {
   const resetMetadata = (movie) => {
     const cleaned = {
       ...movie,
+      title: englishTitle(movie),
       poster_path: null,
       cast: null,
       overview: null,

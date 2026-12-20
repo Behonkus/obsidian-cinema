@@ -25,7 +25,8 @@ export function applyLocalized(m, { name, overview, tagline, poster }) {
   const untouched = (f) => !prev || (m[f] ?? null) === (prev[f] ?? null);
   if (overview && untouched('overview')) out.overview = overview;
   if (tagline !== undefined && untouched('tagline')) out.tagline = tagline || m.tagline || null;
-  if (name && m.tmdb_title && m.title === m.tmdb_title && untouched('title')) { out.title = name; out.tmdb_title = name; }
+  if (name && m.tmdb_title && m.title === m.tmdb_title && untouched('title')) out.title = name;
+  if (name) out.tmdb_title = name;
   if (untouched('poster_path')) Object.assign(out, localPoster(m, poster));
   if (detailsLanguage !== 'en') {
     if (langOf(m) === 'en' && !m.en_copy) out.en_copy = { title: m.title, tmdb_title: m.tmdb_title ?? null, overview: m.overview ?? null, tagline: m.tagline ?? null, poster_path: m.poster_path ?? null, aka: m.aka ?? null };
@@ -34,6 +35,9 @@ export function applyLocalized(m, { name, overview, tagline, poster }) {
   }
   return out;
 }
+
+// The card's English title if the app only swapped it for a translated one (used before re-matching or resetting)
+export const englishTitle = (m) => (m.en_copy && m.l10n_vals && m.title === m.l10n_vals.title ? m.en_copy.title : m.title);
 
 // Posters the user picked are never replaced; the English poster is kept aside so switching back restores it exactly
 export function localPoster(m, url) {

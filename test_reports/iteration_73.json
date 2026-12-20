@@ -1,0 +1,25 @@
+{
+  "summary": "Frontend-only retest of v1.8.0 using the iteration_72 harness (/app/tests/details_lang_confirm.py: desktop mock, 7 seeded cards, TMDB mocked via page.route) plus the new helper /app/tests/details_lang_chain_iter73.py. HIGH bug FIXED: in the chain de -> fr -> en, the UI rename 'Mein Titel 504' stays through fr and en. The UI synopsis edit 'Meine Synopsis 505' is not overwritten by fr and stays after en. The picked poster file:///C:/mine6.jpg (poster_custom) never changes, and PICK2 is also kept. Untouched fields go DE -> FR -> the exact English originals. The en restore is instant and makes 0 TMDB requests. MEDIUM bug mostly fixed: a re-match in de now gives en_copy:null and l10n_vals:null with meta_lang de, and in en the TMDB pass refetches 599 with language=en-US, so overview, tagline and poster become English (EN_599.jpg). 'Reset metadata' clears en_copy, l10n_vals, poster_en, poster_custom and meta_lang. One remaining issue: the card keeps a German title (details below). Menu is w-52 (208px) and the 'nur Menüs' badge is on one line (20px high). Regression passes: the dialog opens for de, Cancel keeps en, Menus only gives lang=de and localize_details=0 with every card still English, the single-hop de->en restore is instant, and the aka line is fine. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Re-match / Reset metadata while non-English (applyMatchTo, resetMetadata) + applyLocalized", "issue": "Re-match and reset keep the card's current title. That is the same as in English. But in de, the current title is the German title the app put there for the OLD movie, and en_copy/l10n_vals are now thrown away. So the English title is lost forever. Reproduced: in de, n1 'DE Titel 501' is re-matched to 599. After switching to en and the TMDB pass, it shows title 'DE Titel 501', tmdb_title 'DE Titel 599' (still German) and 'aka EN Title 599', with English overview and poster. Resetting n7 in de leaves title 'DE Titel 507' for good. Also, tmdb_title is only refreshed when title === tmdb_title, so a German tmdb_title never goes back to English.", "selector": "[data-testid=poster-result-movie-599], [data-testid=reset-metadata-btn]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/tests/details_lang_confirm.py", "/app/tests/details_lang_chain_iter73.py"],
+  "action_items": [
+    "MEDIUM: Before a re-match or Reset metadata wipes en_copy, if m.en_copy && m.l10n_vals && m.title === m.l10n_vals.title, set title back to m.en_copy.title (the user never renamed it). In applyLocalized, also refresh tmdb_title to the fetched name every time, not only when title === tmdb_title, so tmdb_title always matches the current details language."
+  ],
+  "critical_code_review_comments": [
+    "applyLocalized: the untouched() and pick() logic is correct. l10n_vals keeps the previous app value for fields the user edited, so restoreEnglish keeps those edits.",
+    "restoreEnglish sets aka = c.aka (null for n7). This did not cause any re-fetch (0 TMDB requests seen)."
+  ],
+  "updated_files": ["/app/tests/details_lang_chain_iter73.py"],
+  "success_rate": {"backend": "N/A", "frontend": "~95% (all HIGH and regression checks pass; 1 MEDIUM edge case remains on re-match/reset title)"},
+  "seed_data_creation": "None. Only the localStorage mock library inside the test browser.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: g={'page':page}; exec details_lang_confirm.py, then exec details_lang_chain_iter73.py into g. Helpers: g['switch'](lang, 'switch'|'menus-only'), g['rename'](id,txt), g['edit_syn'](id,txt), g['set_storage'](id,patch) (then reload), g['open_card'](id). Wait about 26s after a switch for the bg pass. Re-match: [poster-search-tab] -> [poster-search-input] + Enter -> [poster-result-movie-599]. Reset: [reset-metadata-btn]."
+}
