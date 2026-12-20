@@ -4,7 +4,7 @@ import { Play, Copy, Star, Clock, Check, Heart, Bookmark, Eye } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import axios from "axios";
-import { tr, tg } from "@/lib/i18n";
+import { tr, tg, num1 } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -160,7 +160,7 @@ export default function MovieCard({ movie, onClick, onUpdate, index = 0 }) {
         {movie.rating > 0 && (
           <div className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded-full bg-black/70 backdrop-blur-sm">
             <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
-            <span className="text-xs font-medium text-white">{movie.rating.toFixed(1)}</span>
+            <span className="text-xs font-medium text-white">{num1(movie.rating)}</span>
           </div>
         )}
         

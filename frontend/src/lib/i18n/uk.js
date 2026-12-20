@@ -1159,5 +1159,17 @@ const uk = {
   "{n} titles · real runtimes": "{n} назв · реальні хронометражі",
   "{n}% of your rated movies are 7+": "{n}% твоїх фільмів оцінені на 7+",
   "~{n} years old": "прибл. {n} років",
+  "({a} directors across {b} films)": "({a} режисерів у {b} фільмах)",
+  "Couldn't finish checking — try Update Library": "Не вдалося перевірити — спробуй Оновити бібліотеку",
+  "Everything is up to date": "Усе актуально",
+  "Library updated": "Бібліотеку оновлено",
+  "Merge into {g}": "Об'єднати з {g}",
+  "Rating removed": "Оцінку видалено",
+  "Rating set to {r}": "Оцінка: {r}",
+  "Updating library": "Оновлення бібліотеки",
+  "{n} added": "Додано: {n}",
+  "{n} chars": "{n} символів",
+  "{n} films": "{n} фільмів",
+  "{n} removed": "Видалено: {n}",
 };
 export default uk;

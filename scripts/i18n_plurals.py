@@ -16,7 +16,7 @@ async def ask(lang, items):
                        f"{{n}} is a count. Return ONLY a JSON object mapping each source string to an object with exactly the CLDR plural keys {forms}, "
                        "each a full grammatical version of the text for that count category (fix noun, adjective and verb endings). Keep {n} and every other {placeholder} exactly. "
                        + ("For Ukrainian: one = 1, 21, 31 (постер), few = 2-4, 22-24 (постери), many = 0, 5-20, 25-30 (постерів), other = fractions (постера). " if lang == "uk" else "")
-                       + "Keep wording otherwise identical to the current text."))
+                       + "Only change words grammatically tied to the count {n} (the counted noun and words agreeing with it); never change any other part, e.g. 'in the last 7 days' stays fixed. Keep wording otherwise identical to the current text."))
     chat = chat.with_model("openai", "gpt-4.1")
     txt = (await chat.send_message(UserMessage(text=json.dumps(items, ensure_ascii=False)))).strip()
     return json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
@@ -33,8 +33,10 @@ async def run(lang, keys, out):
             try:
                 got = await ask(lang, part)
                 for k, v in got.items():
-                    if k in part and isinstance(v, dict) and all(isinstance(v.get(f), str) and "{n}" in v[f] for f in FORMS[lang]):
-                        res[k] = {f: v[f] for f in FORMS[lang]}
+                    ph = set(re.findall(r"\{\w+\}", k))
+                    if k in part and "{n}%" not in k and isinstance(v, dict) and all(isinstance(v.get(f), str) and set(re.findall(r"\{\w+\}", v[f])) == ph for f in FORMS[lang]):
+                        if len({v[f] for f in FORMS[lang]}) > 1:
+                            res[k] = {f: v[f] for f in FORMS[lang]}
                 break
             except Exception as e:
                 print(lang, "retry", str(e)[:100], flush=True)

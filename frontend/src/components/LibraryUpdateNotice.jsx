@@ -14,7 +14,7 @@ export const LibraryUpdateNotice = ({ notice, size }) => {
       <div className={'flex items-center gap-2 h-8 rounded-full border pl-2.5 pr-3.5 min-w-0 ' + (done ? 'bg-emerald-950/80 border-emerald-500/50' : 'bg-primary/10 border-primary/60 oc-update-pulse')}>
         {done ? <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" /> : <Loader2 className="w-4 h-4 text-primary animate-spin shrink-0" />}
         <p className="text-xs font-semibold whitespace-nowrap" data-testid="library-update-title">
-          {done ? 'Library updated' : `Updating library${notice.total > 1 ? ` · ${Math.min(notice.done + 1, notice.total)}/${notice.total}` : ''}`}
+          {done ? tr('Library updated') : tr('Updating library') + (notice.total > 1 ? ` · ${Math.min(notice.done + 1, notice.total)}/${notice.total}` : '')}
         </p>
         <p className="text-[11px] text-muted-foreground truncate" title={sub} data-testid="library-update-sub">{sub}</p>
       </div>

@@ -4,7 +4,7 @@ import { getLobbyFx, setLobbyFx, getComingSoonOn, setComingSoonOn, recentlyAdded
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SPEEDS, getSlideshowSpeed, setSlideshowSpeed } from "@/components/SlideshowControls";
-import { tr } from "@/lib/i18n";
+import { tr, tg } from "@/lib/i18n";
 
 const genreName = (g) => (typeof g === 'object' && g?.name ? g.name : String(g));
 
@@ -32,7 +32,7 @@ function buildPlaylists(movies, favorites, collections, currentView) {
     return { id: 'col:' + c.id, label: c.name, icon: FolderHeart, items: uniquePosters(movies.filter(m => ids.has(m.id))) };
   });
   const genres = [...byGenre.entries()].sort((a, b) => b[1].length - a[1].length)
-    .map(([n, items]) => ({ id: 'genre:' + n, label: n, icon: Tag, items: uniquePosters(items) }));
+    .map(([n, items]) => ({ id: 'genre:' + n, label: tg(n), icon: Tag, items: uniquePosters(items) }));
   return { quick, cols, genres };
 }
 

@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/CountUp";
-import { tr } from "@/lib/i18n";
+import { tr, num1 } from "@/lib/i18n";
 
 const ACTIVITY_KEY = 'obsidian_cinema_activity';
 const BACKEND_API = process.env.REACT_APP_BACKEND_URL + '/api';
@@ -153,7 +153,7 @@ export function TitleLengthRecords({ movies }) {
         </div>
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">{tr("Average length")}</span>
-          <span className="font-medium text-xs">{avgLen} chars</span>
+          <span className="font-medium text-xs">{tr("{n} chars", { n: avgLen })}</span>
         </div>
       </CardContent>
     </Card>
@@ -413,7 +413,7 @@ export function SuggestForMe({ movies }) {
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold truncate">{s.title}</p>
-                    <p className="text-xs text-muted-foreground">{match?.year || ''}{match?.rating ? ' · ' + (match.rating.toFixed ? match.rating.toFixed(1) : match.rating) : ''}</p>
+                    <p className="text-xs text-muted-foreground">{match?.year || ''}{match?.rating ? ' · ' + (match.rating.toFixed ? num1(match.rating) : match.rating) : ''}</p>
                     <p className="text-[11px] text-muted-foreground/70 mt-0.5 line-clamp-2">{s.reason}</p>
                   </div>
                 </div>

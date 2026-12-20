@@ -27,6 +27,12 @@ const nativeToLocale = Number.prototype.toLocaleString;
 // eslint-disable-next-line no-extend-native
 Number.prototype.toLocaleString = function (locales, opts) { return nativeToLocale.call(this, locales === undefined ? LOCALE : locales, opts); };
 
+["toLocaleDateString", "toLocaleString", "toLocaleTimeString"].forEach((fn) => {
+  const native = Date.prototype[fn];
+  // eslint-disable-next-line no-extend-native
+  Date.prototype[fn] = function (locales, opts) { return native.call(this, locales === undefined ? LOCALE : locales, opts); };
+});
+
 const rules = new Intl.PluralRules(LOCALE);
 const numParts = new Intl.NumberFormat(LOCALE).formatToParts(1000.5);
 const GROUP = (numParts.find((p) => p.type === "group") || {}).value || ",";

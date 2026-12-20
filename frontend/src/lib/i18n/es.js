@@ -1159,5 +1159,17 @@ const es = {
   "{n} titles · real runtimes": "{n} títulos · duración real",
   "{n}% of your rated movies are 7+": "{n}% de tus valoradas son 7+",
   "~{n} years old": "~{n} años",
+  "({a} directors across {b} films)": "({a} directores en {b} películas)",
+  "Couldn't finish checking — try Update Library": "No se pudo completar la comprobación — prueba Actualizar biblioteca",
+  "Everything is up to date": "Todo está al día",
+  "Library updated": "Biblioteca actualizada",
+  "Merge into {g}": "Unir a {g}",
+  "Rating removed": "Valoración eliminada",
+  "Rating set to {r}": "Valoración establecida en {r}",
+  "Updating library": "Actualizando biblioteca",
+  "{n} added": "{n} añadido",
+  "{n} chars": "{n} caracteres",
+  "{n} films": "{n} películas",
+  "{n} removed": "{n} eliminado",
 };
 export default es;

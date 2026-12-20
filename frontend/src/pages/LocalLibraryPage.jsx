@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue, memo } from "react";
-import { t, tg, trn } from "@/lib/i18n";
+import { t, tg, trn, num1 } from "@/lib/i18n";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
@@ -267,7 +267,7 @@ function GenreDots({ genres, colors }) {
   for (const g of genres) { const n = typeof g === 'object' && g.name ? g.name : String(g); dots.push([n, genreColor(n, colors)]); }
   if (!dots.length) return null;
   return (
-    <span className="inline-flex items-center gap-[3px] shrink-0" title={dots.map(d => d[0]).join(' · ')} data-testid="genre-dots">
+    <span className="inline-flex items-center gap-[3px] shrink-0" title={dots.map(d => tg(d[0])).join(' · ')} data-testid="genre-dots">
       {dots.slice(0, 4).map(([n, c]) => <span key={n} className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: c, boxShadow: `0 0 4px ${c}99` }} />)}
     </span>
   );
@@ -414,7 +414,7 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
                 {movie.year && <p className="text-xs text-muted-foreground">{movie.year}</p>}
                 <GenreDots genres={movie.genres} colors={genreColors} />
               </span>
-              {movie.rating > 0 && <p className="text-xs text-amber-400">★ {movie.rating.toFixed(1)}<RatingSourceTag source={movie.rating_source} /></p>}
+              {movie.rating > 0 && <p className="text-xs text-amber-400">★ {num1(movie.rating)}<RatingSourceTag source={movie.rating_source} /></p>}
             </div>
           )}
         </CardContent>
@@ -1586,7 +1586,7 @@ export default function LocalLibraryPage() {
     setIsRescanning(true);
     clearTimeout(scanNoticeTimer.current);
     setScanNotice({ phase: 'running', done: 0, total: targets.length });
-    let summary = 'Everything is up to date';
+    let summary = tr('Everything is up to date');
     try {
       let allScanned = [];
       // Folders we couldn't read: their titles are kept, never treated as deleted
@@ -1658,8 +1658,8 @@ export default function LocalLibraryPage() {
       queueAutoMatch(newMovies);
 
       const parts = [];
-      if (newMovies.length > 0) parts.push(`${newMovies.length} added`);
-      if (removedPaths.length > 0) parts.push(`${removedPaths.length} removed`);
+      if (newMovies.length > 0) parts.push(tr('{n} added', { n: newMovies.length }));
+      if (removedPaths.length > 0) parts.push(tr('{n} removed', { n: removedPaths.length }));
       if (skippedForLimit > 0) toast.warning(tr("Free tier organizes up to {v0} of your own files — {v1} new file{v2} not added. Upgrade to Pro to remove the limit!", { v0: FREE_TIER_MOVIE_LIMIT, v1: skippedForLimit.toLocaleString(), v2: skippedForLimit === 1 ? '' : 's' }));
       if (parts.length) summary = parts.join(', ');
       checkDrives();
@@ -1676,7 +1676,7 @@ export default function LocalLibraryPage() {
     } catch (err) {
       console.error('Rescan all failed:', err);
       if (!quiet) toast.error(tr("Failed to update library"));
-      summary = "Couldn't finish checking — try Update Library";
+      summary = tr("Couldn't finish checking — try Update Library");
     } finally {
       rescanningRef.current = false;
       setIsRescanning(false);
@@ -3302,7 +3302,7 @@ export default function LocalLibraryPage() {
                             setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, rating: parsed, rating_source: null } : m));
                             setSelectedMovie(prev => ({ ...prev, rating: parsed, rating_source: null }));
                             setEditingRating(false);
-                            toast.success(parsed !== null ? `Rating set to ${parsed.toFixed(1)}` : 'Rating removed');
+                            toast.success(parsed !== null ? tr('Rating set to {r}', { r: num1(parsed) }) : tr('Rating removed'));
                           }
                           if (e.key === 'Escape') setEditingRating(false);
                         }}
@@ -3324,7 +3324,7 @@ export default function LocalLibraryPage() {
                           setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, rating: parsed, rating_source: null } : m));
                           setSelectedMovie(prev => ({ ...prev, rating: parsed, rating_source: null }));
                           setEditingRating(false);
-                          toast.success(parsed !== null ? `Rating set to ${parsed.toFixed(1)}` : 'Rating removed');
+                          toast.success(parsed !== null ? tr('Rating set to {r}', { r: num1(parsed) }) : tr('Rating removed'));
                         }}
                         data-testid="confirm-rating-btn"
                       >
@@ -3341,7 +3341,7 @@ export default function LocalLibraryPage() {
                       data-testid="edit-rating-btn"
                     >
                       <p className="text-amber-400">
-                        ★ {selectedMovie.rating ? selectedMovie.rating.toFixed(1) : tr('No rating')}
+                        ★ {selectedMovie.rating ? num1(selectedMovie.rating) : tr('No rating')}
                         {selectedMovie.rating > 0 && <RatingSourceTag source={selectedMovie.rating_source} full />}
                       </p>
                       <Edit2 className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -3722,7 +3722,7 @@ export default function LocalLibraryPage() {
                               <p className="text-[11px] text-muted-foreground line-clamp-2">{suggestion.reason}</p>
                             </div>
                             {match?.rating && (
-                              <span className="text-xs text-amber-400 shrink-0">★ {match.rating.toFixed(1)}</span>
+                              <span className="text-xs text-amber-400 shrink-0">★ {num1(match.rating)}</span>
                             )}
                           </div>
                         );

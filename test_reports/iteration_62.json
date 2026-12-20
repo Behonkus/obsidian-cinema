@@ -1,0 +1,53 @@
+{
+  "summary": "Frontend-only test of v1.8.0 i18n polish (plurals, locale numbers, translated genres, Stats polish) in en/de/es/fr/uk with the new harness /app/tests/i18n_iter62_plurals_numbers.py. It seeds 21 posters plus 12 bare titles, genres at 1/4/5/21 with a custom 'Kaiju' at 2, runtime 3000 min (1,068 h), mocks TMDB and uses the electronAPI proxy. Core features PASS in all 5 languages and no page errors were seen. PLURALS: uk Lobby Start shows 'Старт · 1 постер / 2 постери / 4 постери / 5 постерів / 21 постер'. uk Genre Manager shows '4 назви / 5 назв / 21 назва / 0 назв'. uk badges show '3 жанри' and Show-all shows '12 фільмів'. en shows 'Start · 1 poster' (singular), de shows '4 Titel', fr '1 affiche', es '1 cartel'. NUMBERS: Number.toLocaleString follows the language (de 3.000 / 7,5; fr and uk 3 000; es 3000). CountUp animates to the full value: Binge Clock shows 1.068 h, 44,5 days, 6,4 weeks, 1,5 months in de, and TypeStats shows ≈1.068 in de and ≈1 068 in uk/fr. It does not stop at 1. The Settings 'Auto' hint reads 'leichter über 3.000 Titeln' / '3 000 назвах'. GENRES: the dropdown items, toolbar label and detail chips are translated (Komödie, Бойовик, Жахи, Horreur, Terror…), and the custom 'Kaiju' shows as typed. Filtering by Action gives m1–m4 and by Kaiju gives m2,m3, the same in every language. Genre colours match en exactly (Action rgb(223,73,73) and so on). Removing a chip writes the English name to the store. Genre Manager rows are translated, rename Kaiju→TEST_Monster works, merge TEST_Monster→Action works, and the store keeps English names. STATS: age label, Binge units, '{n} titles · real runtimes', rating personality, Show all, and the '{n} genres' badges (Genre Totals, Chameleons, DirectorInsights) are all translated in de/uk. Leftover issues are listed below. Most are LOW–MEDIUM, and the most visible is that Avg Rating and card ratings are not localized.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "StatsPage StatCard 'Avg Rating' (StatsPage.jsx:771)", "issue": "Value is passed as the string stats.avgRating.toFixed(1), so it shows '7.9' in de/uk/fr/es instead of '7,9'. StatCard only formats numbers. Pass a number (CountUp keeps 1 decimal) or use num1().", "selector": "[data-testid=stats-page]", "priority": "MEDIUM"},
+      {"component": "Library card rating (LocalLibraryPage.jsx ~418) + MovieCard.jsx:163 + FunStats.jsx:416 suggestions", "issue": "movie.rating.toFixed(1) shows '★ 8.0' in de/uk/fr/es. It should use num1() to give '8,0'.", "selector": "[data-testid^=movie-card-]", "priority": "MEDIUM"},
+      {"component": "LobbyPicker genre playlists (LobbyPicker.jsx:35)", "issue": "label: n uses the raw English TMDB name, so it shows 'Horror 1', 'Action 4', 'Comedy 21' in de/uk/fr/es. Wrap it in tg(n) and keep the id 'genre:'+n.", "selector": "[data-testid^=lobby-playlist-genre-]", "priority": "MEDIUM"},
+      {"component": "GenreManager merge dropdown (GenreManager.jsx:111)", "issue": "The merge-into items render {o} untranslated (Action, Adventure, Comedy…) while the rows are translated. Use tg(o).", "selector": "[data-testid^=genre-merge-into-]", "priority": "LOW"},
+      {"component": "GenreManager rename save button (GenreManager.jsx:85)", "issue": "Hardcoded English `Merge into ${clash}` / 'Save', not run through tr(). The clash name is not tg'd either. It shows 'Merge into Action' in uk/de.", "selector": "[data-testid^=genre-rename-save-]", "priority": "LOW"},
+      {"component": "Library card GenreDots tooltip (LocalLibraryPage.jsx:270)", "issue": "title={dots.map(d=>d[0])} shows English genre names on hover. Use tg().", "selector": "[data-testid=genre-dots]", "priority": "LOW"},
+      {"component": "DirectorInsights.jsx:43,49 and StatsPage.jsx:422", "issue": "Untranslated text: '({n} directors across {n} films)', '{n} films' (Top/Best directors and Top-rated actors). The uk screen shows '5 films' and '(17 directors across 21 films)'. Use trn/tr.", "selector": "[data-testid=director-range]", "priority": "MEDIUM"},
+      {"component": "FunStats.jsx:156 Title records", "issue": "'{avgLen} chars' is hardcoded English, so uk shows 'Середня тривалість 7 chars'.", "selector": "[data-testid=title-length-records]", "priority": "LOW"},
+      {"component": "LibraryUpdateNotice.jsx:17 + LocalLibraryPage.jsx:1589", "issue": "'Library updated' / 'Updating library' / 'Everything is up to date' are hardcoded English and appear on load in every language.", "selector": "library update notice", "priority": "LOW"},
+      {"component": "Dates (StatsPage.jsx:222 Last Added, Layout.jsx:128, LobbyView.jsx:77, PdfExport)", "issue": "toLocaleDateString() is not patched, so it uses the browser locale. de/uk show '12/20/2026' instead of 20.12.2026. The Stats Library Growth chart axis also shows 'Jan 70 / Dec 26' in English. Pass LOCALE.", "selector": "[data-testid=stats-page]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Plural dictionary text (plurals.js)", "issues": [
+        "'{n} in the last 7 days' one/other forms are wrong: fr shows '1 ce 7 dernier jour' (seen on screen), es 'en el último 7 días', uk one 'за останній 7 днів' and other 'за останнього 7 днів'. The count belongs to the movies and should not change 'last 7 days'.",
+        "Percent keys are pluralised by the percentage: en one gives '1% of your rated movie is 7+' and '1% real runtime', and de one gives '1% deines bewerteten Films sind 7+'. In English and German the one form should equal the other form for percentages.",
+        "en 'Found {n} video files in {s}s!' one form drops the seconds suffix: 'Found 1 video file in 3!'.",
+        "de 'Show all {n} movies' one form reads 'Alle 1 Filme'. Only reachable with >10, so cosmetic.",
+        "fr has no plural entries for 'All {n} movies with TMDB data have cast/genre info.', so it falls back to the dict."
+      ]},
+      {"screen": "Stats Binge Clock / TypeStats units", "issues": ["The 'hours' label is static: uk shows '1 068 години' where it should be 'годин', because units are not pluralised by value. Minor.", "In es, CountUp forces useGrouping:true, so Binge Clock shows '1.068' while other es numbers follow CLDR min-2 grouping ('3000'). The two are inconsistent.", "'Binge Clock' is kept in English in de/uk (deliberate brand?), but the uk changelog line calls it 'Годинник перегляду'. They should match."]},
+      {"screen": "Stats health rows", "issues": ["data-testid is built from the translated label (health-row-fehlende-poster, health-row-відсутні-постери, 'health-row-fehlt:-jahr'), so the testids change per language. Use a stable key."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_iter62_plurals_numbers.py"],
+  "action_items": [
+    "Localize Avg Rating StatCard (pass number / num1) and card ratings (num1 instead of toFixed(1)) in LocalLibraryPage card, MovieCard, FunStats suggestions",
+    "LobbyPicker genre playlist labels: tg(n)",
+    "Translate DirectorInsights '({n} directors across {n} films)' + '{n} films' and StatsPage:422 '{n} films' via trn",
+    "GenreManager: tg() in merge dropdown items; tr() for 'Save' / 'Merge into {name}' with tg(clash)",
+    "GenreDots tooltip: tg()",
+    "Fix plural text for '{n} in the last 7 days' (fr/es/uk) and percent keys (en/de one form = other)",
+    "Translate '{n} chars', 'Library updated'/'Everything is up to date'; localize toLocaleDateString with LOCALE",
+    "Stable data-testid for HealthRow (not the translated label)"
+  ],
+  "critical_code_review_comments": [
+    "i18n.js patches Number.prototype.toLocaleString globally. Every t() var that is a number is localized, so any future numeric year/version/id passed as a number will show grouped ('2.024'). Today the year vars are strings or not numbers, so it is OK. Date.prototype is not patched, so dates are inconsistent.",
+    "countOf() picks the first numeric var when there is no {n}. For '({a} actors across {b} movies)' or 'Only showing {label} ({shown} of {total} titles)' the plural agrees with the wrong number.",
+    "CountUp.parse strips ',' only. That is safe while callers pass raw numbers or toFixed strings (verified), but a caller passing an already-localized de string ('1.068') would be read as 1.068.",
+    "plurals.js is 974 lines. Consider splitting it per language like the dict files."
+  ],
+  "updated_files": ["/app/tests/i18n_iter62_plurals_numbers.py"],
+  "success_rate": {"backend": "N/A", "frontend": "~85% (all requested core behaviours pass; leftovers are untranslated or unlocalized strings and plural text quality)"},
+  "seed_data_creation": "None in DB. The library is seeded only in the browser (localStorage, sessionStorage and the electronAPI proxy) per page. The TEST_Monster rename lived only in the browser session.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run exec(open('/app/tests/i18n_iter62_plurals_numbers.py').read(), g) with g={'page':page,'LANG':'uk'} and await g['run_all'](). It returns lobby/genre_filter/detail_chips/genre_manager/stats/settings dicts. Library writes are mirrored to sessionStorage 'oc_lib' (wait about 2.5s after an edit). The library page uses the LocalLibraryPage card (GenreDots, no text badges). MovieCard.jsx is the web HomePage card. Expected after fixes: de Avg Rating '7,9', card '★ 8,0', lobby-playlist-genre-horror label 'Жахи 1' in uk, merge items translated, fr binge-score no longer '1 ce 7 dernier jour'."
+}

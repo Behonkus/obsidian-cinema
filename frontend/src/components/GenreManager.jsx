@@ -82,7 +82,7 @@ const GenreRow = ({ name, count, color, others, onRename, onMerge, onRemove, onB
   if (editing) return (
     <div className="flex items-center gap-2 px-3 py-1.5 bg-secondary/40" data-testid={`genre-row-${name}`}>
       <Input autoFocus value={val} onChange={e => setVal(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') setEditing(false); }} className="h-8 text-sm" data-testid={`genre-rename-input-${name}`} />
-      <Button size="sm" className="h-8" onClick={save} data-testid={`genre-rename-save-${name}`}>{clash ? `Merge into ${clash}` : 'Save'}</Button>
+      <Button size="sm" className="h-8" onClick={save} data-testid={`genre-rename-save-${name}`}>{clash ? tr('Merge into {g}', { g: tg(clash) }) : tr('Save')}</Button>
       <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => setEditing(false)}><X className="w-4 h-4" /></Button>
     </div>
   );
@@ -108,7 +108,7 @@ const GenreRow = ({ name, count, color, others, onRename, onMerge, onRemove, onB
             <DropdownMenuContent align="end" className="max-h-64 overflow-y-auto w-48">
               <DropdownMenuLabel className="text-xs">{tr("Merge \"")}{name}" into…</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              {others.map(o => <DropdownMenuItem key={o} onSelect={() => onMerge(o)} data-testid={`genre-merge-into-${name}-${o}`}>{o}</DropdownMenuItem>)}
+              {others.map(o => <DropdownMenuItem key={o} onSelect={() => onMerge(o)} data-testid={`genre-merge-into-${name}-${o}`}>{tg(o)}</DropdownMenuItem>)}
             </DropdownMenuContent>
           </DropdownMenu>
           <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive/80 hover:text-destructive" title={tr("Remove from all titles")} onClick={() => setConfirm(true)} data-testid={`genre-remove-btn-${name}`}><Trash2 className="w-3.5 h-3.5" /></Button>

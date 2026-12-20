@@ -40,13 +40,13 @@ export const DirectorInsights = ({ stats, onPick }) => {
       <div className="flex items-center gap-2 pt-2" data-testid="director-insights">
         <Clapperboard className="w-5 h-5 text-violet-400" />
         <h2 className="text-lg font-semibold">{tr("Director Insights")}</h2>
-        <span className="text-xs text-muted-foreground">({stats.uniqueDirectors} directors across {stats.films} films)</span>
+        <span className="text-xs text-muted-foreground">{tr('({a} directors across {b} films)', { a: stats.uniqueDirectors, b: stats.films })}</span>
       </div>
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3 items-start">
         <PeopleList title={tr("Most Films Directed")} icon={Clapperboard} color="text-violet-400" rows={stats.mostFilms} testId="director-most" onPick={pickDirector}
           render={r => <><Name>{r.name}</Name><Badge variant="secondary" className="text-violet-400 bg-violet-400/10 text-xs">{r.count}</Badge></>} />
         <PeopleList title={tr("Top-Rated Directors")} icon={Star} color="text-amber-400" rows={stats.topRated} testId="director-rated" onPick={pickDirector}
-          render={r => <><Name>{r.name}</Name><span className="text-xs text-muted-foreground">{r.movieCount} films</span><Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + num1(r.avgRating)}</Badge></>} />
+          render={r => <><Name>{r.name}</Name><span className="text-xs text-muted-foreground">{trn(r.movieCount, "film", "films")}</span><Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + num1(r.avgRating)}</Badge></>} />
         <PeopleList title={tr("Genre Range")} icon={Sparkles} color="text-emerald-400" rows={stats.genreRange} testId="director-range" onPick={pickDirector}
           render={r => <><Name>{r.name}</Name><Badge variant="secondary" className="text-emerald-400 bg-emerald-400/10 text-xs">{trn(r.genreCount, "genre", "genres")}</Badge></>} />
       </div>

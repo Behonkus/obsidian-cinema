@@ -1159,5 +1159,17 @@ const de = {
   "{n} titles · real runtimes": "{n} Titel · echte Laufzeiten",
   "{n}% of your rated movies are 7+": "{n}% deiner bewerteten Filme sind 7+",
   "~{n} years old": "ca. {n} Jahre alt",
+  "({a} directors across {b} films)": "({a} Regisseure in {b} Filmen)",
+  "Couldn't finish checking — try Update Library": "Überprüfung nicht abgeschlossen – versuche 'Bibliothek aktualisieren'",
+  "Everything is up to date": "Alles ist aktuell",
+  "Library updated": "Bibliothek aktualisiert",
+  "Merge into {g}": "Mit {g} zusammenführen",
+  "Rating removed": "Bewertung entfernt",
+  "Rating set to {r}": "Bewertung: {r}",
+  "Updating library": "Bibliothek wird aktualisiert",
+  "{n} added": "{n} hinzugefügt",
+  "{n} chars": "{n} Zeichen",
+  "{n} films": "{n} Filme",
+  "{n} removed": "{n} entfernt",
 };
 export default de;

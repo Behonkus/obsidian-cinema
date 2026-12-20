@@ -419,7 +419,7 @@ function TopRatedActors({ actors, onPick }) {
                 <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><Users className="w-3 h-3 text-muted-foreground" /></div>
               )}
               <p className="text-sm font-medium truncate flex-1">{actor.name}</p>
-              <span className="text-xs text-muted-foreground">{actor.movieCount} films</span>
+              <span className="text-xs text-muted-foreground">{trn(actor.movieCount, "film", "films")}</span>
               <Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + num1(actor.avgRating)}</Badge>
             </div>
           );
@@ -768,7 +768,7 @@ export default function StatsPage() {
         <StatCard icon={Film} label={tr("Total Media")} value={stats.total} delay={0} />
         <StatCard icon={FolderOpen} label={tr("Directories")} value={stats.dirCount} delay={0.03} color="text-amber-400" />
         <StatCard icon={Image} label={tr("Poster Coverage")} value={stats.posterPct + '%'} sub={posterSub} delay={0.06} color="text-green-400" />
-        <StatCard icon={Star} label={tr("Avg Rating")} value={stats.avgRating ? stats.avgRating.toFixed(1) : '\u2014'} sub={ratingSub} delay={0.09} color="text-amber-400" />
+        <StatCard icon={Star} label={tr("Avg Rating")} value={stats.avgRating ? num1(stats.avgRating) : '\u2014'} sub={ratingSub} delay={0.09} color="text-amber-400" />
         <StatCard icon={FolderHeart} label={tr("Collections")} value={stats.collectionCount} sub={tr('{n} movies organized', { n: stats.totalInCollections })} delay={0.12} color="text-purple-400" />
       </div>
 
