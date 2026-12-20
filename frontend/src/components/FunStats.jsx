@@ -110,7 +110,7 @@ export function AverageMovieAge({ movies }) {
   var avg = Math.round(sum / withYear.length);
   var currentYear = new Date().getFullYear();
   var avgAge = currentYear - avg;
-  var label = avgAge <= 5 ? "Cutting Edge" : avgAge <= 15 ? "Modern Classics" : avgAge <= 30 ? "Nostalgia Lover" : "Vintage Connoisseur";
+  var label = avgAge <= 5 ? tr("Cutting Edge") : avgAge <= 15 ? tr("Modern Classics") : avgAge <= 30 ? tr("Nostalgia Lover") : tr("Vintage Connoisseur");
 
   return (
     <Card data-testid="avg-movie-age">
@@ -121,7 +121,7 @@ export function AverageMovieAge({ movies }) {
         <div>
           <p className="text-2xl font-bold text-foreground"><CountUp end={avg} grouping={false} /></p>
           <p className="text-xs text-muted-foreground">{tr("Average release year")}</p>
-          <p className="text-xs text-muted-foreground/70">~{avgAge} years old &middot; {label}</p>
+          <p className="text-xs text-muted-foreground/70">{tr("~{n} years old", { n: avgAge })} &middot; {label}</p>
         </div>
       </CardContent>
     </Card>
@@ -203,18 +203,18 @@ export function MarathonMode({ total, minutes }) {
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={days} /></p>
-            <p className="text-[10px] text-muted-foreground">days</p>
+            <p className="text-[10px] text-muted-foreground">{tr("days")}</p>
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={weeks} /></p>
-            <p className="text-[10px] text-muted-foreground">weeks</p>
+            <p className="text-[10px] text-muted-foreground">{tr("weeks")}</p>
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-foreground"><CountUp end={months} /></p>
-            <p className="text-[10px] text-muted-foreground">months</p>
+            <p className="text-[10px] text-muted-foreground">{tr("months")}</p>
           </div>
         </div>
-        <p className="text-[10px] text-muted-foreground/60 ml-auto">{minutes ? total.toLocaleString() + " titles · real runtimes" : total.toLocaleString() + " movies at ~88 min avg"}</p>
+        <p className="text-[10px] text-muted-foreground/60 ml-auto">{minutes ? tr("{n} titles · real runtimes", { n: total }) : tr("{n} movies at ~88 min avg", { n: total })}</p>
       </CardContent>
     </Card>
   );
@@ -231,15 +231,15 @@ export function RatingPersonality({ avgRating, movies }) {
 
   var personality, emoji, desc;
   if (spread > 2.5) {
-    personality = tr("Eclectic Explorer"); emoji = "text-purple-400"; desc = "Wide range of ratings — you watch everything!";
+    personality = tr("Eclectic Explorer"); emoji = "text-purple-400"; desc = tr("Wide range of ratings — you watch everything!");
   } else if (highPct > 70) {
-    personality = tr("Blockbuster Fan"); emoji = "text-amber-400"; desc = highPct + "% of your rated movies are 7+";
+    personality = tr("Blockbuster Fan"); emoji = "text-amber-400"; desc = tr("{n}% of your rated movies are 7+", { n: highPct });
   } else if (lowPct > 30) {
-    personality = tr("Hidden Gem Hunter"); emoji = "text-emerald-400"; desc = "You dig into low-rated films others skip";
+    personality = tr("Hidden Gem Hunter"); emoji = "text-emerald-400"; desc = tr("You dig into low-rated films others skip");
   } else if (avgRating > 7) {
-    personality = tr("Quality Curator"); emoji = "text-blue-400"; desc = "Average rating " + avgRating.toFixed(1) + " — you pick winners";
+    personality = tr("Quality Curator"); emoji = "text-blue-400"; desc = tr("Average rating {r} — you pick winners", { r: avgRating.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
   } else {
-    personality = tr("Open-Minded Viewer"); emoji = "text-cyan-400"; desc = "A healthy mix of highs and lows";
+    personality = tr("Open-Minded Viewer"); emoji = "text-cyan-400"; desc = tr("A healthy mix of highs and lows");
   }
 
   return (

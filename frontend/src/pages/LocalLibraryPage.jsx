@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue, memo } from "react";
-import { t } from "@/lib/i18n";
+import { t, tg, trn } from "@/lib/i18n";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
@@ -2568,7 +2568,7 @@ export default function LocalLibraryPage() {
               <DropdownMenuTrigger asChild>
                 <Button variant={selectedGenre ? "default" : "outline"} size="sm" className="gap-1.5 h-9 rounded-full px-4 border-border/70 hover:border-primary/60 transition-colors" data-testid="genre-dropdown">
                   <Tag className="w-3.5 h-3.5" />
-                  <span className="text-xs">{selectedGenre || tr('Genre')}</span>
+                  <span className="text-xs">{selectedGenre ? tg(selectedGenre) : tr('Genre')}</span>
                   <ChevronDown className="w-3 h-3" />
                 </Button>
               </DropdownMenuTrigger>
@@ -2582,7 +2582,7 @@ export default function LocalLibraryPage() {
                 {availableGenres.map(([genre, count]) => (
                   <DropdownMenuItem key={genre} onClick={() => setSelectedGenre(selectedGenre === genre ? null : genre)} className={selectedGenre === genre ? 'bg-accent' : ''}>
                     <span className="w-2 h-2 rounded-full mr-2 shrink-0" style={{ backgroundColor: genreColor(genre, genreColors) }} data-testid={`genre-filter-dot-${genre}`} />
-                    <span className="flex-1">{genre}</span>
+                    <span className="flex-1">{tg(genre)}</span>
                     <Badge variant="secondary" className="h-4 px-1 text-[10px] ml-2">{count}</Badge>
                   </DropdownMenuItem>
                 ))}
@@ -2708,7 +2708,7 @@ export default function LocalLibraryPage() {
             data-testid="offline-drives-chip"
           >
             <HardDrive className="w-3 h-3" />
-            {offlineRoots.size} {offlineRoots.size === 1 ? tr("drive") : tr("drives")} offline · {offlineTitleCount}
+            {trn(offlineRoots.size, "drive", "drives")} offline · {offlineTitleCount}
             {quickFilter === 'offline' && <X className="w-3 h-3 ml-0.5" />}
           </button>
         )}
@@ -2999,7 +2999,7 @@ export default function LocalLibraryPage() {
                       <DriveNameEditor root={root} name={driveNames[root]} onSave={setDriveName} testid={`drive-name-${root.replace(/[^a-zA-Z0-9]/g, '')}`} />
                       <span className="font-mono text-xs text-muted-foreground">{root}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">{list.length} {list.length === 1 ? tr("title") : tr("titles")} · plug in {driveNames[root] ? `"${driveNames[root]}"` : 'this drive'} (or wake your NAS) to play them</p>
+                    <p className="text-xs text-muted-foreground">{trn(list.length, "title", "titles")} · plug in {driveNames[root] ? `"${driveNames[root]}"` : 'this drive'} (or wake your NAS) to play them</p>
                   </div>
                 </div>
                 <div className={`grid ${GRID_SIZES[gridSize].cols} ${GRID_SIZES[gridSize].gap}`}>
@@ -3375,7 +3375,7 @@ export default function LocalLibraryPage() {
                         const name = typeof g === 'object' && g.name ? g.name : String(g);
                         return (
                           <span key={name + i} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-primary/15 text-primary border border-primary/20" style={chipStyle(genreColor(name, genreColors))} data-testid={`genre-chip-${name}`}>
-                            {name}
+                            {tg(name)}
                             <button
                               className="hover:text-destructive transition-colors"
                               onClick={() => setTitleGenres(selectedMovie.id, (selectedMovie.genres || []).filter((_, idx) => idx !== i).map(x => (typeof x === 'object' && x.name ? x.name : String(x))))}
@@ -3950,7 +3950,7 @@ export default function LocalLibraryPage() {
                   >
                     {DIR_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                   </select>
-                  <span className="text-xs text-muted-foreground shrink-0">{count} {count === 1 ? tr("title") : tr("titles")}</span>
+                  <span className="text-xs text-muted-foreground shrink-0">{trn(count, "title", "titles")}</span>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -3998,7 +3998,7 @@ export default function LocalLibraryPage() {
                         >
                           {DIR_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                         </select>
-                        <span className="text-xs text-muted-foreground shrink-0" data-testid={'file-dir-count-' + i}>{count} {count === 1 ? tr("title") : tr("titles")}</span>
+                        <span className="text-xs text-muted-foreground shrink-0" data-testid={'file-dir-count-' + i}>{trn(count, "title", "titles")}</span>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -4022,7 +4022,7 @@ export default function LocalLibraryPage() {
             const titles = movies.filter(m => picks.some(d => inDir(m.file_path, d))).length;
             return (
               <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-destructive/10 border border-destructive/30 oc-chip-in shrink-0" data-testid="dir-bulk-bar">
-                <span className="text-xs flex-1" data-testid="dir-bulk-count">{picks.length} {picks.length === 1 ? tr("folder") : tr("folders")} ticked · {titles} {titles === 1 ? tr("title") : tr("titles")}</span>
+                <span className="text-xs flex-1" data-testid="dir-bulk-count">{trn(picks.length, "folder", "folders")} ticked · {trn(titles, "title", "titles")}</span>
                 {picks.length < directories.length && <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([...directories])} data-testid="dir-bulk-all">{tr("Tick all")}</Button>}
                 <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([])} data-testid="dir-bulk-clear">{tr("Clear")}</Button>
                 <Button size="sm" className="h-7 text-xs gap-1 bg-destructive text-destructive-foreground hover:bg-destructive/90"
@@ -4060,7 +4060,7 @@ export default function LocalLibraryPage() {
                     <HardDrive className="w-4 h-4 text-muted-foreground shrink-0" />
                     <span className="font-mono text-xs w-28 truncate shrink-0" title={root}>{root}</span>
                     <div className="flex-1 min-w-0 text-sm"><DriveNameEditor root={root} name={driveNames[root]} onSave={setDriveName} testid={`drive-mgr-name-${id}`} /></div>
-                    <span className="text-xs text-muted-foreground shrink-0">{off ? 'offline · ' : ''}{n} {n === 1 ? tr("title") : tr("titles")}</span>
+                    <span className="text-xs text-muted-foreground shrink-0">{off ? 'offline · ' : ''}{trn(n, "title", "titles")}</span>
                   </div>
                 );
               })}

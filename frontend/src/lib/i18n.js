@@ -2,6 +2,8 @@ import de from "@/lib/i18n/de";
 import es from "@/lib/i18n/es";
 import fr from "@/lib/i18n/fr";
 import uk from "@/lib/i18n/uk";
+import plurals from "@/lib/i18n/plurals";
+import genres from "@/lib/i18n/genres";
 
 // English text is the key; each dictionary maps it to the translation. Missing entries fall back to English.
 export const LANGUAGES = [
@@ -18,14 +20,47 @@ const saved = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : 
 export const currentLanguage = LANGUAGES.some((l) => l.code === saved) ? saved : "en";
 if (typeof document !== "undefined") document.documentElement.lang = currentLanguage;
 
+export const LOCALE = { en: "en-US", de: "de-DE", es: "es-ES", fr: "fr-FR", uk: "uk-UA" }[currentLanguage];
+
+// Numbers everywhere follow the chosen language (3,000 in English, 3.000 in German)
+const nativeToLocale = Number.prototype.toLocaleString;
+// eslint-disable-next-line no-extend-native
+Number.prototype.toLocaleString = function (locales, opts) { return nativeToLocale.call(this, locales === undefined ? LOCALE : locales, opts); };
+
+const rules = new Intl.PluralRules(LOCALE);
+const numParts = new Intl.NumberFormat(LOCALE).formatToParts(1000.5);
+const GROUP = (numParts.find((p) => p.type === "group") || {}).value || ",";
+const DECIMAL = (numParts.find((p) => p.type === "decimal") || {}).value || ".";
+const toNum = (v) => (typeof v === "number" ? v : String(v).trim() === "" ? NaN : Number(String(v).split(GROUP).join("").split(DECIMAL).join(".")));
+const countOf = (vars) => {
+  if ("n" in vars) return toNum(vars.n);
+  const k = Object.keys(vars).find((x) => Number.isFinite(toNum(vars[x])));
+  return k === undefined ? NaN : toNum(vars[k]);
+};
+
 export function t(text, vars) {
   const dict = DICTS[currentLanguage];
-  let out = (dict && dict[text]) || text;
+  const forms = vars && (plurals[currentLanguage] || {})[text];
+  const n = forms ? countOf(vars) : NaN;
+  let out = (forms && Number.isFinite(n) && (forms[rules.select(n)] || forms.other)) || (dict && dict[text]) || text;
   // Keep the key's leading/trailing spaces, which translations tend to drop
   if (out !== text) out = text.match(/^\s*/)[0] + out.trim() + text.match(/\s*$/)[0];
-  if (vars) Object.keys(vars).forEach((k) => { out = out.split(`{${k}}`).join(vars[k]); });
+  if (vars) Object.keys(vars).forEach((k) => { out = out.split(`{${k}}`).join(typeof vars[k] === "number" ? vars[k].toLocaleString() : vars[k]); });
   return out;
 }
+
+// "5 titles" with the right plural form for the chosen language
+export function trn(n, one, other) {
+  const key = "{n} " + other;
+  if ((plurals[currentLanguage] || {})[key] || (DICTS[currentLanguage] || {})[key]) return t(key, { n });
+  return n.toLocaleString() + " " + t(n === 1 ? one : other);
+}
+
+// One decimal in the chosen language style (7.5 / 7,5)
+export const num1 = (x) => Number(x).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// Genre names shown in the chosen language; the stored English name still drives filters and colours
+export const tg = (g) => (genres[currentLanguage] || {})[g] || g;
 
 // Reloads so every screen (and labels built when the app starts) picks up the new language
 export function setLanguage(code) {

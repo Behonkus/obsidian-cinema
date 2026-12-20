@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { genreCounts, genreName, createGenre, renameGenre, removeGenre, addGenreToTitles, GENRE_PALETTE, setGenreColor, useGenreColors, genreColor } from "@/lib/genreStore";
-import { tr } from "@/lib/i18n";
+import { tr, tg, trn } from "@/lib/i18n";
 
 const SHOW_MAX = 300;
 
@@ -49,7 +49,7 @@ const BulkAdd = ({ genre, movies, onApply, onBack }) => {
       <div className="flex justify-end gap-2">
         {picked.size > 0 && <Button variant="ghost" size="sm" onClick={() => setPicked(new Set())} data-testid="genre-bulk-clear">{tr("Clear")}</Button>}
         <Button size="sm" disabled={!picked.size} onClick={() => onApply([...picked])} data-testid="genre-bulk-apply">
-          <Plus className="w-3.5 h-3.5 mr-1" /> {tr("Add to")} {picked.size} {picked.size === 1 ? tr("title") : tr("titles")}
+          <Plus className="w-3.5 h-3.5 mr-1" /> {tr("Add to")} {trn(picked.size, "title", "titles")}
         </Button>
       </div>
     </div>
@@ -89,8 +89,8 @@ const GenreRow = ({ name, count, color, others, onRename, onMerge, onRemove, onB
   return (
     <div className="group flex items-center gap-2 px-3 py-1.5 hover:bg-secondary/40 transition-colors" data-testid={`genre-row-${name}`}>
       <ColorDot name={name} color={color} />
-      <span className="flex-1 text-sm truncate" style={color ? { color } : undefined}>{name}</span>
-      <span className="text-xs text-muted-foreground tabular-nums w-14 text-right" data-testid={`genre-count-${name}`}>{count.toLocaleString()} {count === 1 ? tr("title") : tr("titles")}</span>
+      <span className="flex-1 text-sm truncate" style={color ? { color } : undefined}>{tg(name)}</span>
+      <span className="text-xs text-muted-foreground tabular-nums w-14 text-right" data-testid={`genre-count-${name}`}>{trn(count, "title", "titles")}</span>
       {confirm ? (
         <span className="flex items-center gap-1 text-xs">
           <span className="text-destructive">{tr("Remove")}{count ? ` from ${count}` : ''}?</span>
@@ -144,7 +144,7 @@ export const GenreManager = ({ open, onOpenChange, movies, setMovies }) => {
         </DialogHeader>
         {bulkFor ? (
           <BulkAdd genre={bulkFor} movies={movies} onBack={() => setBulkFor(null)}
-            onApply={(ids) => { commit(addGenreToTitles(movies, bulkFor, ids), `Added "${bulkFor}" to ${ids.length} ${ids.length === 1 ? tr("title") : tr("titles")}`); setBulkFor(null); }} />
+            onApply={(ids) => { commit(addGenreToTitles(movies, bulkFor, ids), `Added "${bulkFor}" to ${trn(ids.length, "title", "titles")}`); setBulkFor(null); }} />
         ) : (
           <div className="space-y-3">
             <div className="flex gap-2">
@@ -156,7 +156,7 @@ export const GenreManager = ({ open, onOpenChange, movies, setMovies }) => {
                 <GenreRow key={n + rev} name={n} count={c} color={genreColor(n, colors)} others={names.filter(x => x !== n)}
                   onRename={(to) => commit(renameGenre(movies, n, to), names.includes(to) ? `Merged "${n}" into "${to}"` : `Renamed "${n}" to "${to}"`)}
                   onMerge={(to) => commit(renameGenre(movies, n, to), `Merged "${n}" into "${to}"`)}
-                  onRemove={() => commit(removeGenre(movies, n), `Removed "${n}"${c ? ` from ${c} ${c === 1 ? tr("title") : tr("titles")}` : ''}`)}
+                  onRemove={() => commit(removeGenre(movies, n), `Removed "${n}"${c ? ` from ${trn(c, "title", "titles")}` : ''}`)}
                   onBulk={() => setBulkFor(n)} />
               ))}
             </div>

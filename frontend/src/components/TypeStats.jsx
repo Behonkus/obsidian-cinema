@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { DIR_CATEGORIES, DIR_CATEGORIES_KEY, cardCategory } from "@/components/DirectoryDropdowns";
 import { partsOf, isMultiPart } from "@/lib/multiPart";
-import { tr } from "@/lib/i18n";
+import { tr, trn } from "@/lib/i18n";
 
 const EST_MOVIE_MIN = 88;
 const EST_EPISODE_MIN = 45;
@@ -57,7 +57,7 @@ export function computeTypeStats(movies, directories) {
 
 function formatHours(minutes) {
   const h = minutes / 60;
-  return h >= 100 ? Math.round(h).toLocaleString() : h.toFixed(1);
+  return h >= 100 ? Math.round(h) : h.toFixed(1);
 }
 
 const COLORS = {
@@ -96,11 +96,11 @@ export function TypeStats({ movies, directories }) {
                     <p className={'text-xl font-bold ' + COLORS[cat.id].split(' ')[0]} data-testid={`type-stat-${cat.id}-hours`} title={estimated ? tr("Includes estimates for titles without a known runtime") : tr("Based on real runtimes")}>
                       {estimated ? '≈' : ''}<CountUp end={formatHours(s.minutes)} />
                     </p>
-                    <p className="text-[11px] text-muted-foreground">{tr("hours")}{days >= 1 ? ' · ' + tr('{n} days', { n: days.toFixed(1) }) : ''}</p>
+                    <p className="text-[11px] text-muted-foreground">{tr("hours")}{days >= 1 ? ' · ' + tr('{n} days', { n: Number(days.toFixed(1)) }) : ''}</p>
                   </div>
                 </div>
                 <p className="text-[10px] text-muted-foreground/80" data-testid={`type-stat-${cat.id}-sub`}>
-                  {s.files.toLocaleString()} {s.files === 1 ? tr("file") : tr("files")}
+                  {trn(s.files, "file", "files")}
                   {s.episodes > 0 ? ' · ' + tr('{n} episodes', { n: s.episodes.toLocaleString() }) : ''}
                   {s.minutes > 0 ? ' · ' + tr('{n}% real runtimes', { n: knownPct }) : ''}
                 </p>

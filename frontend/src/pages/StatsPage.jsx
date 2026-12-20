@@ -49,7 +49,7 @@ import {
   Cell,
   CartesianGrid,
 } from "recharts";
-import { tr } from "@/lib/i18n";
+import { tr, tg, trn, num1 } from "@/lib/i18n";
 
 const DIRS_KEY = 'obsidian_cinema_local_dirs';
 const TRASH_KEY = 'obsidian_cinema_trash';
@@ -193,7 +193,7 @@ function TopRatedList({ movies }) {
           <p className="text-sm font-medium truncate">{movie.title}</p>
         </div>
         <Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">
-          {'★ ' + movie.rating.toFixed(1)}
+          {'★ ' + num1(movie.rating)}
         </Badge>
       </div>
     );
@@ -244,7 +244,7 @@ function LowestRatedList({ movies }) {
           <p className="text-sm font-medium truncate">{movie.title}</p>
         </div>
         <Badge variant="secondary" className="text-red-400 bg-red-400/10 text-xs">
-          {'★ ' + movie.rating.toFixed(1)}
+          {'★ ' + num1(movie.rating)}
         </Badge>
       </div>
     );
@@ -270,7 +270,7 @@ function GenreTotals({ data }) {
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
           <Tag className="w-3.5 h-3.5" />
           {tr("Genre Totals")}
-          {data && data.length > 0 && <Badge variant="secondary" className="text-[10px] h-4 px-1.5">{data.length} genres</Badge>}
+          {data && data.length > 0 && <Badge variant="secondary" className="text-[10px] h-4 px-1.5">{trn(data.length, "genre", "genres")}</Badge>}
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-3">
@@ -283,7 +283,7 @@ function GenreTotals({ data }) {
               return (
                 <div key={item.name} className="flex items-center gap-2 text-xs">
                   <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: COLORS[i % COLORS.length] }} />
-                  <span className="flex-1 truncate text-muted-foreground">{item.name}</span>
+                  <span className="flex-1 truncate text-muted-foreground">{tg(item.name)}</span>
                   <span className="font-medium text-foreground tabular-nums">{item.value.toLocaleString()}</span>
                   <span className="text-muted-foreground/60 tabular-nums w-8 text-right">{pct}%</span>
                 </div>
@@ -359,7 +359,7 @@ function RandomPicker({ movies }) {
             )}
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-sm truncate">{pick.title}</p>
-              <p className="text-xs text-muted-foreground">{pick.year || ''} {pick.rating ? '★ ' + pick.rating.toFixed(1) : ''}</p>
+              <p className="text-xs text-muted-foreground">{pick.year || ''} {pick.rating ? '★ ' + num1(pick.rating) : ''}</p>
               {pick.overview && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{pick.overview}</p>}
             </div>
           </motion.div>
@@ -420,7 +420,7 @@ function TopRatedActors({ actors, onPick }) {
               )}
               <p className="text-sm font-medium truncate flex-1">{actor.name}</p>
               <span className="text-xs text-muted-foreground">{actor.movieCount} films</span>
-              <Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + actor.avgRating.toFixed(1)}</Badge>
+              <Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + num1(actor.avgRating)}</Badge>
             </div>
           );
         })}
@@ -450,7 +450,7 @@ function GenreChameleons({ actors, onPick }) {
                 <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><Users className="w-3 h-3 text-muted-foreground" /></div>
               )}
               <p className="text-sm font-medium truncate flex-1">{actor.name}</p>
-              <Badge variant="secondary" className="text-emerald-400 bg-emerald-400/10 text-xs">{actor.genreCount} genres</Badge>
+              <Badge variant="secondary" className="text-emerald-400 bg-emerald-400/10 text-xs">{trn(actor.genreCount, "genre", "genres")}</Badge>
             </div>
           );
         })}
@@ -954,7 +954,7 @@ function HealthRow({ label, count, total, color, movieList }) {
               className="text-xs text-primary hover:underline pl-2 pt-1"
               onClick={function(e) { e.stopPropagation(); setShowAll(true); }}
             >
-              Show all {movieList.length} movies
+              {tr("Show all {n} movies", { n: movieList.length })}
             </button>
           )}
           {showAll && movieList.length > 10 && (

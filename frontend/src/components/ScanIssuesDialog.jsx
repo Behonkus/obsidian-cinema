@@ -2,7 +2,7 @@ import { AlertTriangle, FolderX, ExternalLink, HardDrive } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { HelpLink } from "@/components/HelpLink";
-import { tr } from "@/lib/i18n";
+import { tr, trn } from "@/lib/i18n";
 
 const REASONS = {
   EPERM: "Access denied — Windows won't let apps open this folder",
@@ -29,7 +29,7 @@ const IssueRow = ({ i, onSkip }) => (
     </div>
     <p className="text-xs text-muted-foreground pl-6">{reasonOf(i)}</p>
     <div className="flex items-center justify-between gap-2 pl-6">
-      <p className="text-[11px] text-muted-foreground/80">{i.kept ? `${i.kept} ${i.kept === 1 ? tr("file") : tr("files")} from here kept in your library` : 'No library titles inside — safe to ignore if it holds no media'}</p>
+      <p className="text-[11px] text-muted-foreground/80">{i.kept ? `${trn(i.kept, "file", "files")} from here kept in your library` : 'No library titles inside — safe to ignore if it holds no media'}</p>
       {!i.root && (
         <button type="button" onClick={() => onSkip(i.path)} className="text-[11px] text-amber-300 hover:text-amber-200 shrink-0 underline-offset-2 hover:underline" title={tr("Never scan this folder again (undo in Manage Directories)")} data-testid="scan-issue-skip">
           {tr("Always skip this folder")}

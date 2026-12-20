@@ -1,7 +1,7 @@
 import { Clapperboard, Star, Sparkles, Users } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { tr } from "@/lib/i18n";
+import { tr, trn, num1 } from "@/lib/i18n";
 
 const Avatar = ({ src }) => (src
   ? <img src={src} alt="" className="w-8 h-8 rounded-full object-cover" />
@@ -46,9 +46,9 @@ export const DirectorInsights = ({ stats, onPick }) => {
         <PeopleList title={tr("Most Films Directed")} icon={Clapperboard} color="text-violet-400" rows={stats.mostFilms} testId="director-most" onPick={pickDirector}
           render={r => <><Name>{r.name}</Name><Badge variant="secondary" className="text-violet-400 bg-violet-400/10 text-xs">{r.count}</Badge></>} />
         <PeopleList title={tr("Top-Rated Directors")} icon={Star} color="text-amber-400" rows={stats.topRated} testId="director-rated" onPick={pickDirector}
-          render={r => <><Name>{r.name}</Name><span className="text-xs text-muted-foreground">{r.movieCount} films</span><Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + r.avgRating.toFixed(1)}</Badge></>} />
+          render={r => <><Name>{r.name}</Name><span className="text-xs text-muted-foreground">{r.movieCount} films</span><Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + num1(r.avgRating)}</Badge></>} />
         <PeopleList title={tr("Genre Range")} icon={Sparkles} color="text-emerald-400" rows={stats.genreRange} testId="director-range" onPick={pickDirector}
-          render={r => <><Name>{r.name}</Name><Badge variant="secondary" className="text-emerald-400 bg-emerald-400/10 text-xs">{r.genreCount} genres</Badge></>} />
+          render={r => <><Name>{r.name}</Name><Badge variant="secondary" className="text-emerald-400 bg-emerald-400/10 text-xs">{trn(r.genreCount, "genre", "genres")}</Badge></>} />
       </div>
     </>
   );

@@ -1,5 +1,5 @@
 import { Filter, X } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { t, trn } from "@/lib/i18n";
 import { tr } from "@/lib/i18n";
 
 export const QF_LABELS = {
@@ -46,7 +46,7 @@ export const OutsideFilterHint = ({ count, filter, search, onShow }) => (
       data-testid="outside-filter-show-btn"
     >
       <Filter className="w-3.5 h-3.5" />
-      Found {count} {count === 1 ? tr("title") : tr("titles")} outside this filter — show {count === 1 ? 'it' : 'them'}?
+      Found {trn(count, "title", "titles")} outside this filter — show {count === 1 ? 'it' : 'them'}?
     </button>
   </div>
 );

@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { partsOf, partLabel, partSection, isMultiPart } from "@/lib/multiPart";
-import { tr } from "@/lib/i18n";
+import { tr, trn } from "@/lib/i18n";
 
 // Pick which part to play
 export function PartsPlayDialog({ movie, onClose, onPlayPart }) {
@@ -151,7 +151,7 @@ export function MultiPartSuggestDialog({ open, onOpenChange, groups, onMerge, on
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>{tr("Close")}</Button>
           <Button disabled={selected.length === 0} onClick={() => onMerge(selected)} data-testid="multipart-merge-selected-btn">
-            Merge {selected.length} {selected.length === 1 ? tr("title") : tr("titles")}
+            Merge {trn(selected.length, "title", "titles")}
           </Button>
         </DialogFooter>
       </DialogContent>
