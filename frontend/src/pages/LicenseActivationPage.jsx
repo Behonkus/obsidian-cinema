@@ -6,7 +6,7 @@ import { Input } from "../components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { toast } from "sonner";
 import { Key, CheckCircle2, AlertCircle, ExternalLink, Copy, Loader2, Film, Sparkles } from "lucide-react";
-import { tr } from "@/lib/i18n";
+import { tr, price } from "@/lib/i18n";
 
 // Licence server replies, listed so the translator includes them
 export const LICENSE_MESSAGES = [
@@ -246,7 +246,7 @@ export default function LicenseActivationPage() {
               onClick={openPurchasePage}
             >
               <ExternalLink className="w-4 h-4 mr-2" />
-              {tr('Get a license key ($25)')}
+              {tr('Get a license key ({p})', { p: price(25) })}
             </Button>
           </div>
         </CardContent>

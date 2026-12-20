@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Shield } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 const EULA_TEXT = `END USER LICENSE AGREEMENT (EULA)
 Obsidian Cinema — Desktop Application
@@ -101,13 +102,13 @@ export default function EulaPage({ appVersion, onAccept }) {
               <Shield className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <h1 className="text-xl font-[Outfit] font-bold">License Agreement</h1>
-              <p className="text-xs text-muted-foreground">Obsidian Cinema v{appVersion}</p>
+              <h1 className="text-xl font-[Outfit] font-bold">{tr("License Agreement")}</h1>
+              <p className="text-xs text-muted-foreground">{tr("Obsidian Cinema v")}{appVersion}</p>
             </div>
           </div>
 
           <p className="text-sm text-muted-foreground">
-            Please read and accept the End User License Agreement to continue.
+            {tr("Please read and accept the End User License Agreement to continue.")}
           </p>
 
           <ScrollArea
@@ -122,14 +123,14 @@ export default function EulaPage({ appVersion, onAccept }) {
 
           <div className="flex items-center justify-between pt-2">
             <p className="text-xs text-muted-foreground">
-              {scrolledToBottom ? "You've reviewed the agreement" : "Scroll to the bottom to continue"}
+              {scrolledToBottom ? tr("You've reviewed the agreement") : tr("Scroll to the bottom to continue")}
             </p>
             <Button
               onClick={onAccept}
               disabled={!scrolledToBottom}
               data-testid="eula-accept-btn"
             >
-              I Accept
+              {tr("I Accept")}
             </Button>
           </div>
         </CardContent>

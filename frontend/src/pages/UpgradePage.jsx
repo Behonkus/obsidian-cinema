@@ -34,7 +34,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import axios from "axios";
-import { tr } from "@/lib/i18n";
+import { tr, price } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const OFFER_KEY = "obsidian_cinema_pending_offer";
@@ -438,7 +438,7 @@ export default function UpgradePage() {
       
       if (response.data.valid) {
         setAppliedDiscount(response.data);
-        toast.success(tr('${n} discount applied!', { n: response.data.discount }));
+        toast.success(tr('{p} discount applied!', { p: price(response.data.discount) }));
       } else {
         toast.error(response.data.message || tr("Invalid referral code"));
         setAppliedDiscount(null);
@@ -565,7 +565,7 @@ export default function UpgradePage() {
               {tr("Welcome to Pro!")}
             </h1>
             <p className="text-muted-foreground">
-              Your upgrade is complete. Here's how to get started:
+              {tr("Your upgrade is complete. Here's how to get started:")}
             </p>
           </motion.div>
 
@@ -775,7 +775,7 @@ export default function UpgradePage() {
                 </CardTitle>
                 <CardDescription>{tr("Basic features for getting started")}</CardDescription>
                 <div className="mt-4">
-                  <span className="text-4xl font-bold">$0</span>
+                  <span className="text-4xl font-bold">{price(0)}</span>
                   <span className="text-muted-foreground ml-2">{tr("forever")}</span>
                 </div>
               </CardHeader>
@@ -831,13 +831,13 @@ export default function UpgradePage() {
                   )}
                   {appliedDiscount?.valid || offer ? (
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-amber-400">${displayPrice}</span>
-                      <span className="text-xl text-muted-foreground line-through" data-testid="upgrade-original-price">${basePrice}</span>
+                      <span className="text-4xl font-bold text-amber-400">{price(displayPrice)}</span>
+                      <span className="text-xl text-muted-foreground line-through" data-testid="upgrade-original-price">{price(basePrice)}</span>
                       <span className="text-muted-foreground">{tr("one-time")}</span>
                     </div>
                   ) : (
                     <>
-                      <span className="text-4xl font-bold text-amber-400">${displayPrice}</span>
+                      <span className="text-4xl font-bold text-amber-400">{price(displayPrice)}</span>
                       <span className="text-muted-foreground ml-2">{tr("one-time")}</span>
                     </>
                   )}
@@ -866,7 +866,7 @@ export default function UpgradePage() {
                   ) : (
                     <>
                       <Crown className="w-4 h-4 mr-2" />
-                      {tr('Upgrade to Pro')} {offer ? tr('- Save {n}%!', { n: offer.percent }) : appliedDiscount?.valid && tr('- Save ${n}!', { n: appliedDiscount.discount })}
+                      {tr('Upgrade to Pro')} {offer ? tr('- Save {n}%!', { n: offer.percent }) : appliedDiscount?.valid && tr('- Save {p}!', { p: price(appliedDiscount.discount) })}
                     </>
                   )}
                 </Button>

@@ -66,6 +66,9 @@ export function trn(n, one, other) {
 // Just the unit word for a count shown separately ("годин" under 1 068)
 export const trnWord = (n, one, other) => trn(n, one, other).replace(n.toLocaleString(), "").trim();
 
+// US-dollar prices in the local style ($25, 25 $), whole amounts without cents
+export const price = (x) => Number(x).toLocaleString(undefined, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", minimumFractionDigits: Number(x) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
 // One decimal in the chosen language style (7.5 / 7,5)
 export const num1 = (x) => Number(x).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 

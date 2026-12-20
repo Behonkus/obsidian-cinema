@@ -36,83 +36,85 @@ import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { LandingFaq } from "@/components/LandingFaq";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { LandingNewFeatures } from "@/components/LandingNewFeatures";
+import { tr, price } from "@/lib/i18n";
+import { LanguagePicker } from "@/components/LanguagePicker";
 
 const FEATURES = [
   {
     icon: HardDrive,
-    title: "Scan Any Drive",
-    desc: "Point it at the movie files you already own — local drives, network shares, USB — and it finds every one automatically.",
+    title: tr("Scan Any Drive"),
+    desc: tr("Point it at the movie files you already own — local drives, network shares, USB — and it finds every one automatically."),
   },
   {
     icon: Film,
-    title: "TMDB Posters & Cast",
-    desc: "Dresses your own files with high-quality posters, ratings, release years, genres, and full cast data from The Movie Database.",
+    title: tr("TMDB Posters & Cast"),
+    desc: tr("Dresses your own files with high-quality posters, ratings, release years, genres, and full cast data from The Movie Database."),
   },
   {
     icon: Play,
-    title: "One-Click Playback",
-    desc: "Play any file from your collection in your favourite media player with one click.",
+    title: tr("One-Click Playback"),
+    desc: tr("Play any file from your collection in your favourite media player with one click."),
   },
   {
     icon: Sparkles,
-    title: "AI Recommendations",
-    desc: "Rediscover what you already own — AI picks titles from your own library based on what you watch and browse.",
+    title: tr("AI Recommendations"),
+    desc: tr("Rediscover what you already own — AI picks titles from your own library based on what you watch and browse."),
   },
   {
     icon: Heart,
-    title: "Favorites & Collections",
-    desc: "Star favourites from your collection and group your files into custom collections.",
+    title: tr("Favorites & Collections"),
+    desc: tr("Star favourites from your collection and group your files into custom collections."),
   },
   {
     icon: SortAsc,
-    title: "Smart Search & Filters",
-    desc: "Describe a film (\"shark\", \"fast cars\") and Smart Search finds it by its story. Plus 13 sort options and quick filters.",
+    title: tr("Smart Search & Filters"),
+    desc: tr("Describe a film (\"shark\", \"fast cars\") and Smart Search finds it by its story. Plus 13 sort options and quick filters."),
   },
   {
     icon: BarChart3,
-    title: "Library Stats & Insights",
-    desc: "Animated charts by decade and rating, franchise progress, Binge Clock, cast insights, collection health and more.",
+    title: tr("Library Stats & Insights"),
+    desc: tr("Animated charts by decade and rating, franchise progress, Binge Clock, cast insights, collection health and more."),
   },
   {
     icon: Palette,
-    title: "Themes & Custom Colors",
-    desc: "31 built-in themes plus a custom color picker, card flips, poster glow and Lobby Mode effects — your style.",
+    title: tr("Themes & Custom Colors"),
+    desc: tr("31 built-in themes plus a custom color picker, card flips, poster glow and Lobby Mode effects — your style."),
   },
   {
     icon: FolderArchive,
-    title: "Backup & Restore",
-    desc: "Export your entire library to a file and restore it anytime. Never lose your collection data.",
+    title: tr("Backup & Restore"),
+    desc: tr("Export your entire library to a file and restore it anytime. Never lose your collection data."),
   },
   {
     icon: Grid3X3,
-    title: "Franchise Vault",
-    desc: "See every movie series you own, which parts you're missing, and watch them in order.",
+    title: tr("Franchise Vault"),
+    desc: tr("See every movie series you own, which parts you're missing, and watch them in order."),
   },
   {
     icon: Search,
-    title: "Poster Editor & Maker",
-    desc: "Search TMDB, paste a URL, pick a local image, auto-make a styled poster, or grab a still from the video itself.",
+    title: tr("Poster Editor & Maker"),
+    desc: tr("Search TMDB, paste a URL, pick a local image, auto-make a styled poster, or grab a still from the video itself."),
   },
   {
     icon: Lock,
-    title: "Machine-Locked Licenses",
-    desc: "Each Pro license is bound to one device for security. Auto-updates keep you on the latest version.",
+    title: tr("Machine-Locked Licenses"),
+    desc: tr("Each Pro license is bound to one device for security. Auto-updates keep you on the latest version."),
   },
 ];
 
 const FREE_LIMITS = [
-  "Organize up to 500 of your own files",
-  "Up to 3 collections",
-  "All core features",
-  "TMDB posters & metadata",
-  "Library stats & charts",
+  tr("Organize up to 500 of your own files"),
+  tr("Up to 3 collections"),
+  tr("All core features"),
+  tr("TMDB posters & metadata"),
+  tr("Library stats & charts"),
 ];
 const PRO_PERKS = [
-  "No limit on library size or collections",
-  "AI-powered recommendations",
-  "Full backup & restore",
-  "Priority support",
-  "Early access to new features",
+  tr("No limit on library size or collections"),
+  tr("AI-powered recommendations"),
+  tr("Full backup & restore"),
+  tr("Priority support"),
+  tr("Early access to new features"),
 ];
 
 const stagger = {
@@ -128,17 +130,17 @@ const fadeUp = {
 function TmdbSetupSection() {
   const [open, setOpen] = useState(false);
   const steps = [
-    { num: "1", text: <>Go to <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">themoviedb.org</a> and create a free account.</> },
+    { num: "1", text: <>Go to <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">{tr("themoviedb.org")}</a> {tr("and create a free account.")}</> },
     { num: "2", text: <>After logging in, navigate to <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Settings &gt; API</a>.</> },
-    { num: "3", text: 'Click "Create" or "Request an API Key" and select "Developer".' },
-    { num: "4", text: "Accept the terms of use." },
+    { num: "3", text: tr("Click \"Create\" or \"Request an API Key\" and select \"Developer\".") },
+    { num: "4", text: tr("Accept the terms of use.") },
     { num: "5", lines: [
-      "Fill in the required fields:",
-      { label: "Application Name", value: "Personal Movie Library" },
-      { label: "Application URL", value: "N/A" },
-      { label: "Application Summary", value: "Personal app for my movie collection." },
+      tr("Fill in the required fields:"),
+      { label: tr("Application Name"), value: "Personal Movie Library" },
+      { label: tr("Application URL"), value: "N/A" },
+      { label: tr("Application Summary"), value: "Personal app for my movie collection." },
     ]},
-    { num: "6", text: 'Copy the "API Key (v3 auth)" and paste it into Obsidian Cinema\'s Settings page.' },
+    { num: "6", text: tr("Copy the \"API Key (v3 auth)\" and paste it into Obsidian Cinema's Settings page.") },
   ];
 
   return (
@@ -151,13 +153,13 @@ function TmdbSetupSection() {
           className="text-center mb-8"
         >
           <h2 className="text-base md:text-lg font-[Outfit] font-semibold text-primary mb-2">
-            Quick setup
+            {tr("Quick setup")}
           </h2>
           <p className="text-2xl sm:text-3xl font-[Outfit] font-bold tracking-tight">
-            Get your free TMDB API key
+            {tr("Get your free TMDB API key")}
           </p>
           <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto">
-            Obsidian Cinema uses The Movie Database (TMDB) to fetch posters, ratings, and cast data for the files in your collection. Getting a key takes less than 2 minutes — it's completely free with no credit card required.
+            {tr("Obsidian Cinema uses The Movie Database (TMDB) to fetch posters, ratings, and cast data for the files in your collection. Getting a key takes less than 2 minutes — it's completely free with no credit card required.")}
           </p>
         </motion.div>
 
@@ -176,7 +178,7 @@ function TmdbSetupSection() {
               <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
                 <Key className="w-4 h-4 text-primary" />
               </div>
-              <span className="font-[Outfit] font-semibold text-foreground">Step-by-step TMDB setup guide</span>
+              <span className="font-[Outfit] font-semibold text-foreground">{tr("Step-by-step TMDB setup guide")}</span>
             </span>
             <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
           </button>
@@ -212,7 +214,7 @@ function TmdbSetupSection() {
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  Create your TMDB account
+                  {tr("Create your TMDB account")}
                 </a>
               </div>
             </div>
@@ -249,7 +251,7 @@ export default function LandingPage() {
               <Film className="w-4 h-4 text-primary" />
             </div>
             <span className="font-[Outfit] font-semibold text-lg tracking-tight">
-              Obsidian Cinema
+              {tr("Obsidian Cinema")}
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -260,7 +262,7 @@ export default function LandingPage() {
               className="hidden sm:inline-flex text-muted-foreground hover:text-foreground"
               data-testid="nav-features-link"
             >
-              Features
+              {tr("Features")}
             </Button>
             <Button
               variant="ghost"
@@ -269,7 +271,7 @@ export default function LandingPage() {
               className="hidden sm:inline-flex text-muted-foreground hover:text-foreground"
               data-testid="nav-pricing-link"
             >
-              Pricing
+              {tr("Pricing")}
             </Button>
             <Button
               variant="ghost"
@@ -278,13 +280,14 @@ export default function LandingPage() {
               className="hidden sm:inline-flex text-muted-foreground hover:text-foreground"
               data-testid="nav-faq-link"
             >
-              FAQ
+              {tr("FAQ")}
             </Button>
             <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex text-muted-foreground hover:text-foreground" data-testid="nav-guide-link">
-              <a href="/Obsidian-Cinema-User-Guide.pdf" target="_blank" rel="noopener noreferrer">User Guide</a>
+              <a href="/Obsidian-Cinema-User-Guide.pdf" target="_blank" rel="noopener noreferrer">{tr("User Guide")}</a>
             </Button>
+            <LanguagePicker />
             <Button size="sm" onClick={handleLogin} data-testid="nav-signin-btn">
-              Sign In
+              {tr("Sign In")}
             </Button>
           </div>
         </div>
@@ -308,13 +311,13 @@ export default function LandingPage() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-[Outfit] font-extrabold tracking-tight leading-[1.1]">
-            Your movie collection,
+            {tr("Your movie collection,")}
             <br />
-            <span className="text-primary">beautifully organized.</span>
+            <span className="text-primary">{tr("beautifully organized.")}</span>
           </h1>
 
           <p className="mt-6 text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Stop scrolling endless walls of files in Windows Explorer. Obsidian Cinema turns the movie files you already own — on your local and network drives — into a beautiful, immersive library with posters, cast and ratings, and plays any of them with one click.
+            {tr("Stop scrolling endless walls of files in Windows Explorer. Obsidian Cinema turns the movie files you already own — on your local and network drives — into a beautiful, immersive library with posters, cast and ratings, and plays any of them with one click.")}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10">
@@ -324,7 +327,7 @@ export default function LandingPage() {
               onClick={handleLogin}
               data-testid="hero-get-started-btn"
             >
-              Get Started Free
+              {tr("Get Started Free")}
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button
@@ -334,12 +337,12 @@ export default function LandingPage() {
               onClick={() => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })}
               data-testid="hero-see-features-btn"
             >
-              See Features
+              {tr("See Features")}
             </Button>
           </div>
 
           <p className="mt-4 text-xs text-muted-foreground">
-            Bring your own files — Obsidian Cinema manages and plays your collection; it does not supply any movies. Free plan organizes up to 500 of your own files. No credit card required.
+            {tr("Bring your own files — Obsidian Cinema manages and plays your collection; it does not supply any movies. Free plan organizes up to 500 of your own files. No credit card required.")}
           </p>
         </motion.div>
 
@@ -359,10 +362,10 @@ export default function LandingPage() {
             className="text-center mb-14"
           >
             <h2 className="text-base md:text-lg font-[Outfit] font-semibold text-primary mb-2">
-              Everything you need
+              {tr("Everything you need")}
             </h2>
             <p className="text-2xl sm:text-3xl font-[Outfit] font-bold tracking-tight">
-              A powerful manager for the movies you own
+              {tr("A powerful manager for the movies you own")}
             </p>
           </motion.div>
 
@@ -403,10 +406,10 @@ export default function LandingPage() {
             className="text-center mb-14"
           >
             <h2 className="text-base md:text-lg font-[Outfit] font-semibold text-primary mb-2">
-              Get started in minutes
+              {tr("Get started in minutes")}
             </h2>
             <p className="text-2xl sm:text-3xl font-[Outfit] font-bold tracking-tight">
-              Three steps to your perfect library
+              {tr("Three steps to your perfect library")}
             </p>
           </motion.div>
 
@@ -415,20 +418,20 @@ export default function LandingPage() {
               {
                 step: "01",
                 icon: Download,
-                title: "Download & Install",
-                desc: "Create an account, grab the Windows installer, and launch Obsidian Cinema.",
+                title: tr("Download & Install"),
+                desc: tr("Create an account, grab the Windows installer, and launch Obsidian Cinema."),
               },
               {
                 step: "02",
                 icon: FolderOpen,
-                title: "Point to Your Drives",
-                desc: "Add the folders where your own movie files live — local folders, network shares, or USB drives.",
+                title: tr("Point to Your Drives"),
+                desc: tr("Add the folders where your own movie files live — local folders, network shares, or USB drives."),
               },
               {
                 step: "03",
                 icon: Grid3X3,
-                title: "Browse, Play & Discover",
-                desc: "Your files turn into a poster wall automatically. Play with one click, star favourites and track your stats.",
+                title: tr("Browse, Play & Discover"),
+                desc: tr("Your files turn into a poster wall automatically. Play with one click, star favourites and track your stats."),
               },
             ].map((s, i) => (
               <motion.div
@@ -466,10 +469,10 @@ export default function LandingPage() {
             className="text-center mb-14"
           >
             <h2 className="text-base md:text-lg font-[Outfit] font-semibold text-primary mb-2">
-              Simple pricing
+              {tr("Simple pricing")}
             </h2>
             <p className="text-2xl sm:text-3xl font-[Outfit] font-bold tracking-tight">
-              Free forever. Pro when you need it.
+              {tr("Free forever. Pro when you need it.")}
             </p>
           </motion.div>
 
@@ -482,10 +485,10 @@ export default function LandingPage() {
               className="rounded-xl border border-border/50 bg-card/60 p-6"
               data-testid="pricing-free-card"
             >
-              <h3 className="font-[Outfit] font-semibold text-lg mb-1">Free</h3>
+              <h3 className="font-[Outfit] font-semibold text-lg mb-1">{tr("Free")}</h3>
               <p className="text-3xl font-[Outfit] font-bold">
-                $0
-                <span className="text-sm font-normal text-muted-foreground ml-1">forever</span>
+                {price(0)}
+                <span className="text-sm font-normal text-muted-foreground ml-1">{tr("forever")}</span>
               </p>
               <ul className="mt-6 space-y-3">
                 {FREE_LIMITS.map((f) => (
@@ -501,7 +504,7 @@ export default function LandingPage() {
                 onClick={handleLogin}
                 data-testid="pricing-free-btn"
               >
-                Get Started
+                {tr("Get Started")}
               </Button>
             </motion.div>
 
@@ -515,15 +518,15 @@ export default function LandingPage() {
               data-testid="pricing-pro-card"
             >
               <div className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold">
-                Most Popular
+                {tr("Most Popular")}
               </div>
               <div className="flex items-center gap-2 mb-1">
                 <Crown className="w-5 h-5 text-amber-400" />
-                <h3 className="font-[Outfit] font-semibold text-lg">Pro</h3>
+                <h3 className="font-[Outfit] font-semibold text-lg">{tr("Pro")}</h3>
               </div>
               <p className="text-3xl font-[Outfit] font-bold">
-                $25
-                <span className="text-sm font-normal text-muted-foreground ml-1">one-time</span>
+                {price(25)}
+                <span className="text-sm font-normal text-muted-foreground ml-1">{tr("one-time")}</span>
               </p>
               <ul className="mt-6 space-y-3">
                 {PRO_PERKS.map((f) => (
@@ -539,7 +542,7 @@ export default function LandingPage() {
                 data-testid="pricing-pro-btn"
               >
                 <Crown className="w-4 h-4 mr-2" />
-                Upgrade to Pro
+                {tr("Upgrade to Pro")}
               </Button>
             </motion.div>
           </div>
@@ -557,10 +560,10 @@ export default function LandingPage() {
           className="max-w-2xl mx-auto text-center"
         >
           <h2 className="text-2xl sm:text-3xl font-[Outfit] font-bold tracking-tight mb-4">
-            Ready to give your movie collection the home it deserves?
+            {tr("Ready to give your movie collection the home it deserves?")}
           </h2>
           <p className="text-muted-foreground mb-8">
-            Join thousands of collectors who manage and play their own self-hosted movie files with Obsidian Cinema — free to start, takes less than a minute.
+            {tr("Join thousands of collectors who manage and play their own self-hosted movie files with Obsidian Cinema — free to start, takes less than a minute.")}
           </p>
           <Button
             size="lg"
@@ -568,7 +571,7 @@ export default function LandingPage() {
             onClick={handleLogin}
             data-testid="cta-get-started-btn"
           >
-            Get Started Free
+            {tr("Get Started Free")}
             <ChevronRight className="w-4 h-4" />
           </Button>
         </motion.div>
@@ -579,10 +582,10 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Film className="w-4 h-4 text-primary" />
-            <span className="font-[Outfit] font-semibold text-sm">Obsidian Cinema</span>
+            <span className="font-[Outfit] font-semibold text-sm">{tr("Obsidian Cinema")}</span>
           </div>
           <a href="/Obsidian-Cinema-User-Guide.pdf" download className="text-xs text-muted-foreground hover:text-primary transition-colors" data-testid="footer-guide-download">
-            Download the User Guide (PDF)
+            {tr("Download the User Guide (PDF)")}
           </a>
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Obsidian Cinema. All rights reserved.

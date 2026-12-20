@@ -1,24 +1,25 @@
 import { motion } from "framer-motion";
 import { Library, Search, Sparkles, Check } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 const FEATURES = [
   {
     icon: Library,
-    kicker: "The Franchise Vault",
-    title: "Every series you own. Every part you're missing.",
-    text: "Obsidian Cinema finds the franchises in your collection and lays them out as fanned-out poster tiles — complete ones get a gold badge, and the parts you don't have yet are shown faded so you know exactly what to look for.",
-    points: ["Progress ring for every series", "Missing films list across all franchises", "Watch in order, or start a Franchise night in Lobby Mode"],
+    kicker: tr("The Franchise Vault"),
+    title: tr("Every series you own. Every part you're missing."),
+    text: tr("Obsidian Cinema finds the franchises in your collection and lays them out as fanned-out poster tiles — complete ones get a gold badge, and the parts you don't have yet are shown faded so you know exactly what to look for."),
+    points: [tr("Progress ring for every series"), tr("Missing films list across all franchises"), tr("Watch in order, or start a Franchise night in Lobby Mode")],
     image: "/promo/franchise-vault.jpg",
-    alt: "Franchise Vault showing poster tiles with progress rings and Complete badges",
+    alt: tr("Franchise Vault showing poster tiles with progress rings and Complete badges"),
   },
   {
     icon: Search,
-    kicker: "Smart Search",
-    title: "Search by what happens, not just the title.",
-    text: "Switch on Smart and describe what you're in the mood for — \"ocean\", \"heist\", \"fast cars\". It reads synopses, taglines, genres and story tags, understands related words, and puts the best matches first.",
-    points: ["Works offline, right on your PC", "Knows that cars also means racing and chases", "Typing a title still works as normal"],
+    kicker: tr("Smart Search"),
+    title: tr("Search by what happens, not just the title."),
+    text: tr("Switch on Smart and describe what you're in the mood for — \"ocean\", \"heist\", \"fast cars\". It reads synopses, taglines, genres and story tags, understands related words, and puts the best matches first."),
+    points: [tr("Works offline, right on your PC"), tr("Knows that cars also means racing and chases"), tr("Typing a title still works as normal")],
     image: "/promo/smart-search.jpg",
-    alt: "Smart Search results for a described theme",
+    alt: tr("Smart Search results for a described theme"),
   },
 ];
 
@@ -51,9 +52,9 @@ export const LandingNewFeatures = () => (
     <div className="max-w-6xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-14">
         <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-primary/15 text-primary border border-primary/30">
-          <Sparkles className="w-3.5 h-3.5" /> New in v1.7.9
+          <Sparkles className="w-3.5 h-3.5" /> {tr("New in v1.7.9")}
         </span>
-        <h2 className="mt-4 text-base md:text-lg font-[Outfit] font-semibold text-muted-foreground">Less managing. More watching.</h2>
+        <h2 className="mt-4 text-base md:text-lg font-[Outfit] font-semibold text-muted-foreground">{tr("Less managing. More watching.")}</h2>
       </motion.div>
       <div className="space-y-20 md:space-y-28">
         {FEATURES.map((f, i) => <Row key={f.kicker} f={f} flip={i % 2 === 1} />)}

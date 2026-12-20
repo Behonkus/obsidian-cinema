@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import axios from "axios";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -78,7 +79,7 @@ export default function AuthCallback() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <p className="text-red-400 mb-2">{error}</p>
-          <p className="text-muted-foreground text-sm">Redirecting...</p>
+          <p className="text-muted-foreground text-sm">{tr("Redirecting...")}</p>
         </div>
       </div>
     );
@@ -88,7 +89,7 @@ export default function AuthCallback() {
     <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="text-center">
         <RefreshCw className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
-        <p className="text-muted-foreground">Completing sign in...</p>
+        <p className="text-muted-foreground">{tr("Completing sign in...")}</p>
       </div>
     </div>
   );

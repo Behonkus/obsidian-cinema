@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useLatestRelease, downloadLabel, formatSize } from "@/lib/latestRelease";
 import { Download, FolderOpen, MousePointer, Shield, CheckCircle2, X } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 export function DownloadGuideModal({ open, onClose, onDownload }) {
   const rel = useLatestRelease();
@@ -22,12 +23,12 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
         <div className="p-6 pb-0 flex items-start justify-between">
           <div>
             <h2 className="text-xl font-semibold">
-              {downloading ? "Download Started!" : "Download Obsidian Cinema"}
+              {downloading ? tr("Download Started!") : tr("Download Obsidian Cinema")}
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
               {downloading
-                ? "Your installer is downloading now. Here's how to install it:"
-                : "One-click installer for Windows 10/11"
+                ? tr("Your installer is downloading now. Here's how to install it:")
+                : tr("One-click installer for Windows 10/11")
               }
             </p>
           </div>
@@ -43,9 +44,9 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
                 <Download className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-sm font-medium" data-testid="download-version">Windows Installer (.zip){rel ? ` · v${rel.version}` : ""}</p>
+                <p className="text-sm font-medium" data-testid="download-version">{tr("Windows Installer (.zip)")}{rel ? ` · v${rel.version}` : ""}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Downloads a zip file containing the installer. Just extract and run!
+                  {tr("Downloads a zip file containing the installer. Just extract and run!")}
                 </p>
               </div>
             </div>
@@ -63,11 +64,11 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
             </p>
             {rel && rel.file_name && (
               <div className="rounded-lg border border-border bg-secondary/20 p-3 text-[11px] text-muted-foreground space-y-1" data-testid="download-official-file">
-                <p className="flex items-center gap-1.5 text-foreground"><Shield className="w-3.5 h-3.5 text-green-400" /> How to know it's the real installer</p>
-                <p>The file is called <span className="font-mono text-foreground">{rel.file_name}</span> and comes from <span className="font-mono text-foreground">github.com/Behonkus/obsidian-cinema</span>.</p>
+                <p className="flex items-center gap-1.5 text-foreground"><Shield className="w-3.5 h-3.5 text-green-400" /> {tr("How to know it's the real installer")}</p>
+                <p>{tr("The file is called")} <span className="font-mono text-foreground">{rel.file_name}</span> {tr("and comes from")} <span className="font-mono text-foreground">{tr("github.com/Behonkus/obsidian-cinema")}</span>.</p>
                 {rel.sha256 && (
-                  <p className="break-all">SHA-256: <span className="font-mono">{rel.sha256}</span>{" "}
-                    <button type="button" className="text-primary hover:underline" onClick={() => { navigator.clipboard.writeText(rel.sha256); setCopied(true); }} data-testid="download-copy-sha">{copied ? "copied" : "copy"}</button>
+                  <p className="break-all">{tr("SHA-256:")} <span className="font-mono">{rel.sha256}</span>{" "}
+                    <button type="button" className="text-primary hover:underline" onClick={() => { navigator.clipboard.writeText(rel.sha256); setCopied(true); }} data-testid="download-copy-sha">{copied ? tr("copied") : tr("copy")}</button>
                   </p>
                 )}
               </div>
@@ -78,32 +79,32 @@ export function DownloadGuideModal({ open, onClose, onDownload }) {
             <Step
               number="1"
               icon={FolderOpen}
-              title="Find the downloaded file"
+              title={tr("Find the downloaded file")}
               desc={`Check your Downloads folder. The file is named ${(rel && rel.file_name) || "Obsidian-Cinema-Setup-v….zip"}`}
               active
             />
             <Step
               number="2"
               icon={MousePointer}
-              title="Extract the zip file"
-              desc="Right-click the .zip file and select 'Extract All...' then click 'Extract'. This opens a folder with the installer inside."
+              title={tr("Extract the zip file")}
+              desc={tr("Right-click the .zip file and select 'Extract All...' then click 'Extract'. This opens a folder with the installer inside.")}
             />
             <Step
               number="3"
               icon={Shield}
-              title="Run the installer"
-              desc="Double-click the .exe file inside the extracted folder. Follow the setup wizard — click 'Install' and wait a few seconds."
+              title={tr("Run the installer")}
+              desc={tr("Double-click the .exe file inside the extracted folder. Follow the setup wizard — click 'Install' and wait a few seconds.")}
             />
             <Step
               number="4"
               icon={CheckCircle2}
-              title="You're all set!"
-              desc="Obsidian Cinema will appear on your desktop and Start menu. Open it and add your movie folders to get started."
+              title={tr("You're all set!")}
+              desc={tr("Obsidian Cinema will appear on your desktop and Start menu. Open it and add your movie folders to get started.")}
               last
             />
             <div className="pt-2 flex gap-2">
               <Button variant="outline" size="sm" className="flex-1" onClick={onClose} data-testid="download-guide-done-btn">
-                Got it
+                {tr("Got it")}
               </Button>
             </div>
           </div>
@@ -120,8 +121,8 @@ function Step({ number, icon: Icon, title, desc, active, last }) {
         <div className={
           "w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold " +
           (active
-            ? "bg-primary text-primary-foreground"
-            : "bg-secondary text-muted-foreground"
+            ? tr("bg-primary text-primary-foreground")
+            : tr("bg-secondary text-muted-foreground")
           )
         }>
           {number}

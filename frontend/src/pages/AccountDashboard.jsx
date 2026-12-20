@@ -26,6 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import axios from "axios";
+import { tr, price } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -48,7 +49,7 @@ export default function AccountDashboard() {
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text);
-    toast.success("Copied to clipboard!");
+    toast.success(tr("Copied to clipboard!"));
   };
 
   const [showDownloadGuide, setShowDownloadGuide] = useState(false);
@@ -64,7 +65,7 @@ export default function AccountDashboard() {
           Welcome back, {user?.name?.split(' ')[0] || 'there'}
         </h1>
         <p className="text-muted-foreground mt-1">
-          Manage your account and download the desktop app
+          {tr("Manage your account and download the desktop app")}
         </p>
       </motion.div>
 
@@ -81,23 +82,23 @@ export default function AccountDashboard() {
                 <Monitor className="w-8 h-8 text-white" />
               </div>
               <div className="flex-1 min-w-0">
-                <h2 className="text-xl font-semibold text-foreground">Obsidian Cinema Desktop App</h2>
+                <h2 className="text-xl font-semibold text-foreground">{tr("Obsidian Cinema Desktop App")}</h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   Scan your local drives, fetch movie posters from TMDB, and play movies with your default player. 
                   Works with C:\, D:\, network shares, and USB drives.
                 </p>
                 <div className="flex flex-wrap gap-4 mt-3">
                   <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <HardDrive className="w-3.5 h-3.5 text-green-400" /> Local Drives
+                    <HardDrive className="w-3.5 h-3.5 text-green-400" /> {tr("Local Drives")}
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <FolderOpen className="w-3.5 h-3.5 text-green-400" /> Network Shares
+                    <FolderOpen className="w-3.5 h-3.5 text-green-400" /> {tr("Network Shares")}
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Film className="w-3.5 h-3.5 text-green-400" /> TMDB Posters
+                    <Film className="w-3.5 h-3.5 text-green-400" /> {tr("TMDB Posters")}
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Shield className="w-3.5 h-3.5 text-green-400" /> Auto Updates
+                    <Shield className="w-3.5 h-3.5 text-green-400" /> {tr("Auto Updates")}
                   </span>
                 </div>
               </div>
@@ -109,7 +110,7 @@ export default function AccountDashboard() {
                   data-testid="download-desktop-btn"
                 >
                   <Download className="w-5 h-5" />
-                  Download for Windows
+                  {tr("Download for Windows")}
                   <ChevronRight className="w-4 h-4" />
                 </Button>
                 {latestRel && (
@@ -133,13 +134,13 @@ export default function AccountDashboard() {
           <Card data-testid="subscription-card">
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
-                <span className="text-lg">Subscription</span>
+                <span className="text-lg">{tr("Subscription")}</span>
                 {isPro ? (
                   <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">
-                    <Crown className="w-3 h-3 mr-1" /> Pro
+                    <Crown className="w-3 h-3 mr-1" /> {tr("Pro")}
                   </Badge>
                 ) : (
-                  <Badge variant="secondary">Free</Badge>
+                  <Badge variant="secondary">{tr("Free")}</Badge>
                 )}
               </CardTitle>
             </CardHeader>
@@ -147,7 +148,7 @@ export default function AccountDashboard() {
               {isPro ? (
                 <>
                   <div className="space-y-2">
-                    {["No limit on library size", "Unlimited collections", "Priority support", "Early access to new features"].map((feature) => (
+                    {[tr("No limit on library size"), tr("Unlimited collections"), tr("Priority support"), tr("Early access to new features")].map((feature) => (
                       <div key={feature} className="flex items-center gap-2 text-sm">
                         <CheckCircle className="w-4 h-4 text-green-400" />
                         <span className="text-foreground">{feature}</span>
@@ -155,7 +156,7 @@ export default function AccountDashboard() {
                     ))}
                   </div>
                   <p className="text-xs text-muted-foreground pt-2 border-t border-border/50">
-                    Lifetime access — no recurring charges
+                    {tr("Lifetime access — no recurring charges")}
                   </p>
                 </>
               ) : (
@@ -163,11 +164,11 @@ export default function AccountDashboard() {
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-sm">
                       <Film className="w-4 h-4 text-muted-foreground" />
-                      <span>Organize up to 500 of your own files</span>
+                      <span>{tr("Organize up to 500 of your own files")}</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm">
                       <FolderOpen className="w-4 h-4 text-muted-foreground" />
-                      <span>Up to 3 collections</span>
+                      <span>{tr("Up to 3 collections")}</span>
                     </div>
                   </div>
                   <Button
@@ -176,7 +177,7 @@ export default function AccountDashboard() {
                     data-testid="upgrade-btn"
                   >
                     <Crown className="w-4 h-4 mr-2" />
-                    Upgrade to Pro — $25
+                    {tr('Upgrade to Pro — {p}', { p: price(25) })}
                   </Button>
                 </>
               )}
@@ -195,7 +196,7 @@ export default function AccountDashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <Key className="w-5 h-5 text-primary" />
-                  License Key
+                  {tr("License Key")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -217,18 +218,18 @@ export default function AccountDashboard() {
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Enter this key in the desktop app to unlock Pro features
+                      {tr("Enter this key in the desktop app to unlock Pro features")}
                     </p>
                     {licenseData.activated_machine_id && (
                       <div className="flex items-center gap-1.5 text-xs text-green-400">
                         <CheckCircle className="w-3 h-3" />
-                        Activated on a device
+                        {tr("Activated on a device")}
                       </div>
                     )}
                   </>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    Your license key will appear here after purchase
+                    {tr("Your license key will appear here after purchase")}
                   </p>
                 )}
               </CardContent>
@@ -236,7 +237,7 @@ export default function AccountDashboard() {
           ) : (
             <Card data-testid="account-info-card">
               <CardHeader>
-                <CardTitle className="text-lg">Account</CardTitle>
+                <CardTitle className="text-lg">{tr("Account")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center gap-3">
@@ -250,7 +251,7 @@ export default function AccountDashboard() {
                 </div>
                 <div className="pt-3 border-t border-border/50">
                   <p className="text-xs text-muted-foreground">
-                    Signed in with Google
+                    {tr("Signed in with Google")}
                   </p>
                 </div>
               </CardContent>
@@ -269,7 +270,7 @@ export default function AccountDashboard() {
         <Globe className="w-4 h-4 shrink-0" />
         <span>
           This web portal is for account management, payments, and license keys. 
-          To scan and manage your movie library, download and use the <strong className="text-foreground">desktop app</strong>.
+          To scan and manage your movie library, download and use the <strong className="text-foreground">{tr("desktop app")}</strong>.
         </span>
       </motion.div>
 

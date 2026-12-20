@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Film, LogIn, RefreshCw, Monitor, Download, HardDrive } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { tr } from "@/lib/i18n";
 
 /**
  * LoginPage component - handles user login via Emergent Google OAuth
@@ -46,10 +47,10 @@ export default function LoginPage() {
             <Film className="w-10 h-10 text-primary" />
           </div>
           <h1 className="text-3xl font-bold font-[Outfit] tracking-tight text-foreground">
-            Obsidian Cinema
+            {tr("Obsidian Cinema")}
           </h1>
           <p className="text-muted-foreground mt-2">
-            Your personal movie library manager
+            {tr("Your personal movie library manager")}
           </p>
         </div>
 
@@ -60,9 +61,9 @@ export default function LoginPage() {
               <Monitor className="w-5 h-5 text-purple-400" />
             </div>
             <div>
-              <h3 className="font-medium text-foreground text-sm">Looking to scan local drives?</h3>
+              <h3 className="font-medium text-foreground text-sm">{tr("Looking to scan local drives?")}</h3>
               <p className="text-xs text-muted-foreground mt-1">
-                The <strong>desktop app</strong> can access C:\, D:\, S:\, and USB drives. 
+                The <strong>{tr("desktop app")}</strong> {tr("can access C:\\, D:\\, S:\\, and USB drives.")}
                 Sign in below to get your license key.
               </p>
             </div>
@@ -72,10 +73,10 @@ export default function LoginPage() {
         {/* Login card */}
         <div className="bg-card border border-border rounded-xl p-6 shadow-lg">
           <h2 className="text-xl font-semibold text-center mb-2">
-            Sign in to continue
+            {tr("Sign in to continue")}
           </h2>
           <p className="text-xs text-muted-foreground text-center mb-6">
-            Manage your account & get your desktop license key
+            {tr("Manage your account & get your desktop license key")}
           </p>
           
           <Button
@@ -106,11 +107,11 @@ export default function LoginPage() {
                 />
               </svg>
             )}
-            Continue with Google
+            {tr("Continue with Google")}
           </Button>
           
           <p className="text-xs text-muted-foreground text-center mt-4">
-            By signing in, you agree to our Terms of Service
+            {tr("By signing in, you agree to our Terms of Service")}
           </p>
         </div>
         
@@ -118,15 +119,15 @@ export default function LoginPage() {
         <div className="mt-8 grid grid-cols-3 gap-4 text-center">
           <div className="p-3">
             <HardDrive className="w-6 h-6 mx-auto text-purple-400" />
-            <p className="text-xs text-muted-foreground mt-2">Local Drives</p>
+            <p className="text-xs text-muted-foreground mt-2">{tr("Local Drives")}</p>
           </div>
           <div className="p-3">
             <p className="text-2xl font-bold text-primary">TMDB</p>
-            <p className="text-xs text-muted-foreground mt-1">Posters</p>
+            <p className="text-xs text-muted-foreground mt-1">{tr("Posters")}</p>
           </div>
           <div className="p-3">
             <p className="text-2xl font-bold text-primary">VLC</p>
-            <p className="text-xs text-muted-foreground mt-1">Playback</p>
+            <p className="text-xs text-muted-foreground mt-1">{tr("Playback")}</p>
           </div>
         </div>
       </motion.div>
