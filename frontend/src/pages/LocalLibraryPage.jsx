@@ -116,7 +116,7 @@ import { Expand, SearchCheck, FolderCog, PenSquare, Library } from "lucide-react
 import { CustomEntryDialog } from "@/components/match/CustomEntryDialog";
 import { SmartSearchToggle } from "@/components/SmartSearchToggle";
 import { smartScores } from "@/lib/smartSearch";
-import { useStoryTags, localPoster } from "@/lib/storyTags";
+import { useStoryTags, applyLocalized } from "@/lib/storyTags";
 import { FranchiseVault } from "@/components/franchise/FranchiseVault";
 import { nextInSeries } from "@/lib/franchises";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
@@ -843,10 +843,8 @@ export default function LocalLibraryPage() {
     if ((!movie.genres || movie.genres.length === 0) && d.genres.length) keep.genres = d.genres;
     // Details arrived in a different language than the card has: switch synopsis, tagline, TMDB poster and an un-renamed title over
     if (d.meta_lang !== (movie.meta_lang || 'en')) {
-      if (d.overview) keep.overview = d.overview;
-      if (d.tagline) keep.tagline = d.tagline;
-      Object.assign(keep, localPoster(movie, d.poster_path));
-      if (movie.tmdb_title && movie.title === movie.tmdb_title && d.tmdb_title) keep.title = d.tmdb_title;
+      delete keep.tmdb_title;
+      Object.assign(keep, applyLocalized(movie, { name: d.tmdb_title, overview: d.overview, tagline: d.tagline || undefined, poster: d.poster_path }));
     }
     return keep;
   };
@@ -3644,7 +3642,7 @@ export default function LocalLibraryPage() {
 
                   {/* Local file tip */}
                   {posterMode !== 'auto' && <p className="text-[10px] text-muted-foreground leading-snug">
-                    Store local poster images in a dedicated folder like <code className="px-1 py-0.5 bg-secondary rounded font-mono">{tr("C:\\Users\\YourName\\Pictures\\MoviePosters")}</code> {tr("so they aren't accidentally moved or deleted.")}
+                    {tr("Store local poster images in a dedicated folder like {path} so they aren't accidentally moved or deleted.", { path: "C:\\Users\\YourName\\Pictures\\MoviePosters" })}
                   </p>}
                 </div>
               )}

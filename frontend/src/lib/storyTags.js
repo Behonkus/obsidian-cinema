@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { tmdbGet, keywordsFrom } from "@/lib/tmdbMatcher";
-import { currentLanguage } from "@/lib/i18n";
+import { detailsLanguage } from "@/lib/i18n";
 
 const BATCH = 100;
 const GAP_MS = 350;
@@ -9,17 +9,25 @@ const GAP_MS = 350;
 // Also fills in full release dates for titles matched by older versions
 // ...and re-fetches title, synopsis, tagline and poster in the app's language after the language is changed
 const langOf = (m) => m.meta_lang || 'en';
-export const needsTags = (m) => !!m.tmdb_id && (!Array.isArray(m.keywords) || (m.media_type !== 'tv' && m.collection_id === undefined) || (!m.custom_entry && langOf(m) !== currentLanguage));
+export const needsTags = (m) => !!m.tmdb_id && (!Array.isArray(m.keywords) || (m.media_type !== 'tv' && m.collection_id === undefined) || (!m.custom_entry && langOf(m) !== detailsLanguage));
 
 // Title, synopsis, tagline and poster in the app's language; titles the user renamed and their own posters are left alone
 function localized(m, d, tv) {
-  if (!d) return { meta_lang: currentLanguage };
-  const name = tv ? d.name : d.title;
-  const out = { meta_lang: currentLanguage };
-  if (d.overview) out.overview = d.overview;
-  if (d.tagline !== undefined) out.tagline = d.tagline || m.tagline || null;
+  if (!d) return { meta_lang: detailsLanguage };
+  return applyLocalized(m, { name: tv ? d.name : d.title, overview: d.overview, tagline: d.tagline, poster: d.poster_path && 'https://image.tmdb.org/t/p/w500' + d.poster_path });
+}
+
+// Switch a card's details to the details language. The English originals are saved once (en_copy) so English comes back instantly
+export function applyLocalized(m, { name, overview, tagline, poster }) {
+  const out = { meta_lang: detailsLanguage };
+  if (overview) out.overview = overview;
+  if (tagline !== undefined) out.tagline = tagline || m.tagline || null;
   if (name && m.tmdb_title && m.title === m.tmdb_title) { out.title = name; out.tmdb_title = name; }
-  Object.assign(out, localPoster(m, d.poster_path && 'https://image.tmdb.org/t/p/w500' + d.poster_path));
+  Object.assign(out, localPoster(m, poster));
+  if (detailsLanguage !== 'en') {
+    if (langOf(m) === 'en' && !m.en_copy) out.en_copy = { title: m.title, tmdb_title: m.tmdb_title ?? null, overview: m.overview ?? null, tagline: m.tagline ?? null, poster_path: m.poster_path ?? null, aka: m.aka ?? null };
+    out.l10n_vals = { title: out.title ?? m.title, overview: out.overview ?? m.overview ?? null, tagline: out.tagline ?? m.tagline ?? null, poster_path: out.poster_path ?? m.poster_path ?? null };
+  }
   return out;
 }
 
@@ -27,7 +35,7 @@ function localized(m, d, tv) {
 export function localPoster(m, url) {
   const isTmdb = !m.poster_path || String(m.poster_path).startsWith('https://image.tmdb.org/');
   if (m.poster_custom || !isTmdb) return {};
-  if (currentLanguage === 'en') return m.poster_en ? { poster_path: m.poster_en, poster_en: null } : url ? { poster_path: url } : {};
+  if (detailsLanguage === 'en') return m.poster_en ? { poster_path: m.poster_en, poster_en: null } : url ? { poster_path: url } : {};
   if (!url) return {};
   return langOf(m) === 'en' && m.poster_path && !m.poster_en ? { poster_path: url, poster_en: m.poster_path } : { poster_path: url };
 }

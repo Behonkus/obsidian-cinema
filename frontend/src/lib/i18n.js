@@ -79,9 +79,15 @@ export const num1 = (x) => Number(x).toLocaleString(undefined, { minimumFraction
 export const tg = (g) => (genres[currentLanguage] || {})[g] || g;
 
 // Reloads so every screen (and labels built when the app starts) picks up the new language
-export function setLanguage(code) {
-  if (code === currentLanguage) return;
+// Whether movie details (titles, synopses, posters) follow the language too, or only the menus do
+const DETAILS_KEY = "obsidian_cinema_localize_details";
+export const localizeDetails = typeof localStorage === "undefined" || localStorage.getItem(DETAILS_KEY) !== "0";
+export const detailsLanguage = localizeDetails ? currentLanguage : "en";
+
+export function setLanguage(code, details = true) {
+  if (code === currentLanguage && details === localizeDetails) return;
   localStorage.setItem(KEY, code);
+  localStorage.setItem(DETAILS_KEY, details ? "1" : "0");
   window.location.reload();
 }
 export const tr = t;

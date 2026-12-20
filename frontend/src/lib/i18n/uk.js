@@ -1533,5 +1533,12 @@ const uk = {
   "Opening the User Guide…": "Відкриваю Керівництво користувача…",
   "You're offline — opened the copy of the User Guide saved with the app": "Ти офлайн — відкрив копію Керівництва, збережену з додатком",
   "Menu": "Меню",
+  "Menus and screens will change right away. Movie titles, synopses and posters can also come from TMDB in this language; they update quietly in the background.": "Меню й екрани одразу зміняться. Назви фільмів, опис і постери теж можна отримати з TMDB цією мовою — вони оновлюються тихо у фоні.",
+  "Menus only": "Тільки меню",
+  "Switch to {lang}?": "Переключити на {lang}?",
+  "Switch, with movie details": "Переключити з деталями фільмів",
+  "Your English movie details are kept safe and come back instantly when you switch back to English. Titles you renamed and posters you chose are never changed.": "Твої англійські деталі фільмів зберігаються: одразу повернуться, коли ти перемкнешся назад. Назви, які ти перейменував, і власні постери не зміняться.",
+  "menus only": "тільки меню",
+  "Store local poster images in a dedicated folder like {path} so they aren't accidentally moved or deleted.": "Зберігай локальні постери в окремій папці, як-от {path}, щоб їх випадково не перемістити чи видалити.",
 };
 export default uk;

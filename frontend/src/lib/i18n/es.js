@@ -1533,5 +1533,12 @@ const es = {
   "Opening the User Guide…": "Abriendo la Guía del usuario…",
   "You're offline — opened the copy of the User Guide saved with the app": "Estás sin conexión — se abrió la copia de la Guía del usuario guardada con la app",
   "Menu": "Menú",
+  "Menus and screens will change right away. Movie titles, synopses and posters can also come from TMDB in this language; they update quietly in the background.": "Los menús y pantallas cambiarán al instante. Los títulos, sinopsis y carteles de películas también pueden venir de TMDB en este idioma; se actualizan en segundo plano.",
+  "Menus only": "Solo menús",
+  "Switch to {lang}?": "¿Cambiar a {lang}?",
+  "Switch, with movie details": "Cambiar, con detalles de películas",
+  "Your English movie details are kept safe and come back instantly when you switch back to English. Titles you renamed and posters you chose are never changed.": "Los detalles de tus películas en inglés se guardan y volverán al instante si vuelves a inglés. Los títulos que cambiaste y los carteles que elegiste nunca se modifican.",
+  "menus only": "solo menús",
+  "Store local poster images in a dedicated folder like {path} so they aren't accidentally moved or deleted.": "Guarda los carteles locales en una carpeta dedicada como {path} para que no se muevan ni borren por accidente.",
 };
 export default es;

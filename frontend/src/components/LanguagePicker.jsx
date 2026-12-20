@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Check, X } from "lucide-react";
-import { LANGUAGES, currentLanguage, setLanguage, t, hasChosenLanguage } from "@/lib/i18n";
+import { LANGUAGES, currentLanguage, setLanguage, t, hasChosenLanguage, localizeDetails } from "@/lib/i18n";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -27,7 +29,7 @@ const SWITCH = { de: "Auf Deutsch wechseln", es: "Cambiar a español", fr: "Pass
 const systemLang = () => (typeof navigator !== "undefined" ? (navigator.language || "").slice(0, 2).toLowerCase() : "");
 
 // First-launch bubble pointing at the flag; offers the system language in one click
-const LanguageTip = ({ onClose, align }) => {
+const LanguageTip = ({ onClose, align, onPick }) => {
   const sys = systemLang() === "ua" ? "uk" : systemLang();
   return (
     <div role="dialog" className={"absolute top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] " + (align === "right" ? "right-0" : "left-0") + " rounded-lg border border-primary/40 bg-popover p-3 shadow-xl oc-chip-in"} data-testid="language-tip">
@@ -38,7 +40,7 @@ const LanguageTip = ({ onClose, align }) => {
       <div className="flex gap-1.5 mt-2">{LANGUAGES.map((l) => <Flag key={l.code} code={l.code} />)}</div>
       <div className="flex items-center gap-2 mt-3">
         {SWITCH[sys] && (
-          <button type="button" onClick={() => { onClose(); setLanguage(sys); }} className="flex items-center gap-1.5 text-xs font-medium rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 hover:bg-primary/90 transition-colors" data-testid="language-tip-switch">
+          <button type="button" onClick={() => { onClose(); onPick(sys); }} className="flex items-center gap-1.5 text-xs font-medium rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 hover:bg-primary/90 transition-colors" data-testid="language-tip-switch">
             <Flag code={sys} className="w-4 h-3" />{SWITCH[sys]}
           </button>
         )}
@@ -48,7 +50,31 @@ const LanguageTip = ({ onClose, align }) => {
   );
 };
 
+// Asks before movie details follow a new language; English details are kept and come back instantly
+const ConfirmLanguage = ({ code, onCancel }) => {
+  const lang = LANGUAGES.find((l) => l.code === code);
+  return (
+    <Dialog open={!!code} onOpenChange={(o) => { if (!o) onCancel(); }}>
+      <DialogContent className="max-w-md" data-testid="language-confirm-dialog">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">{lang && <Flag code={lang.code} />}{t("Switch to {lang}?", { lang: lang ? lang.name : "" })}</DialogTitle>
+          <DialogDescription>{t("Menus and screens will change right away. Movie titles, synopses and posters can also come from TMDB in this language; they update quietly in the background.")}</DialogDescription>
+        </DialogHeader>
+        <p className="text-sm text-emerald-400" data-testid="language-confirm-safe">{t("Your English movie details are kept safe and come back instantly when you switch back to English. Titles you renamed and posters you chose are never changed.")}</p>
+        <DialogFooter className="gap-2 sm:gap-0 flex-col sm:flex-row">
+          <Button variant="ghost" onClick={onCancel} data-testid="language-confirm-cancel">{t("Cancel")}</Button>
+          <Button variant="outline" onClick={() => setLanguage(code, false)} data-testid="language-confirm-menus-only">{t("Menus only")}</Button>
+          <Button onClick={() => setLanguage(code, true)} data-testid="language-confirm-switch">{t("Switch, with movie details")}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
 export const LanguagePicker = ({ compact, tipAlign }) => {
+  const [pending, setPending] = useState(null);
+  const hasLibrary = () => { try { return (localStorage.getItem("obsidian_cinema_local_movies") || "[]").length > 2; } catch { return false; } };
+  const pick = (code) => (code === "en" || !hasLibrary() ? setLanguage(code, code === "en" ? localizeDetails : true) : setPending(code));
   const cur = LANGUAGES.find((l) => l.code === currentLanguage);
   const [tip, setTip] = useState(() => !hasChosenLanguage && !localStorage.getItem(TIP_KEY));
   const closeTip = () => { localStorage.setItem(TIP_KEY, "1"); setTip(false); };
@@ -66,15 +92,17 @@ export const LanguagePicker = ({ compact, tipAlign }) => {
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Language")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {LANGUAGES.map((l) => (
-          <DropdownMenuItem key={l.code} onSelect={() => setLanguage(l.code)} className="gap-2 cursor-pointer" data-testid={`language-option-${l.code}`}>
+          <DropdownMenuItem key={l.code} onSelect={() => pick(l.code)} className="gap-2 cursor-pointer" data-testid={`language-option-${l.code}`}>
             <Flag code={l.code} />
             <span className="flex-1 text-sm">{l.name}</span>
             {l.code === currentLanguage && <Check className="w-3.5 h-3.5 text-primary" />}
+            {l.code === currentLanguage && l.code !== "en" && !localizeDetails && <span className="text-[10px] text-muted-foreground" data-testid="language-menus-only-badge">{t("menus only")}</span>}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
-    {tip && <LanguageTip onClose={closeTip} align={tipAlign} />}
+    {tip && <LanguageTip onClose={closeTip} align={tipAlign} onPick={pick} />}
+    <ConfirmLanguage code={pending} onCancel={() => setPending(null)} />
     </div>
   );
 };

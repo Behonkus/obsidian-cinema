@@ -1,0 +1,29 @@
+{
+  "summary": "Frontend-only test of the v1.8.0 poster-preservation fix across language changes. Setup: desktop mock with an electronAPI proxy whose libraryReadSync/libraryWrite keep the library in localStorage TEST_libstore, so it survives reloads. api.themoviedb.org is routed: language=de-DE returns 'DE Titel {id}'/'DE Text {id}'/'/DE.jpg', anything else returns the English title/overview and '/EN_DEFAULT.jpg'. The language is switched via obsidian_cinema_language plus a reload. Seven seeded movies were checked across three full runs (en->de->en and en->de(pick)->fr->en). All requested cases PASS: (A) the legacy MY_PICK poster becomes DE.jpg in de with poster_en=MY_PICK. Back in en it is exactly MY_PICK, not EN_DEFAULT, title and overview are English again, and poster_en is null. (B) An Image URL set in the detail card, including a TMDB URL (APP_PICK set in en, DE_PICK set in de), gives poster_custom:true and poster_en:null. The poster never changes in de, fr or en, while the title and overview still localize and restore. (C) file:// and data: posters never change. (D) Re-matching via Search TMDB (poster-result-movie-506) on a poster_custom:true card gives poster_custom:false and the default poster. It then localizes to DE.jpg and returns to EN_DEFAULT. Regression: default-poster movies go to DE.jpg and back to EN_DEFAULT. A de->fr->en chain keeps poster_en and restores it. A legacy pick with no keywords, enriched in English, keeps MY_PICK7, so English refetches never replace a picked poster. Card img srcs in en after the round trip match the stored posters. There were no page errors. One new minor issue was found (stale 'aka').",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Movie card aka line (LocalLibraryPage.jsx ~408)", "issue": "After en->de->en, every card shows 'EN Title 501 / aka EN Title 501'. In de, the enrich pass stored aka=[English original title] because it differed from the German title. Back in English, the storyTags localized() pass restores the title but does not refresh aka, so the aka line repeats the title. Real-world effect: 'Alien' with 'aka Alien' under it.", "selector": "[data-testid=movie-card-aka]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Detail card poster editor (de)", "issues": ["The hint 'Store local poster images in a dedicated folder like ... damit sie nicht versehentlich verschoben oder gelöscht werden' is half English and half German"]}
+    ]
+  },
+  "test_report_links": ["/app/tests/poster_lang_restore.py"],
+  "action_items": [
+    "LOW: hide aka entries equal (case-insensitive) to movie.title on the card and detail card, or recompute or clear aka in localized() when the language changes",
+    "LOW: finish translating the local-poster-folder hint in the poster editor"
+  ],
+  "critical_code_review_comments": [
+    "localPoster(): the logic is correct for en/de/fr chains. poster_en is only captured when leaving English (langOf==='en' && !poster_en) and is kept through non-English hops.",
+    "localPoster() treats any non-TMDB URL as user-owned. A legacy http(s) non-TMDB poster without poster_custom is therefore also preserved. This is intended and good.",
+    "Edge case, not tested: if TMDB has no poster for the target language (d.poster_path null), non-en returns {} and keeps the English poster without setting poster_en. That is fine, because en then sets the url."
+  ],
+  "updated_files": ["/app/tests/poster_lang_restore.py"],
+  "success_rate": {"backend": "N/A", "frontend": "100% of requested cases (1 minor unrelated-but-adjacent issue)"},
+  "seed_data_creation": "None in the DB. All data is in browser localStorage in a throwaway Playwright context.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: g={'page':page}; exec(open('/app/tests/poster_lang_restore.py').read(), g). Then: page.route('https://api.themoviedb.org/**', g['handler']); page.add_init_script(g['INIT']); reload. The library persists across reloads via localStorage TEST_libstore, and the first-load init is guarded by a sessionStorage flag. Switch language with localStorage.setItem('obsidian_cinema_language', X) and a reload, then wait about 24s (the bg pass starts after 15s with a 350ms gap). await g['dump'](tag) prints poster/poster_en/poster_custom/meta_lang. The Image URL Apply button is 'Übernehmen' in de."
+}
