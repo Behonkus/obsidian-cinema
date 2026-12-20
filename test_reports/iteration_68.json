@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only retest of the iteration_67 findings for v1.8.0, in en/de/uk/fr, at 1920 px and 390 px, plus a static dictionary check. All of the requested fixes work. (1) The 1.8.0 tour opens by itself when last_seen is 1.7.10 and has 5 slides. The last slide ('Das war die Tour' / 'Ось і тур') has no Next and shows tour-guide-btn and tour-done-btn. 'Let's go' closes the tour and sets last_seen_version=1.8.0, and the tour does not open again after a reload. Replaying from Settings → About and then 'Open User Guide' also closes the tour. (2) Landing in de/uk: 'Gehe zu'/'Перейти до', step 2 with 'Einstellungen > API'/'Налаштування > API', the hero 'Windows Desktop-App'/'Застосунок для Windows', and the footer 'Alle Rechte vorbehalten.'/'Всі права захищено.' are translated. de shows 'Kostenlos'. The tip keys (Choose your language here, Got it) exist in all 4 dictionaries. (3) Dashboard in de/uk/fr: 'Willkommen zurück, {name}', the translated download card description, the footer note as one full sentence, and the modal button 'Installer herunterladen v1.7.10 (115 MB)' / 'Завантажити інсталятор…' / 'Télécharger l’installateur…'. (4) Upgrade page with ?offer=UPGRADE20: de shows '20 % Rabatt — Sonderangebot' and 'Spare 20 %!', fr shows '20 % de réduction' and 'Économise 20 % !', uk shows '20% знижка' and 'Заощадь 20%!' (correct local style). Prices show 20 $ with 25 $ struck through. (5) Settings → About lists the 5 new 1.8.0 chips, translated. (6) The EULA shows the English-is-binding note in de/uk and not in en. (7) The wording fixes are in: de 'Willkommen bei Version 1.8.0', uk 'акаунт', 'Мережеві папки', 'застосунок' (no 'додаток' left), no 'довідник'. No page errors and no crash anywhere. Only small leftovers remain (see design_issues).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Account dashboard on mobile (390 px), ALL languages including en (not caused by i18n)", "issues": ["The sidebar stays open at about 256 px with no mobile collapse, so the main content is squeezed into about 130 px and the page scrolls sideways (scrollWidth 543 in en, 563 in de, 551 in uk). Headings break into one word per line. Consider a collapsible or off-canvas sidebar below the md breakpoint."]},
+      {"screen": "uk wording leftovers", "issues": [
+        "'Open User Guide' → 'Відкрити Керівництво користувача' (uk.js:529). The rest of the app uses 'Посібник користувача'. Use 'Відкрити посібник користувача'.",
+        "The tour point 'Посібник у Налаштування → Про застосунок' (uk.js:1544) uses a different case from the slide text 'у налаштуваннях → Про застосунок'.",
+        "Landing TMDB step 1 uses infinitives 'Перейти до … та створити безкоштовний акаунт', while the other steps are imperatives ('перейди', 'Прийми'). Use 'Перейди до … та створи …'.",
+        "Unused old keys '- Save ${n}!' and '- Save {n}%!' still map to 'Збережи' (uk.js:1345-1346). They are not shown anywhere; delete them."
+      ]},
+      {"screen": "Desktop User Guide toasts", "issues": ["lib/userGuide.js toasts ('Opening the User Guide…', \"You're offline — opened the copy…\", \"Couldn't open the User Guide…\") are not wrapped in tr(), so they show in English in de/es/fr/uk after 'Open User Guide' (found in the code, not seen in the UI because openGuide is mocked)."]},
+      {"screen": "Tour dialog", "issues": ["tour-skip-btn (X) is still hidden by DialogContent [&>button]:hidden. This is optional, since the last slide now has a finish button and Esc works."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_iter68_keycheck.mjs", "/app/tests/i18n_iter68_tour_about_eula.py", "/app/tests/i18n_iter67_landing.py", "/app/tests/i18n_iter67_account.py", "/app/tests/i18n_iter67_keycheck.mjs"],
+  "action_items": [
+    "uk: change 'Open User Guide' to 'Відкрити посібник користувача'. Align 'Посібник у налаштуваннях → Про застосунок'. Use imperatives in TMDB step 1 ('Перейди до … та створи …'). Remove the unused Збережи keys.",
+    "Wrap the lib/userGuide.js toast messages in tr() and add them to the dictionaries.",
+    "Optional, but a real mobile UX issue: make the Account dashboard sidebar collapsible below 768 px (it scrolls sideways at 390 px in every language)."
+  ],
+  "critical_code_review_comments": [
+    "i18n.js price()/pct() pass `undefined` as the locale and rely on the patched Number.prototype.toLocaleString (i18n.js:27-29). This works, but it is a global monkey-patch: any third-party code that calls toLocaleString() is affected too.",
+    "LandingNewFeatures still hard-codes 'New in v1.7.9' and the landing badge shows v1.7.10 (publicVersion). Both need a manual bump on release day."
+  ],
+  "updated_files": ["/app/tests/i18n_iter68_keycheck.mjs", "/app/tests/i18n_iter68_tour_about_eula.py"],
+  "success_rate": {"backend": "N/A", "frontend": "100% of the requested retest items pass (minor wording leftovers remain)"},
+  "test_credentials": "test_free_session_token (free web user) from /app/memory/test_credentials.md, set as the session_token cookie",
+  "seed_data_creation": "None. The desktop app was mocked with the iter62 INIT script; TMDB was mocked with page.route. UPGRADE20 was used read-only, with no checkout started.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Desktop tour/About/EULA: exec i18n_iter62_plurals_numbers.py and then i18n_iter68_tour_about_eula.py in g={'page','LANG'}; then await g['run68'](base). It opens new pages with a modified INIT (last_seen 1.7.10 for the tour auto-open; no eula key for the EULA). Landing/dashboard: the iter67 scripts, unchanged. Static check: node /app/tests/i18n_iter68_keycheck.mjs. The landing nav-guide-link does not open download-guide-modal (in the iter67 script it times out), so test the modal from the dashboard's download-desktop-btn."
+}
