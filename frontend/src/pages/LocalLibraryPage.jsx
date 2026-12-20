@@ -131,7 +131,7 @@ const YEAR_MISMATCH_KEY = 'obsidian_cinema_year_mismatches';
 const RENAME_IGNORED_KEY = 'obsidian_cinema_year_rename_ignored';
 import { findPartGroups, mergeIntoOne, splitParts, isMultiPart, isSeries, mainParts, allLibraryPaths, partsOf, attachEpisodes, setShowRoots, showRootsFrom, applyCardUpdate, partSection as partSectionName, partFolder as partFolderOf, MULTIPART_DISMISSED_KEY } from "@/lib/multiPart";
 import { ImportTypeDialog } from "@/components/ImportTypePicker";
-import { DirectoryDropdowns, DIR_CATEGORIES, DIR_CATEGORIES_KEY, dirCategory, inDir, cardCategory, folderCategory, categoryCountLabel } from "@/components/DirectoryDropdowns";
+import { DirectoryDropdowns, DIR_CATEGORIES, DIR_CATEGORIES_KEY, dirCategory, inDir, cardCategory, folderCategory } from "@/components/DirectoryDropdowns";
 import { MoreVertical as MoreIcon, CheckSquare as SelectIcon, FolderInput as MoveIcon, CircleCheck as SelectedIcon, Circle as UnselectedIcon, Undo2 as UndoIcon } from "lucide-react";
 import { PartsPlayDialog, PartsList, MultiPartSuggestDialog, MergePickerDialog } from "@/components/MultiPartDialogs";
 import { tr } from "@/lib/i18n";
@@ -2704,11 +2704,11 @@ export default function LocalLibraryPage() {
             type="button"
             onClick={() => setSearchParams(quickFilter === 'offline' ? {} : { qf: 'offline' })}
             className={'oc-chip-in h-7 px-2.5 rounded-full text-[11px] flex items-center gap-1.5 transition-colors ' + (quickFilter === 'offline' ? 'bg-amber-500 text-black' : 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25')}
-            title={'Not connected: ' + [...offlineRoots].map(r => driveLabel(r, driveNames)).join(', ')}
+            title={tr('Not connected:') + ' ' + [...offlineRoots].map(r => driveLabel(r, driveNames)).join(', ')}
             data-testid="offline-drives-chip"
           >
             <HardDrive className="w-3 h-3" />
-            {trn(offlineRoots.size, "drive", "drives")} offline · {offlineTitleCount}
+            {tr("{n} drives offline", { n: offlineRoots.size })} · {offlineTitleCount}
             {quickFilter === 'offline' && <X className="w-3 h-3 ml-0.5" />}
           </button>
         )}
@@ -2999,7 +2999,7 @@ export default function LocalLibraryPage() {
                       <DriveNameEditor root={root} name={driveNames[root]} onSave={setDriveName} testid={`drive-name-${root.replace(/[^a-zA-Z0-9]/g, '')}`} />
                       <span className="font-mono text-xs text-muted-foreground">{root}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">{trn(list.length, "title", "titles")} · plug in {driveNames[root] ? `"${driveNames[root]}"` : 'this drive'} (or wake your NAS) to play them</p>
+                    <p className="text-xs text-muted-foreground">{trn(list.length, "title", "titles")} · {driveNames[root] ? tr('plug in "{d}" (or wake your NAS) to play them', { d: driveNames[root] }) : tr('plug in this drive (or wake your NAS) to play them')}</p>
                   </div>
                 </div>
                 <div className={`grid ${GRID_SIZES[gridSize].cols} ${GRID_SIZES[gridSize].gap}`}>
@@ -4022,7 +4022,7 @@ export default function LocalLibraryPage() {
             const titles = movies.filter(m => picks.some(d => inDir(m.file_path, d))).length;
             return (
               <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-destructive/10 border border-destructive/30 oc-chip-in shrink-0" data-testid="dir-bulk-bar">
-                <span className="text-xs flex-1" data-testid="dir-bulk-count">{trn(picks.length, "folder", "folders")} ticked · {trn(titles, "title", "titles")}</span>
+                <span className="text-xs flex-1" data-testid="dir-bulk-count">{tr("{n} folders ticked", { n: picks.length })} · {trn(titles, "title", "titles")}</span>
                 {picks.length < directories.length && <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([...directories])} data-testid="dir-bulk-all">{tr("Tick all")}</Button>}
                 <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setDirPicks([])} data-testid="dir-bulk-clear">{tr("Clear")}</Button>
                 <Button size="sm" className="h-7 text-xs gap-1 bg-destructive text-destructive-foreground hover:bg-destructive/90"
@@ -4060,7 +4060,7 @@ export default function LocalLibraryPage() {
                     <HardDrive className="w-4 h-4 text-muted-foreground shrink-0" />
                     <span className="font-mono text-xs w-28 truncate shrink-0" title={root}>{root}</span>
                     <div className="flex-1 min-w-0 text-sm"><DriveNameEditor root={root} name={driveNames[root]} onSave={setDriveName} testid={`drive-mgr-name-${id}`} /></div>
-                    <span className="text-xs text-muted-foreground shrink-0">{off ? 'offline · ' : ''}{trn(n, "title", "titles")}</span>
+                    <span className="text-xs text-muted-foreground shrink-0">{off ? tr('offline') + ' · ' : ''}{trn(n, "title", "titles")}</span>
                   </div>
                 );
               })}

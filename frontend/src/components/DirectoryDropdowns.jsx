@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { tr, trn } from "@/lib/i18n";
+import { tr } from "@/lib/i18n";
 
 export const DIR_CATEGORIES_KEY = 'obsidian_cinema_dir_categories';
 
@@ -30,11 +30,6 @@ export function folderCategory(m, categories, dirs) {
 export function cardCategory(m, categories, dirs) {
   return m.category_override || folderCategory(m, categories, dirs);
 }
-
-export const categoryCountLabel = (cat, n) => ({
-  movies: () => trn(n, "Movie", "Movies"), tv: () => trn(n, "TV Show", "TV Shows"),
-  docs: () => trn(n, "Documentary", "Documentaries"), anim: () => trn(n, "Animation", "Animations"),
-}[cat.id] || (() => n.toLocaleString() + ' ' + cat.label))();
 
 // True when a file path is inside a folder (D:\TV must not match D:\TVShows)
 export function inDir(filePath, dir) {

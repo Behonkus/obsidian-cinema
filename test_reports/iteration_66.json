@@ -1,0 +1,52 @@
+{
+  "summary": "Frontend-only retest of the iteration_65 findings (v1.8.0 i18n) in de/es/fr/uk. Everything flagged in iteration_65 is fixed. PDF rating now prints in the List and Grid layouts (8,0 / 9,0 / 7,2 and '1981 | 8,0/10'). Collections: the card badge, the delete dialog body and the colour names are translated, and the edit/delete/pdf testids are present. Folders: 'Add a nickname' is translated, and so is 'All Movies' (es 'Todas las películas', fr 'Tous les films', uk 'Всі фільми'). es now says 'Series de TV'. License: 'Get a license key' is translated, and fr reads 'Activer la licence Pro'. The uk wording fixes are in. The web Upgrade page is fully translated in all four languages (heading, feature lists, forever/one-time, CTA, footer). The uk/es PDF titles are lower case. Regression checks pass: decade labels (uk 1980-ті), the language tip (all cases), and the uk PDF export from the library (List/Grid) and from a collection, with no page errors. A static check of the six scoped files found no missing dictionary keys. A few small leftovers remain (see design_issues).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Folders / drives (LocalLibraryPage + DriveNameEditor)", "issues": [
+        "DriveNameEditor.jsx:32 placeholder 'e.g. \"Blue USB\" or \"Living-room NAS\"' is English. It shows while you edit a nickname.",
+        "LocalLibraryPage drive strings are still hardcoded English: the offline chip '{n} drives offline' (2711, the word 'offline' and the title 'Not connected: '); the offline-drive card 'plug in \"X\" / this drive (or wake your NAS) to play them' (3002); the dir bulk bar 'ticked' (4025); and 'offline · ' (4063).",
+        "categoryCountLabel (DirectoryDropdowns.jsx:34) is imported in LocalLibraryPage but never called, which makes it dead code. It would also give wrong plurals: trn() finds the plain dict key '{n} Movies', which has no plural forms, so it would show de '1 Filme', uk '1 фільми' / '5 фільми' (should be фільм/фільмів). Either remove it, or move '{n} Movies/TV Shows/Documentaries/Animations' into plurals.js."
+      ]},
+      {"screen": "Web UpgradePage wording (minor)", "issues": [
+        "Inconsistent heading and CTA wording: es heading 'Mejorar a Pro' vs CTA/nav 'Pasar a Pro'; de heading 'Upgrade auf Pro' vs CTA 'Auf Pro upgraden'.",
+        "es price suffix 'único pago' should read 'pago único'. fr '$25 unique' would read better as 'paiement unique'. fr 'Abonnement actuel' implies a subscription, but this is a one-time purchase; suggest 'Formule actuelle'. fr subtitle 'Gère une bibliothèque de toute taille et collections illimitées' is missing 'des'.",
+        "Currency format is inconsistent: the Upgrade page shows '$25' / '$0' in all languages, while the License page shows '25 $' (de/es/fr) and uk shows '($25)'."
+      ]},
+      {"screen": "Dictionaries (outside the 4 pages, minor)", "issues": [
+        "uk still capitalises some common nouns: 'у Бібліотеці' (uk.js:176, 523) and 'ліміт Безкоштовного плану' (411, 418).",
+        "es.js:310 'desde ajustes → Acerca de' was lower-cased, but it names the Settings menu item ('Ajustes').",
+        "fr mixes tu and vous. The library banner says 'Ajoutez votre clé API TMDB', but the rest of the app uses tu ('Tes fichiers', 'Choisis')."
+      ]}
+    ]
+  },
+  "passed_tests": [
+    "PDF rating: de/uk List shows Bewertung/Оцінка 8,0, 9,0, 7,2, 8,4 from movie.rating. Grid shows '1981 | 8,0/10'. fr Grid and es List export fine. File names: моя_бібліотека_фільмів.pdf, mi_biblioteca_de_películas.pdf, ma_bibliothèque_de_films.pdf, testколекція_über.pdf.",
+    "PDF titles: uk 'Моя бібліотека фільмів', de 'Meine Film-Bibliothek'. The footer reads 'Сторінка 1'.",
+    "Collections card badge: '3 Filme' / '3 фільми' / '3 películas' / '3 films'. The delete dialog body is translated in all 4 languages, with the Unicode name quoted correctly („…“, « … »). Colour titles are translated (Rot…, Червоний…, Rojo…, Rouge…). collection-edit-/delete-/pdf-<id> testids are present.",
+    "Folders: the dropdown 'Alle Filme / Всі фільми / Todas las películas / Tous les films'. The Manage Folders dialog is fully translated, including 'Spitznamen hinzufügen / Додай нікнейм / Añade un apodo / Ajouter un surnom' and es 'Series de TV'.",
+    "Activation page: 'Lizenzschlüssel holen (25 $)', 'Отримати ліцензію ($25)', 'Consigue una clave de licencia (25 $)', 'Obtenir une clé de licence (25 $)'. Also uk 'Обери, як користуватися застосунком', 'локального диска', and fr 'Activer la licence Pro'.",
+    "Web /upgrade (free user, de/es/fr/uk): no English left on the page. Nav 'Auf Pro upgraden / Pasar a Pro / Passer à Pro / Перейти на Pro'. uk 'Назад до бібліотеки', 'Файли в бібліотеці'.",
+    "Decades uk: ticks 1980-ті/1990-ті/2000-ті; rarest 'Твоє незнайоме десятиліття | Лише 2 фільми'.",
+    "Language tip: all iteration_65 cases still pass (uk/de switch buttons, none for en; Got it / ✕ / opening the menu dismiss it; collapsed sidebar and 768px; the switch sets uk; the tip stays hidden once a language is chosen).",
+    "Static key check (/app/tests/i18n_iter66_keycheck.mjs): every tr() key in the 6 scoped files exists in de/es/fr/uk. The only reported misses are false positives (trn singular words, and an escaped backslash in the parser)."
+  ],
+  "test_report_links": ["/app/tests/i18n_iter66_retest.py", "/app/tests/i18n_iter66_keycheck.mjs", "/app/tests/i18n_iter65_pages_pdf_tip.py"],
+  "action_items": [
+    "Translate the DriveNameEditor placeholder and the LocalLibraryPage drive/offline strings (lines ~2707, 2711, 3002, 4025, 4063).",
+    "Remove the unused categoryCountLabel, or give '{n} Movies/TV Shows/Documentaries/Animations' plural forms in plurals.js.",
+    "Optional wording polish: es 'pago único', fr 'paiement unique' / 'Formule actuelle' / 'et des collections', align the Upgrade heading with the CTA, use one currency format, uk 'у бібліотеці' / 'безкоштовного плану', es 'Ajustes', and fr tu/vous consistency."
+  ],
+  "critical_code_review_comments": [
+    "trn() prefers a plain dict entry '{n} X' over plural forms whenever plurals.js lacks that key. That makes it easy to add non-plural count keys by mistake; consider warning in dev.",
+    "Out of scope as instructed: AccountDashboard 'Upgrade to Pro — $25' (line 179) is still English."
+  ],
+  "updated_files": ["/app/tests/i18n_iter66_retest.py", "/app/tests/i18n_iter66_keycheck.mjs"],
+  "success_rate": {"backend": "N/A", "frontend": "100% of the iteration_65 retest items pass; minor leftovers only"},
+  "seed_data_creation": "None. Library and collections are mocked in browser storage; TMDB is mocked via page.route. The web Upgrade page used test_free_session_token, read-only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use g={'page':page,'LANG':'xx'}. Exec i18n_iter62_plurals_numbers.py, then i18n_iter65_pages_pdf_tip.py, then i18n_iter66_retest.py. Call base=await g['setup'](), then await g['extra'](base) and g['pdf'](base,'list'|'grid'[, 'collection']). For the web Upgrade page, use a fresh page (no setup/INIT), define g['esc'], and call await g['web_upgrade'](base) for each LANG. Check PDFs with pdftotext -layout /tmp/iter65_<lang>_*.pdf."
+}

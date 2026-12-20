@@ -1387,5 +1387,12 @@ const de = {
   "{n} Documentaries": "{n} Dokus",
   "{n} Movies": "{n} Filme",
   "{n} TV Shows": "{n} Serien",
+  "Not connected:": "Nicht verbunden:",
+  "e.g. \"Blue USB\" or \"Living-room NAS\"": "z. B. \"Blauer USB\" oder \"Wohnzimmer-NAS\"",
+  "offline": "offline",
+  "plug in \"{d}\" (or wake your NAS) to play them": "Schließe „{d}“ an (oder wecke dein NAS), um sie abzuspielen",
+  "plug in this drive (or wake your NAS) to play them": "Schließe dieses Laufwerk an (oder wecke dein NAS), um sie abzuspielen",
+  "{n} drives offline": "{n} Laufwerke offline",
+  "{n} folders ticked": "{n} Ordner ausgewählt",
 };
 export default de;

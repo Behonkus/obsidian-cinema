@@ -29,7 +29,7 @@ export const DriveNameEditor = ({ root, name, onSave, testid }) => {
         maxLength={40}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setEditing(false); } }}
-        placeholder='e.g. "Blue USB" or "Living-room NAS"'
+        placeholder={tr('e.g. "Blue USB" or "Living-room NAS"')}
         className="h-7 w-48 rounded-md bg-background border border-border px-2 text-xs focus:outline-none focus:border-primary/60"
         data-testid={testid + '-input'}
       />
