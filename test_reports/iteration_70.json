@@ -1,0 +1,26 @@
+{
+  "summary": "Frontend retest of the iteration_69 fixes on the website (free user test_free_session_token) at 390x844, 360x740 and 1440x900. All requested fixes PASS. (1) Sticky top bar: main now computes overflow-x clip and overflow-y visible. After scrollTo(0,600) on the Dashboard, mobile-topbar top is 0 (scrollY 352 at 390, 524 at 360). scrollWidth equals innerWidth on Dashboard and Settings at both widths. (2) First-visit language tip in the top bar fits on screen: 118->374 at 390 and 88->344 at 360, width 256. 'Got it' is visible and closes the tip. (3) User Guide (nav-user-guide) on a phone now closes the drawer and backdrop; the guide opens in a new window. (4) The closed drawer has aria-hidden=true and visibility hidden at left -272. Tabbing goes mobile-menu-btn -> language-picker-btn -> page buttons and never reaches the sidebar. When open, aria-hidden is removed and visibility is visible. Mid-close it is still visible at left -93, so the slide is smooth, and it becomes hidden after the animation. Regression checks PASS: the menu button opens the drawer, and the X, the backdrop and nav-settings (which navigates) close it. At 1440 there is no top bar, the sidebar is 256 with a 256 margin, collapse goes to 80/80 and expand back to 256/256. No page errors. One regression was found: the desktop sidebar language tip is left-aligned (left-0, starting at the picker button at x=152) but is now CLIPPED by the sidebar. The tip spans 152->408 while the sidebar is only 256 wide.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Desktop sidebar first-visit language tip", "issue": "REGRESSION from the phone-sidebar change. The <motion.aside> className gained 'overflow-y-auto' (it was not in commit f3a8369). Any non-visible overflow-y also clips overflow-x. So the absolutely positioned language-tip (w-64, left-0 at x≈152) is cut off at the sidebar edge (x=256): only 'Choose your…' and 3.5 flags show, and the close X and the rest of the flags are hidden (see the 1440 screenshot). The compact picker tip in a collapsed 80 px sidebar would be clipped even more. Fix: apply overflow-y-auto only when mobile (e.g. (mobile ? 'overflow-y-auto bg-background/95' : 'bg-background/60')), or render the tip in a portal.", "selector": "[data-testid=sidebar] [data-testid=language-tip]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Layout.jsx line 347: make 'overflow-y-auto' on the aside phone-only, or portal the LanguageTip, so the desktop sidebar language tip is not clipped at the sidebar edge."
+  ],
+  "critical_code_review_comments": [
+    "Layout.jsx:347 overflow-y-auto on the aside clips all absolutely positioned children that extend past 256 px on desktop (the language tip). The user-menu dropdown is a Radix portal, so it is unaffected.",
+    "Layout.jsx:350 the visibility transition 'visibility 0s 0.3s' correctly delays hiding until the slide-out finishes. Opening is instant because the style is removed. This works as intended."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "~95% (all requested retest items pass; 1 regression: desktop tip clipped)"},
+  "test_credentials": "session_token=test_free_session_token cookie (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "None. Only localStorage language and tip keys were changed in the test browser, and they were restored to en/seen.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Set the session_token=test_free_session_token cookie. To show the tip, remove localStorage obsidian_cinema_language and obsidian_cinema_language_tip_seen. To verify the desktop tip fix at 1440, check that the language-tip rect right edge (≈408) is fully visible, i.e. not clipped by the aside (the aside's computed overflow should be visible on desktop)."
+}
