@@ -1,0 +1,17 @@
+{
+  "summary": "Frontend-only retest of the iteration_73 MEDIUM bug using the iteration_72/73 harness (desktop mock, 7 seeded cards, TMDB mocked via page.route) plus a new helper /app/tests/details_lang_iter74.py (rematch, reset). MEDIUM FIXED: In de, re-matching n1 (title 'DE Titel 501') to 599 now sets the title back to 'EN Title 501' from en_copy. In de, tmdb_title is 'DE Titel 599'. After switching to en and the TMDB pass, tmdb_title is 'EN Title 599', the overview and poster are English (EN_599.jpg), and the card shows 'EN Title 501 / aka EN Title 599'. n4 was renamed in de to 'Mein Titel 504' and then re-matched: the rename is kept through de and en, and its tmdb_title went from 'DE Titel 599' to 'EN Title 599'. Reset metadata on n7 in de sets the title back to 'EN Title 507', not the German one. Regression all PASS: the confirm dialog opens for de, and Esc keeps en. de->fr->en chain: in fr, every tmdb_title is FR and en_copy stays English. The rename on n4, the synopsis edit on n5 and the picked poster on n6 (mine6.jpg) are all kept. PICK2 is kept. The en restore is instant with 0 TMDB requests and leaves no en_copy or l10n_vals. Menus only gives lang=de and localize_details=0 with all cards English. The single-hop de->en restore is exact with 0 requests. The n7 aka line is not shown. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/tests/details_lang_confirm.py", "/app/tests/details_lang_chain_iter73.py", "/app/tests/details_lang_iter74.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "englishTitle(m) works for every case tested. A title the user renamed in en before switching gives l10n_vals.title = that rename, and en_copy.title is the same rename, so it is kept. A title renamed in de no longer equals l10n_vals.title, so it is kept.",
+    "After a re-match in de, the card keeps the English title of the OLD movie with 'aka <new title>'. This is the same as a re-match in English, which keeps the current title. It is by design, not a bug."
+  ],
+  "updated_files": ["/app/tests/details_lang_iter74.py"],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None. Only the localStorage mock library inside the test browser.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Harness: g={'page':page}; exec details_lang_confirm.py, details_lang_chain_iter73.py and details_lang_iter74.py into g. Set up page.route('https://api.themoviedb.org/**', g['handler']) and add_init_script(g['INIT']), then goto /#/directories AND page.reload() (the init script needs a real reload). Helpers: switch, rename, edit_syn, set_storage, open_card, rematch(cid) (to 599), reset(cid), dump(tag). Wait about 26s after a switch. The mock search always returns 599, so a reset card gets auto-matched to 599 during the next pass (a mock artifact)."
+}

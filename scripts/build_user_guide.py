@@ -240,6 +240,8 @@ bullets(["The menus, movie cards, Settings, Stats, Lobby Mode, Franchise Vault, 
          "<b>Movie details follow it too</b>: titles, synopses, taglines and posters come from TMDB in that language when TMDB has them. If it doesn\u2019t, the English details stay.",
          "The Obsidian Cinema website and your online account page offer the same five languages from the flag in their top bar.",
          "On first launch a small tip under the flag points you to it, and offers your computer\u2019s language in one click.",
+         "Before movie details change, the app asks: <b>Switch, with movie details</b>, <b>Menus only</b> (just the app\u2019s text changes) or <b>Cancel</b>.",
+         "<b>Your English details are always safe.</b> The first time details change, the app keeps an English copy of every title, synopsis, tagline and poster. Switching back to English puts them back instantly, with no waiting and no internet needed. Anything you edited in the meantime stays as you left it.",
          "After you switch, your library updates quietly in the background, a few titles per second. A small pill in the corner shows the progress.",
          "Titles you renamed yourself, custom entries and posters you picked or made yourself are never replaced. Genre names are shown in your language too, while your genre filters, colours and genre manager keep working exactly as before.",
          "Counts and numbers follow the language as well: plural endings change with the number (1 постер, 4 постери, 5 постерів) and numbers use the local style, such as 3.000 and 7,5 in German."])
