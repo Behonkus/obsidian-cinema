@@ -346,6 +346,8 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
       transition={{ duration: dragging ? 0 : 0.3, ease: "easeInOut" }}
       className={"fixed left-0 top-0 h-full backdrop-blur-2xl border-r border-border z-50 flex flex-col py-6 overflow-y-auto " + (mobile ? "bg-background/95" : "bg-background/60")}
       data-testid="sidebar"
+      aria-hidden={mobile && !open ? true : undefined}
+      style={mobile && !open ? { visibility: "hidden", transition: "visibility 0s 0.3s" } : undefined}
     >
       {!collapsed && desktopMode && (
         <div
@@ -424,7 +426,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
             </AnimatePresence>
           </NavLink>
         ))}
-        <button type="button" onClick={openUserGuide} title={t("User Guide")}
+        <button type="button" onClick={() => { openUserGuide(); if (mobile) onClose(); }} title={t("User Guide")}
           className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition duration-200 text-muted-foreground hover:bg-white/5 hover:text-white ${collapsed ? "justify-center" : ""}`}
           data-testid="nav-user-guide">
           <BookOpen className="w-5 h-5 flex-shrink-0" />
@@ -647,14 +649,14 @@ export default function Layout() {
         initial={false}
         animate={{ marginLeft: sideW }}
         transition={{ duration: sb.dragging ? 0 : 0.3, ease: "easeInOut" }}
-        className="min-h-screen min-w-0 overflow-x-hidden"
+        className="min-h-screen min-w-0 overflow-x-clip"
       >
         {phone && (
           <div className="sticky top-0 z-30 flex items-center gap-3 px-4 h-14 border-b border-border bg-background/90 backdrop-blur-xl" data-testid="mobile-topbar">
             <Button variant="ghost" size="icon" onClick={() => setMenuOpen(true)} aria-label={t("Menu")} data-testid="mobile-menu-btn"><Menu className="w-5 h-5" /></Button>
             <Film className="w-5 h-5 text-primary" />
             <span className="font-bold font-[Outfit] tracking-tight">Obsidian Cinema</span>
-            <div className="ml-auto"><LanguagePicker /></div>
+            <div className="ml-auto"><LanguagePicker tipAlign="right" /></div>
           </div>
         )}
         <NewsBanner />

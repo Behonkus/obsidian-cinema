@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only test of the phone-friendly sidebar on the website (free user test_free_session_token, en + de) at 390x844, 360x740, 767, 768 and 1440. Working: on phones the sidebar sits off-screen (left -272, width 256), main margin is 0, mobile-topbar shows the menu button, logo and one language picker (exactly 1 language-picker-btn in the DOM), and scrollWidth equals the viewport (390/360) on Dashboard and Settings. The iter68 sideways scroll is fixed and the dashboard cards wrap normally. mobile-menu-btn slides the drawer in (left 0) with mobile-menu-backdrop. The backdrop, the X (toggle-sidebar-btn) and nav links (Settings, Upgrade) close it, and the nav links navigate. The user-menu dropdown works inside the drawer. Resizing works both ways: 767 is phone and 768 is desktop, with the fixed sidebar and a 256 px margin; the open drawer closes on resize. At 1440 the collapse to 80 px (margin 80) and expand back work, and a collapsed desktop sidebar still opens full-width on phone. Switching to de from the top bar works, and the de text (Willkommen zurück, Übersicht, Einstellungen, Handbuch, Auf Pro upgraden) fits with no overflow. No page errors. There are 2 real bugs, listed below. /upgrade is not inside Layout, so it has no sidebar or top bar. It fits 390 fine.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Layout mobile top bar", "issue": "The 'sticky' top bar is not sticky. It scrolls away with the page: after window.scrollTo(0,600) its top is -352 at 390 px and -524 at 360 px. Cause: <motion.main> has 'overflow-x-hidden', which turns main into a scroll container (overflow-y computes to auto). So sticky top-0 sticks to main, which never scrolls itself, and not to the window. Fix: use 'overflow-x-clip' on main instead of overflow-x-hidden, or move the top bar outside main as a fixed/sticky element.", "selector": "[data-testid=mobile-topbar]", "priority": "MEDIUM"},
+      {"component": "LanguagePicker first-visit tip on phones", "issue": "When no language has been chosen yet and obsidian_cinema_language_tip_seen is not set, the language-tip bubble ('Choose your language…') opens with left-0 w-64 under the flag. The flag is at the right edge of the top bar, so the bubble runs off-screen (rect 321→577 at a 390 px viewport). It is clipped by main's overflow, so the user cannot read it or reach the flag row or the switch button. Fix: anchor it with right-0 when it is in the mobile top bar (for example, add an align prop to LanguagePicker), or clamp it to the viewport.", "selector": "[data-testid=language-tip]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mobile drawer", "issues": ["Tapping User Guide (nav-user-guide, a button rather than a NavLink) opens the guide but leaves the drawer and backdrop open. Consider calling onClose there too.", "The closed drawer is only moved off-screen with translateX, so its links stay in the tab order and are visible to screen readers. Consider inert/aria-hidden or visibility:hidden when closed."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/test_iter69_mobile_sidebar.py"],
+  "action_items": [
+    "Make the mobile top bar actually sticky: change main's overflow-x-hidden to overflow-x-clip (or render the top bar outside main).",
+    "Keep the first-visit language tip on-screen in the mobile top bar (right-align it or clamp it to the viewport).",
+    "Optional: close the drawer after tapping User Guide; make the closed drawer inert."
+  ],
+  "critical_code_review_comments": [
+    "Layout.jsx:650 'overflow-x-hidden' on main breaks position:sticky for every descendant, not only the top bar. Any page with sticky headers inside the Outlet is affected the same way.",
+    "Layout.jsx:621 phone state is checked only on the website (desktopMode guard). This is correct; Electron is unaffected."
+  ],
+  "updated_files": ["/app/tests/test_iter69_mobile_sidebar.py"],
+  "success_rate": {"backend": "N/A", "frontend": "~85% (all 4 requested items pass except the sticky behaviour; the tip overflow is an extra find)"},
+  "test_credentials": "test_free_session_token cookie (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "None. Only localStorage (language/tip keys) was changed in the test browser.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Set the session_token=test_free_session_token cookie (secure, httpOnly). Set localStorage obsidian_cinema_language='en' and obsidian_cinema_language_tip_seen='1' to hide the tip. To retest the tip, remove both keys and check the [data-testid=language-tip] rect against innerWidth. To check sticky, call window.scrollTo(0,600) on the Dashboard at 390 and read the mobile-topbar getBoundingClientRect().top (it should be 0)."
+}

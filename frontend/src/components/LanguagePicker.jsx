@@ -27,11 +27,11 @@ const SWITCH = { de: "Auf Deutsch wechseln", es: "Cambiar a español", fr: "Pass
 const systemLang = () => (typeof navigator !== "undefined" ? (navigator.language || "").slice(0, 2).toLowerCase() : "");
 
 // First-launch bubble pointing at the flag; offers the system language in one click
-const LanguageTip = ({ onClose }) => {
+const LanguageTip = ({ onClose, align }) => {
   const sys = systemLang() === "ua" ? "uk" : systemLang();
   return (
-    <div role="dialog" className="absolute left-0 top-full mt-2 z-50 w-64 rounded-lg border border-primary/40 bg-popover p-3 shadow-xl oc-chip-in" data-testid="language-tip">
-      <span className="absolute -top-1.5 left-3 w-3 h-3 rotate-45 bg-popover border-l border-t border-primary/40" />
+    <div role="dialog" className={"absolute top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] " + (align === "right" ? "right-0" : "left-0") + " rounded-lg border border-primary/40 bg-popover p-3 shadow-xl oc-chip-in"} data-testid="language-tip">
+      <span className={"absolute -top-1.5 w-3 " + (align === "right" ? "right-3" : "left-3") + " h-3 rotate-45 bg-popover border-l border-t border-primary/40"} />
       <button type="button" onClick={onClose} className="absolute right-1.5 top-1.5 p-1 text-muted-foreground hover:text-foreground" aria-label={t("Close")} data-testid="language-tip-close"><X className="w-3.5 h-3.5" /></button>
       <p className="text-sm font-semibold pr-5">{t("Choose your language here")}</p>
       <p className="text-[11px] text-muted-foreground mt-0.5">Sprache · Idioma · Langue · Мова</p>
@@ -48,7 +48,7 @@ const LanguageTip = ({ onClose }) => {
   );
 };
 
-export const LanguagePicker = ({ compact }) => {
+export const LanguagePicker = ({ compact, tipAlign }) => {
   const cur = LANGUAGES.find((l) => l.code === currentLanguage);
   const [tip, setTip] = useState(() => !hasChosenLanguage && !localStorage.getItem(TIP_KEY));
   const closeTip = () => { localStorage.setItem(TIP_KEY, "1"); setTip(false); };
@@ -74,7 +74,7 @@ export const LanguagePicker = ({ compact }) => {
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
-    {tip && <LanguageTip onClose={closeTip} />}
+    {tip && <LanguageTip onClose={closeTip} align={tipAlign} />}
     </div>
   );
 };
