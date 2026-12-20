@@ -1532,5 +1532,6 @@ const uk = {
   "Couldn't open the User Guide. Install a PDF viewer, or visit the website to download it.": "Не вдалося відкрити Керівництво користувача. Встанови PDF-програвач або відвідай сайт, щоб завантажити.",
   "Opening the User Guide…": "Відкриваю Керівництво користувача…",
   "You're offline — opened the copy of the User Guide saved with the app": "Ти офлайн — відкрив копію Керівництва, збережену з додатком",
+  "Menu": "Меню",
 };
 export default uk;

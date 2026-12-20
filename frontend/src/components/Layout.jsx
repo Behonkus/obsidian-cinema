@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, Suspense } from "react";
 import { t } from "@/lib/i18n";
 import { LanguagePicker } from "@/components/LanguagePicker";
-import { Outlet, NavLink, useNavigate, useSearchParams } from "react-router-dom";
+import { Outlet, NavLink, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { openUserGuide } from "@/lib/userGuide";
 import { 
@@ -305,7 +305,7 @@ function FreeTierBadge() {
 }
 
 
-const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onResetWidth }) => {
+const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onResetWidth, mobile, open, onClose }) => {
   const navigate = useNavigate();
   const { user, logout, isPro } = useAuth();
   const { isPro: isLicensePro } = useLicense();
@@ -342,9 +342,9 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
   return (
     <motion.aside
       initial={false}
-      animate={{ width: collapsed ? 80 : width }}
+      animate={mobile ? { width, x: open ? 0 : -width - 16 } : { width: collapsed ? 80 : width, x: 0 }}
       transition={{ duration: dragging ? 0 : 0.3, ease: "easeInOut" }}
-      className="fixed left-0 top-0 h-full bg-background/60 backdrop-blur-2xl border-r border-border z-50 flex flex-col py-6"
+      className={"fixed left-0 top-0 h-full backdrop-blur-2xl border-r border-border z-50 flex flex-col py-6 overflow-y-auto " + (mobile ? "bg-background/95" : "bg-background/60")}
       data-testid="sidebar"
     >
       {!collapsed && desktopMode && (
@@ -377,7 +377,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
                 </h1>
                 <p className="text-xs text-muted-foreground -mt-1">Cinema</p>
               </div>
-              <div className="ml-auto"><LanguagePicker /></div>
+              {!mobile && <div className="ml-auto"><LanguagePicker /></div>}
             </motion.div>
           )}
         </AnimatePresence>
@@ -385,11 +385,11 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
         <Button
           variant="ghost"
           size="icon"
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={() => (mobile ? onClose() : setCollapsed(!collapsed))}
           className="hover:bg-white/5 text-muted-foreground hover:text-white"
           data-testid="toggle-sidebar-btn"
         >
-          {collapsed ? <Menu className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+          {mobile ? <X className="w-5 h-5" /> : collapsed ? <Menu className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
         </Button>
       </div>
 
@@ -617,18 +617,46 @@ export default function Layout() {
   const resizable = useSidebarWidth();
   // Adjustable sidebar width is a desktop-app feature; the website keeps the standard width
   const sb = desktopMode ? resizable : { ...resizable, width: SIDEBAR_DEFAULT, dragging: false };
-  const sideW = sidebarCollapsed ? 80 : sb.width;
+  // Phones on the website: the sidebar slides in over the page instead of taking up its width
+  const [phone, setPhone] = useState(() => !desktopMode && typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  useEffect(() => {
+    if (desktopMode) return undefined;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e) => { setPhone(e.matches); setMenuOpen(false); };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [desktopMode]);
+  useEffect(() => { setMenuOpen(false); }, [location.pathname, location.search]);
+  const collapsed = phone ? false : sidebarCollapsed;
+  const sideW = phone ? 0 : sidebarCollapsed ? 80 : sb.width;
 
   return (
     <div className={'min-h-screen bg-background' + (desktopMode ? ' pb-7' : '')}>
-      <Sidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} width={sb.width} dragging={sb.dragging} onResizeStart={sb.start} onResetWidth={sb.reset} />
+      <Sidebar collapsed={collapsed} setCollapsed={setSidebarCollapsed} width={phone ? Math.min(sb.width, 288) : sb.width} dragging={sb.dragging} onResizeStart={sb.start} onResetWidth={sb.reset}
+        mobile={phone} open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <AnimatePresence>
+        {phone && menuOpen && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" data-testid="mobile-menu-backdrop" />
+        )}
+      </AnimatePresence>
       
       <motion.main
         initial={false}
         animate={{ marginLeft: sideW }}
         transition={{ duration: sb.dragging ? 0 : 0.3, ease: "easeInOut" }}
-        className="min-h-screen"
+        className="min-h-screen min-w-0 overflow-x-hidden"
       >
+        {phone && (
+          <div className="sticky top-0 z-30 flex items-center gap-3 px-4 h-14 border-b border-border bg-background/90 backdrop-blur-xl" data-testid="mobile-topbar">
+            <Button variant="ghost" size="icon" onClick={() => setMenuOpen(true)} aria-label={t("Menu")} data-testid="mobile-menu-btn"><Menu className="w-5 h-5" /></Button>
+            <Film className="w-5 h-5 text-primary" />
+            <span className="font-bold font-[Outfit] tracking-tight">Obsidian Cinema</span>
+            <div className="ml-auto"><LanguagePicker /></div>
+          </div>
+        )}
         <NewsBanner />
         <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-sm text-muted-foreground" data-testid="page-loading">Loading…</div>}>
           <Outlet context={{ sidebarCollapsed }} />

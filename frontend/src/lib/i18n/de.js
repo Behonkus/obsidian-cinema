@@ -1532,5 +1532,6 @@ const de = {
   "Couldn't open the User Guide. Install a PDF viewer, or visit the website to download it.": "Konnte das Benutzerhandbuch nicht öffnen. Installiere einen PDF-Viewer oder lade es von der Website herunter.",
   "Opening the User Guide…": "Benutzerhandbuch wird geöffnet…",
   "You're offline — opened the copy of the User Guide saved with the app": "Du bist offline – die mit der App gespeicherte Kopie des Benutzerhandbuchs wurde geöffnet",
+  "Menu": "Menü",
 };
 export default de;
