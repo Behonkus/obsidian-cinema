@@ -3237,7 +3237,7 @@ export default function LocalLibraryPage() {
                             setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, year: parsed } : m));
                             setSelectedMovie(prev => ({ ...prev, year: parsed }));
                             setEditingYear(false);
-                            toast.success(parsed ? tr('Year updated to {y}', { y: parsed }) : tr('Year removed'));
+                            toast.success(parsed ? tr('Year updated to {y}', { y: String(parsed) }) : tr('Year removed'));
                           }
                           if (e.key === 'Escape') setEditingYear(false);
                         }}
@@ -3259,7 +3259,7 @@ export default function LocalLibraryPage() {
                           setMovies(prev => prev.map(m => m.id === selectedMovie.id ? { ...m, year: parsed } : m));
                           setSelectedMovie(prev => ({ ...prev, year: parsed }));
                           setEditingYear(false);
-                          toast.success(parsed ? tr('Year updated to {y}', { y: parsed }) : tr('Year removed'));
+                          toast.success(parsed ? tr('Year updated to {y}', { y: String(parsed) }) : tr('Year removed'));
                         }}
                         data-testid="confirm-year-btn"
                       >

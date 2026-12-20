@@ -53,6 +53,7 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import PdfExportDialog from "@/components/PdfExportDialog";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -106,7 +107,7 @@ export default function CollectionsPage() {
       }
     } catch (err) {
       console.error("Failed to load collections:", err);
-      toast.error("Failed to load collections");
+      toast.error(tr("Failed to load collections"));
     } finally {
       setLoading(false);
     }
@@ -119,7 +120,7 @@ export default function CollectionsPage() {
 
   const handleCreateCollection = async () => {
     if (!newName.trim()) {
-      toast.error("Please enter a collection name");
+      toast.error(tr("Please enter a collection name"));
       return;
     }
 
@@ -128,14 +129,14 @@ export default function CollectionsPage() {
       if (isElectron()) {
         const col = { id: Date.now().toString(), name: newName.trim(), description: newDescription.trim() || null, color: newColor, movie_ids: [], created_at: Date.now() };
         saveLocalCollections([...collections, col]);
-        toast.success("Collection created!");
+        toast.success(tr("Collection created!"));
       } else {
         await axios.post(`${API}/collections`, {
           name: newName.trim(),
           description: newDescription.trim() || null,
           color: newColor,
         }, { withCredentials: true });
-        toast.success("Collection created!");
+        toast.success(tr("Collection created!"));
         loadCollections();
       }
       setNewName("");
@@ -147,12 +148,12 @@ export default function CollectionsPage() {
         toast.error(err.response.data.detail, {
           duration: 8000,
           action: {
-            label: "Upgrade",
+            label: tr("Upgrade"),
             onClick: () => window.location.href = "/upgrade"
           }
         });
       } else {
-        toast.error("Failed to create collection");
+        toast.error(tr("Failed to create collection"));
       }
     } finally {
       setIsSaving(false);
@@ -166,20 +167,20 @@ export default function CollectionsPage() {
     try {
       if (isElectron()) {
         saveLocalCollections(collections.map(c => c.id === editingCollection.id ? { ...c, name: newName.trim(), description: newDescription.trim() || null, color: newColor } : c));
-        toast.success("Collection updated!");
+        toast.success(tr("Collection updated!"));
       } else {
         await axios.put(`${API}/collections/${editingCollection.id}`, {
           name: newName.trim(),
           description: newDescription.trim() || null,
           color: newColor,
         });
-        toast.success("Collection updated!");
+        toast.success(tr("Collection updated!"));
         loadCollections();
       }
       setIsEditDialogOpen(false);
       setEditingCollection(null);
     } catch (err) {
-      toast.error("Failed to update collection");
+      toast.error(tr("Failed to update collection"));
     } finally {
       setIsSaving(false);
     }
@@ -189,14 +190,14 @@ export default function CollectionsPage() {
     try {
       if (isElectron()) {
         saveLocalCollections(collections.filter(c => c.id !== id));
-        toast.success("Collection deleted");
+        toast.success(tr("Collection deleted"));
       } else {
         await axios.delete(`${API}/collections/${id}`);
-        toast.success("Collection deleted");
+        toast.success(tr("Collection deleted"));
         loadCollections();
       }
     } catch (err) {
-      toast.error("Failed to delete collection");
+      toast.error(tr("Failed to delete collection"));
     }
   };
 
@@ -234,10 +235,10 @@ export default function CollectionsPage() {
         >
           <div>
             <h1 className="text-4xl md:text-5xl font-bold font-[Outfit] tracking-tight text-foreground">
-              Collections
+              {tr("Collections")}
             </h1>
             <p className="text-muted-foreground mt-1">
-              Organize your movies into custom playlists
+              {tr("Organize your movies into custom playlists")}
             </p>
           </div>
           
@@ -248,22 +249,22 @@ export default function CollectionsPage() {
                 data-testid="create-collection-btn"
               >
                 <Plus className="w-4 h-4 mr-2" />
-                New Collection
+                {tr("New Collection")}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Create Collection</DialogTitle>
+                <DialogTitle>{tr("Create Collection")}</DialogTitle>
                 <DialogDescription>
-                  Create a new collection to group your movies together.
+                  {tr("Create a new collection to group your movies together.")}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="name">{tr("Name")}</Label>
                   <Input
                     id="name"
-                    placeholder="e.g., Marvel Movies, Movie Night"
+                    placeholder={tr("e.g., Marvel Movies, Movie Night")}
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     className="mt-1.5"
@@ -271,10 +272,10 @@ export default function CollectionsPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="description">Description (optional)</Label>
+                  <Label htmlFor="description">{tr("Description (optional)")}</Label>
                   <Textarea
                     id="description"
-                    placeholder="What's this collection about?"
+                    placeholder={tr("What's this collection about?")}
                     value={newDescription}
                     onChange={(e) => setNewDescription(e.target.value)}
                     className="mt-1.5"
@@ -282,7 +283,7 @@ export default function CollectionsPage() {
                   />
                 </div>
                 <div>
-                  <Label>Color</Label>
+                  <Label>{tr("Color")}</Label>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {COLORS.map((color) => (
                       <button
@@ -301,7 +302,7 @@ export default function CollectionsPage() {
               </div>
               <DialogFooter>
                 <Button variant="ghost" onClick={() => setIsAddDialogOpen(false)}>
-                  Cancel
+                  {tr("Cancel")}
                 </Button>
                 <Button
                   onClick={handleCreateCollection}
@@ -314,7 +315,7 @@ export default function CollectionsPage() {
                   ) : (
                     <Plus className="w-4 h-4 mr-2" />
                   )}
-                  Create
+                  {tr("Create")}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -333,17 +334,17 @@ export default function CollectionsPage() {
             <FolderHeart className="w-8 h-8 text-primary" />
           </div>
           <h3 className="text-xl font-semibold text-foreground mb-2">
-            No Collections Yet
+            {tr("No Collections Yet")}
           </h3>
           <p className="text-muted-foreground max-w-md mb-6">
-            Create your first collection to start organizing your movies.
+            {tr("Create your first collection to start organizing your movies.")}
           </p>
           <Button
             className="bg-primary hover:bg-primary/90 rounded-full px-6"
             onClick={() => setIsAddDialogOpen(true)}
           >
             <Plus className="w-4 h-4 mr-2" />
-            Create Collection
+            {tr("Create Collection")}
           </Button>
         </motion.div>
       ) : (
@@ -395,7 +396,7 @@ export default function CollectionsPage() {
                             openEditDialog(collection);
                           }}>
                             <Edit2 className="w-4 h-4 mr-2" />
-                            Edit
+                            {tr("Edit")}
                           </DropdownMenuItem>
                           <DropdownMenuItem 
                             className="text-destructive"
@@ -405,7 +406,7 @@ export default function CollectionsPage() {
                             }}
                           >
                             <Trash2 className="w-4 h-4 mr-2" />
-                            Delete
+                            {tr("Delete")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={(e) => {
@@ -418,7 +419,7 @@ export default function CollectionsPage() {
                             }}
                           >
                             <FileDown className="w-4 h-4 mr-2" />
-                            Export PDF
+                            {tr("Export PDF")}
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -441,14 +442,14 @@ export default function CollectionsPage() {
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Collection</DialogTitle>
+            <DialogTitle>{tr("Edit Collection")}</DialogTitle>
             <DialogDescription>
-              Update your collection details.
+              {tr("Update your collection details.")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <Label htmlFor="edit-name">Name</Label>
+              <Label htmlFor="edit-name">{tr("Name")}</Label>
               <Input
                 id="edit-name"
                 value={newName}
@@ -457,7 +458,7 @@ export default function CollectionsPage() {
               />
             </div>
             <div>
-              <Label htmlFor="edit-description">Description</Label>
+              <Label htmlFor="edit-description">{tr("Description")}</Label>
               <Textarea
                 id="edit-description"
                 value={newDescription}
@@ -466,7 +467,7 @@ export default function CollectionsPage() {
               />
             </div>
             <div>
-              <Label>Color</Label>
+              <Label>{tr("Color")}</Label>
               <div className="flex flex-wrap gap-2 mt-2">
                 {COLORS.map((color) => (
                   <button
@@ -485,7 +486,7 @@ export default function CollectionsPage() {
           </div>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setIsEditDialogOpen(false)}>
-              Cancel
+              {tr("Cancel")}
             </Button>
             <Button
               onClick={handleEditCollection}
@@ -497,7 +498,7 @@ export default function CollectionsPage() {
               ) : (
                 <Edit2 className="w-4 h-4 mr-2" />
               )}
-              Save
+              {tr("Save")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -507,14 +508,14 @@ export default function CollectionsPage() {
       <AlertDialog open={!!deletingCollection} onOpenChange={(open) => !open && setDeletingCollection(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Collection?</AlertDialogTitle>
+            <AlertDialogTitle>{tr("Delete Collection?")}</AlertDialogTitle>
             <AlertDialogDescription>
               This will delete the collection "{deletingCollection?.name}". 
               Movies will not be deleted, only removed from this collection.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{tr("Cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 handleDeleteCollection(deletingCollection?.id);
@@ -523,7 +524,7 @@ export default function CollectionsPage() {
               className="bg-destructive hover:bg-destructive/90"
               data-testid="confirm-delete-collection-btn"
             >
-              Delete
+              {tr("Delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

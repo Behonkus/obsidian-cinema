@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only retest of the iteration_63 leftovers. Browser runs covered de, uk and en with the iter62 harness plus the new /app/tests/i18n_iter64_retest.py (extras3). A node check (/app/tests/i18n_iter64_trnword.mjs) covered trnWord, 'Only {n} movies' and 'Need at least 2 movies' in en/de/es/fr/uk. PASSING: (1) The rarest decade card is plural aware: de 'Nur 2 Filme', uk 'Лише 2 фільми', en 'Only 2 movies'. The node check gives correct forms for 1/2/5/21 (uk фільм/фільми/фільмів/фільм). (2) The Binge Clock unit words are plural aware: uk '1 068 годин · 44,5 дня · 6,4 тижня · 1,5 місяця', de '1.068 Stunden · 44,5 Tage · 6,4 Wochen · 1,5 Monate', en '1,068 hours · 44.5 days'. Node check: en 1 hour/2 hours, 1 day/2 days; uk 1 година/2 години/5 годин/21 година. (3) CountUp values are correct and localized. (4) 'Need at least 2 movies' is translated in every dictionary (de 'Mindestens 2 Filme nötig', uk 'Потрібно щонайменше 2 фільми'). (5) The Year removed toast is translated (de 'Jahr entfernt', uk 'Рік видалено'). (6) num1 ratings work: Lobby banner '8,0' / '9,0' (de/uk) vs '8.0' (en), detail '★ 9,0', Filmography dialog '★ 7,0 / ★ 8,4' (de/uk). (7) Library Growth axis labels are localized: de 'Jan 70 / Dez 26', uk 'січ. 70 / груд. 26', en 'Jan 70 / Dec 26'. (8) Stats, Library, Lobby and Filmography had no page errors in en/de/uk. NEW BUG: the Year updated toast formats the year as a grouped number in every language: en 'Year updated to 1,999', de 'Jahr auf 1.999 aktualisiert', uk 'Рік оновлено на 1 999'. STILL ENGLISH: the alphabet coverage tile tooltip (FunStats:296) reads 'A: 0 movies' / 'F: 21 movies' in de/uk because the '{n} movies' / 'movie' / 'movies' keys are in no dictionary. NEW FINDING: the whole Collections page (desktop route #/collections) is untranslated in de: 'Collections', 'Organize your movies into custom playlists', 'No Collections Yet', 'New Collection', 'Create Collection'. CollectionsPage.jsx has zero tr() calls.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LocalLibraryPage.jsx:3240 and :3262 Year updated toast", "issue": "tr('Year updated to {y}', { y: parsed }) passes a number, and t() runs toLocaleString on numeric vars. The result is 'Year updated to 1,999' (en), 'Jahr auf 1.999 aktualisiert' (de) and 'Рік оновлено на 1 999' (uk). This is a regression for English. Fix: { y: String(parsed) }.", "selector": "[data-testid=confirm-year-btn]", "priority": "MEDIUM"},
+      {"component": "FunStats.jsx:296 alphabet tile tooltip", "issue": "trn(count,'movie','movies') falls back to English because no dictionary or plurals entry exists for '{n} movies' / 'movie' / 'movies'. de/uk show 'A: 0 movies' and 'F: 21 movies'. Add a '{n} movies' plural key, or reuse the existing '{n} films' key.", "selector": "[data-testid^=alpha-]", "priority": "LOW"},
+      {"component": "CollectionsPage.jsx (#/collections)", "issue": "The entire page is hardcoded English with no tr() calls. In de: 'Collections', 'Organize your movies into custom playlists', 'No Collections Yet', 'Create your first collection…', 'New Collection', 'Create Collection'. The sidebar entry is translated ('Sammlungen'), which makes the gap obvious.", "selector": "#/collections", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Stats (de/uk)", "issues": ["Decade labels '1980s/1990s/2000s' on the decade chart and the rarest decade card are not localized (de would be '1980er'). Low priority.", "'Binge Clock' stays in English. This is known and accepted."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_iter62_plurals_numbers.py", "/app/tests/i18n_iter64_retest.py", "/app/tests/i18n_iter64_trnword.mjs", "/app/tests/i18n_iter63_plural_sanity.mjs"],
+  "action_items": [
+    "LocalLibraryPage.jsx:3240/3262: pass the year as a string (y: String(parsed)) so the toast shows '1999', not '1,999' / '1.999' / '1 999'",
+    "FunStats.jsx:296: add a '{n} movies' entry to plurals.js for each language, or use trn(count,'film','films'), so the alphabet tooltip is translated",
+    "Wrap CollectionsPage.jsx strings in tr() and add de/es/fr/uk entries",
+    "Optional: also check other zero-tr desktop components (MovieDetailModal.jsx 'Find Poster', 'File Path', 'Add to Collection'; DirectoriesPage.jsx 'Import Movie Files', 'Add Directory') if they can be reached in desktop mode"
+  ],
+  "critical_code_review_comments": [
+    "t() formats every numeric var with toLocaleString. Any year, ID or code passed as a number gets grouping separators. Pass strings for non-quantity numbers, or exempt keys like y/year.",
+    "trnWord strips n.toLocaleString() from the trn output, which relies on the formatted number being an exact substring. That holds today, but a translation that writes the number differently would break it. A dedicated '{n}'-less word form would be more robust."
+  ],
+  "updated_files": ["/app/tests/i18n_iter64_retest.py", "/app/tests/i18n_iter64_trnword.mjs"],
+  "success_rate": {"backend": "N/A", "frontend": "85% (all 6 requested retest items pass except the Year updated toast number format; alphabet tooltip still English; new Collections page finding)"},
+  "test_credentials": "Not needed (desktop mode is simulated via the electronAPI proxy in INIT)",
+  "seed_data_creation": "None. The library is mocked in sessionStorage via the init script, and TMDB is mocked via page.route.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use g={'page':page,'LANG':'de'}, exec the iter62 harness, then exec /app/tests/i18n_iter64_retest.py and call await g['extras3'](). It covers the detail rating, the Year toast, Filmography, the Lobby banner, the Stats rarest decade, the Binge Clock, the alpha tooltips and the axis ticks. Run one language per browser_automation call. The library detail is not role=dialog, so use body text. Run node /app/tests/i18n_iter64_trnword.mjs for the static plural checks of trnWord, 'Only {n} movies' and the tooltip."
+}

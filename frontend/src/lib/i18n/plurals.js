@@ -46,7 +46,7 @@ const plurals = {
    "other": "Full effects, lighter above {n} titles"
   },
   "Genres fetched for {n} movies": {
-   "one": "Genre fetched for {n} movie",
+   "one": "Genres fetched for {n} movie",
    "other": "Genres fetched for {n} movies"
   },
   "Longest ({n} chars)": {
@@ -149,6 +149,10 @@ const plurals = {
    "one": "{n} month",
    "other": "{n} months"
   },
+  "{n} movies": {
+   "one": "{n} movie",
+   "other": "{n} movies"
+  },
   "{n} movies at ~88 min avg": {
    "one": "{n} movie at ~88 min avg",
    "other": "{n} movies at ~88 min avg"
@@ -220,11 +224,11 @@ const plurals = {
    "other": "Volle Effekte, leichter über {n} Titeln"
   },
   "Genres fetched for {n} movies": {
-   "one": "Genre für {n} Film abgerufen",
+   "one": "Genres für {n} Film abgerufen",
    "other": "Genres für {n} Filme abgerufen"
   },
   "Merged {n} multi-part titles into single cards": {
-   "one": "{n} Mehrteiler zu einzelner Karte vereint",
+   "one": "{n} Mehrteiler zu einer Karte vereint",
    "other": "{n} Mehrteiler zu einzelnen Karten vereint"
   },
   "Mix in a \"Coming Soon\" card for the {n} titles added this week, after every three posters": {
@@ -286,6 +290,10 @@ const plurals = {
   "{n} months": {
    "one": "{n} Monat",
    "other": "{n} Monate"
+  },
+  "{n} movies": {
+   "one": "{n} Film",
+   "other": "{n} Filme"
   },
   "{n} movies at ~88 min avg": {
    "one": "{n} Film je ca. 88 Min. Schnitt",
@@ -468,6 +476,10 @@ const plurals = {
   "{n} months": {
    "one": "{n} mes",
    "other": "{n} meses"
+  },
+  "{n} movies": {
+   "one": "{n} película",
+   "other": "{n} películas"
   },
   "{n} movies at ~88 min avg": {
    "one": "{n} película de ~88 min de media",
@@ -663,6 +675,10 @@ const plurals = {
    "one": "{n} heure",
    "other": "{n} heures"
   },
+  "{n} movies": {
+   "one": "{n} film",
+   "other": "{n} films"
+  },
   "{n} movies at ~88 min avg": {
    "one": "{n} film · ~88 min de moyenne",
    "other": "{n} films · ~88 min de moyenne"
@@ -745,7 +761,7 @@ const plurals = {
    "one": "Зняв(ла) {n} фільм у твоїй бібліотеці",
    "few": "Зняв(ла) {n} фільми у твоїй бібліотеці",
    "many": "Зняв(ла) {n} фільмів у твоїй бібліотеці",
-   "other": "Зняв(ла) {n} фільма у твоїй бібліотеці"
+   "other": "Зняв(ла) {n} фільму у твоїй бібліотеці"
   },
   "Folders skipped: {n}": {
    "one": "Пропущено папку: {n}",
@@ -780,14 +796,14 @@ const plurals = {
   "Merged {n} multi-part titles into single cards": {
    "one": "Обʼєднано {n} багаточастинну назву в одну картку",
    "few": "Обʼєднано {n} багаточастинні назви в одні картки",
-   "many": "Обʼєднано {n} багаточастинних назв у одні картки",
+   "many": "Обʼєднано {n} багаточастинних назв в одні картки",
    "other": "Обʼєднано {n} багаточастинної назви в одну картку"
   },
   "Mix in a \"Coming Soon\" card for the {n} titles added this week, after every three posters": {
-   "one": "Додавай картку «​Скоро» для {n} назви цього тижня після кожних трьох постерів",
-   "few": "Додавай картку «​Скоро» для {n} назв цього тижня після кожних трьох постерів",
-   "many": "Додавай картку «​Скоро» для {n} назв цього тижня після кожних трьох постерів",
-   "other": "Додавай картку «​Скоро» для {n} назви цього тижня після кожних трьох постерів"
+   "one": "Додавай картку «Скоро» для {n} назви цього тижня після кожних трьох постерів",
+   "few": "Додавай картку «Скоро» для {n} назв цього тижня після кожних трьох постерів",
+   "many": "Додавай картку «Скоро» для {n} назв цього тижня після кожних трьох постерів",
+   "other": "Додавай картку «Скоро» для {n} назви цього тижня після кожних трьох постерів"
   },
   "Moved {n} titles to {label}": {
    "one": "Переміщено {n} назву у {label}",
@@ -799,7 +815,7 @@ const plurals = {
    "one": "Лише {n} фільм",
    "few": "Лише {n} фільми",
    "many": "Лише {n} фільмів",
-   "other": "Лише {n} фільма"
+   "other": "Лише {n} фільму"
   },
   "Removed {n} titles from your library": {
    "one": "Видалено {n} назву з бібліотеки",
@@ -811,7 +827,7 @@ const plurals = {
    "one": "Перейменовано файл: {n}",
    "few": "Перейменовано файли: {n}",
    "many": "Перейменовано файлів: {n}",
-   "other": "Перейменовано файла: {n}"
+   "other": "Перейменовано файли: {n}"
   },
   "Shortest ({n} chars)": {
    "one": "Найкоротше ({n} символ)",
@@ -823,7 +839,7 @@ const plurals = {
    "one": "Показати всі {n} фільм",
    "few": "Показати всі {n} фільми",
    "many": "Показати всі {n} фільмів",
-   "other": "Показати всі {n} фільма"
+   "other": "Показати всі {n} фільму"
   },
   "Split into {n} separate cards": {
    "one": "Розділити на {n} окрему картку",
@@ -871,7 +887,7 @@ const plurals = {
    "one": "{n} назва файлу має",
    "few": "{n} назви файлів мають",
    "many": "{n} назв файлів мають",
-   "other": "{n} назви файлів мають"
+   "other": "{n} назви файлу мають"
   },
   "{n} files": {
    "one": "{n} файл",
@@ -889,7 +905,7 @@ const plurals = {
    "one": "{n} фільм",
    "few": "{n} фільми",
    "many": "{n} фільмів",
-   "other": "{n} фільма"
+   "other": "{n} фільму"
   },
   "{n} folder": {
    "one": "{n} папка",
@@ -921,23 +937,29 @@ const plurals = {
    "many": "{n} міс",
    "other": "{n} місяця"
   },
+  "{n} movies": {
+   "one": "{n} фільм",
+   "few": "{n} фільми",
+   "many": "{n} фільмів",
+   "other": "{n} фільму"
+  },
   "{n} movies at ~88 min avg": {
    "one": "{n} фільм по ~88 хв в середньому",
    "few": "{n} фільми по ~88 хв в середньому",
    "many": "{n} фільмів по ~88 хв в середньому",
-   "other": "{n} фільма по ~88 хв в середньому"
+   "other": "{n} фільму по ~88 хв в середньому"
   },
   "{n} movies organized": {
    "one": "{n} фільм впорядковано",
    "few": "{n} фільми впорядковано",
    "many": "{n} фільмів впорядковано",
-   "other": "{n} фільма впорядковано"
+   "other": "{n} фільму впорядковано"
   },
   "{n} movies remaining": {
    "one": "залишився фільм: {n}",
    "few": "залишилось фільми: {n}",
    "many": "залишилось фільмів: {n}",
-   "other": "залишилось фільма: {n}"
+   "other": "залишилось фільму: {n}"
   },
   "{n} posters cached locally": {
    "one": "{n} постер збережено локально",

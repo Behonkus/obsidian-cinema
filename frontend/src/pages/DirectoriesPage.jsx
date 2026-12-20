@@ -51,6 +51,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import axios from "axios";
 import DirectoryBrowser from "@/components/DirectoryBrowser";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -101,7 +102,7 @@ export default function DirectoriesPage() {
       setMovies(moviesRes.data);
     } catch (err) {
       console.error("Failed to load directories:", err);
-      toast.error("Failed to load directories");
+      toast.error(tr("Failed to load directories"));
     } finally {
       setLoading(false);
     }
@@ -119,7 +120,7 @@ export default function DirectoriesPage() {
         toast.warning(response.data.limit_message, {
           duration: 8000,
           action: {
-            label: "Upgrade",
+            label: tr("Upgrade"),
             onClick: () => window.location.href = "/upgrade"
           }
         });
@@ -132,12 +133,12 @@ export default function DirectoriesPage() {
       if (err.response?.status === 403) {
         toast.error(err.response.data.detail, {
           action: {
-            label: "Upgrade",
+            label: tr("Upgrade"),
             onClick: () => window.location.href = "/upgrade"
           }
         });
       } else {
-        toast.error("Failed to scan directory. Make sure the path is accessible.");
+        toast.error(tr("Failed to scan directory. Make sure the path is accessible."));
       }
     } finally {
       setScanningDirId(null);
@@ -156,7 +157,7 @@ export default function DirectoriesPage() {
         toast.warning(response.data.limit_message, {
           duration: 8000,
           action: {
-            label: "Upgrade",
+            label: tr("Upgrade"),
             onClick: () => window.location.href = "/upgrade"
           }
         });
@@ -169,12 +170,12 @@ export default function DirectoriesPage() {
       if (err.response?.status === 403) {
         toast.error(err.response.data.detail, {
           action: {
-            label: "Upgrade",
+            label: tr("Upgrade"),
             onClick: () => window.location.href = "/upgrade"
           }
         });
       } else {
-        toast.error("Failed to scan directories");
+        toast.error(tr("Failed to scan directories"));
       }
     } finally {
       setIsScanningAll(false);
@@ -192,7 +193,7 @@ export default function DirectoriesPage() {
 
   const handleAddDirectory = async () => {
     if (!newDirPath.trim()) {
-      toast.error("Please enter a directory path");
+      toast.error(tr("Please enter a directory path"));
       return;
     }
 
@@ -202,16 +203,16 @@ export default function DirectoriesPage() {
         path: newDirPath.trim(),
         name: newDirName.trim() || undefined,
       });
-      toast.success("Directory added successfully");
+      toast.success(tr("Directory added successfully"));
       setNewDirPath("");
       setNewDirName("");
       setIsAddDialogOpen(false);
       loadData();
     } catch (err) {
       if (err.response?.status === 400) {
-        toast.error("Directory already exists");
+        toast.error(tr("Directory already exists"));
       } else {
-        toast.error("Failed to add directory");
+        toast.error(tr("Failed to add directory"));
       }
     } finally {
       setIsAdding(false);
@@ -221,16 +222,16 @@ export default function DirectoriesPage() {
   const handleDeleteDirectory = async (id) => {
     try {
       await axios.delete(`${API}/directories/${id}`);
-      toast.success("Directory deleted");
+      toast.success(tr("Directory deleted"));
       loadData();
     } catch (err) {
-      toast.error("Failed to delete directory");
+      toast.error(tr("Failed to delete directory"));
     }
   };
 
   const handleImportMovies = async () => {
     if (!importText.trim()) {
-      toast.error("Please enter movie file paths");
+      toast.error(tr("Please enter movie file paths"));
       return;
     }
 
@@ -238,7 +239,7 @@ export default function DirectoriesPage() {
     const lines = importText.trim().split('\n').filter(line => line.trim());
     
     if (directories.length === 0) {
-      toast.error("Please add a directory first");
+      toast.error(tr("Please add a directory first"));
       return;
     }
 
@@ -273,7 +274,7 @@ export default function DirectoriesPage() {
     }
 
     if (moviesToAdd.length === 0) {
-      toast.error("No valid video files found in input");
+      toast.error(tr("No valid video files found in input"));
       return;
     }
 
@@ -288,7 +289,7 @@ export default function DirectoriesPage() {
         toast.warning(response.data.limit_message, {
           duration: 8000,
           action: {
-            label: "Upgrade",
+            label: tr("Upgrade"),
             onClick: () => window.location.href = "/upgrade"
           }
         });
@@ -303,12 +304,12 @@ export default function DirectoriesPage() {
       if (err.response?.status === 403) {
         toast.error(err.response.data.detail, {
           action: {
-            label: "Upgrade",
+            label: tr("Upgrade"),
             onClick: () => window.location.href = "/upgrade"
           }
         });
       } else {
-        toast.error("Failed to import movies");
+        toast.error(tr("Failed to import movies"));
       }
     } finally {
       setIsImporting(false);
@@ -351,7 +352,7 @@ export default function DirectoriesPage() {
         >
           <div>
             <h1 className="text-4xl md:text-5xl font-bold font-[Outfit] tracking-tight text-foreground">
-              Directories
+              {tr("Directories")}
             </h1>
             <p className="text-muted-foreground mt-1">
               Manage your movie directories (local & network)
@@ -369,7 +370,7 @@ export default function DirectoriesPage() {
                 data-testid="scan-all-btn"
               >
                 <FolderSearch className={`w-4 h-4 mr-2 ${isScanningAll ? "animate-spin" : ""}`} />
-                {isScanningAll ? "Scanning..." : "Scan All"}
+                {isScanningAll ? tr("Scanning...") : tr("Scan All")}
               </Button>
             )}
             
@@ -382,19 +383,19 @@ export default function DirectoriesPage() {
                   data-testid="import-movies-btn"
                 >
                   <Upload className="w-4 h-4 mr-2" />
-                  Import Movies
+                  {tr("Import Movies")}
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle>Import Movie Files</DialogTitle>
+                  <DialogTitle>{tr("Import Movie Files")}</DialogTitle>
                   <DialogDescription>
-                    Paste file paths (one per line). Since this is a web app, enter the full paths to your movie files.
+                    {tr("Paste file paths (one per line). Since this is a web app, enter the full paths to your movie files.")}
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label>File Paths</Label>
+                    <Label>{tr("File Paths")}</Label>
                     <Textarea
                       placeholder={`C:\\Movies\\Inception (2010).mkv\nD:\\Films\\The Matrix.mp4\n/home/user/movies/Avatar.mkv`}
                       value={importText}
@@ -412,7 +413,7 @@ export default function DirectoriesPage() {
                     variant="ghost"
                     onClick={() => setIsImportDialogOpen(false)}
                   >
-                    Cancel
+                    {tr("Cancel")}
                   </Button>
                   <Button
                     onClick={handleImportMovies}
@@ -425,7 +426,7 @@ export default function DirectoriesPage() {
                     ) : (
                       <Upload className="w-4 h-4 mr-2" />
                     )}
-                    Import
+                    {tr("Import")}
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -439,23 +440,23 @@ export default function DirectoriesPage() {
                   data-testid="add-directory-btn"
                 >
                   <Plus className="w-4 h-4 mr-2" />
-                  Add Directory
+                  {tr("Add Directory")}
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Add Directory</DialogTitle>
+                  <DialogTitle>{tr("Add Directory")}</DialogTitle>
                   <DialogDescription>
-                    Browse or enter the path to a directory containing movie files.
+                    {tr("Browse or enter the path to a directory containing movie files.")}
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label htmlFor="path">Directory Path</Label>
+                    <Label htmlFor="path">{tr("Directory Path")}</Label>
                     <div className="flex gap-2 mt-1.5">
                       <Input
                         id="path"
-                        placeholder="C:\Movies or \\server\share\movies"
+                        placeholder={tr("C:\\Movies or \\\\server\\share\\movies")}
                         value={newDirPath}
                         onChange={(e) => setNewDirPath(e.target.value)}
                         className="flex-1 font-mono text-sm"
@@ -468,19 +469,19 @@ export default function DirectoriesPage() {
                         data-testid="browse-btn"
                       >
                         <Search className="w-4 h-4 mr-2" />
-                        Browse
+                        {tr("Browse")}
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
                       Click Browse to select a folder, or type a path manually:<br />
-                      • Network: <code className="bg-secondary px-1 rounded">\\server\share\movies</code>
+                      • Network: <code className="bg-secondary px-1 rounded">{tr("\\\\server\\share\\movies")}</code>
                     </p>
                   </div>
                   <div>
-                    <Label htmlFor="name">Display Name (optional)</Label>
+                    <Label htmlFor="name">{tr("Display Name (optional)")}</Label>
                     <Input
                       id="name"
-                      placeholder="My Movies"
+                      placeholder={tr("My Movies")}
                       value={newDirName}
                       onChange={(e) => setNewDirName(e.target.value)}
                       className="mt-1.5"
@@ -493,7 +494,7 @@ export default function DirectoriesPage() {
                     variant="ghost"
                     onClick={() => setIsAddDialogOpen(false)}
                   >
-                    Cancel
+                    {tr("Cancel")}
                   </Button>
                   <Button
                     onClick={handleAddDirectory}
@@ -506,7 +507,7 @@ export default function DirectoriesPage() {
                     ) : (
                       <Plus className="w-4 h-4 mr-2" />
                     )}
-                    Add
+                    {tr("Add")}
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -525,7 +526,7 @@ export default function DirectoriesPage() {
           <Network className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm text-blue-200">
-              <strong>Network & Local Scanning:</strong> Add directories using local paths (C:\Movies) or network shares 
+              <strong>{tr("Network & Local Scanning:")}</strong> {tr("Add directories using local paths (C:\\Movies) or network shares")}
               (\\server\share\movies). Click "Scan" to automatically discover movie files. The server will recursively 
               scan all subdirectories.
             </p>
@@ -544,10 +545,10 @@ export default function DirectoriesPage() {
             <FolderOpen className="w-8 h-8 text-primary" />
           </div>
           <h3 className="text-xl font-semibold text-foreground mb-2">
-            No Directories
+            {tr("No Directories")}
           </h3>
           <p className="text-muted-foreground max-w-md">
-            Add your first directory to start organizing your movie collection.
+            {tr("Add your first directory to start organizing your movie collection.")}
           </p>
         </motion.div>
       ) : (
@@ -604,20 +605,20 @@ export default function DirectoriesPage() {
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Delete Directory?</AlertDialogTitle>
+                              <AlertDialogTitle>{tr("Delete Directory?")}</AlertDialogTitle>
                               <AlertDialogDescription>
                                 This will remove the directory and all associated movies from your library.
                                 The actual files will not be deleted.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogCancel>{tr("Cancel")}</AlertDialogCancel>
                               <AlertDialogAction
                                 onClick={() => handleDeleteDirectory(dir.id)}
                                 className="bg-destructive hover:bg-destructive/90"
                                 data-testid={`confirm-delete-btn-${dir.id}`}
                               >
-                                Delete
+                                {tr("Delete")}
                               </AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>
@@ -648,12 +649,12 @@ export default function DirectoriesPage() {
                         {scanningDirId === dir.id ? (
                           <>
                             <RefreshCw className="w-3 h-3 mr-1 animate-spin" />
-                            Scanning...
+                            {tr("Scanning...")}
                           </>
                         ) : (
                           <>
                             <FolderSearch className="w-3 h-3 mr-1" />
-                            Scan
+                            {tr("Scan")}
                           </>
                         )}
                       </Button>
@@ -674,7 +675,7 @@ export default function DirectoriesPage() {
           transition={{ delay: 0.3 }}
           className="mt-8"
         >
-          <h2 className="text-xl font-semibold mb-4">Recent Movies</h2>
+          <h2 className="text-xl font-semibold mb-4">{tr("Recent Movies")}</h2>
           <ScrollArea className="h-64">
             <div className="space-y-2">
               {movies.slice(0, 20).map((movie) => (
@@ -691,11 +692,11 @@ export default function DirectoriesPage() {
                   </div>
                   {movie.metadata_fetched ? (
                     <Badge variant="secondary" className="text-green-400">
-                      Has metadata
+                      {tr("Has metadata")}
                     </Badge>
                   ) : (
                     <Badge variant="outline" className="text-orange-400">
-                      No metadata
+                      {tr("No metadata")}
                     </Badge>
                   )}
                 </div>

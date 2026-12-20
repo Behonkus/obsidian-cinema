@@ -293,7 +293,7 @@ export function AlphabetCoverage({ movies }) {
                 key={l}
                 className="w-6 h-6 flex items-center justify-center rounded text-[10px] font-mono"
                 style={{ backgroundColor: count > 0 ? 'hsl(var(--primary) / ' + intensity + ')' : 'hsl(var(--muted))' }}
-                title={l + ': ' + trn(count, 'movie', 'movies')}
+                title={l + ': ' + trn(count, "movie", "movies")}
                 data-testid={'alpha-' + l}
               >
                 <span className={count > 0 ? 'text-foreground' : 'text-muted-foreground/50'}>{l}</span>

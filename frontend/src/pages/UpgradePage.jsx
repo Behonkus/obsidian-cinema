@@ -34,6 +34,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import axios from "axios";
+import { tr } from "@/lib/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const OFFER_KEY = "obsidian_cinema_pending_offer";
@@ -84,10 +85,10 @@ function LicenseKeyCard({ user }) {
         has_license: true,
         ...response.data
       });
-      toast.success("License key generated!");
+      toast.success(tr("License key generated!"));
     } catch (err) {
       console.error("Failed to generate license:", err);
-      toast.error("Failed to generate license key");
+      toast.error(tr("Failed to generate license key"));
     } finally {
       setIsGenerating(false);
     }
@@ -96,7 +97,7 @@ function LicenseKeyCard({ user }) {
   const copyLicenseKey = () => {
     if (licenseData?.license_key) {
       navigator.clipboard.writeText(licenseData.license_key);
-      toast.success("License key copied!");
+      toast.success(tr("License key copied!"));
     }
   };
 
@@ -129,10 +130,10 @@ function LicenseKeyCard({ user }) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Download className="w-5 h-5 text-purple-400" />
-            Download Desktop App
+            {tr("Download Desktop App")}
           </CardTitle>
           <CardDescription>
-            Manage and play the movie files you already own, right from your Windows PC.
+            {tr("Manage and play the movie files you already own, right from your Windows PC.")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -146,8 +147,8 @@ function LicenseKeyCard({ user }) {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-medium">Windows</p>
-                  <p className="text-xs text-muted-foreground">Windows 10/11 (64-bit)</p>
+                  <p className="font-medium">{tr("Windows")}</p>
+                  <p className="text-xs text-muted-foreground">{tr("Windows 10/11 (64-bit)")}</p>
                 </div>
               </div>
               <Button 
@@ -175,7 +176,7 @@ function LicenseKeyCard({ user }) {
           >
             <span className="flex items-center gap-2">
               <ExternalLink className="w-4 h-4" />
-              Installation & Setup Guide
+              {tr("Installation & Setup Guide")}
             </span>
             <span className={`transition-transform ${showSetupGuide ? 'rotate-180' : ''}`}>▼</span>
           </Button>
@@ -183,45 +184,45 @@ function LicenseKeyCard({ user }) {
           {showSetupGuide && (
             <div className="p-4 bg-secondary/30 rounded-lg space-y-4 text-sm">
               <div>
-                <h4 className="font-medium text-foreground mb-2">1. Download & Install</h4>
+                <h4 className="font-medium text-foreground mb-2">{tr("1. Download & Install")}</h4>
                 <ul className="space-y-1 text-muted-foreground">
-                  <li>• Download the installer above</li>
-                  <li>• Run the .exe file and follow the wizard</li>
-                  <li>• Choose your installation directory</li>
+                  <li>{tr("• Download the installer above")}</li>
+                  <li>{tr("• Run the .exe file and follow the wizard")}</li>
+                  <li>{tr("• Choose your installation directory")}</li>
                 </ul>
               </div>
               
               <div>
-                <h4 className="font-medium text-foreground mb-2">2. Start Using (Free Tier)</h4>
+                <h4 className="font-medium text-foreground mb-2">{tr("2. Start Using (Free Tier)")}</h4>
                 <ul className="space-y-1 text-muted-foreground">
-                  <li>• Launch Obsidian Cinema</li>
-                  <li>• Click "Continue with Free" to start</li>
-                  <li>• Free plan organizes up to 500 of your own files and 3 collections</li>
+                  <li>{tr("• Launch Obsidian Cinema")}</li>
+                  <li>{tr("• Click \"Continue with Free\" to start")}</li>
+                  <li>{tr("• Free plan organizes up to 500 of your own files and 3 collections")}</li>
                 </ul>
               </div>
 
               <div>
-                <h4 className="font-medium text-foreground mb-2">3. Add Your Movie Folders</h4>
+                <h4 className="font-medium text-foreground mb-2">{tr("3. Add Your Movie Folders")}</h4>
                 <ul className="space-y-1 text-muted-foreground">
-                  <li>• Go to Directories in the sidebar</li>
-                  <li>• Click "Add Directory"</li>
-                  <li>• Browse to the folder holding your own movie files (e.g., S:\Movies)</li>
-                  <li>• Click "Scan" to add your files to the library</li>
+                  <li>{tr("• Go to Directories in the sidebar")}</li>
+                  <li>{tr("• Click \"Add Directory\"")}</li>
+                  <li>{tr("• Browse to the folder holding your own movie files (e.g., S:\\Movies)")}</li>
+                  <li>{tr("• Click \"Scan\" to add your files to the library")}</li>
                 </ul>
               </div>
 
               <div>
-                <h4 className="font-medium text-foreground mb-2">4. Fetch Movie Posters</h4>
+                <h4 className="font-medium text-foreground mb-2">{tr("4. Fetch Movie Posters")}</h4>
                 <ul className="space-y-1 text-muted-foreground">
-                  <li>• Go to Settings</li>
-                  <li>• Add your TMDB API key (free at themoviedb.org)</li>
-                  <li>• Click "Fetch All Metadata" to get posters</li>
+                  <li>{tr("• Go to Settings")}</li>
+                  <li>{tr("• Add your TMDB API key (free at themoviedb.org)")}</li>
+                  <li>{tr("• Click \"Fetch All Metadata\" to get posters")}</li>
                 </ul>
               </div>
 
               <div className="p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg">
                 <p className="text-purple-400 text-xs">
-                  <strong>Upgrade to Pro:</strong> Enter a license key (from below) to remove the library size limit and unlock unlimited collections.
+                  <strong>{tr("Upgrade to Pro:")}</strong> {tr("Enter a license key (from below) to remove the library size limit and unlock unlimited collections.")}
                 </p>
               </div>
             </div>
@@ -234,10 +235,10 @@ function LicenseKeyCard({ user }) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Key className="w-5 h-5 text-blue-400" />
-            Your License Key
+            {tr("Your License Key")}
           </CardTitle>
           <CardDescription>
-            Use this key to activate the desktop app on your Windows PC.
+            {tr("Use this key to activate the desktop app on your Windows PC.")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -260,23 +261,23 @@ function LicenseKeyCard({ user }) {
               </div>
 
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Status:</span>
+                <span className="text-muted-foreground">{tr("Status:")}</span>
                 {licenseData.is_activated ? (
                   <span className="flex items-center gap-1 text-green-400">
                     <Check className="w-4 h-4" />
-                    Activated
+                    {tr("Activated")}
                   </span>
                 ) : (
                   <span className="flex items-center gap-1 text-amber-400">
                     <Key className="w-4 h-4" />
-                    Ready to activate
+                    {tr("Ready to activate")}
                   </span>
                 )}
               </div>
 
               {licenseData.is_activated && licenseData.activated_at && (
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Activated on:</span>
+                  <span className="text-muted-foreground">{tr("Activated on:")}</span>
                   <span className="text-foreground">
                     {new Date(licenseData.activated_at).toLocaleDateString()}
                   </span>
@@ -286,7 +287,7 @@ function LicenseKeyCard({ user }) {
           ) : (
             <>
               <p className="text-sm text-muted-foreground">
-                Generate a license key to use Obsidian Cinema on your desktop without needing to log in.
+                {tr("Generate a license key to use Obsidian Cinema on your desktop without needing to log in.")}
               </p>
               <Button 
                 onClick={generateLicense}
@@ -296,12 +297,12 @@ function LicenseKeyCard({ user }) {
                 {isGenerating ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    Generating...
+                    {tr("Generating...")}
                   </>
                 ) : (
                   <>
                     <Key className="w-4 h-4" />
-                    Generate License Key
+                    {tr("Generate License Key")}
                   </>
                 )}
               </Button>
@@ -379,7 +380,7 @@ export default function UpgradePage() {
     const pollInterval = 2000;
 
     if (attempts >= maxAttempts) {
-      toast.error("Payment status check timed out. Please refresh the page.");
+      toast.error(tr("Payment status check timed out. Please refresh the page."));
       return;
     }
 
@@ -391,7 +392,7 @@ export default function UpgradePage() {
       if (response.data.payment_status === "paid") {
         setPaymentSuccess(true);
         localStorage.removeItem(OFFER_KEY);
-        toast.success("Welcome to Pro! Your upgrade is complete.");
+        toast.success(tr("Welcome to Pro! Your upgrade is complete."));
         // Try to reload user data and fetch license key
         try { await loadData(); } catch {}
         try {
@@ -402,7 +403,7 @@ export default function UpgradePage() {
         window.history.replaceState({}, document.title, "/upgrade/success");
         return;
       } else if (response.data.status === "expired") {
-        toast.error("Payment session expired. Please try again.");
+        toast.error(tr("Payment session expired. Please try again."));
         return;
       }
 
@@ -426,7 +427,7 @@ export default function UpgradePage() {
 
   const validateReferralCode = async () => {
     if (!referralCode.trim()) {
-      toast.error("Please enter a referral code");
+      toast.error(tr("Please enter a referral code"));
       return;
     }
 
@@ -444,7 +445,7 @@ export default function UpgradePage() {
       }
     } catch (err) {
       console.error("Referral validation error:", err);
-      toast.error("Failed to validate referral code");
+      toast.error(tr("Failed to validate referral code"));
       setReferralValid({ valid: false });
       setAppliedDiscount(null);
     } finally {
@@ -480,7 +481,7 @@ export default function UpgradePage() {
   const copyReferralCode = () => {
     if (user?.referral_code) {
       navigator.clipboard.writeText(user.referral_code);
-      toast.success("Referral code copied!");
+      toast.success(tr("Referral code copied!"));
     }
   };
 
@@ -493,7 +494,7 @@ export default function UpgradePage() {
         <div className="text-center">
           <RefreshCw className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
           {hasSessionId && (
-            <p className="text-muted-foreground">Verifying your payment...</p>
+            <p className="text-muted-foreground">{tr("Verifying your payment...")}</p>
           )}
         </div>
       </div>
@@ -512,7 +513,7 @@ export default function UpgradePage() {
             className="mb-6"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Library
+            {tr("Back to Library")}
           </Button>
 
           <motion.div
@@ -524,10 +525,10 @@ export default function UpgradePage() {
               <Crown className="w-10 h-10 text-white" />
             </div>
             <h1 className="text-3xl font-bold font-[Outfit] text-foreground mb-2">
-              You're a Pro Member!
+              {tr("You're a Pro Member!")}
             </h1>
             <p className="text-muted-foreground">
-              Enjoy no limit on library size, unlimited collections, and all premium features for your own collection.
+              {tr("Enjoy no limit on library size, unlimited collections, and all premium features for your own collection.")}
             </p>
           </motion.div>
 
@@ -543,7 +544,7 @@ export default function UpgradePage() {
     const copyKey = () => {
       if (successLicense) {
         navigator.clipboard.writeText(successLicense);
-        toast.success("License key copied!");
+        toast.success(tr("License key copied!"));
       }
     };
 
@@ -561,7 +562,7 @@ export default function UpgradePage() {
               <CheckCircle className="w-10 h-10 text-white" />
             </div>
             <h1 className="text-3xl font-bold font-[Outfit] text-foreground mb-2">
-              Welcome to Pro!
+              {tr("Welcome to Pro!")}
             </h1>
             <p className="text-muted-foreground">
               Your upgrade is complete. Here's how to get started:
@@ -583,7 +584,7 @@ export default function UpgradePage() {
                     1
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-foreground mb-1">Copy your license key</h3>
+                    <h3 className="font-semibold text-foreground mb-1">{tr("Copy your license key")}</h3>
                     {loadingLicense ? (
                       <div className="h-10 animate-pulse bg-secondary rounded-lg" />
                     ) : successLicense ? (
@@ -604,8 +605,8 @@ export default function UpgradePage() {
                     ) : (
                       <p className="text-sm text-muted-foreground">
                         {user 
-                          ? "Sign in to your account dashboard to view your key." 
-                          : "Sign in to view your license key."}
+                          ? tr("Sign in to your account dashboard to view your key.") 
+                          : tr("Sign in to view your license key.")}
                       </p>
                     )}
                   </div>
@@ -621,9 +622,9 @@ export default function UpgradePage() {
                     2
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-semibold text-foreground mb-1">Download the desktop app</h3>
+                    <h3 className="font-semibold text-foreground mb-1">{tr("Download the desktop app")}</h3>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Install on your Windows PC to scan your drives for the movie files you own.
+                      {tr("Install on your Windows PC to scan your drives for the movie files you own.")}
                     </p>
                     <Button
                       variant="outline"
@@ -652,7 +653,7 @@ export default function UpgradePage() {
                     3
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-semibold text-foreground mb-1">Activate Pro in the app</h3>
+                    <h3 className="font-semibold text-foreground mb-1">{tr("Activate Pro in the app")}</h3>
                     <p className="text-sm text-muted-foreground">
                       Open Obsidian Cinema. On the Activation page (first launch) or go to <strong>Settings &gt; License &gt; Enter License Key</strong>, paste your key, and hit Activate.
                     </p>
@@ -672,18 +673,18 @@ export default function UpgradePage() {
             {user ? (
               <Button onClick={() => navigate("/")} className="gap-2" data-testid="go-to-dashboard-btn">
                 <Monitor className="w-4 h-4" />
-                Go to Dashboard
+                {tr("Go to Dashboard")}
               </Button>
             ) : (
               <Button onClick={() => navigate("/login")} className="gap-2" data-testid="sign-in-btn">
                 <Key className="w-4 h-4" />
-                Sign in to your account
+                {tr("Sign in to your account")}
               </Button>
             )}
           </motion.div>
 
           <p className="text-xs text-muted-foreground text-center mt-6">
-            You can always find your license key on your account dashboard.
+            {tr("You can always find your license key on your account dashboard.")}
           </p>
         </div>
       </div>
@@ -705,7 +706,7 @@ export default function UpgradePage() {
           data-testid="back-btn"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Library
+          {tr("Back to Library")}
         </Button>
 
         <motion.div
@@ -715,13 +716,13 @@ export default function UpgradePage() {
         >
           <Badge className="mb-4 bg-amber-500/20 text-amber-400 border-amber-500/30">
             <Sparkles className="w-3 h-3 mr-1" />
-            One-time Payment
+            {tr("One-time Payment")}
           </Badge>
           <h1 className="text-4xl md:text-5xl font-bold font-[Outfit] text-foreground mb-3">
-            Upgrade to <span className="text-amber-400">Pro</span>
+            Upgrade to <span className="text-amber-400">{tr("Pro")}</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Manage a library of any size and unlimited collections with a single payment. Obsidian Cinema organizes and plays your own files — it does not provide movies.
+            {tr("Manage a library of any size and unlimited collections with a single payment. Obsidian Cinema organizes and plays your own files — it does not provide movies.")}
           </p>
         </motion.div>
 
@@ -732,12 +733,12 @@ export default function UpgradePage() {
             transition={{ delay: 0.1 }}
             className="mb-8 p-4 rounded-xl bg-secondary/30 border border-border"
           >
-            <h3 className="text-sm font-medium text-muted-foreground mb-3">Your Current Usage</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-3">{tr("Your Current Usage")}</h3>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <Film className="w-4 h-4 text-primary" />
-                  <span className="text-sm">Files in library</span>
+                  <span className="text-sm">{tr("Files in library")}</span>
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-bold">{limits.movies?.current || 0}</span>
@@ -747,7 +748,7 @@ export default function UpgradePage() {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <FolderHeart className="w-4 h-4 text-primary" />
-                  <span className="text-sm">Collections</span>
+                  <span className="text-sm">{tr("Collections")}</span>
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-bold">{limits.collections?.current || 0}</span>
@@ -770,9 +771,9 @@ export default function UpgradePage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Film className="w-5 h-5 text-muted-foreground" />
-                  Free
+                  {tr("Free")}
                 </CardTitle>
-                <CardDescription>Basic features for getting started</CardDescription>
+                <CardDescription>{tr("Basic features for getting started")}</CardDescription>
                 <div className="mt-4">
                   <span className="text-4xl font-bold">$0</span>
                   <span className="text-muted-foreground ml-2">forever</span>
@@ -788,7 +789,7 @@ export default function UpgradePage() {
                   ))}
                 </ul>
                 <Button variant="outline" className="w-full mt-6" disabled>
-                  Current Plan
+                  {tr("Current Plan")}
                 </Button>
               </CardContent>
             </Card>
@@ -804,16 +805,16 @@ export default function UpgradePage() {
               <div className="absolute top-4 right-4">
                 <Badge className="bg-amber-500 text-white">
                   <Star className="w-3 h-3 mr-1" />
-                  Best Value
+                  {tr("Best Value")}
                 </Badge>
               </div>
               
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Crown className="w-5 h-5 text-amber-400" />
-                  Pro
+                  {tr("Pro")}
                 </CardTitle>
-                <CardDescription>No limits on your collection, forever</CardDescription>
+                <CardDescription>{tr("No limits on your collection, forever")}</CardDescription>
                 <div className="mt-4">
                   {offer && (
                     <div className="mb-2 flex items-center gap-2 flex-wrap">
@@ -821,12 +822,12 @@ export default function UpgradePage() {
                         {offer.percent}% off — special offer
                       </Badge>
                       {offerLeft && (
-                        <span className="text-xs font-semibold text-pink-300 tabular-nums" data-testid="upgrade-offer-countdown">Ends in {offerLeft}</span>
+                        <span className="text-xs font-semibold text-pink-300 tabular-nums" data-testid="upgrade-offer-countdown">{tr("Ends in")} {offerLeft}</span>
                       )}
                     </div>
                   )}
                   {offerEnded && (
-                    <p className="mb-2 text-xs text-muted-foreground" data-testid="upgrade-offer-ended">This offer has ended — Pro is available at the regular price.</p>
+                    <p className="mb-2 text-xs text-muted-foreground" data-testid="upgrade-offer-ended">{tr("This offer has ended — Pro is available at the regular price.")}</p>
                   )}
                   {appliedDiscount?.valid || offer ? (
                     <div className="flex items-baseline gap-2">
@@ -860,7 +861,7 @@ export default function UpgradePage() {
                   {isProcessing ? (
                     <>
                       <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
-                      Processing...
+                      {tr("Processing...")}
                     </>
                   ) : (
                     <>
@@ -881,7 +882,7 @@ export default function UpgradePage() {
           className="mt-10 text-center"
         >
           <p className="text-sm text-muted-foreground">
-            Secure payment via Stripe • Instant activation • One-time purchase
+            {tr("Secure payment via Stripe • Instant activation • One-time purchase")}
           </p>
         </motion.div>
       </div>
