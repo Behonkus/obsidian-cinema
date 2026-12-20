@@ -344,7 +344,7 @@ export async function fetchMovieDetails(tmdbId, apiKey, meta = null) {
   }
   const out = {
     tmdb_id: d.id,
-    poster_path: d.poster_path ? TMDB_IMG + d.poster_path : null, poster_custom: false, poster_en: null,
+    poster_path: d.poster_path ? TMDB_IMG + d.poster_path : null, poster_custom: false, poster_en: null, en_copy: null, l10n_vals: null,
     backdrop_path: d.backdrop_path ? TMDB_BACKDROP + d.backdrop_path : null,
     overview: d.overview || null,
     rating: d.vote_average || null,
@@ -397,7 +397,7 @@ export async function fetchTvDetails(tvId, apiKey, meta = null) {
     // Series have creators (in director), not film directors; clear any left from an earlier match
     directors: [],
     aka: [],
-    poster_path: d.poster_path ? TMDB_IMG + d.poster_path : null, poster_custom: false, poster_en: null,
+    poster_path: d.poster_path ? TMDB_IMG + d.poster_path : null, poster_custom: false, poster_en: null, en_copy: null, l10n_vals: null,
     backdrop_path: d.backdrop_path ? TMDB_BACKDROP + d.backdrop_path : null,
     overview: d.overview || null,
     rating: d.vote_average || null,

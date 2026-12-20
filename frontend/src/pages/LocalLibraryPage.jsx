@@ -1158,6 +1158,7 @@ export default function LocalLibraryPage() {
       aka: null, rating_source: null, media_type: null, season_count: null, episode_count: null, gap_checked_at: null,
       imdb_id: null, tmdb_title: null, original_title: null, collection_name: null, collection_id: undefined,
       backdrop_path: null, match_confidence: null, needs_review: false, metadata_updated_at: null,
+      en_copy: null, l10n_vals: null, poster_en: null, poster_custom: false, meta_lang: undefined,
     };
     setMovies(prev => prev.map(m => m.id === movie.id ? cleaned : m));
     setSelectedMovie(cleaned);

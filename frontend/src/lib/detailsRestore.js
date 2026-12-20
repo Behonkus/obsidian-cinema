@@ -10,7 +10,7 @@ export function restoreEnglish(m) {
   if (!m || !m.en_copy) return m;
   const c = m.en_copy, v = m.l10n_vals || {};
   const out = { ...m, meta_lang: "en" };
-  FIELDS.forEach((f) => { if (v[f] === undefined || (m[f] ?? null) === (v[f] ?? null)) out[f] = c[f]; });
+  FIELDS.forEach((f) => { if (f === 'poster_path' && m.poster_custom) return; if (v[f] === undefined || (m[f] ?? null) === (v[f] ?? null)) out[f] = c[f]; });
   if (out.title === c.title) out.tmdb_title = c.tmdb_title;
   out.aka = c.aka;
   delete out.en_copy; delete out.l10n_vals; delete out.poster_en;

@@ -88,7 +88,7 @@ export const LanguagePicker = ({ compact, tipAlign }) => {
           {!compact && <span className="text-[11px] font-semibold uppercase text-muted-foreground">{cur.code === "uk" ? "UA" : cur.code}</span>}
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-44" data-testid="language-picker-menu">
+      <DropdownMenuContent align="start" className="w-52" data-testid="language-picker-menu">
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Language")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {LANGUAGES.map((l) => (
@@ -96,7 +96,7 @@ export const LanguagePicker = ({ compact, tipAlign }) => {
             <Flag code={l.code} />
             <span className="flex-1 text-sm">{l.name}</span>
             {l.code === currentLanguage && <Check className="w-3.5 h-3.5 text-primary" />}
-            {l.code === currentLanguage && l.code !== "en" && !localizeDetails && <span className="text-[10px] text-muted-foreground" data-testid="language-menus-only-badge">{t("menus only")}</span>}
+            {l.code === currentLanguage && l.code !== "en" && !localizeDetails && <span className="text-[10px] text-muted-foreground whitespace-nowrap" data-testid="language-menus-only-badge">{t("menus only")}</span>}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

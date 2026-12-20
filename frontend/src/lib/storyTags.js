@@ -20,13 +20,17 @@ function localized(m, d, tv) {
 // Switch a card's details to the details language. The English originals are saved once (en_copy) so English comes back instantly
 export function applyLocalized(m, { name, overview, tagline, poster }) {
   const out = { meta_lang: detailsLanguage };
-  if (overview) out.overview = overview;
-  if (tagline !== undefined) out.tagline = tagline || m.tagline || null;
-  if (name && m.tmdb_title && m.title === m.tmdb_title) { out.title = name; out.tmdb_title = name; }
-  Object.assign(out, localPoster(m, poster));
+  const prev = m.l10n_vals;
+  // A field is only switched while it still holds what the app put there last time; anything the user changed is left alone
+  const untouched = (f) => !prev || (m[f] ?? null) === (prev[f] ?? null);
+  if (overview && untouched('overview')) out.overview = overview;
+  if (tagline !== undefined && untouched('tagline')) out.tagline = tagline || m.tagline || null;
+  if (name && m.tmdb_title && m.title === m.tmdb_title && untouched('title')) { out.title = name; out.tmdb_title = name; }
+  if (untouched('poster_path')) Object.assign(out, localPoster(m, poster));
   if (detailsLanguage !== 'en') {
     if (langOf(m) === 'en' && !m.en_copy) out.en_copy = { title: m.title, tmdb_title: m.tmdb_title ?? null, overview: m.overview ?? null, tagline: m.tagline ?? null, poster_path: m.poster_path ?? null, aka: m.aka ?? null };
-    out.l10n_vals = { title: out.title ?? m.title, overview: out.overview ?? m.overview ?? null, tagline: out.tagline ?? m.tagline ?? null, poster_path: out.poster_path ?? m.poster_path ?? null };
+    const pick = (f) => (f in out ? out[f] ?? null : prev ? prev[f] ?? null : m[f] ?? null);
+    out.l10n_vals = { title: pick('title'), overview: pick('overview'), tagline: pick('tagline'), poster_path: pick('poster_path') };
   }
   return out;
 }
