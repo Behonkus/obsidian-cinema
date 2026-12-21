@@ -1540,5 +1540,18 @@ const es = {
   "Your English movie details are kept safe and come back instantly when you switch back to English. Titles you renamed and posters you chose are never changed.": "Los detalles de tus películas en inglés se guardan y volverán al instante si vuelves a inglés. Los títulos que cambiaste y los carteles que elegiste nunca se modifican.",
   "menus only": "solo menús",
   "Store local poster images in a dedicated folder like {path} so they aren't accidentally moved or deleted.": "Guarda los carteles locales en una carpeta dedicada como {path} para que no se muevan ni borren por accidente.",
+  "A copy is saved once a day when the app starts. The last 5 are kept.": "Se guarda una copia cada día al iniciar la app. Se conservan las 5 últimas.",
+  "Automatic backups": "Copias de seguridad automáticas",
+  "Backup failed": "Error al crear la copia",
+  "Backups are available in the desktop app.": "Las copias de seguridad están disponibles en la app de escritorio.",
+  "Daily": "Diario",
+  "No backup yet. One is made automatically each day, or click \"Backup Now\".": "Aún no hay copia. Se crea una automáticamente cada día o pulsa \"Crear copia ahora\".",
+  "Older backup": "Copia antigua",
+  "Opening your library…": "Abriendo tu biblioteca…",
+  "Today": "Hoy",
+  "Yesterday": "Ayer",
+  "Your current library is saved as a backup first, so you can undo this.": "Primero se guarda tu biblioteca actual como copia, así podrás deshacer esto.",
+  "Your library will go back to the backup from {when} ({n}).": "Tu biblioteca volverá a la copia de {when} ({n}).",
+  "{n} collections": "{n} colecciones",
 };
 export default es;

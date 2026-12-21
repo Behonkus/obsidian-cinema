@@ -4,6 +4,7 @@ import { LanguagePicker } from "@/components/LanguagePicker";
 import { Outlet, NavLink, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { openUserGuide } from "@/lib/userGuide";
+import { listBackups, scheduleDailyBackup } from "@/lib/backups";
 import { 
   HardDrive,
   Film, 
@@ -61,16 +62,9 @@ function BackupStatus() {
 
   useEffect(() => {
     var check = async function() {
-      // Check file system backup first (new method)
-      if (window.electronAPI?.loadBackup) {
-        try {
-          var result = await window.electronAPI.loadBackup();
-          if (result.ok && result.data) {
-            var snap = JSON.parse(result.data);
-            if (snap.date) { setLastBackup(snap.date); return; }
-          }
-        } catch {}
-      }
+      // Rolling backups on disk (cheap: read from the file names)
+      var list = await listBackups();
+      if (list.length) { setLastBackup(new Date(Math.max.apply(null, list.map(function(b) { return b.time; }))).toISOString()); return; }
       // Check metadata key (set when file backup succeeds)
       var meta = localStorage.getItem('obsidian_cinema_backup_meta');
       if (meta) {
@@ -90,8 +84,9 @@ function BackupStatus() {
       setLastBackup(null);
     };
     check();
-    var interval = setInterval(check, 10000);
-    return function() { clearInterval(interval); };
+    var interval = setInterval(check, 60000);
+    window.addEventListener('oc-backups-updated', check);
+    return function() { clearInterval(interval); window.removeEventListener('oc-backups-updated', check); };
   }, []);
 
   useEffect(() => {
@@ -623,6 +618,7 @@ export default function Layout() {
   const [phone, setPhone] = useState(() => !desktopMode && typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  useEffect(() => scheduleDailyBackup(), []);
   useEffect(() => {
     if (desktopMode) return undefined;
     const mq = window.matchMedia('(max-width: 767px)');

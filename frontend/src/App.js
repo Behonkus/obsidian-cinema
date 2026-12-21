@@ -70,6 +70,7 @@ function ProtectedRoute({ children }) {
 }
 
 import packageJson from "../package.json";
+import { StartupSplash } from "@/components/StartupSplash";
 
 // Protected route wrapper for desktop (uses License)
 function DesktopProtectedRoute({ children }) {
@@ -78,13 +79,7 @@ function DesktopProtectedRoute({ children }) {
     return localStorage.getItem('obsidian_cinema_eula_accepted') === packageJson.version;
   });
   
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <RefreshCw className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
-  }
+  if (loading) return <StartupSplash />;
 
   // Show EULA before anything else on each new version
   if (!eulaAccepted) {

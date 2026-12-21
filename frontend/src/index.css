@@ -644,3 +644,6 @@ code {
 .oc-fr-tile:hover { transform: translateY(-2px); }
 .oc-fr-poster { transform: rotate(var(--fan, 0deg)); transform-origin: 50% 100%; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .group:hover .oc-fr-poster { transform: rotate(calc(var(--fan, 0deg) * 2)) translateY(-4px); }
+
+@keyframes ocbar { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+.oc-splash-bar { animation: ocbar 1.1s ease-in-out infinite; }

@@ -253,6 +253,61 @@ ipcMain.handle('fs:loadBackup', () => {
 });
 
 
+// Rolling backups: userData/backups/backup-<time>-<movies>-<collections>-<auto|manual>.json
+// The newest 5 are kept, plus the largest one so a few bad days can never push out a good copy.
+const BACKUP_DIR = path.join(app.getPath('userData'), 'backups');
+const BACKUP_RE = /^backup-(\d+)-(\d+)-(\d+)-(auto|manual)\.json$/;
+const BACKUP_KEEP = 5;
+function listBackupFiles() {
+  try {
+    return fs.readdirSync(BACKUP_DIR).map((name) => {
+      const m = name.match(BACKUP_RE);
+      return m && { name, time: Number(m[1]), movieCount: Number(m[2]), collectionCount: Number(m[3]), kind: m[4] };
+    }).filter(Boolean).sort((a, b) => b.time - a.time);
+  } catch (e) { return []; }
+}
+ipcMain.handle('backup:save', (event, { data, movieCount, collectionCount, kind }) => {
+  try {
+    fs.mkdirSync(BACKUP_DIR, { recursive: true });
+    const name = `backup-${Date.now()}-${Math.max(0, movieCount | 0)}-${Math.max(0, collectionCount | 0)}-${kind === 'manual' ? 'manual' : 'auto'}.json`;
+    const tmp = path.join(BACKUP_DIR, name + '.tmp');
+    fs.writeFileSync(tmp, data, 'utf-8');
+    fs.renameSync(tmp, path.join(BACKUP_DIR, name));
+    const all = listBackupFiles();
+    const biggest = all.reduce((b, x) => (!b || x.movieCount > b.movieCount ? x : b), null);
+    all.slice(BACKUP_KEEP).forEach((x) => { if (x !== biggest) { try { fs.unlinkSync(path.join(BACKUP_DIR, x.name)); } catch (e) {} } });
+    return { ok: true, name };
+  } catch (err) {
+    console.error('Failed to save backup:', err);
+    return { ok: false, error: err.message };
+  }
+});
+ipcMain.handle('backup:list', () => {
+  const list = listBackupFiles();
+  // The single backup file used before 1.8.0, shown as an extra entry
+  try {
+    if (fs.existsSync(BACKUP_PATH)) {
+      const fd = fs.openSync(BACKUP_PATH, 'r');
+      const buf = Buffer.alloc(400);
+      fs.readSync(fd, buf, 0, 400, 0);
+      fs.closeSync(fd);
+      const head = buf.toString('utf-8');
+      const date = (head.match(/"date":"([^"]+)"/) || [])[1];
+      list.push({ name: 'legacy', time: date ? Date.parse(date) : fs.statSync(BACKUP_PATH).mtimeMs, movieCount: Number((head.match(/"movieCount":(\d+)/) || [])[1] || 0), collectionCount: Number((head.match(/"collectionCount":(\d+)/) || [])[1] || 0), kind: 'legacy' });
+    }
+  } catch (e) {}
+  return list;
+});
+ipcMain.handle('backup:load', (event, name) => {
+  try {
+    const file = name === 'legacy' ? BACKUP_PATH : BACKUP_RE.test(String(name)) ? path.join(BACKUP_DIR, name) : null;
+    if (!file || !fs.existsSync(file)) return { ok: false, error: 'No backup found' };
+    return { ok: true, data: fs.readFileSync(file, 'utf-8') };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+
 // Movie library stored as a file (no localStorage size limit). Writes are atomic: temp file + rename.
 const LIBRARY_PATH = path.join(app.getPath('userData'), 'library.json');
 let libraryWriteChain = Promise.resolve();

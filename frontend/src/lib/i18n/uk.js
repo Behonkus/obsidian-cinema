@@ -1540,5 +1540,18 @@ const uk = {
   "Your English movie details are kept safe and come back instantly when you switch back to English. Titles you renamed and posters you chose are never changed.": "Твої англійські деталі фільмів зберігаються: одразу повернуться, коли ти перемкнешся назад. Назви, які ти перейменував, і власні постери не зміняться.",
   "menus only": "тільки меню",
   "Store local poster images in a dedicated folder like {path} so they aren't accidentally moved or deleted.": "Зберігай локальні постери в окремій папці, як-от {path}, щоб їх випадково не перемістити чи видалити.",
+  "A copy is saved once a day when the app starts. The last 5 are kept.": "Копія зберігається раз на день при запуску програми. Зберігаються останні 5.",
+  "Automatic backups": "Автоматичне резервування",
+  "Backup failed": "Резервування не вдалося",
+  "Backups are available in the desktop app.": "Резервні копії доступні в десктопній програмі.",
+  "Daily": "Щодня",
+  "No backup yet. One is made automatically each day, or click \"Backup Now\".": "Ще немає резервних копій. Вони створюються автоматично щодня, або натисни \"Зробити резервну копію\".",
+  "Older backup": "Стара копія",
+  "Opening your library…": "Відкриваю твою Бібліотеку…",
+  "Today": "Сьогодні",
+  "Yesterday": "Вчора",
+  "Your current library is saved as a backup first, so you can undo this.": "Твоя поточна Бібліотека спочатку зберігається як резервна копія, щоб ти міг скасувати цю дію.",
+  "Your library will go back to the backup from {when} ({n}).": "Твоя Бібліотека повернеться до копії від {when} ({n}).",
+  "{n} collections": "{n} колекцій",
 };
 export default uk;

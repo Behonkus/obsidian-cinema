@@ -64,7 +64,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { tr } from "@/lib/i18n";
+import { tr, trn } from "@/lib/i18n";
+import { saveBackup, listBackups, restoreBackup as restoreFromBackup, backupsAvailable, backupWhen as backupWhenRaw } from "@/lib/backups";
+const backupWhen = (t) => backupWhenRaw(t, tr);
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -384,106 +386,20 @@ export default function SettingsPage() {
 
   // Load backup list
   const loadBackups = async () => {
-    var list = [];
-    // Check file system backup first (new method)
-    if (isElectron() && window.electronAPI?.loadBackup) {
-      try {
-        var result = await window.electronAPI.loadBackup();
-        if (result.ok && result.data) {
-          var parsed = JSON.parse(result.data);
-          list.push({ slot: 'file', date: parsed.date, movieCount: parsed.movieCount || 0, collectionCount: parsed.collectionCount || 0, source: 'file' });
-        }
-      } catch (e) {}
-    }
-    // Also check legacy localStorage backup
-    var raw = localStorage.getItem('obsidian_cinema_backup_1');
-    if (raw) {
-      try {
-        var parsedLs = JSON.parse(raw);
-        list.push({ slot: 1, date: parsedLs.date, movieCount: parsedLs.movieCount || 0, collectionCount: parsedLs.collectionCount || 0, source: 'localStorage' });
-      } catch (e) {}
-    }
-    setBackups(list);
+    setBackups(await listBackups());
   };
 
-  // Create a backup snapshot — uses Electron file system if available, skips if localStorage is full
-  const createBackup = () => {
-    try {
-      var movies = localStorage.getItem('obsidian_cinema_local_movies') || '[]';
-      var dirs = localStorage.getItem('obsidian_cinema_local_dirs') || '[]';
-      var collections = localStorage.getItem('obsidian_cinema_collections') || '[]';
-      var trash = localStorage.getItem('obsidian_cinema_trash') || '[]';
-      var tmdb = localStorage.getItem('obsidian_cinema_tmdb_key') || '';
-      var theme = localStorage.getItem('obsidian_cinema_theme') || '';
-      var gridSizeVal = localStorage.getItem('obsidian_cinema_grid_size') || '';
-      var sortBy = localStorage.getItem('obsidian_cinema_sort_by') || '';
-      var favorites = localStorage.getItem('obsidian_cinema_favorites') || '[]';
-      var activity = localStorage.getItem('obsidian_cinema_activity') || '{}';
-      
-      var movieCount = 0;
-      var colCount = 0;
-      try { movieCount = (movies.match(/"id"/g) || []).length; } catch (e) {}
-      try { colCount = (collections.match(/"id"/g) || []).length; } catch (e) {}
-
-      var snapshot = {
-        date: new Date().toISOString(),
-        movieCount: movieCount,
-        collectionCount: colCount,
-        data: { movies: movies, dirs: dirs, collections: collections, trash: trash, tmdb: tmdb, theme: theme, gridSize: gridSizeVal, sortBy: sortBy, favorites: favorites, activity: activity }
-      };
-      
-      // Clean up old backup slots from localStorage to free space
-      for (var i = 1; i <= 5; i++) {
-        localStorage.removeItem('obsidian_cinema_backup_' + i);
-      }
-      
-      // Save backup to Electron file system (no localStorage quota issues)
-      if (isElectron() && window.electronAPI?.saveBackup) {
-        window.electronAPI.saveBackup(JSON.stringify(snapshot));
-      } else {
-        // Web fallback — only store metadata, not the full data (to avoid quota)
-        var metaOnly = { date: snapshot.date, movieCount: movieCount, collectionCount: colCount, storage: 'electron' };
-        try { localStorage.setItem('obsidian_cinema_backup_meta', JSON.stringify(metaOnly)); } catch (e2) {}
-      }
-      loadBackups();
-      return true;
-    } catch (e) {
-      console.error('Backup failed:', e);
-      return false;
-    }
+  // Backup Now: one more copy in the rolling set (the newest 5 are kept)
+  const createBackup = async () => {
+    const ok = await saveBackup('manual');
+    loadBackups();
+    return ok;
   };
 
   // Restore from backup (file system or legacy localStorage)
-  const restoreBackup = async (slot) => {
+  const restoreBackup = async (name) => {
     try {
-      var snapshot = null;
-      // Try file system first (new backups)
-      if (isElectron() && window.electronAPI?.loadBackup) {
-        var result = await window.electronAPI.loadBackup();
-        if (result.ok && result.data) {
-          snapshot = JSON.parse(result.data);
-        }
-      }
-      // Fall back to legacy localStorage backup
-      if (!snapshot) {
-        var raw = localStorage.getItem('obsidian_cinema_backup_' + slot);
-        if (raw) snapshot = JSON.parse(raw);
-      }
-      if (!snapshot || !snapshot.data) {
-        toast.error(tr("No backup found to restore"));
-        return;
-      }
-      var d = snapshot.data;
-      if (d.movies) localStorage.setItem('obsidian_cinema_local_movies', d.movies); window.dispatchEvent(new Event('oc-library-updated'));
-      if (d.dirs) localStorage.setItem('obsidian_cinema_local_dirs', d.dirs);
-      if (d.collections) localStorage.setItem('obsidian_cinema_collections', d.collections);
-      if (d.trash) localStorage.setItem('obsidian_cinema_trash', d.trash);
-      if (d.tmdb) localStorage.setItem('obsidian_cinema_tmdb_key', d.tmdb);
-      if (d.theme) localStorage.setItem('obsidian_cinema_theme', d.theme);
-      if (d.gridSize) localStorage.setItem('obsidian_cinema_grid_size', d.gridSize);
-      if (d.sortBy) localStorage.setItem('obsidian_cinema_sort_by', d.sortBy);
-      if (d.favorites) localStorage.setItem('obsidian_cinema_favorites', d.favorites);
-      if (d.activity) localStorage.setItem('obsidian_cinema_activity', d.activity);
+      if (!(await restoreFromBackup(name))) { toast.error(tr("No backup found to restore")); return; }
       toast.success(tr("Restored from backup. Reloading..."));
       setShowRestoreConfirm(null);
       setTimeout(function() { window.location.reload(); }, 1000);
@@ -610,17 +526,6 @@ export default function SettingsPage() {
       // Load backups list
       loadBackups();
       
-      // Auto-backup: once per session, only if movies exist — deferred to not block page load
-      try {
-        var lastAutoBackup = sessionStorage.getItem('obsidian_cinema_last_auto_backup');
-        if (!lastAutoBackup) {
-          var savedMoviesRaw = localStorage.getItem('obsidian_cinema_local_movies');
-          if (savedMoviesRaw && savedMoviesRaw.length > 10) {
-            createBackup();
-            sessionStorage.setItem('obsidian_cinema_last_auto_backup', 'true');
-          }
-        }
-      } catch (e) {}
     }, 100);
 
     // Get app version if in Electron
@@ -1906,33 +1811,35 @@ export default function SettingsPage() {
                   )}
                 </div>
 
-                {/* Quick backup */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <p className="text-xs font-medium text-muted-foreground">{tr("Quick Backup (stored in app)")}</p>
-                    <Button variant="ghost" size="sm" className="text-xs h-7" onClick={function() { var ok = createBackup(); if (ok) toast.success(tr("Backup saved")); }} data-testid="manual-backup-btn">
-                      <Save className="w-3.5 h-3.5 mr-1.5" /> {backups.length > 0 ? tr("Update Backup") : tr("Backup Now")}
+                {/* Rolling backups */}
+                <div className="space-y-2" data-testid="backups-section">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground">{tr("Automatic backups")}</p>
+                      <p className="text-[11px] text-muted-foreground/70">{tr("A copy is saved once a day when the app starts. The last 5 are kept.")}</p>
+                    </div>
+                    <Button variant="ghost" size="sm" className="text-xs h-7 shrink-0" disabled={!backupsAvailable()} onClick={async function() { var ok = await createBackup(); if (ok) toast.success(tr("Backup saved")); else toast.error(tr("Backup failed")); }} data-testid="manual-backup-btn">
+                      <Save className="w-3.5 h-3.5 mr-1.5" /> {tr("Backup Now")}
                     </Button>
                   </div>
                   {backups.length > 0 ? (
-                    <div className="flex items-center justify-between p-2 rounded-md bg-background border border-border/50 text-sm">
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                        <span>{new Date(backups[0].date).toLocaleDateString()} {new Date(backups[0].date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                        <span className="text-xs text-muted-foreground">{backups[0].movieCount} movies, {backups[0].collectionCount} collections</span>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="text-xs h-7"
-                        onClick={function() { setShowRestoreConfirm(1); }}
-                        data-testid="restore-backup-1"
-                      >
-                        {tr("Restore")}
-                      </Button>
+                    <div className="space-y-1.5" data-testid="backup-list">
+                      {backups.map(function(b) { return (
+                        <div key={b.name} className="flex items-center justify-between gap-2 p-2 rounded-md bg-background border border-border/50 text-sm" data-testid={'backup-row-' + b.name}>
+                          <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                            <Clock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                            <span className="font-medium">{backupWhen(b.time)}</span>
+                            <span className="text-xs text-muted-foreground">{trn(b.movieCount, "movie", "movies")} · {trn(b.collectionCount, "collection", "collections")}</span>
+                            <Badge variant="outline" className="text-[10px] h-4 px-1.5">{b.kind === 'manual' ? tr("Backup Now") : b.kind === 'legacy' ? tr("Older backup") : tr("Daily")}</Badge>
+                          </div>
+                          <Button variant="ghost" size="sm" className="text-xs h-7 shrink-0" onClick={function() { setShowRestoreConfirm(b); }} data-testid={'restore-backup-' + b.name}>
+                            {tr("Restore")}
+                          </Button>
+                        </div>
+                      ); })}
                     </div>
                   ) : (
-                    <p className="text-xs text-muted-foreground py-2">{tr("No backup yet. Click \"Backup Now\" to create one.")}</p>
+                    <p className="text-xs text-muted-foreground py-2" data-testid="no-backups">{backupsAvailable() ? tr("No backup yet. One is made automatically each day, or click \"Backup Now\".") : tr("Backups are available in the desktop app.")}</p>
                   )}
                 </div>
               </div>
@@ -2152,15 +2059,15 @@ export default function SettingsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{tr("Restore from backup?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {tr("This will replace your current library with the backup data. Your current data will be overwritten.")}
+              {showRestoreConfirm && tr("Your library will go back to the backup from {when} ({n}).", { when: backupWhen(showRestoreConfirm.time), n: trn(showRestoreConfirm.movieCount, "movie", "movies") })}
               <span className="block mt-2 font-medium text-foreground">
-                {tr("Tip: Use \"Backup Now\" first to save your current state before restoring.")}
+                {tr("Your current library is saved as a backup first, so you can undo this.")}
               </span>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{tr("Cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={function() { restoreBackup(showRestoreConfirm); }} data-testid="confirm-restore-btn">
+            <AlertDialogAction onClick={function() { restoreBackup(showRestoreConfirm.name); }} data-testid="confirm-restore-btn">
               {tr("Restore")}
             </AlertDialogAction>
           </AlertDialogFooter>

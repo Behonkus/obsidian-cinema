@@ -101,6 +101,23 @@
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
+        <script>
+          // Desktop app only: a branded splash inside #root until React draws the library (React replaces it on first render)
+          (function () {
+            if (navigator.userAgent.indexOf("Electron/") === -1) return;
+            var words = { en: "Opening your library…", de: "Deine Bibliothek wird geöffnet…", es: "Abriendo tu biblioteca…", fr: "Ouverture de ta bibliothèque…", uk: "Відкриваємо твою бібліотеку…" };
+            var lang = "en";
+            try { lang = localStorage.getItem("obsidian_cinema_language") || "en"; } catch (e) {}
+            var root = document.getElementById("root");
+            root.innerHTML =
+              '<div id="oc-splash" data-testid="startup-splash" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0a0a0a;color:#f5f5f5;font-family:Outfit,Inter,Segoe UI,sans-serif;z-index:9999">' +
+              '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="hsl(347,77%,50%)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 18px hsla(347,77%,50%,.55))"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg>' +
+              '<div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">Obsidian Cinema</div>' +
+              '<div style="width:160px;height:3px;border-radius:3px;background:#222;overflow:hidden"><div style="width:40%;height:100%;background:hsl(347,77%,50%);border-radius:3px;animation:ocbar 1.1s ease-in-out infinite"></div></div>' +
+              '<div style="font-size:13px;color:#9ca3af">' + (words[lang] || words.en) + '</div>' +
+              '<style>@keyframes ocbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}</style></div>';
+          })();
+        </script>
         <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.

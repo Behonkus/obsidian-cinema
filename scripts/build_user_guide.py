@@ -417,6 +417,12 @@ table([["Section", "What you can change"],
 h1("Backups and restoring")
 p("Your library (titles, matches, favourites and collections) is saved on your PC. Make a backup regularly, and always "
   "before reinstalling Windows or moving to a new PC.")
+h2("Automatic backups")
+bullets(["Once a day, shortly after the app starts and while you're not busy, Obsidian Cinema saves a copy of your library inside the app. An empty library is never backed up.",
+         "The <b>last 5 copies</b> are kept, plus your biggest one, so a few bad days can never push out a good backup.",
+         "<b>Backup Now</b> in <b>Settings \u203a Library Management</b> adds another copy at any time.",
+         "To go back, click <b>Restore</b> next to any copy (shown as Today, Yesterday or a date, with its movie count). Your current library is saved as a backup first, so a restore can be undone."])
+h2("Backup files you keep yourself")
 steps(["Open <b>Settings \u203a Library Management</b> and click <b>Export to File</b>. The backup is saved to your Downloads folder as "
        "<font face='Mono'>obsidian-cinema-backup-YYYY-MM-DD.json</font>. Copy it somewhere safe, such as a USB stick or cloud folder.",
        "To restore, click <b>Import from File</b>, pick the backup file, review what it contains and confirm."])
