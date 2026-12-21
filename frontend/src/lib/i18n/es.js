@@ -1553,5 +1553,7 @@ const es = {
   "Your current library is saved as a backup first, so you can undo this.": "Primero se guarda tu biblioteca actual como copia, así podrás deshacer esto.",
   "Your library will go back to the backup from {when} ({n}).": "Tu biblioteca volverá a la copia de {when} ({n}).",
   "{n} collections": "{n} colecciones",
+  "Manual": "Manual",
+  "Your library will go back to this backup: {when} ({n}).": "Tu biblioteca volverá a esta copia de seguridad: {when} ({n}).",
 };
 export default es;

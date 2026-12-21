@@ -1,0 +1,34 @@
+{
+  "summary": "v1.8.0 rolling backups and startup splash tested in the browser with a mocked electronAPI (backupSave/List/Load stored in localStorage, the newest 5 plus the biggest kept). The core flows WORK. (1) Settings > Library Management: backup-list showed the seeded rows 'Yesterday, 06:01 AM · 1 movie · 0 collections · Backup Now' and '12/16/2026 · 3 movies · 1 collection · Older backup'. In en the plurals were correct. (2) manual-backup-btn toasted 'Backup saved' and added a 'Today, HH:MM · 50 movies · 1 collection' row. The sidebar 'Last backup' changed from '1d ago' to 'just now'. (3) restore-backup-* opened the dialog showing the date, the movie count and the 'current library is saved first' note. Cancel closed it. confirm-restore-btn first called backupSave(kind manual, 50 movies, as the safety copy), toasted 'Restored from backup. Reloading...' and reloaded. Afterwards the library held exactly the 3 restored movies, folder X:/Restored, collection TEST_RestoredCol, favourite r1 and an empty trash, and the UI showed all of them. (4) Daily backup: nothing at 15s; by 28s with no input there was exactly 1 call (kind auto, 50 movies) and obsidian_cinema_last_daily_backup equalled today's toDateString(). A reload plus 30s added no second auto backup. An empty library was never backed up in 29s. (5) Splash: a normal browser recorded no splash. With an Electron/ user agent, #oc-splash showed 'Deine Bibliothek wird geöffnet…' (de), 'Відкриваємо твою бібліотеку…' (uk) and 'Opening your library…' (en), and React replaced it. In desktop mode with a 4s getLicense, the React StartupSplash showed and then the library loaded. (6) Regression: Settings in de/uk (desktop) and en/de/uk (web, free session) loaded with no console errors. Export to File downloaded a 30-movie JSON, and Import from File read it back through the wizard to import-reload-btn. Issues found: the React splash text differs from the index.html splash in de/uk; '1 Sammlungen'/'1 колекцій' plural bug; the Settings backup list does not refresh after the daily auto backup.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "StartupSplash.jsx vs public/index.html", "issue": "The localised text does not match, so the words visibly change when the HTML splash hands over to the React splash. de: index.html says 'Deine Bibliothek wird geöffnet…' but de.js:1550 has 'Bibliothek wird geöffnet…'. uk: index.html says 'Відкриваємо твою бібліотеку…' but uk.js:1550 has 'Відкриваю твою Бібліотеку…'. es and fr match. Make the i18n entries and the index.html words the same.", "selector": "[data-testid=startup-splash]", "priority": "MEDIUM"},
+      {"component": "Backup row / restore dialog collection count (de/uk/es/fr)", "issue": "trn(n,'collection','collections') finds the '{n} collections' key in DICTS but not in plurals.js, so every count uses the plural form: de '1 Sammlungen', uk '1 колекцій' (and probably es/fr). Add '{n} collections' plural forms to plurals.js for all languages. Movies ('1 Film', '3 фільми') are correct.", "selector": "[data-testid^=backup-row-]", "priority": "MEDIUM"},
+      {"component": "SettingsPage backups list", "issue": "While Settings is open, the daily auto backup fires about 24s after load, but the backup-list does not refresh. The UI still showed 2 rows while storage had 3. The sidebar updates through 'oc-backups-updated', but SettingsPage does not listen for it. Add window.addEventListener('oc-backups-updated', loadBackups) in SettingsPage.", "selector": "[data-testid=backup-list]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Settings > Automatic backups", "issues": ["Manual backups get a badge saying 'Backup Now', the same label as the button beside it, which is confusing. Use 'Manual' / 'Manuell' instead.", "The time uses the browser locale rather than the app language (de shows '06:05 AM'), and the de dialog grammar reads 'vom Gestern, 06:05 AM'."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/backups_iter77.py", "/app/tests/welcome_flash_iter75.py", "/app/tests/trash_collections_iter76.py"],
+  "action_items": [
+    "Make the StartupSplash i18n strings for de and uk ('Opening your library…') exactly match the words in public/index.html",
+    "Add '{n} collections' (and check '{n} movies') plural entries to lib/i18n/plurals.js for de/uk/es/fr",
+    "SettingsPage: listen for 'oc-backups-updated' and call loadBackups so the list refreshes after the daily auto backup",
+    "Optional: rename the manual-backup badge from 'Backup Now' to 'Manual'"
+  ],
+  "critical_code_review_comments": [
+    "backups.js restoreBackup skips any key whose stored value is '' (saveBackup writes '' for keys that do not exist yet). Restoring a backup taken before collections, favourites or trash existed therefore leaves the current collections, favourites and trash in place, with ids that do not match the restored movies. Consider writing '[]' defaults or removing those keys.",
+    "restoreBackup makes the safety copy only when the current library is non-empty. That is fine, but the dialog always promises 'saved first'.",
+    "The 'Backups are available in the desktop app.' branch only shows when isElectron() is true but the preload has no backupSave (an old preload), because the whole Library Management card is desktop-only. In the web app the section is never rendered, so the review brief's web-mode check cannot be reached. This is expected behaviour, not a bug.",
+    "SettingsPage.jsx is 2173 lines and should be split (Library Management, backups and the import wizard into their own components)."
+  ],
+  "updated_files": ["/app/tests/backups_iter77.py"],
+  "success_rate": {"backend": "N/A", "frontend": "90%"},
+  "seed_data_creation": "None in the DB. Only localStorage mock data inside test browser contexts (TEST_bk, TEST_bk_calls, TEST_libstore).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Desktop harness: exec welcome_flash_iter75.py (g), trash_collections_iter76.py (h) and backups_iter77.py (b). add_init_script in this order: g['make_init'](N,'electron'), h['EXTRA_INIT'], b['BACKUP_INIT']. BACKUP_INIT wraps the electronAPI proxy with backup mocks and seeds a yesterday manual backup (1 movie) and a 5-day-old legacy backup (3 movies TEST Restored r0-r2, collection TEST_RestoredCol, favourite r1, dir X:/Restored). b['bk_state'](page) returns the save calls, the stored list and the daily key. Use a full navigation to BASE + '/settings#/settings' (HashRouter in electron mode; a same-document hash change does not re-run init scripts). The isElectron mock is required, because Library Management is desktop-only. Splash: use browser.new_context(user_agent='... Electron/28.0.0 ...'). The daily backup needs about 28s of no input. Expected noise: 401s on /api/auth/me."
+}

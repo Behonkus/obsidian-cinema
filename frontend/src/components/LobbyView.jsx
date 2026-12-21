@@ -72,9 +72,9 @@ const LobbyClock = () => {
   return (
     <div className="absolute top-6 left-8 z-10 text-white/85 select-none pointer-events-none [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]" data-testid="lobby-clock">
       <p className="text-2xl font-[Outfit] font-semibold tabular-nums tracking-wide leading-none" data-testid="lobby-clock-time">
-        {now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+        {now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}
       </p>
-      <p className="text-[10px] uppercase tracking-[0.3em] text-white/50 mt-1">{now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' })}</p>
+      <p className="text-[10px] uppercase tracking-[0.3em] text-white/50 mt-1">{now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</p>
     </div>
   );
 };

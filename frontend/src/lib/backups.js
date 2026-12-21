@@ -62,7 +62,7 @@ export function scheduleDailyBackup() {
 const dayDiff = (t) => Math.round((new Date(new Date().toDateString()) - new Date(new Date(t).toDateString())) / 86400000);
 export function backupWhen(time, tr) {
   const d = new Date(time);
-  const clock = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const clock = d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
   const diff = dayDiff(time);
   return (diff === 0 ? tr("Today") : diff === 1 ? tr("Yesterday") : d.toLocaleDateString()) + ", " + clock;
 }

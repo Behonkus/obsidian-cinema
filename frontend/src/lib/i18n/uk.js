@@ -1547,11 +1547,13 @@ const uk = {
   "Daily": "Щодня",
   "No backup yet. One is made automatically each day, or click \"Backup Now\".": "Ще немає резервних копій. Вони створюються автоматично щодня, або натисни \"Зробити резервну копію\".",
   "Older backup": "Стара копія",
-  "Opening your library…": "Відкриваю твою Бібліотеку…",
+  "Opening your library…": "Відкриваємо твою бібліотеку…",
   "Today": "Сьогодні",
   "Yesterday": "Вчора",
   "Your current library is saved as a backup first, so you can undo this.": "Твоя поточна Бібліотека спочатку зберігається як резервна копія, щоб ти міг скасувати цю дію.",
   "Your library will go back to the backup from {when} ({n}).": "Твоя Бібліотека повернеться до копії від {when} ({n}).",
   "{n} collections": "{n} колекцій",
+  "Manual": "Вручну",
+  "Your library will go back to this backup: {when} ({n}).": "Твоя бібліотека повернеться до цієї резервної копії: {when} ({n}).",
 };
 export default uk;

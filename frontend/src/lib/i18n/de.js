@@ -1547,11 +1547,13 @@ const de = {
   "Daily": "Täglich",
   "No backup yet. One is made automatically each day, or click \"Backup Now\".": "Noch kein Backup. Es wird jeden Tag automatisch eines erstellt, oder klicke auf „Jetzt sichern“.",
   "Older backup": "Älteres Backup",
-  "Opening your library…": "Bibliothek wird geöffnet…",
+  "Opening your library…": "Deine Bibliothek wird geöffnet…",
   "Today": "Heute",
   "Yesterday": "Gestern",
   "Your current library is saved as a backup first, so you can undo this.": "Deine aktuelle Bibliothek wird vorher als Backup gespeichert, damit du das rückgängig machen kannst.",
   "Your library will go back to the backup from {when} ({n}).": "Deine Bibliothek wird auf das Backup vom {when} ({n}) zurückgesetzt.",
   "{n} collections": "{n} Sammlungen",
+  "Manual": "Handbuch",
+  "Your library will go back to this backup: {when} ({n}).": "Deine Bibliothek wird auf dieses Backup zurückgesetzt: {when} ({n}).",
 };
 export default de;

@@ -388,6 +388,11 @@ export default function SettingsPage() {
   const loadBackups = async () => {
     setBackups(await listBackups());
   };
+  useEffect(() => {
+    const onUpdate = () => { listBackups().then(setBackups); };
+    window.addEventListener('oc-backups-updated', onUpdate);
+    return () => window.removeEventListener('oc-backups-updated', onUpdate);
+  }, []);
 
   // Backup Now: one more copy in the rolling set (the newest 5 are kept)
   const createBackup = async () => {
@@ -470,7 +475,7 @@ export default function SettingsPage() {
           setImportData({
             snapshot: snapshot,
             fileName: file.name,
-            date: snapshot.date ? new Date(snapshot.date).toLocaleDateString() + ' ' + new Date(snapshot.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Unknown',
+            date: snapshot.date ? new Date(snapshot.date).toLocaleDateString() + ' ' + new Date(snapshot.date).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) : 'Unknown',
             movieCount: movieCount,
             collectionCount: colCount,
             hasTrash: snapshot.data.trash && snapshot.data.trash !== '[]',
@@ -1805,7 +1810,7 @@ export default function SettingsPage() {
                   </div>
                   {lastExportDate && (
                     <p className="text-xs text-muted-foreground" data-testid="last-export-info">
-                      Last exported: {new Date(lastExportDate).toLocaleDateString()} at {new Date(lastExportDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      Last exported: {new Date(lastExportDate).toLocaleDateString()} at {new Date(lastExportDate).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
                       <span className="block mt-0.5">{tr("File saved to your Downloads folder as")} <strong className="text-foreground font-mono text-[11px]">obsidian-cinema-backup-{new Date(lastExportDate).toISOString().slice(0, 10)}.json</strong></span>
                     </p>
                   )}
@@ -1830,7 +1835,7 @@ export default function SettingsPage() {
                             <Clock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                             <span className="font-medium">{backupWhen(b.time)}</span>
                             <span className="text-xs text-muted-foreground">{trn(b.movieCount, "movie", "movies")} · {trn(b.collectionCount, "collection", "collections")}</span>
-                            <Badge variant="outline" className="text-[10px] h-4 px-1.5">{b.kind === 'manual' ? tr("Backup Now") : b.kind === 'legacy' ? tr("Older backup") : tr("Daily")}</Badge>
+                            <Badge variant="outline" className="text-[10px] h-4 px-1.5">{b.kind === 'manual' ? tr("Manual") : b.kind === 'legacy' ? tr("Older backup") : tr("Daily")}</Badge>
                           </div>
                           <Button variant="ghost" size="sm" className="text-xs h-7 shrink-0" onClick={function() { setShowRestoreConfirm(b); }} data-testid={'restore-backup-' + b.name}>
                             {tr("Restore")}
@@ -2059,7 +2064,7 @@ export default function SettingsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{tr("Restore from backup?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {showRestoreConfirm && tr("Your library will go back to the backup from {when} ({n}).", { when: backupWhen(showRestoreConfirm.time), n: trn(showRestoreConfirm.movieCount, "movie", "movies") })}
+              {showRestoreConfirm && tr("Your library will go back to this backup: {when} ({n}).", { when: backupWhen(showRestoreConfirm.time), n: trn(showRestoreConfirm.movieCount, "movie", "movies") })}
               <span className="block mt-2 font-medium text-foreground">
                 {tr("Your current library is saved as a backup first, so you can undo this.")}
               </span>

@@ -1553,5 +1553,7 @@ const fr = {
   "Your current library is saved as a backup first, so you can undo this.": "Ta bibliothèque actuelle est d’abord sauvegardée, tu pourras donc annuler.",
   "Your library will go back to the backup from {when} ({n}).": "Ta bibliothèque reviendra à la sauvegarde du {when} ({n}).",
   "{n} collections": "{n} collections",
+  "Manual": "Manuel",
+  "Your library will go back to this backup: {when} ({n}).": "Ta bibliothèque reviendra à cette sauvegarde : {when} ({n}).",
 };
 export default fr;
