@@ -1,0 +1,22 @@
+{
+  "summary": "RETEST of the iteration_75 MEDIUM bug: FIXED. Trash and collections are now read in lazy useState initialisers (LocalLibraryPage.jsx lines 522-525 and 550), so the save effects at lines 714-721 write the same data back instead of []. Setup was the same as iteration_75 (mock electron libraryReadSync, 300 movies, MutationObserver), plus localStorage seeded with 1 fresh trash item (t1), 1 trash item deleted 31 days ago (t_old) and 1 collection (TEST_Collection). Results: (1) On /stats, then clicking Library, both keys kept their data. Trash = [t1], so t_old was purged on load, and the collection stayed intact. (2) Settings > View Recently Deleted opened trash-view showing trash-movie-t1 ('30d left'), and t_old was not shown. t1 was still there after a reload on /?view=trash. (3) Collection chip 'TEST_Collection 2' showed in the library. (4) After 3 Stats->Collections->Library cycles plus reloads, trash, collections and the 2 folders all stayed intact. Regression checks: the WelcomeGuide showed 0 times across every seeded load, reload and navigation. With an empty library it showed normally and the observer recorded 1 hit. A title edit (TEST_Edited76) persisted after reload in both storage and the UI, and the library count stayed at 300.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/tests/welcome_flash_iter75.py", "/app/tests/trash_collections_iter76.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "The lazy initialisers for movies, directories, trash (with the 30-day purge), collections and favorites are correct. The mount-time save effects now just write the same values back.",
+    "Minor: when the URL hash changes from /?view=trash to / without a remount, showTrash stays true because it only reads searchParams at init. Users get out through the in-view Back button, so this has no practical effect.",
+    "LocalLibraryPage.jsx is still over 4000 lines; it should be split."
+  ],
+  "updated_files": ["/app/tests/trash_collections_iter76.py"],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None in the DB. Only localStorage mock data inside the test browser.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Harness: exec welcome_flash_iter75.py into g and trash_collections_iter76.py into h. Then add_init_script(g['make_init'](N,'electron')) followed by add_init_script(h['EXTRA_INIT']), which seeds t1, t_old (31 days old) and collection c1. h['read_keys'](page) returns the trash, collections, welcome-hit and folder keys. The trash view is reached through settings-recently-deleted-btn (navigate('/?view=trash')). Expected console noise: a 401 on /api/auth/me and 'Failed to scan', both from the mock electron API."
+}
