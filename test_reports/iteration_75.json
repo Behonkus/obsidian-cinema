@@ -1,0 +1,26 @@
+{
+  "summary": "Frontend-only test of the v1.8.0 fix that stops the WelcomeGuide from flashing (lazy useState for movies/directories in LocalLibraryPage). The fix works. A MutationObserver was injected with add_init_script before React mounted. It recorded 0 WelcomeGuide appearances across about 15 loads: 1500 movies with the library on disk (electronAPI.libraryReadSync), 6 reloads, 3 Stats->Library nav clicks, hash nav /#/stats -> /#/, plus 400/300 movies in plain localStorage with 5 reloads and Stats->Library. To check the observer works, an empty library showed the WelcomeGuide normally and the observer recorded hits (2). Regression checks passed: cards render, the 2 folders survive reload ('2 folders' label, DIRS key intact), a title edit (TEST_Edited Title 3) persists after reload in both UI and storage, the library count is unchanged, and the Collections page loads. No app console errors apart from the expected 401 on /api/auth/me and 'Failed to scan' (my mock electron scanDirectory returns null). One problem found, not caused by this change: the trash and collections are wiped when the library page opens in this preview build.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LocalLibraryPage trash/collections load", "issue": "Trash and collections in localStorage are overwritten with [] when LocalLibraryPage mounts in the preview (React.StrictMode dev build). Reproduced: obsidian_cinema_trash had 1 item and obsidian_cinema_collections had 1 collection while on /stats. After clicking Library, both keys were '[]'. The trash view showed 0 items. Not a regression from this change (that code was not touched). The old code had the same problem for directories, which the new lazy init fixes.", "selector": "[data-testid=trash-view], [data-testid^=trash-movie-]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/tests/welcome_flash_iter75.py"],
+  "action_items": [
+    "Read trashedMovies (with the 30-day purge) and collections from storage in lazy useState initializers too, the same way movies/directories are now read, and drop the load-effect setState. Right now the save effects (lines ~725-732) write [] before the load effect's state lands. Under StrictMode the remount then reads [] and the data is lost. In a production build there is still a short window where storage holds []."
+  ],
+  "critical_code_review_comments": [
+    "LocalLibraryPage.jsx 503-509: the lazy init is correct. It goes through the libraryStore getItem patch, so it covers both desktop disk storage and plain localStorage. moviesLoadedRef still skips the first save, so loading doesn't rewrite the library.",
+    "LocalLibraryPage.jsx 659-677 + 724-732: load effect and save effects on the same mount race each other (see action item). Same pattern applies to favorites if it is loaded in an effect.",
+    "LocalLibraryPage.jsx is 4248 lines; it should be split."
+  ],
+  "updated_files": ["/app/tests/welcome_flash_iter75.py"],
+  "success_rate": {"backend": "N/A", "frontend": "95% (all requested checks passed; one older trash/collections persistence bug found)"},
+  "seed_data_creation": "None in the DB. Only a localStorage mock library inside the test browser.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: g={}; exec(open('/app/tests/welcome_flash_iter75.py').read(), g); page.route('https://api.themoviedb.org/**', g['tmdb_handler']); page.add_init_script(g['make_init'](N, 'electron'|'ls', empty=False)). Then goto /#/directories AND page.reload(). localStorage TEST_welcome_hits counts WelcomeGuide appearances (it persists across reloads). In 'electron' mode the library is in localStorage TEST_libstore; in 'ls' mode it is in obsidian_cinema_local_movies. Title edit: click card -> click '[data-testid=movie-title-editable] span' -> fill edit-title-input + Enter. The mock Proxy must return undefined for library* keys in 'ls' mode, otherwise libraryStore installs and erases the legacy key."
+}

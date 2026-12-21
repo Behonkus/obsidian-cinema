@@ -519,7 +519,10 @@ export default function LocalLibraryPage() {
   const [fetchProgress, setFetchProgress] = useState(0);
   const [movieToDelete, setMovieToDelete] = useState(null);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
-  const [trashedMovies, setTrashedMovies] = useState([]);
+  const [trashedMovies, setTrashedMovies] = useState(() => {
+    // Auto-purge items older than 30 days
+    try { const now = Date.now(); return JSON.parse(localStorage.getItem(TRASH_KEY) || '[]').filter(m => now - m.deleted_at < TRASH_RETENTION_MS); } catch { return []; }
+  });
   const [showTrash, setShowTrash] = useState(() => searchParams.get('view') === 'trash');
   const [showEmptyTrashConfirm, setShowEmptyTrashConfirm] = useState(false);
   const [gridSize, setGridSize] = useState(() => localStorage.getItem(GRID_SIZE_KEY) || 'medium');
@@ -544,7 +547,7 @@ export default function LocalLibraryPage() {
   const [titleInput, setTitleInput] = useState('');
   const [editingSynopsis, setEditingSynopsis] = useState(false);
   const [synopsisInput, setSynopsisInput] = useState('');
-  const [collections, setCollections] = useState([]);
+  const [collections, setCollections] = useState(() => { try { return JSON.parse(localStorage.getItem(COLLECTIONS_KEY) || '[]'); } catch { return []; } });
   const [activeCollection, setActiveCollection] = useState(() => searchParams.get('collection') || null);
   const [newCollectionName, setNewCollectionName] = useState('');
   const [showNewCollectionInput, setShowNewCollectionInput] = useState(false);
@@ -658,22 +661,8 @@ export default function LocalLibraryPage() {
   // Load from localStorage on mount
   useEffect(() => {
     const savedTmdbKey = localStorage.getItem(TMDB_KEY);
-    const savedTrash = localStorage.getItem(TRASH_KEY);
-    
     if (savedTmdbKey) {
       setTmdbApiKey(savedTmdbKey);
-    }
-    if (savedTrash) {
-      // Auto-purge items older than 30 days
-      const now = Date.now();
-      const filtered = JSON.parse(savedTrash).filter(
-        m => now - m.deleted_at < TRASH_RETENTION_MS
-      );
-      setTrashedMovies(filtered);
-    }
-    const savedCollections = localStorage.getItem(COLLECTIONS_KEY);
-    if (savedCollections) {
-      setCollections(JSON.parse(savedCollections));
     }
   }, []);
 
