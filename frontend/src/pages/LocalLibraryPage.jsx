@@ -499,8 +499,13 @@ const BACKEND_API = process.env.REACT_APP_BACKEND_URL + '/api';
 export default function LocalLibraryPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [movies, setMovies] = useState([]);
-  const [directories, setDirectories] = useState([]);
+  // Read the saved library before the first paint, so the "add your first folder" welcome never flashes for existing users
+  const [movies, setMovies] = useState(() => {
+    try { const saved = localStorage.getItem(STORAGE_KEY); return saved ? normalizeLibraryGenres(JSON.parse(saved)) : []; } catch { return []; }
+  });
+  const [directories, setDirectories] = useState(() => {
+    try { const saved = localStorage.getItem(DIRS_KEY); return saved ? JSON.parse(saved) : []; } catch { return []; }
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [quickFilter, setQuickFilter] = useState(() => searchParams.get('qf') || null);
   const [selectedMovie, setSelectedMovie] = useState(null);
@@ -652,17 +657,9 @@ export default function LocalLibraryPage() {
 
   // Load from localStorage on mount
   useEffect(() => {
-    const savedMovies = localStorage.getItem(STORAGE_KEY);
-    const savedDirs = localStorage.getItem(DIRS_KEY);
     const savedTmdbKey = localStorage.getItem(TMDB_KEY);
     const savedTrash = localStorage.getItem(TRASH_KEY);
     
-    if (savedMovies) {
-      setMovies(normalizeLibraryGenres(JSON.parse(savedMovies)));
-    }
-    if (savedDirs) {
-      setDirectories(JSON.parse(savedDirs));
-    }
     if (savedTmdbKey) {
       setTmdbApiKey(savedTmdbKey);
     }
