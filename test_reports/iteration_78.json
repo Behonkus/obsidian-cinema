@@ -1,0 +1,27 @@
+{
+  "summary": "Retest of the iteration_77 findings for v1.8.0 backups and the startup splash, using the same electronAPI mock harness (iter75 + iter76 + iter77 init scripts) plus a new per-language init. FIXED and verified: (1) Splash text matches. With an Electron UA and a 4s getLicense, the #oc-splash text and the React StartupSplash text were identical: de 'Deine Bibliothek wird geöffnet…', uk 'Відкриваємо твою бібліотеку…', en 'Opening your library…'. The splash closed afterwards. (2) Plurals are correct. de: '1 Film · 0 Sammlungen', '3 Filme · 1 Sammlung', '50 Filme · 1 Sammlung'. uk: '0 колекцій', '1 колекція', '2 колекції', '5 колекцій', '1 фільм', '3 фільми', '50 фільмів'. (3) Settings stayed open with no reload. The manual backup row appeared at once, and the daily auto backup (kind auto, about 25s idle, daily key = today) added a 'Heute, 06:10 … Täglich' row live. The list then had 4 rows, matching storage. (4) Times follow the app language: de/uk show '06:09' with no AM/PM, en shows '06:11 AM', and dates read de '16.12.2026' vs en '12/16/2026'. (5) The restore dialog reads correctly. de: 'Deine Bibliothek wird auf dieses Backup zurückgesetzt: Gestern, 06:09 (1 Film).' uk: '…: Вчора, 06:10 (1 фільм).' (6) Regression in en: the restore of the 3-movie legacy backup first made a safety backup (manual, 50 movies). The library then held r0-r2, collection TEST_RestoredCol, favourite r1 and dir X:/Restored. No page errors in any run. ONE REMAINING BUG: the de translation of the new 'Manual' badge is 'Handbuch' (handbook), so the badge is wrong.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SettingsPage backup row badge (de)", "issue": "de.js:1556 translates 'Manual' as 'Handbuch', which means a handbook or user manual. Backup rows show 'Handbuch'. It should be 'Manuell'. The key is only used by this badge, so changing it is safe.", "selector": "[data-testid^=backup-row-]", "priority": "MEDIUM"},
+      {"component": "Restore dialog note (uk)", "issue": "Minor: 'Твоя поточна Бібліотека спочатку…' has a capital Б mid-sentence. It should be 'бібліотека'.", "selector": "[role=alertdialog]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/tests/backups_retest_iter78.py", "/app/tests/backups_iter77.py", "/app/tests/welcome_flash_iter75.py", "/app/tests/trash_collections_iter76.py"],
+  "action_items": [
+    "de.js: change \"Manual\": \"Handbuch\" to \"Manuell\"",
+    "uk.js: lowercase 'Бібліотека' in 'Your current library is saved as a backup first…'"
+  ],
+  "critical_code_review_comments": [
+    "The iteration_77 review note still applies: restoreBackup skips keys whose backup value is '' (`if (!d[k]) return;`). Restoring a backup made before collections, favourites or trash existed therefore keeps the current ones.",
+    "SettingsPage.jsx is still over 2000 lines. Consider moving the backups section into its own component."
+  ],
+  "updated_files": ["/app/tests/backups_retest_iter78.py"],
+  "success_rate": {"backend": "N/A", "frontend": "95%"},
+  "seed_data_creation": "None in the DB. Only localStorage mock data inside test browser contexts.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: exec iter75 (g), iter76 (h), iter77 (b) and iter78 (r). add_init_script order: g['make_init'](50,'electron'), h['EXTRA_INIT'], b['BACKUP_INIT'], r['lang_init'](lang, cols=N, slow_license_ms=ms). r['rows_text'](page) returns the backup row texts. Navigate to BASE + '/settings#/settings'. For the splash, use browser.new_context(user_agent containing 'Electron/28.0.0') and record [data-testid=startup-splash] with a MutationObserver."
+}

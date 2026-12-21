@@ -51,7 +51,7 @@ async def translate(lang, items, glossary):
                        f"You translate the user interface of 'Obsidian Cinema', a Windows desktop app that catalogs a user's own movie and TV files, into {LANGS[lang]}. "
                        "Return ONLY a JSON object mapping each English string to its translation. Keep placeholders like {v0}, {n}, {label} exactly. "
                        "Keep symbols, arrows, emoji, punctuation style, leading bullets/dashes and file names. Keep brand names Obsidian Cinema, TMDB, Pro, GitHub, NAS, PDF unchanged. "
-                       "Use the informal 'you' form (du / tú / tu / ти) consistently, short UI-friendly wording, and this glossary for consistency: " + json.dumps(glossary, ensure_ascii=False)))
+                       "Use the informal 'you' form (du / tú / tu / ти) consistently, short UI-friendly wording, normal sentence capitalisation (glossary terms are capitalised only as screen names or at the start of a sentence), and this glossary for consistency: " + json.dumps(glossary, ensure_ascii=False)))
     chat = chat.with_model("openai", "gpt-4.1")
     resp = await chat.send_message(UserMessage(text=json.dumps(items, ensure_ascii=False)))
     txt = resp.strip()
