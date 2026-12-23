@@ -1694,7 +1694,7 @@ export default function SettingsPage() {
                     <li>{tr("Files that have no card yet are added as new cards. Repeat for each folder you moved.")}</li>
                   </ol>
                   <p className="text-xs text-primary/90 mt-2" data-testid="relink-tip">
-                    {tr("Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open Manage Folders in the Library, click the pencil next to that folder (Update path) and browse to its new location.", { a: "K:\\V", b: "L:\\V" })}
+                    {tr("Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open {mf} in the Library, click the pencil next to that folder and browse to its new location.", { a: "K:\\V", b: "L:\\V", mf: "\u201c" + tr("Manage Folders") + "\u201d" })}
                   </p>
                 </div>
                 {relinkResult && (

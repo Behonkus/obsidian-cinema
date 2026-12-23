@@ -1616,5 +1616,6 @@ const es = {
   "Save custom entry": "Guardar entrada propia",
   "Summer 2004": "Verano 2004",
   "Tagline, e.g. \"{ex}\"": "Eslogan, p.ej. \"{ex}\"",
+  "Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open {mf} in the Library, click the pencil next to that folder and browse to its new location.": "¿Has movido una carpeta completa de la biblioteca de una vez (por ejemplo de {a} a {b})? Es más rápido abrir {mf} en la Biblioteca, hacer clic en el lápiz junto a esa carpeta y buscar su nueva ubicación.",
 };
 export default es;

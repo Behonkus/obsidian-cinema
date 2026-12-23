@@ -1,0 +1,34 @@
+{
+  "summary": "Frontend-only retest of the iteration_80 findings on the public URL. Used the same localStorage seed and the mocked window.electronAPI (pathExists, openFolderDialog). All 9 poster styles were rendered (72 images) for 'Up', 'The Shawshank Redemption', 'Eternal Sunshine of the Spotless Mind' and 'The Lord of the Rings: The Return of the King', each with and without the tagline 'Summer 2004', and checked on contact sheets. The LOTR long title now fits in every style. Pulp, swiss and retro are fixed, and pulp places its tagline under the title. ONE REMAINING OVERLAP: in Noir, a mid-length title that wraps to 3 lines at the full 52px font, plus a tagline ('The Shawshank Redemption' + 'Summer 2004'), still draws the tagline on top of the 3rd title line. DirMovePreview: hidden on open, with no pathExists calls; also hidden for a trailing slash or different letter case; green 5/5 after Browse, amber 2/5 for M:\\V. AutoPosterMaker and CustomEntryDialog strings are translated in de/uk. Re-link step 1 and the Missing Files hint quote the real labels in en/de/uk. The uk Missing Files hint is still mostly English (missing dictionary key), and the uk Re-link tip still names 'Керування папками'. Regression of features 1-3 passes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "matchHelper.js DRAW.noir + TAGLINE.noir", "issue": "fitTitle only shrinks the font when the title needs more than 3 lines. A title that wraps to exactly 3 lines at 52px (e.g. 'The Shawshank Redemption') ends at y = 500 + 3*58 = 674 and returns bottom 688. makeAutoPoster then clamps the tagline to min(max(640, 706), 650) = 650, which lands on the 3rd title line ('REDEMPTION'). The red rule at y=680 ends up under the tagline. With 'Eternal Sunshine…' (fitted at 44px) the tagline touches the red rule. LOTR and 'Up' are fine. Fix options: (a) in noir, start the title higher based on its size, e.g. top = min(500, 632 - lines.length*lh), and move the year to top-44; or (b) give noir a smaller size budget (fitTitle maxLines 3 but only accept px where 500 + n*lh <= 620); or (c) pass the tagline to DRAW so the title shrinks when there is one.", "selector": "[data-testid=auto-poster-style-noir]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Settings > Missing Files results (uk)", "issues": ["uk.js has no entry for the new key 'Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.' de/fr/es have it at line 1613. The hint renders as 'Moved these files? Use “Перепідключити переміщені файли” instead, so the cards keep…'. Add the uk entry."]},
+      {"screen": "Settings > Re-link tip (uk)", "issues": ["The tip still says 'Керування папками', but the Library button label is 'Керувати папками'. The tip string does not use a placeholder for the button name. Use {mf} with tr('Manage Folders'), or fix the uk text."]},
+      {"screen": "Re-link step 1 / Missing Files hint (de/uk/fr)", "issues": ["Cosmetic: the quoted names are wrapped in English curly quotes “…” from code, not the local style (de „…“, uk/fr «…»). Optional: move the quotes into the translated strings."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/poster_fit_iter81.py", "/app/tests/i18n_move_iter81.py", "/app/tests/missing_move_poster_iter80.py"],
+  "action_items": [
+    "Fix DRAW.noir so that a title of exactly 3 lines at full size plus a tagline does not overlap (repro: title 'The Shawshank Redemption', tagline 'Summer 2004', style Noir).",
+    "Add the uk translation for 'Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.'",
+    "Fix the uk Re-link tip button name ('Керування папками' -> 'Керувати папками'), or use a placeholder with tr('Manage Folders')."
+  ],
+  "critical_code_review_comments": [
+    "makeAutoPoster's tagline clamp (Math.min(..., 650)) can push the tagline up into the title whenever a layout's bottom exceeds 632. Better: each DRAW reserves room for the tagline, or the clamp is per style and the title shrinks to fit.",
+    "fitTitle lowers the font only by line count, not by available height. Passing a maxBottom would make the layouts safe by design.",
+    "DirMovePreview: the comparison inside useEffect is case-sensitive, but same() is not. This is harmless because the render returns null first, but the case-sensitive check is redundant.",
+    "Movie path persistence after Update Path is debounced (about 1-4 s). Fine, but tests must wait for it."
+  ],
+  "updated_files": ["/app/tests/poster_fit_iter81.py", "/app/tests/i18n_move_iter81.py"],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "~92% (1 remaining poster overlap in Noir, 2 uk string issues; everything else passes)"},
+  "seed_data_creation": "None in the DB. Only localStorage seed data inside isolated test browser contexts.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: exec(open('/app/tests/missing_move_poster_iter80.py').read(), globals()), then exec poster_fit_iter81.py (overrides POSTER with 4 titles; render_all(page, BASE) saves 72 jpgs into /tmp/posters81; then build contact sheets with PIL) or i18n_move_iter81.py (check_lang(browser, BASE, lang) prints the relink/missing/rename/poster texts). Use page.reload() after goto, because a hash-only goto does not reload. Click movie cards at position {x:30,y:100} so you don't hit the Play button. Screenshot paths must be .jpg when quality is set. Verified OK: LOTR in all 9 styles with and without tagline; pulp/swiss/retro fixed; DirMovePreview hidden on open (0 pathExists calls); de/uk poster-panel and CustomEntryDialog strings; missing-files scan/remove/remove-all; Update Path persists L:\\V.",
+  "rca of the issue": "Noir: fitTitle accepts 3 lines at 52px (3*58 = 174px tall from y=500), which leaves no room before the tagline clamp at y=650. The fix only covered titles needing more than 3 lines. uk hint: the new placeholder key was added to de/fr/es but not to uk.js."
+}

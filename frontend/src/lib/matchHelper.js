@@ -211,14 +211,16 @@ const DRAW = {
     for (let i = -8; i < 9; i++) g.fillRect(-500, i * 46, 1000, 22);
     g.restore();
     for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.06})`; g.fillRect(Math.random() * 500, Math.random() * 750, 1, 1); }
-    g.fillStyle = 'rgba(0,0,0,0.7)'; g.fillRect(0, 470, 500, 280);
-    g.fillStyle = '#f2efe9';
     const { lines, lh } = fitTitle(g, String(title || 'Untitled').toUpperCase(), 400, (px) => `bold ${px}px "Times New Roman", Georgia, serif`, 52, 3);
-    lines.forEach((l, i) => g.fillText(l, 44, 500 + i * lh, 410));
-    g.fillStyle = `hsl(${(h % 30) + 350},75%,48%)`; g.fillRect(44, 500 + lines.length * lh + 6, 70, 4);
-    if (year) { g.font = '600 22px Arial, sans-serif'; g.fillText(String(year), 44, 456); }
+    // Title block sits higher for longer titles, leaving room for the tagline above "MY COLLECTION"
+    const top = Math.min(500, 610 - lines.length * lh);
+    g.fillStyle = 'rgba(0,0,0,0.7)'; g.fillRect(0, top - 30, 500, 780 - top);
+    g.fillStyle = '#f2efe9'; g.font = `bold ${Math.round(lh / 1.12)}px "Times New Roman", Georgia, serif`;
+    lines.forEach((l, i) => g.fillText(l, 44, top + i * lh, 410));
+    g.fillStyle = `hsl(${(h % 30) + 350},75%,48%)`; g.fillRect(44, top + lines.length * lh + 6, 70, 4);
+    if (year) { g.font = '600 22px Arial, sans-serif'; g.fillText(String(year), 44, top - 44); }
     g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText(tr("MY COLLECTION"), 44, 712);
-    return 500 + lines.length * lh + 14;
+    return top + lines.length * lh + 14;
   },
   pulp(g, title, year, h) {
     g.fillStyle = `hsl(${40 + (h % 12)},55%,80%)`; g.fillRect(0, 0, 500, 750);

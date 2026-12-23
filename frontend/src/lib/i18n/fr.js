@@ -1616,5 +1616,6 @@ const fr = {
   "Save custom entry": "Enregistrer la fiche personnelle",
   "Summer 2004": "Été 2004",
   "Tagline, e.g. \"{ex}\"": "Phrase d'accroche, ex. : « {ex} »",
+  "Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open {mf} in the Library, click the pencil next to that folder and browse to its new location.": "Tu as déplacé tout un dossier de bibliothèque d’un coup (par exemple de {a} à {b}) ? C’est plus rapide d’ouvrir {mf} dans la Bibliothèque, de cliquer sur le crayon à côté de ce dossier et de naviguer vers son nouvel emplacement.",
 };
 export default fr;
