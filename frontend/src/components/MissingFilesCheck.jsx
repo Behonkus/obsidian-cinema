@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SearchX, Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ const rootOf = (p) => (String(p).match(/^([A-Za-z]:[\\/]|\\\\[^\\]+\\[^\\]+)/) |
 const pathsOf = (m) => (Array.isArray(m.parts) && m.parts.length ? m.parts.map((p) => p.file_path) : [m.file_path]);
 
 // Status of one card: ok, broken (path can't exist), missing (drive connected but file gone), offline (drive unplugged)
-async function checkLibrary(movies, onProgress) {
+export async function checkLibrary(movies, onProgress) {
   const api = window.electronAPI;
   const canCheck = !!api?.pathExists;
   const roots = {};
@@ -43,12 +43,23 @@ export const MissingFilesCheck = () => {
   const [confirm, setConfirm] = useState(false);
   const canCheck = !!window.electronAPI?.pathExists;
 
+  useEffect(() => {
+    if (window.location.hash !== "#missing-files") return;
+    const t = setTimeout(() => {
+      document.getElementById("missing-files")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      scan();
+    }, 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const scan = async () => {
     setBusy(true); setConfirm(false);
     const movies = JSON.parse(localStorage.getItem(LIB_KEY) || "[]");
     setState({ done: 0, total: movies.length, results: null });
     const results = await checkLibrary(movies, (done) => setState((s) => ({ ...s, done })));
     setState({ done: movies.length, total: movies.length, results });
+    sessionStorage.setItem("oc_missing_files_ids", JSON.stringify(results.filter((r) => r.status !== "offline").map((r) => r.m.id)));
     setBusy(false);
   };
 
@@ -61,6 +72,7 @@ export const MissingFilesCheck = () => {
     localStorage.setItem(LIB_KEY, JSON.stringify(movies.filter((m) => !set.has(m.id))));
     window.dispatchEvent(new Event("oc-library-updated"));
     setState((s) => ({ ...s, results: s.results.filter((r) => !set.has(r.m.id)) }));
+    sessionStorage.removeItem("oc_missing_files_ids");
     setConfirm(false);
     toast.success(tr("Removed {n} cards. You can bring them back from Recently Deleted for 30 days.", { n: gone.length }));
   };
@@ -70,7 +82,7 @@ export const MissingFilesCheck = () => {
   const offline = results ? results.length - problems.length : 0;
 
   return (
-    <div className="space-y-2 pt-3 mt-3 border-t border-border/50" data-testid="missing-files-check">
+    <div className="space-y-2 pt-3 mt-3 border-t border-border/50" id="missing-files" data-testid="missing-files-check">
       <p className="text-sm font-medium flex items-center gap-2"><SearchX className="w-4 h-4 text-primary" />{tr("Find cards with missing files")}</p>
       <p className="text-xs text-muted-foreground">
         {tr("Checks every card in your library and lists the ones whose file can't be found. Cards on drives that are unplugged are not counted as missing.")}

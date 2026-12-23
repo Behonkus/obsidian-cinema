@@ -91,6 +91,7 @@ import { PopcornAnimation, ClapperAnimation, FireworksOverlay, ConfettiBurst, Sp
 import PdfExportDialog from "@/components/PdfExportDialog";
 import { LibraryHeader } from "@/components/LibraryHeader";
 import { WelcomeGuide } from "@/components/WelcomeGuide";
+import { MissingFilesNotice } from "@/components/MissingFilesNotice";
 import { LibraryTools } from "@/components/LibraryTools";
 import { useEffectsLevel, useCardDensity, setCardDensity } from "@/lib/effects";
 import { getPosterColor } from "@/lib/posterColor";
@@ -2999,6 +3000,7 @@ export default function LocalLibraryPage() {
           addFolderButton={<LocalDirectoryBrowser onMoviesFound={handleMoviesFound} label={tr("Add your first folder")} testId="welcome-add-folder-btn" />}
         />
       ) : (<>
+        <MissingFilesNotice ready={libraryReady} />
         {showShelf && shelfMode === 'shelf' && <JustAddedShelf items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} isPlayed={hasBeenPlayed} />}
         {showShelf && shelfMode === 'drawer' && <JustAddedDrawer items={justAdded} onOpen={openMovieDetailCb} onMode={changeShelfMode} />}
         {quickFilter === 'offline' ? (

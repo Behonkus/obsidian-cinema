@@ -1617,5 +1617,7 @@ const de = {
   "Summer 2004": "Sommer 2004",
   "Tagline, e.g. \"{ex}\"": "Slogan, z. B. „{ex}“",
   "Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open {mf} in the Library, click the pencil next to that folder and browse to its new location.": "Du hast einen ganzen Bibliotheksordner am Stück verschoben (zum Beispiel von {a} nach {b})? Es geht schneller, wenn du {mf} in der Bibliothek öffnest, auf den Stift neben diesem Ordner klickst und den neuen Speicherort auswählst.",
+  "Drives that are unplugged are not counted.": "Nicht angeschlossene Laufwerke werden nicht mitgezählt.",
+  "Review": "Ansehen",
 };
 export default de;

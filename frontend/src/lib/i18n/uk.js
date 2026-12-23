@@ -1617,5 +1617,7 @@ const uk = {
   "Tagline, e.g. \"{ex}\"": "Слоган, напр. «{ex}»",
   "Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open {mf} in the Library, click the pencil next to that folder and browse to its new location.": "Переніс цілу папку бібліотеки цілком (наприклад, з {a} у {b})? Швидше відкрити {mf} у Бібліотеці, натиснути олівець біля цієї папки й обрати нове місце.",
   "Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.": "Перемістив ці файли? Краще скористайся {s}, тоді картки збережуть постери, оцінки та улюблене.",
+  "Drives that are unplugged are not counted.": "Відключені диски не враховуються.",
+  "Review": "Переглянути",
 };
 export default uk;

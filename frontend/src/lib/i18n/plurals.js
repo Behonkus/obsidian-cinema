@@ -121,6 +121,10 @@ const plurals = {
    "one": "{n} card will be moved to Recently Deleted, where you can bring it back for 30 days. No files on your drives are touched.",
    "other": "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched."
   },
+  "{n} cards point at files that no longer exist": {
+   "one": "{n} card points at a file that no longer exists",
+   "other": "{n} cards point at files that no longer exist"
+  },
   "{n} cards with missing files": {
    "one": "{n} card with missing file",
    "other": "{n} cards with missing files"
@@ -330,6 +334,10 @@ const plurals = {
   "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.": {
    "one": "{n} Karte wird in Zuletzt gelöscht verschoben, wo du sie 30 Tage lang wiederherstellen kannst. Es werden keine Dateien auf deinen Laufwerken gelöscht.",
    "other": "{n} Karten werden in Zuletzt gelöscht verschoben, wo du sie 30 Tage lang wiederherstellen kannst. Es werden keine Dateien auf deinen Laufwerken gelöscht."
+  },
+  "{n} cards point at files that no longer exist": {
+   "one": "{n} Karte verweist auf eine Datei, die nicht mehr existiert",
+   "other": "{n} Karten verweisen auf Dateien, die nicht mehr existieren"
   },
   "{n} cards with missing files": {
    "one": "{n} Karte mit fehlender Datei",
@@ -548,6 +556,11 @@ const plurals = {
   "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.": {
    "one": "{n} tarjeta se moverá a Eliminados recientemente, donde puedes recuperarla durante 30 días. No se borrarán archivos de tus unidades.",
    "other": "{n} tarjetas se moverán a Eliminados recientemente, donde puedes recuperarlas durante 30 días. No se borrarán archivos de tus unidades."
+  },
+  "{n} cards point at files that no longer exist": {
+   "one": "{n} tarjeta apunta a un archivo que ya no existe",
+   "many": "{n} tarjetas apuntan a archivos que ya no existen",
+   "other": "{n} tarjetas apuntan a archivos que ya no existen"
   },
   "{n} cards with missing files": {
    "one": "{n} tarjeta con archivo perdido",
@@ -786,6 +799,11 @@ const plurals = {
   "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.": {
    "one": "{n} fiche sera déplacée vers Supprimés récemment ; tu pourras la récupérer pendant 30 jours. Aucun fichier sur tes disques ne sera supprimé.",
    "other": "{n} fiches seront déplacées vers Supprimés récemment ; tu pourras les récupérer pendant 30 jours. Aucun fichier sur tes disques ne sera supprimé."
+  },
+  "{n} cards point at files that no longer exist": {
+   "one": "{n} fiche pointe vers un fichier qui n'existe plus",
+   "many": "{n} fiches pointent vers des fichiers qui n'existent plus",
+   "other": "{n} fiches pointent vers des fichiers qui n'existent plus"
   },
   "{n} cards with missing files": {
    "one": "{n} fiche avec fichier manquant",
@@ -1080,6 +1098,12 @@ const plurals = {
    "few": "{n} картки буде переміщено у Нещодавно видалені, звідки ти зможеш їх повернути за 30 днів. Файли на твоїх носіях не змінюються.",
    "many": "{n} карток буде переміщено у Нещодавно видалені, звідки ти зможеш їх повернути за 30 днів. Файли на твоїх носіях не змінюються.",
    "other": "{n} картки буде переміщено у Нещодавно видалені, звідки ти зможеш її повернути за 30 днів. Файли на твоїх носіях не змінюються."
+  },
+  "{n} cards point at files that no longer exist": {
+   "one": "{n} картка посилається на файл, якого більше немає",
+   "few": "{n} картки посилаються на файли, яких більше немає",
+   "many": "{n} карток посилаються на файли, яких більше немає",
+   "other": "{n} картки посилаються на файли, яких більше немає"
   },
   "{n} cards with missing files": {
    "one": "{n} картка із відсутніми файлами",
