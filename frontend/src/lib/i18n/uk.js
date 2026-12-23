@@ -1564,5 +1564,7 @@ const uk = {
   "That folder can't be found. Check the drive is connected and the path is spelled right.": "Папку не знайдено. Перевір, чи диск підключений і шлях вказано правильно.",
   "{n} duplicate groups found": "Знайдено {n} груп дублікатів",
   "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": "{n} записів посилаються на файли, яких більше не існує (наприклад, шлях без літери диска). В кожному випадку інша картка для цього фільму веде до реального файлу і залишається. Файли на твоїх дисках не змінюються.",
+  "\"{name}\" will be removed from your library. You can bring it back from Recently Deleted for 30 days.": "\"{name}\" буде видалено з твоєї бібліотеки. Ти можеш повернути це з розділу \"Нещодавно видалені\" протягом 30 днів.",
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": "Видалено {n} некоректних записів. Ти можеш повернути їх з розділу \"Нещодавно видалені\" протягом 30 днів.",
 };
 export default uk;

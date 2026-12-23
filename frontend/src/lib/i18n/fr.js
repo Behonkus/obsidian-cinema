@@ -1564,5 +1564,7 @@ const fr = {
   "That folder can't be found. Check the drive is connected and the path is spelled right.": "Dossier introuvable. Vérifie que le lecteur est connecté et que le chemin est correct.",
   "{n} duplicate groups found": "{n} groupes de doublons trouvés",
   "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": "{n} fiches pointent vers des fichiers qui n’existent plus (par exemple un chemin sans lettre de lecteur). Pour chaque cas, une autre fiche du même film pointe vers le vrai fichier et est gardée. Aucun fichier sur tes disques n’est modifié.",
+  "\"{name}\" will be removed from your library. You can bring it back from Recently Deleted for 30 days.": "\"{name}\" va être supprimé de ta bibliothèque. Tu peux le restaurer depuis Supprimés récemment pendant 30 jours.",
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": "{n} fiches endommagées supprimées. Tu peux les restaurer depuis Supprimés récemment pendant 30 jours.",
 };
 export default fr;

@@ -1564,5 +1564,7 @@ const es = {
   "That folder can't be found. Check the drive is connected and the path is spelled right.": "No se puede encontrar esa carpeta. Comprueba que la unidad está conectada y que la ruta está bien escrita.",
   "{n} duplicate groups found": "Se han encontrado {n} grupos duplicados",
   "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": "{n} entradas apuntan a archivos que ya no existen (por ejemplo, una ruta sin letra de unidad). En cada caso, otra ficha para la misma película apunta al archivo real y se conserva. No se modifica ningún archivo en tus unidades.",
+  "\"{name}\" will be removed from your library. You can bring it back from Recently Deleted for 30 days.": "\"{name}\" se eliminará de tu Biblioteca. Puedes recuperarlo desde Eliminados recientemente durante 30 días.",
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": "Se han eliminado {n} entradas dañadas. Puedes recuperarlas desde Eliminados recientemente durante 30 días.",
 };
 export default es;

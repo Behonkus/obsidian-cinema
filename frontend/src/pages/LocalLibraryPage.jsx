@@ -4154,7 +4154,7 @@ export default function LocalLibraryPage() {
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => { setDirToRename(null); setDirNewPath(''); }}>{tr("Cancel")}</AlertDialogCancel>
             <AlertDialogAction
-              onClick={renameDirectory}
+              onClick={(e) => { e.preventDefault(); renameDirectory(); }}
               disabled={!dirNewPath.trim() || dirNewPath.trim() === dirToRename}
               data-testid="confirm-rename-dir-btn"
             >

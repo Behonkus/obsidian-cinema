@@ -1,0 +1,42 @@
+{
+  "summary": "Frontend-only test of v1.8.0 'VV\\Venom' duplicate-finder fix (prevention in Library folder rename + clean-up in Settings > Duplicate Detection). All requested flows pass in seeded mock-electron browser contexts (localStorage only). 5 browser runs, ~35 checks, 0 functional failures. Two small copy issues and one UX nit found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Library > Manage Folders > rename dialog", "issue": "When the path is rejected (half path / folder missing / already in library), the error toast appears but the dialog closes, because AlertDialogAction auto-closes before the async check. What the user typed is lost and they are sent back to Manage Folders. Nothing is changed, so this is a UX nit only. Fix: e.preventDefault() in onClick and close only on success.", "selector": "[data-testid=confirm-rename-dir-btn]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Settings > Duplicate Detection toast (n=1)", "issues": ["EN singular: 'Removed 1 broken entry. They are in Recently Deleted...' should say 'It is in Recently Deleted'", "DE singular: '1 defekter Eintrag wurde entfernt. Sie sind 30 Tage lang...' should say 'Er ist 30 Tage lang...' (plurals.js 'one' forms)"]},
+      {"screen": "Settings > Duplicate Detection > Remove Entry dialog (de)", "issues": ["Pre-existing: 'This will permanently remove \"X\"' is hardcoded English in the de UI. It also says 'permanently', but bulk clean-up sends entries to Recently Deleted while per-entry Remove Entry does not. The two behave differently."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/broken_dupes_iter79.py"],
+  "action_items": [
+    "Fix the singular 'one' forms for 'Removed {n} broken entries...' in plurals.js (en 'It is', de 'Er ist', and check the other languages)",
+    "Optional: keep the rename dialog open on validation errors (preventDefault on AlertDialogAction)",
+    "Optional: translate the 'This will permanently remove' string in the Remove Entry dialog"
+  ],
+  "critical_code_review_comments": [
+    "renameDirectory does not warn when the new path is nested inside, or contains, another library folder (e.g. renaming to L:\\ while L:\\Films exists means L:\\ counts 2 titles). Minor, and the same as before this change.",
+    "removeBroken uses the brokenPlan ids computed at findBroken time. If the library changes in between (another tab), stale ids are still applied. Low risk.",
+    "removeBroken writes trash straight to localStorage. This is safe now because the LocalLibraryPage trash state is not mounted on /settings. If Library is ever kept alive in the background, its trash effect would overwrite this write.",
+    "movePath returns 'L:' with no backslash if a file path equals the old dir exactly with a root newDir (edge case, not reachable for real files)."
+  ],
+  "updated_files": ["/app/tests/broken_dupes_iter79.py"],
+  "success_rate": {"backend": "N/A", "frontend": "100% functional (copy issues minor)"},
+  "verified": [
+    "Scan: 5 groups seeded. With mocked pathExists, Remove broken entries proposes 2 (relative 'VV\\Venom (2005).mp4' and missing 'L:\\Missing\\Gone' on an online root). It keeps 'X:\\Movies\\Heat' (unplugged root X:\\ not removed), both-valid Alien, and both-relative Solo (no good card in its group). The confirm panel shows the count.",
+    "Without pathExists (electronAPI without pathExists, equivalent to the browser branch): only the relative-path card counts (1).",
+    "Cancel hides the panel and the library is unchanged (10 cards).",
+    "Confirm removes the cards from obsidian_cinema_local_movies and adds them to obsidian_cinema_trash with a numeric deleted_at. Groups left with one card disappear (5 -> 3), and the toast is shown. A second run shows the 'No broken entries found' toast. Rescan stays at 3.",
+    "Recently Deleted (/?view=trash) shows a1 and d1. Restore puts a1 back in the library (after the 1.2s debounce) without deleted_at.",
+    "Count text: '1 duplicate group found' and '5 duplicate groups found'. de: '5 Duplikatgruppen gefunden', and the de button, confirm panel and toast are translated.",
+    "Regression: Dismiss (stores tmdb-9002), Remove Entry dialog -> removes card and the group collapses, Dismiss All -> no-duplicates msg + toast.",
+    "Rename: 'V' and 'V\\' rejected with the drive-letter toast, nothing changes. 'R:\\Nope' with pathExists=false is rejected with the 'can't be found' toast. 'N:\\V' (existing dir) and a duplicate target are rejected. K:\\ -> L:\\ gives L:\\V\\Venom.mp4. N:\\V -> 'L:\\Films\\' gives dir L:\\Films and L:\\Films\\Venom2.mp4. P:\\Movies\\ -> Q:\\Cinema updates the multipart parts. 'Z:' becomes 'Z:\\'. A UNC \\\\server\\share\\V is accepted. '  C:\\Some\\New\\  ' is trimmed."
+  ],
+  "seed_data_creation": "None in the DB. Only localStorage mock data inside test browser contexts (TEST_ titles).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: exec /app/tests/broken_dupes_iter79.py. add_init_script(make_init('dupes'|'rename', pe=True/False, lang)). Navigate to BASE+'/settings#/settings' (Duplicate Detection is electron-only) or BASE+'/settings#/' for Library (BASE+'/#/' shows the landing page). Do not remove sonner toast DOM nodes manually, because that crashes React (insertBefore). Library saves are debounced by 1.2s."
+}

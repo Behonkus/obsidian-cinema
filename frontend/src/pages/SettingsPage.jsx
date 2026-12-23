@@ -254,13 +254,15 @@ function DuplicateDetector() {
       return (prev || []).map(function(g) { return { ...g, movies: g.movies.filter(function(m) { return !ids.has(m.id); }) }; }).filter(function(g) { return g.movies.length > 1; });
     });
     setBrokenPlan(null);
-    toast.success(tr("Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.", { n: gone.length }));
+    toast.success(tr("Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.", { n: gone.length }));
   };
 
   const removeMovie = (movieId) => {
     var saved = localStorage.getItem('obsidian_cinema_local_movies');
     var movies = saved ? JSON.parse(saved) : [];
     var updated = movies.filter(function(m) { return m.id !== movieId; });
+    var gone = movies.filter(function(m) { return m.id === movieId; }).map(function(m) { return { ...m, deleted_at: Date.now() }; });
+    localStorage.setItem('obsidian_cinema_trash', JSON.stringify(gone.concat(JSON.parse(localStorage.getItem('obsidian_cinema_trash') || '[]'))));
     localStorage.setItem('obsidian_cinema_local_movies', JSON.stringify(updated)); window.dispatchEvent(new Event('oc-library-updated'));
     setDuplicates(function(prev) {
       if (!prev) return prev;
@@ -368,7 +370,7 @@ function DuplicateDetector() {
             </AlertDialogTitle>
             <AlertDialogDescription className="space-y-2">
               <span className="block">
-                This will permanently remove <strong className="text-foreground">"{confirmRemove?.movieName}"</strong> {tr("from your Obsidian Cinema library.")}
+                {tr('"{name}" will be removed from your library. You can bring it back from Recently Deleted for 30 days.', { name: confirmRemove?.movieName || '' })}
               </span>
               <span className="block text-foreground font-medium">
                 {tr("Your actual file on disk will NOT be deleted or modified.")}

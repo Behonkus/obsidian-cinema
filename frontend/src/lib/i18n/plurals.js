@@ -77,9 +77,9 @@ const plurals = {
    "one": "Remove {n} entry",
    "other": "Remove {n} entries"
   },
-  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": {
-   "one": "Removed {n} broken entry. They are in Recently Deleted for 30 days if you need them back.",
-   "other": "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back."
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": {
+   "one": "Removed {n} broken entry. You can bring it back from Recently Deleted for 30 days.",
+   "other": "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days."
   },
   "Removed {n} titles from your library": {
    "one": "Removed {n} title from your library",
@@ -130,7 +130,7 @@ const plurals = {
    "other": "{n} duplicate groups found"
   },
   "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": {
-   "one": "{n} entry points at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.",
+   "one": "{n} entry points at a file that no longer exists (for example a path with no drive letter). In this case another card for the same movie points at the real file and is kept. No files on your drives are touched.",
    "other": "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched."
   },
   "{n} episodes": {
@@ -224,11 +224,11 @@ const plurals = {
    "other": "\"{title}\" hat jetzt {n} Teile"
   },
   "All {n} movies with TMDB data have cast info.": {
-   "one": "Alle {n} Film mit TMDB-Daten hat Besetzungsinfos.",
+   "one": "Der {n} Film mit TMDB-Daten hat Besetzungsinfos.",
    "other": "Alle {n} Filme mit TMDB-Daten haben Besetzungsinfos."
   },
   "All {n} movies with TMDB data have genre info.": {
-   "one": "Alle {n} Film mit TMDB-Daten hat Genre-Infos.",
+   "one": "Der {n} Film mit TMDB-Daten hat Genre-Infos.",
    "other": "Alle {n} Filme mit TMDB-Daten haben Genre-Infos."
   },
   "Appears in {n} films in your library": {
@@ -283,17 +283,13 @@ const plurals = {
    "one": "{n} Eintrag entfernen",
    "other": "{n} Einträge entfernen"
   },
-  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": {
-   "one": "{n} defekter Eintrag wurde entfernt. Sie sind 30 Tage lang unter Zuletzt gelöscht, falls du sie zurückholen willst.",
-   "other": "{n} defekte Einträge wurden entfernt. Sie sind 30 Tage lang unter Zuletzt gelöscht, falls du sie zurückholen willst."
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": {
+   "one": "{n} fehlerhafter Eintrag wurde entfernt. Du kannst ihn innerhalb von 30 Tagen aus \"Kürzlich gelöscht\" wiederherstellen.",
+   "other": "{n} fehlerhafte Einträge wurden entfernt. Du kannst sie innerhalb von 30 Tagen aus \"Kürzlich gelöscht\" wiederherstellen."
   },
   "Renamed files: {n}": {
    "one": "Umbenannte Datei: {n}",
    "other": "Umbenannte Dateien: {n}"
-  },
-  "Show all {n} movies": {
-   "one": "Alle {n} Film anzeigen",
-   "other": "Alle {n} Filme anzeigen"
   },
   "Split into {n} separate cards": {
    "one": "In {n} einzelne Karte aufgeteilt",
@@ -434,7 +430,7 @@ const plurals = {
    "other": "Efectos completos, más ligeros a partir de {n} títulos"
   },
   "Genres fetched for {n} movies": {
-   "one": "Género obtenido para {n} película",
+   "one": "Géneros obtenidos para {n} película",
    "other": "Géneros obtenidos para {n} películas"
   },
   "Longest ({n} chars)": {
@@ -461,9 +457,9 @@ const plurals = {
    "one": "Eliminar {n} entrada",
    "other": "Eliminar {n} entradas"
   },
-  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": {
-   "one": "Se ha eliminado {n} entrada rota. Está en Eliminados recientemente durante 30 días por si la necesitas recuperar.",
-   "other": "Se han eliminado {n} entradas rotas. Están en Eliminados recientemente durante 30 días por si las necesitas recuperar."
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": {
+   "one": "Se ha eliminado {n} entrada dañada. Puedes recuperarla desde Eliminados recientemente durante 30 días.",
+   "other": "Se han eliminado {n} entradas dañadas. Puedes recuperarlas desde Eliminados recientemente durante 30 días."
   },
   "Removed {n} titles from your library": {
    "one": "{n} título eliminado de tu biblioteca",
@@ -522,7 +518,7 @@ const plurals = {
    "other": "Se han encontrado {n} grupos duplicados"
   },
   "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": {
-   "one": "{n} entrada apunta a un archivo que ya no existe (por ejemplo, una ruta sin letra de unidad). En cada caso, otra ficha para la misma película apunta al archivo real y se conserva. No se modifica ningún archivo en tus unidades.",
+   "one": "{n} entrada apunta a archivos que ya no existen (por ejemplo, una ruta sin letra de unidad). En cada caso, otra ficha para la misma película apunta al archivo real y se conserva. No se modifica ningún archivo en tus unidades.",
    "other": "{n} entradas apuntan a archivos que ya no existen (por ejemplo, una ruta sin letra de unidad). En cada caso, otra ficha para la misma película apunta al archivo real y se conserva. No se modifica ningún archivo en tus unidades."
   },
   "{n} episodes": {
@@ -590,7 +586,7 @@ const plurals = {
    "other": "{n} carteles guardados localmente"
   },
   "{n} posters cached. Clearing removes URLs only — movies and metadata remain.": {
-   "one": "{n} cartel en caché. Al borrar solo se elimina la URL — la película y metadatos siguen.",
+   "one": "{n} cartel en caché. Al borrar solo se elimina la URL — las películas y metadatos siguen.",
    "other": "{n} carteles en caché. Al borrar solo se eliminan las URLs — las películas y metadatos siguen."
   },
   "{n} removed": {
@@ -618,6 +614,14 @@ const plurals = {
   "\"{title}\" now has {n} parts": {
    "one": "\"{title}\" a maintenant {n} partie",
    "other": "\"{title}\" a maintenant {n} parties"
+  },
+  "All {n} movies with TMDB data have cast info.": {
+   "one": "Le {n} film avec données TMDB a les infos du casting.",
+   "other": "Tous les {n} films avec données TMDB ont les infos du casting."
+  },
+  "All {n} movies with TMDB data have genre info.": {
+   "one": "Le {n} film avec données TMDB a les infos de genre.",
+   "other": "Tous les {n} films avec données TMDB ont les infos de genre."
   },
   "Appears in {n} films in your library": {
    "one": "Apparaît dans {n} film de ta bibliothèque",
@@ -656,7 +660,7 @@ const plurals = {
    "other": "Effets complets, allégés au-delà de {n} titres"
   },
   "Genres fetched for {n} movies": {
-   "one": "Genre récupéré pour {n} film",
+   "one": "Genres récupérés pour {n} film",
    "other": "Genres récupérés pour {n} films"
   },
   "Merged {n} multi-part titles into single cards": {
@@ -679,9 +683,9 @@ const plurals = {
    "one": "Supprimer {n} fiche",
    "other": "Supprimer {n} fiches"
   },
-  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": {
-   "one": "{n} fiche cassée supprimée. Elle est dans Supprimés récemment pendant 30 jours si tu veux la récupérer.",
-   "other": "{n} fiches cassées supprimées. Elles sont dans Supprimés récemment pendant 30 jours si tu veux les récupérer."
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": {
+   "one": "{n} fiche endommagée supprimée. Tu peux la restaurer depuis Supprimés récemment pendant 30 jours.",
+   "other": "{n} fiches endommagées supprimées. Tu peux les restaurer depuis Supprimés récemment pendant 30 jours."
   },
   "Removed {n} titles from your library": {
    "one": "{n} titre supprimé de ta bibliothèque",
@@ -690,6 +694,10 @@ const plurals = {
   "Renamed files: {n}": {
    "one": "Fichier renommé : {n}",
    "other": "Fichiers renommés : {n}"
+  },
+  "Show all {n} movies": {
+   "one": "Afficher le {n} film",
+   "other": "Afficher les {n} films"
   },
   "Split into {n} separate cards": {
    "one": "Diviser en {n} fiche séparée",
@@ -796,7 +804,7 @@ const plurals = {
    "other": "{n} affiches en cache local"
   },
   "{n} posters cached. Clearing removes URLs only — movies and metadata remain.": {
-   "one": "{n} affiche en cache. Vider supprime juste les URL — films et infos restent.",
+   "one": "{n} affiche en cache. Vider supprime juste l’URL — films et infos restent.",
    "other": "{n} affiches en cache. Vider supprime juste les URL — films et infos restent."
   },
   "{n} removed": {
@@ -828,13 +836,13 @@ const plurals = {
    "other": "«{title}» тепер має {n} частини"
   },
   "All {n} movies with TMDB data have cast info.": {
-   "one": "У всьому {n} фільмі з даними TMDB є інформація про акторів.",
+   "one": "У всіх {n} фільмі з даними TMDB є інформація про акторів.",
    "few": "У всіх {n} фільмах з даними TMDB є інформація про акторів.",
    "many": "У всіх {n} фільмах з даними TMDB є інформація про акторів.",
    "other": "У всіх {n} фільмах з даними TMDB є інформація про акторів."
   },
   "All {n} movies with TMDB data have genre info.": {
-   "one": "У всьому {n} фільмі з даними TMDB є інформація про жанри.",
+   "one": "У всіх {n} фільмі з даними TMDB є інформація про жанри.",
    "few": "У всіх {n} фільмах з даними TMDB є інформація про жанри.",
    "many": "У всіх {n} фільмах з даними TMDB є інформація про жанри.",
    "other": "У всіх {n} фільмах з даними TMDB є інформація про жанри."
@@ -849,25 +857,25 @@ const plurals = {
    "one": "Автоматичне розпізнавання {n} нової назви через TMDB…",
    "few": "Автоматичне розпізнавання {n} нових назв через TMDB…",
    "many": "Автоматичне розпізнавання {n} нових назв через TMDB…",
-   "other": "Автоматичне розпізнавання {n} нової назви через TMDB…"
+   "other": "Автоматичне розпізнавання {n} нових назв через TMDB…"
   },
   "Cast fetched for {n} movies": {
    "one": "Акторський склад отримано для {n} фільму",
    "few": "Акторський склад отримано для {n} фільмів",
    "many": "Акторський склад отримано для {n} фільмів",
-   "other": "Акторський склад отримано для {n} фільму"
+   "other": "Акторський склад отримано для {n} фільмів"
   },
   "Directed {n} films in your library": {
    "one": "Зняв(ла) {n} фільм у твоїй бібліотеці",
    "few": "Зняв(ла) {n} фільми у твоїй бібліотеці",
    "many": "Зняв(ла) {n} фільмів у твоїй бібліотеці",
-   "other": "Зняв(ла) {n} фільму у твоїй бібліотеці"
+   "other": "Зняв(ла) {n} фільма у твоїй бібліотеці"
   },
   "Exporting {n} movies as PDF": {
    "one": "Експорт {n} фільму у PDF",
    "few": "Експорт {n} фільмів у PDF",
    "many": "Експорт {n} фільмів у PDF",
-   "other": "Експорт {n} фільму у PDF"
+   "other": "Експорт {n} фільма у PDF"
   },
   "Folders skipped: {n}": {
    "one": "Пропущено папку: {n}",
@@ -885,13 +893,13 @@ const plurals = {
    "one": "Усі ефекти, легкі при понад {n} назві",
    "few": "Усі ефекти, легкі при понад {n} назвах",
    "many": "Усі ефекти, легкі при понад {n} назвах",
-   "other": "Усі ефекти, легкі при понад {n} назві"
+   "other": "Усі ефекти, легкі при понад {n} назвах"
   },
   "Genres fetched for {n} movies": {
    "one": "Жанри отримано для {n} фільму",
    "few": "Жанри отримано для {n} фільмів",
    "many": "Жанри отримано для {n} фільмів",
-   "other": "Жанри отримано для {n} фільму"
+   "other": "Жанри отримано для {n} фільма"
   },
   "Longest ({n} chars)": {
    "one": "Найдовше ({n} символ)",
@@ -902,14 +910,14 @@ const plurals = {
   "Merged {n} multi-part titles into single cards": {
    "one": "Обʼєднано {n} багаточастинну назву в одну картку",
    "few": "Обʼєднано {n} багаточастинні назви в одні картки",
-   "many": "Обʼєднано {n} багаточастинних назв у одні картки",
-   "other": "Обʼєднано {n} багаточастинної назви в одну картку"
+   "many": "Обʼєднано {n} багаточастинних назв в одні картки",
+   "other": "Обʼєднано {n} багаточастинної назви в одні картки"
   },
   "Mix in a \"Coming Soon\" card for the {n} titles added this week, after every three posters": {
-   "one": "Додавай картку «​Скоро» для {n} назви цього тижня після кожних трьох постерів",
-   "few": "Додавай картку «​Скоро» для {n} назв цього тижня після кожних трьох постерів",
-   "many": "Додавай картку «​Скоро» для {n} назв цього тижня після кожних трьох постерів",
-   "other": "Додавай картку «​Скоро» для {n} назви цього тижня після кожних трьох постерів"
+   "one": "Додавай картку «Скоро» для {n} назви цього тижня після кожних трьох постерів",
+   "few": "Додавай картку «Скоро» для {n} назв цього тижня після кожних трьох постерів",
+   "many": "Додавай картку «Скоро» для {n} назв цього тижня після кожних трьох постерів",
+   "other": "Додавай картку «Скоро» для {n} назви цього тижня після кожних трьох постерів"
   },
   "Moved {n} titles to {label}": {
    "one": "Переміщено {n} назву у {label}",
@@ -921,19 +929,19 @@ const plurals = {
    "one": "Лише {n} фільм",
    "few": "Лише {n} фільми",
    "many": "Лише {n} фільмів",
-   "other": "Лише {n} фільму"
+   "other": "Лише {n} фільма"
   },
   "Remove {n} entries": {
    "one": "Видалити {n} запис",
    "few": "Видалити {n} записи",
    "many": "Видалити {n} записів",
-   "other": "Видалити {n} запису"
+   "other": "Видалити {n} записи"
   },
-  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": {
-   "one": "Видалено {n} пошкоджений запис. Вони зберігаються у Нещодавно видалених протягом 30 днів, якщо треба повернути.",
-   "few": "Видалено {n} пошкоджені записи. Вони зберігаються у Нещодавно видалених протягом 30 днів, якщо треба повернути.",
-   "many": "Видалено {n} пошкоджених записів. Вони зберігаються у Нещодавно видалених протягом 30 днів, якщо треба повернути.",
-   "other": "Видалено {n} пошкодженого запису. Вони зберігаються у Нещодавно видалених протягом 30 днів, якщо треба повернути."
+  "Removed {n} broken entries. You can bring them back from Recently Deleted for 30 days.": {
+   "one": "Видалено {n} некоректний запис. Ти можеш повернути його з розділу \"Нещодавно видалені\" протягом 30 днів.",
+   "few": "Видалено {n} некоректних записи. Ти можеш повернути їх з розділу \"Нещодавно видалені\" протягом 30 днів.",
+   "many": "Видалено {n} некоректних записів. Ти можеш повернути їх з розділу \"Нещодавно видалені\" протягом 30 днів.",
+   "other": "Видалено {n} некоректних запису. Ти можеш повернути їх з розділу \"Нещодавно видалені\" протягом 30 днів."
   },
   "Removed {n} titles from your library": {
    "one": "Видалено {n} назву з бібліотеки",
@@ -945,7 +953,7 @@ const plurals = {
    "one": "Перейменовано файл: {n}",
    "few": "Перейменовано файли: {n}",
    "many": "Перейменовано файлів: {n}",
-   "other": "Перейменовано файла: {n}"
+   "other": "Перейменовано файли: {n}"
   },
   "Shortest ({n} chars)": {
    "one": "Найкоротше ({n} символ)",
@@ -957,7 +965,7 @@ const plurals = {
    "one": "Показати всі {n} фільм",
    "few": "Показати всі {n} фільми",
    "many": "Показати всі {n} фільмів",
-   "other": "Показати всі {n} фільму"
+   "other": "Показати всі {n} фільма"
   },
   "Split into {n} separate cards": {
    "one": "Розділити на {n} окрему картку",
@@ -1023,7 +1031,7 @@ const plurals = {
    "one": "{n} назва файлу має",
    "few": "{n} назви файлів мають",
    "many": "{n} назв файлів мають",
-   "other": "{n} назви файлів мають"
+   "other": "{n} назви файлу мають"
   },
   "{n} files": {
    "one": "{n} файл",
@@ -1041,7 +1049,7 @@ const plurals = {
    "one": "{n} фільм",
    "few": "{n} фільми",
    "many": "{n} фільмів",
-   "other": "{n} фільму"
+   "other": "{n} фільма"
   },
   "{n} folder": {
    "one": "{n} папка",
@@ -1067,15 +1075,9 @@ const plurals = {
    "many": "{n} жанрів",
    "other": "{n} жанра"
   },
-  "{n} hours": {
-   "one": "{n} година",
-   "few": "{n} години",
-   "many": "{n} годин",
-   "other": "{n} години"
-  },
   "{n} months": {
    "one": "{n} місяць",
-   "few": "{n} місяці",
+   "few": "{n} міс",
    "many": "{n} міс",
    "other": "{n} місяця"
   },
@@ -1083,25 +1085,25 @@ const plurals = {
    "one": "{n} фільм",
    "few": "{n} фільми",
    "many": "{n} фільмів",
-   "other": "{n} фільму"
+   "other": "{n} фільма"
   },
   "{n} movies at ~88 min avg": {
    "one": "{n} фільм по ~88 хв в середньому",
    "few": "{n} фільми по ~88 хв в середньому",
    "many": "{n} фільмів по ~88 хв в середньому",
-   "other": "{n} фільму по ~88 хв в середньому"
+   "other": "{n} фільма по ~88 хв в середньому"
   },
   "{n} movies organized": {
    "one": "{n} фільм впорядковано",
    "few": "{n} фільми впорядковано",
    "many": "{n} фільмів впорядковано",
-   "other": "{n} фільму впорядковано"
+   "other": "{n} фільма впорядковано"
   },
   "{n} movies remaining": {
    "one": "залишилось фільм: {n}",
    "few": "залишилось фільми: {n}",
    "many": "залишилось фільмів: {n}",
-   "other": "залишилось фільму: {n}"
+   "other": "залишилось фільма: {n}"
   },
   "{n} posters cached locally": {
    "one": "{n} постер збережено локально",
@@ -1122,7 +1124,7 @@ const plurals = {
    "other": "{n} назви"
   },
   "{n} titles · real runtimes": {
-   "one": "{n} назва · реальні хронометражі",
+   "one": "{n} назва · реальний хронометраж",
    "few": "{n} назви · реальні хронометражі",
    "many": "{n} назв · реальні хронометражі",
    "other": "{n} назви · реальні хронометражі"
@@ -1138,6 +1140,12 @@ const plurals = {
    "few": "прибл. {n} роки",
    "many": "прибл. {n} років",
    "other": "прибл. {n} року"
+  },
+  "{n} hours": {
+   "one": "{n} година",
+   "few": "{n} години",
+   "many": "{n} годин",
+   "other": "{n} години"
   }
  }
 };
