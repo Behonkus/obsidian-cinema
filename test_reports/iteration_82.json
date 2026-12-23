@@ -1,0 +1,27 @@
+{
+  "summary": "Frontend-only test of the Missing Files notice on the public URL. Used a mocked window.electronAPI (isElectron true; pathExists returns false for paths containing 'Gone' or starting with 'Z:'). Seeded 4 cards: A exists, Gone1 and Gone2 missing, VV\\Venom broken; some runs added Z:\\Films\\Solo.mkv as an unplugged-drive card. The notice was absent at about 5 s and showed at about 10 s, above the shelf and grid: '3 cards point at files that no longer exist · Drives that are unplugged are not counted.' The Z: card was not counted. ONE BUG, which I fixed: the Review button opened /#/settings#missing-files (desktop mode uses HashRouter), but MissingFilesCheck compared window.location.hash to the exact string '#missing-files', so the section never auto-scrolled and the auto-scan never ran (0 results). After the fix, Review scrolls the tool into the middle of the screen and the scan shows '3 cards with missing files'. Remove all, then back to Library: no notice, and the session cache becomes []. Dismiss hides the notice and stores 3. It stays hidden after a reload, both cached and rescanned. After adding a 4th missing card it comes back as '4 cards...'. With an empty library the notice is not shown and pathExists is never called. In web mode (no electronAPI) the notice is not shown. Translations: uk 3 'картки посилаються на файли, яких більше немає', uk 5 'карток ...', de 3 'Karten verweisen auf Dateien, die nicht mehr existieren', and singular en 1 'card points at a file that no longer exists'. Regression: Noir auto-poster for LOTR, Eternal Sunshine and Shawshank, with and without the tagline 'Summer 2004', has no overlap. The iteration_81 issue is fixed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MissingFilesCheck.jsx hash auto-scan", "issue": "FIXED BY TESTER: `window.location.hash !== '#missing-files'` never matched under HashRouter (the hash is '#/settings#missing-files'), so Review from the Library notice did nothing on the Settings page: no scroll, no scan. Changed it to `!window.location.hash.endsWith('#missing-files')`, which works for both HashRouter and BrowserRouter. Verified that results show 3 and the section is centred (top 483 / bottom 827 in a 1080px viewport).", "selector": "[data-testid=missing-files-notice-review-btn]", "priority": "HIGH (fixed)"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/tests/missing_notice_iter82.py"],
+  "action_items": [
+    "Review the tester fix in MissingFilesCheck.jsx (hash check uses endsWith). An alternative is useLocation().hash from react-router, which is '#missing-files' under HashRouter too."
+  ],
+  "critical_code_review_comments": [
+    "MissingFilesNotice uses its session cache (oc_missing_files_ids) for the whole session. Cards added later in the session (for example from a new folder scan) are never checked until the app restarts or Settings runs a scan. This is acceptable, but it could be invalidated on 'oc-library-updated' when the library grows.",
+    "The dismiss threshold is count-based. If the user fixes 1 file and a different file goes missing, the count stays the same and the notice stays hidden. This is a minor edge case.",
+    "Observation: in the Library grid, cards whose file is missing still show the green status dot next to the year. Consider tying that dot to the missing-files result."
+  ],
+  "updated_files": ["/app/frontend/src/components/MissingFilesCheck.jsx", "/app/tests/missing_notice_iter82.py"],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100% after the 1-line fix (the Review auto-scan failed before it)"},
+  "seed_data_creation": "None in the DB. Only localStorage seed data inside isolated browser contexts.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: exec(open('/app/tests/missing_notice_iter82.py').read(), globals()); ctx, p = await new_page(page.context.browser, BASE4 [+ extra mv(...)], lang); goto BASE+'/' and wait about 10.5 s for the notice. The EULA is pre-accepted through localStorage. Clear sessionStorage oc_missing_files_ids before reloading to force a rescan. For Noir, use the iter80 harness make_init('poster') with the POSTER list from poster_fit_iter81.py.",
+  "rca of the issue": "The desktop app uses HashRouter, so react-router's '/settings#missing-files' becomes window.location.hash '#/settings#missing-files'. The strict equality check against '#missing-files' only works under BrowserRouter (web), where the scan can't check drive paths anyway."
+}

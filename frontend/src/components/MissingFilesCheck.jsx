@@ -44,7 +44,8 @@ export const MissingFilesCheck = () => {
   const canCheck = !!window.electronAPI?.pathExists;
 
   useEffect(() => {
-    if (window.location.hash !== "#missing-files") return;
+    // HashRouter (desktop) gives "#/settings#missing-files", BrowserRouter gives "#missing-files"
+    if (!window.location.hash.endsWith("#missing-files")) return;
     const t = setTimeout(() => {
       document.getElementById("missing-files")?.scrollIntoView({ behavior: "smooth", block: "center" });
       scan();
