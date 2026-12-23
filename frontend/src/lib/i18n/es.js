@@ -1605,5 +1605,16 @@ const es = {
   "{n} cards are on drives that aren't connected right now.": "{n} tarjetas están en unidades que no están conectadas ahora.",
   "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.": "{n} tarjetas se moverán a Eliminados recientemente, donde puedes recuperarlas durante 30 días. No se borrarán archivos de tus unidades.",
   "{n} cards with missing files": "{n} tarjetas con archivos perdidos",
+  "A poster drawn from the title and year, or from a still in the video (pick one of six). Great for home videos or anything without artwork.": "Un póster generado con el título y año, o con una imagen del vídeo (elige una de seis). Genial para vídeos caseros o cualquier cosa sin carátula.",
+  "A poster drawn from the title and year. Great for home videos or anything without artwork.": "Un póster generado con el título y año. Genial para vídeos caseros o cualquier cosa sin carátula.",
+  "Click {btn} and pick the folder where the files are now.": "Haz clic en {btn} y elige la carpeta donde están ahora los archivos.",
+  "Couldn't read a picture from this video. Some older formats (like AVI) can't be read; try another look.": "No se pudo leer una imagen de este vídeo. Algunos formatos antiguos (como AVI) no se pueden abrir; prueba otra opción.",
+  "Finding stills… {a}/6": "Buscando imágenes… {a}/6",
+  "Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.": "¿Has movido estos archivos? Usa {s} en su lugar, así las fichas mantienen sus pósteres, valoraciones y favoritos.",
+  "New colours": "Nuevos colores",
+  "New set of stills": "Nuevo conjunto de imágenes",
+  "Save custom entry": "Guardar entrada propia",
+  "Summer 2004": "Verano 2004",
+  "Tagline, e.g. \"{ex}\"": "Eslogan, p.ej. \"{ex}\"",
 };
 export default es;

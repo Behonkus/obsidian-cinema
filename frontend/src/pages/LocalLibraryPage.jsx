@@ -502,7 +502,7 @@ function DirMovePreview({ movies, oldPath, newPath }) {
   const inside = useMemo(() => (oldPath ? movies.filter(m => inDir(m.file_path, oldPath)) : []), [movies, oldPath]);
   useEffect(() => {
     setCheck(null);
-    if (!newPath || !isAbsolutePath(newPath) || !inside.length || !window.electronAPI?.pathExists) return undefined;
+    if (!newPath || !isAbsolutePath(newPath) || !inside.length || !window.electronAPI?.pathExists || newPath.replace(/[\\/]+$/, '') === String(oldPath).replace(/[\\/]+$/, '')) return undefined;
     let alive = true;
     const t = setTimeout(async () => {
       const sample = inside.slice(0, 5).map(m => movePath(m.file_path, oldPath, newPath));
@@ -511,7 +511,8 @@ function DirMovePreview({ movies, oldPath, newPath }) {
     }, 400);
     return () => { alive = false; clearTimeout(t); };
   }, [newPath, oldPath, inside]);
-  if (!inside.length || !newPath) return null;
+  const same = (a, b) => String(a || '').replace(/[\\/]+$/, '').toLowerCase() === String(b || '').replace(/[\\/]+$/, '').toLowerCase();
+  if (!inside.length || !newPath || same(newPath, oldPath)) return null;
   if (!isAbsolutePath(newPath)) return <p className="text-xs text-amber-400" data-testid="dir-move-preview">{tr("Use the full path, starting with the drive letter, e.g. {ex}", { ex: "L:\\Movies" })}</p>;
   return (
     <div className="text-xs space-y-1 rounded bg-secondary/40 p-2" data-testid="dir-move-preview">

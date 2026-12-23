@@ -1689,7 +1689,7 @@ export default function SettingsPage() {
                     {tr("Use this when movie files were moved or renamed outside Obsidian Cinema, and their cards now show as missing or won't play. For example, after copying movies to a new drive or sorting them into new folders.")}
                   </p>
                   <ol className="text-xs text-muted-foreground mt-2 space-y-1 list-decimal pl-4" data-testid="relink-steps">
-                    <li>{tr("Click Scan & Re-link Directory and pick the folder where the files are now.")}</li>
+                    <li>{tr("Click {btn} and pick the folder where the files are now.", { btn: "\u201c" + tr("Scan & Re-link Directory") + "\u201d" })}</li>
                     <li>{tr("Each file is matched to its old card by file name, or by title and year. The card is pointed at the new location and keeps its poster, rating, favourite and cast.")}</li>
                     <li>{tr("Files that have no card yet are added as new cards. Repeat for each folder you moved.")}</li>
                   </ol>

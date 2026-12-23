@@ -1605,5 +1605,15 @@ const uk = {
   "{n} cards are on drives that aren't connected right now.": "{n} карток знаходяться на носіях, які зараз не підключено.",
   "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.": "{n} карток буде переміщено у Нещодавно видалені, звідки ти зможеш їх повернути за 30 днів. Файли на твоїх носіях не змінюються.",
   "{n} cards with missing files": "{n} карток із відсутніми файлами",
+  "A poster drawn from the title and year, or from a still in the video (pick one of six). Great for home videos or anything without artwork.": "Постер зі назви й року, або зі стопкадра з відео (обери один з шести). Ідеально для домашнього відео чи файлів без обкладинки.",
+  "A poster drawn from the title and year. Great for home videos or anything without artwork.": "Постер зі назви й року. Ідеально для домашнього відео чи файлів без обкладинки.",
+  "Click {btn} and pick the folder where the files are now.": "Натисни {btn} й вибери папку, де зараз ці файли.",
+  "Couldn't read a picture from this video. Some older formats (like AVI) can't be read; try another look.": "Не вдалося отримати зображення з цього відео. Деякі старі формати (як-от AVI) не підтримуються; спробуй інший вигляд.",
+  "Finding stills… {a}/6": "Пошук стопкадрів… {a}/6",
+  "New colours": "Нові кольори",
+  "New set of stills": "Новий набір стопкадрів",
+  "Save custom entry": "Зберегти власний запис",
+  "Summer 2004": "Літо 2004",
+  "Tagline, e.g. \"{ex}\"": "Слоган, напр. «{ex}»",
 };
 export default uk;

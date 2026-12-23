@@ -131,6 +131,17 @@ const wrapLines = (g, text, max) => {
   return lines.slice(0, 6);
 };
 
+// Shrink the title font until it fits in maxLines lines; returns the lines and the line step
+const fitTitle = (g, text, width, font, size, maxLines, step = 1.12) => {
+  let lines;
+  for (let px = size; px >= 26; px -= 4) {
+    g.font = font(px);
+    lines = wrapLines(g, text, width);
+    if (lines.length <= maxLines) return { lines, lh: Math.round(px * step) };
+  }
+  return { lines: lines.slice(0, maxLines), lh: Math.round(26 * step) };
+};
+
 const DRAW = {
   classic(g, title, year, h) {
     const bg = g.createLinearGradient(0, 0, 500, 750);
@@ -184,10 +195,10 @@ const DRAW = {
     g.fillStyle = `hsl(${(h + 330) % 360},75%,40%)`; for (let y = 400; y < 470; y += 16) g.fillRect(100, y, 300, (y - 395) / 8);
     g.restore();
     g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 470, 500, 280);
-    g.textAlign = 'center'; g.font = 'italic bold 52px Georgia, serif'; g.fillStyle = '#fff6e0';
+    g.textAlign = 'center'; g.fillStyle = '#fff6e0';
     g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowOffsetY = 4; g.shadowBlur = 0;
-    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 400);
-    lines.forEach((l, i) => g.fillText(l, 250, 520 + i * 58, 420));
+    const { lines, lh } = fitTitle(g, String(title || 'Untitled').toUpperCase(), 400, (px) => `italic bold ${px}px Georgia, serif`, 52, 3);
+    lines.forEach((l, i) => g.fillText(l, 250, 520 + i * lh, 420));
     g.shadowOffsetY = 0; g.font = 'bold 24px Arial, sans-serif'; g.fillStyle = '#ffe27a';
     if (year) g.fillText(String(year), 250, 140);
     g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText(tr("MY COLLECTION"), 250, 715);
@@ -201,13 +212,13 @@ const DRAW = {
     g.restore();
     for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.06})`; g.fillRect(Math.random() * 500, Math.random() * 750, 1, 1); }
     g.fillStyle = 'rgba(0,0,0,0.7)'; g.fillRect(0, 470, 500, 280);
-    g.fillStyle = '#f2efe9'; g.font = 'bold 52px "Times New Roman", Georgia, serif';
-    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 400);
-    lines.forEach((l, i) => g.fillText(l, 44, 500 + i * 58, 410));
-    g.fillStyle = `hsl(${(h % 30) + 350},75%,48%)`; g.fillRect(44, 488 + lines.length * 58 + 6, 70, 4);
+    g.fillStyle = '#f2efe9';
+    const { lines, lh } = fitTitle(g, String(title || 'Untitled').toUpperCase(), 400, (px) => `bold ${px}px "Times New Roman", Georgia, serif`, 52, 3);
+    lines.forEach((l, i) => g.fillText(l, 44, 500 + i * lh, 410));
+    g.fillStyle = `hsl(${(h % 30) + 350},75%,48%)`; g.fillRect(44, 500 + lines.length * lh + 6, 70, 4);
     if (year) { g.font = '600 22px Arial, sans-serif'; g.fillText(String(year), 44, 456); }
     g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText(tr("MY COLLECTION"), 44, 712);
-    return 500 + lines.length * 58 + 14;
+    return 500 + lines.length * lh + 14;
   },
   pulp(g, title, year, h) {
     g.fillStyle = `hsl(${40 + (h % 12)},55%,80%)`; g.fillRect(0, 0, 500, 750);
@@ -220,14 +231,14 @@ const DRAW = {
     g.fillText(tr("A THRILLING TALE"), 0, -14, 400);
     g.restore();
     g.save(); g.translate(250, 0); g.rotate(-0.06); g.textAlign = 'center';
-    g.font = 'italic 900 60px "Arial Black", Impact, sans-serif'; g.lineJoin = 'round';
-    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 400);
-    lines.forEach((l, i) => { g.lineWidth = 10; g.strokeStyle = '#1b1b1b'; g.strokeText(l, 0, 290 + i * 66, 430); g.fillStyle = `hsl(${(h % 20) + 355},85%,50%)`; g.fillText(l, 0, 290 + i * 66, 430); });
+    g.lineJoin = 'round';
+    const { lines, lh } = fitTitle(g, String(title || 'Untitled').toUpperCase(), 400, (px) => `italic 900 ${px}px "Arial Black", Impact, sans-serif`, 60, 4);
+    lines.forEach((l, i) => { g.lineWidth = 10; g.strokeStyle = '#1b1b1b'; g.strokeText(l, 0, 290 + i * lh, 430); g.fillStyle = `hsl(${(h % 20) + 355},85%,50%)`; g.fillText(l, 0, 290 + i * lh, 430); });
     g.restore();
     g.textAlign = 'center'; g.fillStyle = '#1b1b1b';
     if (year) { g.font = 'bold 26px Georgia, serif'; g.fillText(String(year), 250, 640); }
     g.font = 'bold 14px Arial, sans-serif'; g.fillText(tr("MY COLLECTION"), 250, 705);
-    return 290 + lines.length * 66;
+    return 290 + lines.length * lh;
   },
   swiss(g, title, year, h) {
     g.fillStyle = '#f3f0ea'; g.fillRect(0, 0, 500, 750);
@@ -236,12 +247,12 @@ const DRAW = {
     g.fillStyle = '#111'; g.fillRect(0, 330, 120, 18);
     g.fillStyle = 'rgba(255,255,255,0.92)'; g.font = 'bold 150px "Helvetica Neue", Arial, sans-serif';
     if (year) g.fillText(String(year).slice(-2), 30, 120);
-    g.fillStyle = '#111'; g.font = 'bold 48px "Helvetica Neue", Arial, sans-serif';
-    const lines = wrapLines(g, title, 300);
-    lines.forEach((l, i) => g.fillText(l, 30, 440 + i * 54, 300));
+    g.fillStyle = '#111';
+    const { lines, lh } = fitTitle(g, title, 300, (px) => `bold ${px}px "Helvetica Neue", Arial, sans-serif`, 48, 3);
+    lines.forEach((l, i) => g.fillText(l, 30, 440 + i * lh, 300));
     if (year) { g.font = '18px "Helvetica Neue", Arial, sans-serif'; g.fillText(String(year), 30, 400); }
     g.font = '14px "Helvetica Neue", Arial, sans-serif'; g.fillStyle = 'rgba(17,17,17,0.55)'; g.fillText(tr("My collection"), 30, 712);
-    return 440 + lines.length * 54;
+    return 440 + lines.length * lh;
   },
   filmstrip(g, title, year, h) {
     g.fillStyle = '#101012'; g.fillRect(0, 0, 500, 750);
@@ -288,7 +299,7 @@ const TAGLINE = {
   minimal: () => ({ x: 56, y: 648, align: 'left', font: 'italic 20px "Helvetica Neue", Arial, sans-serif', color: 'rgba(22,21,26,0.7)' }),
   retro: () => ({ x: 250, y: 482, align: 'center', font: 'italic bold 22px Georgia, serif', color: '#ffe27a', fixed: true }),
   noir: () => ({ x: 44, y: 640, align: 'left', font: 'italic 22px "Times New Roman", Georgia, serif', color: 'rgba(242,239,233,0.85)' }),
-  pulp: () => ({ x: 250, y: 600, align: 'center', font: 'italic bold 22px Georgia, serif', color: '#1b1b1b', fixed: true }),
+  pulp: () => ({ x: 250, y: 600, align: 'center', font: 'italic bold 22px Georgia, serif', color: '#1b1b1b' }),
   swiss: () => ({ x: 30, y: 640, align: 'left', font: 'italic 20px "Helvetica Neue", Arial, sans-serif', color: 'rgba(17,17,17,0.75)' }),
   filmstrip: (h) => ({ x: 250, y: 600, align: 'center', font: 'italic 22px Georgia, serif', color: `hsla(${h},70%,80%,0.9)` }),
   marquee: () => ({ x: 250, y: 612, align: 'center', font: 'italic bold 22px Arial, sans-serif', color: '#ffe9a8', fixed: true }),

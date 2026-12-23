@@ -1605,5 +1605,16 @@ const fr = {
   "{n} cards are on drives that aren't connected right now.": "{n} fiches sont sur des disques non connectés pour le moment.",
   "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.": "{n} fiches seront déplacées vers Supprimés récemment ; tu pourras les récupérer pendant 30 jours. Aucun fichier sur tes disques ne sera supprimé.",
   "{n} cards with missing files": "{n} fiches avec fichiers manquants",
+  "A poster drawn from the title and year, or from a still in the video (pick one of six). Great for home videos or anything without artwork.": "Une affiche créée à partir du titre et de l'année, ou d'une image extraite de la vidéo (choisis-en une parmi six). Idéal pour les vidéos personnelles ou sans jaquette.",
+  "A poster drawn from the title and year. Great for home videos or anything without artwork.": "Une affiche créée à partir du titre et de l'année. Idéal pour les vidéos personnelles ou sans jaquette.",
+  "Click {btn} and pick the folder where the files are now.": "Clique sur {btn} et choisis le dossier où se trouvent maintenant les fichiers.",
+  "Couldn't read a picture from this video. Some older formats (like AVI) can't be read; try another look.": "Impossible de lire une image depuis cette vidéo. Certains formats anciens (comme AVI) ne sont pas pris en charge ; essaie une autre option.",
+  "Finding stills… {a}/6": "Recherche d'images… {a}/6",
+  "Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.": "Tu as déplacé ces fichiers ? Utilise plutôt {s}, pour que les fiches gardent leurs affiches, notes et favoris.",
+  "New colours": "Nouvelles couleurs",
+  "New set of stills": "Nouvelles images extraites",
+  "Save custom entry": "Enregistrer la fiche personnelle",
+  "Summer 2004": "Été 2004",
+  "Tagline, e.g. \"{ex}\"": "Phrase d'accroche, ex. : « {ex} »",
 };
 export default fr;

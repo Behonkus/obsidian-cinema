@@ -26,7 +26,7 @@ export function useAutoPoster(title, year, filePath) {
     setStill(s => ({ frames: [], sel: 0, loading: true, error: null, seq: s.seq + 1 }));
     grabStrip(filePath, 6, (canvas) => setStill(s => ({ ...s, frames: [...s.frames, { canvas, thumb: stillThumb(canvas) }] })))
       .then(() => setStill(s => ({ ...s, loading: false })))
-      .catch((e) => console.warn('Video still failed:', filePath, e && e.message) || setStill(s => ({ ...s, loading: false, error: s.frames.length ? null : "Couldn't read a picture from this video. Some older formats (like AVI) can't be read; try another look." })));
+      .catch((e) => console.warn('Video still failed:', filePath, e && e.message) || setStill(s => ({ ...s, loading: false, error: s.frames.length ? null : tr("Couldn't read a picture from this video. Some older formats (like AVI) can't be read; try another look.") })));
   };
   const choose = (i) => setStill(s => ({ ...s, sel: i }));
   useEffect(() => {
@@ -80,11 +80,11 @@ export const PosterStyleControls = ({ ap }) => {
       </div>
       {isStill && <StillStrip ap={ap} />}
       {isStill && ap.still.error && <p className="text-[11px] text-amber-300 leading-snug" data-testid="auto-poster-still-error">{ap.still.error}</p>}
-      <Input value={ap.tagline} onChange={(e) => ap.setTagline(e.target.value)} maxLength={40} placeholder='Tagline, e.g. "Summer 2004"'
+      <Input value={ap.tagline} onChange={(e) => ap.setTagline(e.target.value)} maxLength={40} placeholder={tr('Tagline, e.g. "{ex}"', { ex: tr("Summer 2004") })}
         className="h-8 text-xs" data-testid="auto-poster-tagline-input" />
       <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5 w-full" onClick={ap.shuffle} disabled={isStill && ap.still.loading} data-testid="auto-poster-shuffle-btn">
         {isStill && ap.still.loading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Shuffle className="w-3 h-3" />}
-        {isStill ? (ap.still.loading ? `Finding stills… ${ap.still.frames.length}/6` : 'New set of stills') : 'New colours'}
+        {isStill ? (ap.still.loading ? tr("Finding stills… {a}/6", { a: ap.still.frames.length }) : tr("New set of stills")) : tr("New colours")}
       </Button>
     </>
   );
@@ -111,7 +111,7 @@ export const AutoPosterMaker = ({ title, year, filePath, onUse }) => {
     <div className="flex gap-3 items-start" data-testid="auto-poster-maker">
       <PosterPreview ap={ap} src={src} testid="auto-poster-preview" />
       <div className="flex-1 space-y-2">
-        <p className="text-xs text-muted-foreground leading-snug">{tr("A poster drawn from the title")}{year ? ' and year' : ''}{ap.styles.length > POSTER_STYLES.length ? ', or from a still in the video (pick one of six)' : ''}. Great for home videos or anything without artwork.</p>
+        <p className="text-xs text-muted-foreground leading-snug">{ap.styles.length > POSTER_STYLES.length ? tr("A poster drawn from the title and year, or from a still in the video (pick one of six). Great for home videos or anything without artwork.") : tr("A poster drawn from the title and year. Great for home videos or anything without artwork.")}</p>
         <PosterStyleControls ap={ap} />
         <Button size="sm" className="h-8 text-xs gap-1.5 w-full" onClick={use} disabled={busy || !src} data-testid="auto-poster-use-btn">
           <Check className="w-3 h-3" /> {tr("Use this poster")}

@@ -87,7 +87,7 @@ export const CustomEntryDialog = ({ movie, onSave, onClose }) => {
             <Field label={tr("Synopsis")}><Textarea value={f.overview} onChange={set('overview')} rows={4} data-testid="custom-synopsis-input" /></Field>
             <div className="flex justify-end gap-2 pt-1">
               <Button variant="ghost" onClick={onClose} data-testid="custom-cancel-btn">{tr("Cancel")}</Button>
-              <Button onClick={save} disabled={saving || !f.title.trim() || !preview} data-testid="custom-save-btn">{saving && <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />}Save custom entry</Button>
+              <Button onClick={save} disabled={saving || !f.title.trim() || !preview} data-testid="custom-save-btn">{saving && <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />}{tr("Save custom entry")}</Button>
             </div>
           </div>
         </div>

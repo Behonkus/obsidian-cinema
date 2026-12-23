@@ -97,7 +97,7 @@ export const MissingFilesCheck = () => {
               <Trash2 className="w-3.5 h-3.5 mr-1.5" />{tr("Remove all {n}", { n: problems.length })}
             </Button>
           </div>
-          <p className="text-[11px] text-muted-foreground">{tr("Moved these files? Use Re-link Moved Files instead, so the cards keep their posters, ratings and favourites.")}</p>
+          <p className="text-[11px] text-muted-foreground">{tr("Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.", { s: "\u201c" + tr("Re-link Moved Files") + "\u201d" })}</p>
           {confirm && (
             <div className="p-2.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs space-y-2" data-testid="missing-files-confirm">
               <p>{tr("{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.", { n: problems.length })}</p>

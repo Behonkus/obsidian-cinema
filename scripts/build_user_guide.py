@@ -282,7 +282,7 @@ table([["Tool", "What it does"],
        ["Local File", "Pick a poster image from your PC. Keep them in one folder (e.g. Pictures\\MoviePosters) so they aren\u2019t moved or deleted."],
        ["Auto-make", "Draws a poster for you \u2014 ideal for home videos and titles that will never match."]], [36, 134])
 h2("Auto-make looks")
-bullets(["<b>Classic</b>, <b>Neon</b>, <b>Minimal</b> and <b>Retro</b> draw a designed poster from the title and year. Click <b>New colours</b> for another colour scheme.",
+bullets(["Nine designed looks draw a poster from the title and year: <b>Classic</b>, <b>Neon</b>, <b>Minimal</b>, <b>Retro</b>, <b>Noir</b> (spotlight, blind shadows and film grain), <b>Pulp</b> (old paperback with halftone dots), <b>Bold blocks</b> (Swiss-style colour blocks with a giant year), <b>Film strip</b> and <b>Marquee</b> (a lit cinema sign). Long titles shrink to fit. Click <b>New colours</b> for another colour scheme.",
          "<b>Video still</b> builds the poster from a frame of the video itself. Six stills from across the video appear in a strip; click the one you like best, or <b>New set of stills</b> for six more. It skips black and washed-out frames, then adds a cinematic colour grade, the title, year and tagline.",
          "Add an optional <b>tagline</b> such as \u201cSummer 2004\u201d, then click <b>Use this poster</b>.",
          "The same looks are available in Match Helper\u2019s custom entries."])
@@ -413,6 +413,16 @@ table([["Section", "What you can change"],
        ["License", "Activate or check your Pro license."],
        ["App Updates", "Check for and install updates."],
        ["About", "Open the User Guide, contact support, and see everything the app can do."]], [52, 118])
+
+h2("Moved files and missing files")
+p("<b>A whole folder moved (for example K:\\V to L:\\V)</b>")
+steps(["In the Library open <b>Manage Folders</b> and click the pencil next to the folder (<b>Update path</b>).",
+       "Click <b>Browse\u2026</b> and pick the folder's new location, or type the full path including the drive letter.",
+       "The window shows an example of the new path and checks a few files really are there. Click <b>Update Path</b>; every card keeps its poster, rating and favourite."])
+p("<b>Files moved around or renamed</b>")
+p("Use <b>Settings \u203a Library Management \u203a Re-link Moved Files</b> when files were moved or renamed outside the app and their cards no longer play. Pick the folder where the files are now; each file is matched to its old card by file name, or by title and year, and keeps all its details. Files without a card are added as new cards.")
+p("<b>Find cards with missing files</b>")
+p("<b>Settings \u203a Duplicate Detection \u203a Check all files</b> looks at every card and lists those whose file can\u2019t be found, marked <b>File missing</b> or <b>Broken path</b> (a path with no drive letter). Cards on drives that aren\u2019t plugged in are not counted. Remove them one by one or all at once; they go to Recently Deleted for 30 days. If you moved the files instead, re-link them so the cards keep their details.")
 
 h1("Backups and restoring")
 p("Your library (titles, matches, favourites and collections) is saved on your PC. Make a backup regularly, and always "
