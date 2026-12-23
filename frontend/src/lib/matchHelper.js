@@ -1,5 +1,6 @@
 // Match Helper: explains why a title found no match and digs harder for possible matches
 import { parseFilename, punctuationVariants, scoreCandidate, tmdbGet, MATCH_THRESHOLD } from "@/lib/tmdbMatcher";
+import { tr } from "@/lib/i18n";
 
 const TMDB_IMG = 'https://image.tmdb.org/t/p/w342';
 const EPISODE = /\bS\d{1,2}[\s._-]?E\d{1,3}\b|\b\d{1,2}x\d{2}\b/i;
@@ -110,10 +111,15 @@ export async function findCandidates(m, apiKey, custom) {
 export const scoreLabel = (s) => (s >= 0.85 ? 'Very likely' : s >= MATCH_THRESHOLD ? 'Possible' : 'Long shot');
 
 export const POSTER_STYLES = [
-  { id: 'classic', label: 'Classic' },
-  { id: 'neon', label: 'Neon' },
-  { id: 'minimal', label: 'Minimal' },
-  { id: 'retro', label: 'Retro' },
+  { id: 'classic', label: tr("Classic") },
+  { id: 'neon', label: tr("Neon") },
+  { id: 'minimal', label: tr("Minimal") },
+  { id: 'retro', label: tr("Retro") },
+  { id: 'noir', label: tr("Noir") },
+  { id: 'pulp', label: tr("Pulp") },
+  { id: 'swiss', label: tr("Bold blocks") },
+  { id: 'filmstrip', label: tr("Film strip") },
+  { id: 'marquee', label: tr("Marquee") },
 ];
 
 const wrapLines = (g, text, max) => {
@@ -136,7 +142,7 @@ const DRAW = {
     const cl = wrapLines(g, String(title || 'Untitled').toUpperCase(), 380);
     cl.forEach((l, i) => g.fillText(l, 60, 330 + i * 60, 390));
     if (year) { g.font = '28px Georgia, serif'; g.fillStyle = `hsla(${h},60%,80%,0.85)`; g.fillText(String(year), 60, 250); }
-    g.font = '16px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText('MY COLLECTION', 60, 680);
+    g.font = '16px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText(tr("MY COLLECTION"), 60, 680);
     return 330 + cl.length * 60;
   },
   neon(g, title, year, h) {
@@ -153,7 +159,7 @@ const DRAW = {
     lines.forEach((l, i) => g.fillText(l, 250, top + i * 62, 400));
     g.shadowBlur = 14; g.fillStyle = c1; g.font = '600 26px Arial, sans-serif';
     if (year) g.fillText(String(year), 250, top - 56);
-    g.shadowBlur = 0; g.font = '15px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillText('MY COLLECTION', 250, 670);
+    g.shadowBlur = 0; g.font = '15px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillText(tr("MY COLLECTION"), 250, 670);
     return top + lines.length * 62;
   },
   minimal(g, title, year, h) {
@@ -165,7 +171,7 @@ const DRAW = {
     g.fillStyle = 'rgba(22,21,26,0.25)'; g.fillRect(56, 445, 380, 1);
     g.fillStyle = 'rgba(22,21,26,0.6)'; g.font = '18px "Helvetica Neue", Arial, sans-serif';
     if (year) g.fillText(String(year), 56, 410);
-    g.fillText('My collection', 56, 690);
+    g.fillText(tr("My collection"), 56, 690);
     return 470 + ml.length * 52;
   },
   retro(g, title, year, h) {
@@ -184,7 +190,94 @@ const DRAW = {
     lines.forEach((l, i) => g.fillText(l, 250, 520 + i * 58, 420));
     g.shadowOffsetY = 0; g.font = 'bold 24px Arial, sans-serif'; g.fillStyle = '#ffe27a';
     if (year) g.fillText(String(year), 250, 140);
-    g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText('MY COLLECTION', 250, 715);
+    g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText(tr("MY COLLECTION"), 250, 715);
+  },  noir(g, title, year, h) {
+    g.fillStyle = '#0b0b0c'; g.fillRect(0, 0, 500, 750);
+    const spot = g.createRadialGradient(330, 220, 10, 300, 260, 460);
+    spot.addColorStop(0, 'rgba(235,230,220,0.55)'); spot.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = spot; g.fillRect(0, 0, 500, 750);
+    g.save(); g.translate(250, 300); g.rotate(-0.35); g.fillStyle = 'rgba(0,0,0,0.55)';
+    for (let i = -8; i < 9; i++) g.fillRect(-500, i * 46, 1000, 22);
+    g.restore();
+    for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.06})`; g.fillRect(Math.random() * 500, Math.random() * 750, 1, 1); }
+    g.fillStyle = 'rgba(0,0,0,0.7)'; g.fillRect(0, 470, 500, 280);
+    g.fillStyle = '#f2efe9'; g.font = 'bold 52px "Times New Roman", Georgia, serif';
+    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 400);
+    lines.forEach((l, i) => g.fillText(l, 44, 500 + i * 58, 410));
+    g.fillStyle = `hsl(${(h % 30) + 350},75%,48%)`; g.fillRect(44, 488 + lines.length * 58 + 6, 70, 4);
+    if (year) { g.font = '600 22px Arial, sans-serif'; g.fillText(String(year), 44, 456); }
+    g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText(tr("MY COLLECTION"), 44, 712);
+    return 500 + lines.length * 58 + 14;
+  },
+  pulp(g, title, year, h) {
+    g.fillStyle = `hsl(${40 + (h % 12)},55%,80%)`; g.fillRect(0, 0, 500, 750);
+    for (let y = 0; y < 750; y += 12) for (let x = (y / 12) % 2 ? 6 : 0; x < 500; x += 12) {
+      g.fillStyle = `hsla(${h},70%,40%,${0.08 + (y / 750) * 0.25})`; g.beginPath(); g.arc(x, y, 2.4, 0, Math.PI * 2); g.fill();
+    }
+    g.save(); g.translate(250, 200); g.rotate(-0.06);
+    g.fillStyle = '#1b1b1b'; g.fillRect(-210, -30, 420, 60);
+    g.fillStyle = `hsl(${40 + (h % 12)},70%,72%)`; g.textAlign = 'center'; g.font = 'bold 24px "Arial Black", Arial, sans-serif';
+    g.fillText(tr("A THRILLING TALE"), 0, -14, 400);
+    g.restore();
+    g.save(); g.translate(250, 0); g.rotate(-0.06); g.textAlign = 'center';
+    g.font = 'italic 900 60px "Arial Black", Impact, sans-serif'; g.lineJoin = 'round';
+    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 400);
+    lines.forEach((l, i) => { g.lineWidth = 10; g.strokeStyle = '#1b1b1b'; g.strokeText(l, 0, 290 + i * 66, 430); g.fillStyle = `hsl(${(h % 20) + 355},85%,50%)`; g.fillText(l, 0, 290 + i * 66, 430); });
+    g.restore();
+    g.textAlign = 'center'; g.fillStyle = '#1b1b1b';
+    if (year) { g.font = 'bold 26px Georgia, serif'; g.fillText(String(year), 250, 640); }
+    g.font = 'bold 14px Arial, sans-serif'; g.fillText(tr("MY COLLECTION"), 250, 705);
+    return 290 + lines.length * 66;
+  },
+  swiss(g, title, year, h) {
+    g.fillStyle = '#f3f0ea'; g.fillRect(0, 0, 500, 750);
+    g.fillStyle = `hsl(${h},75%,50%)`; g.fillRect(0, 0, 500, 330);
+    g.fillStyle = `hsl(${(h + 180) % 360},70%,45%)`; g.fillRect(330, 250, 170, 170);
+    g.fillStyle = '#111'; g.fillRect(0, 330, 120, 18);
+    g.fillStyle = 'rgba(255,255,255,0.92)'; g.font = 'bold 150px "Helvetica Neue", Arial, sans-serif';
+    if (year) g.fillText(String(year).slice(-2), 30, 120);
+    g.fillStyle = '#111'; g.font = 'bold 48px "Helvetica Neue", Arial, sans-serif';
+    const lines = wrapLines(g, title, 300);
+    lines.forEach((l, i) => g.fillText(l, 30, 440 + i * 54, 300));
+    if (year) { g.font = '18px "Helvetica Neue", Arial, sans-serif'; g.fillText(String(year), 30, 400); }
+    g.font = '14px "Helvetica Neue", Arial, sans-serif'; g.fillStyle = 'rgba(17,17,17,0.55)'; g.fillText(tr("My collection"), 30, 712);
+    return 440 + lines.length * 54;
+  },
+  filmstrip(g, title, year, h) {
+    g.fillStyle = '#101012'; g.fillRect(0, 0, 500, 750);
+    const mid = g.createLinearGradient(70, 0, 430, 750);
+    mid.addColorStop(0, `hsl(${h},40%,24%)`); mid.addColorStop(1, `hsl(${(h + 60) % 360},45%,12%)`);
+    g.fillStyle = mid; g.fillRect(70, 0, 360, 750);
+    g.fillStyle = '#e9e4da';
+    for (let y = 14; y < 750; y += 38) { g.fillRect(22, y, 26, 20); g.fillRect(452, y, 26, 20); }
+    g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2;
+    [40, 280, 520].forEach((y) => g.strokeRect(90, y, 320, 190));
+    g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = 'bold 44px Georgia, serif';
+    const lines = wrapLines(g, title, 300);
+    const top = 375 - (lines.length * 52) / 2;
+    lines.forEach((l, i) => g.fillText(l, 250, top + i * 52, 310));
+    g.fillStyle = `hsla(${h},70%,75%,0.9)`; g.font = '600 22px Arial, sans-serif';
+    if (year) g.fillText(String(year), 250, top - 40);
+    g.font = '13px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillText(tr("MY COLLECTION"), 250, 712);
+    return top + lines.length * 52;
+  },
+  marquee(g, title, year, h) {
+    const wall = g.createLinearGradient(0, 0, 0, 750);
+    wall.addColorStop(0, `hsl(${h},55%,16%)`); wall.addColorStop(1, '#070707');
+    g.fillStyle = wall; g.fillRect(0, 0, 500, 750);
+    g.fillStyle = `hsl(${h},65%,30%)`; g.fillRect(30, 150, 440, 420);
+    g.fillStyle = '#f7f3e8'; g.fillRect(60, 190, 380, 340);
+    for (let x = 42; x <= 458; x += 26) [162, 558].forEach((y) => { g.shadowColor = '#ffd46b'; g.shadowBlur = 12; g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill(); });
+    for (let y = 188; y <= 532; y += 26) [42, 458].forEach((x) => { g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill(); });
+    g.shadowBlur = 0; g.textAlign = 'center';
+    g.fillStyle = `hsl(${h},70%,35%)`; g.font = 'bold 20px Arial, sans-serif'; g.fillText(tr("NOW SHOWING"), 250, 210);
+    g.fillStyle = '#151515'; g.font = 'bold 42px "Arial Narrow", Arial, sans-serif';
+    const lines = wrapLines(g, String(title || 'Untitled').toUpperCase(), 340);
+    const top = 360 - (lines.length * 48) / 2;
+    lines.forEach((l, i) => g.fillText(l, 250, top + i * 48, 350));
+    if (year) { g.fillStyle = `hsl(${h},70%,35%)`; g.font = 'bold 22px Arial, sans-serif'; g.fillText(String(year), 250, 485); }
+    g.font = '14px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillText(tr("MY COLLECTION"), 250, 690);
+    return 600;
   },
 };
 
@@ -194,6 +287,11 @@ const TAGLINE = {
   neon: (h) => ({ x: 250, y: 600, align: 'center', font: 'italic 600 24px Arial, sans-serif', color: `hsl(${(h + 150) % 360},100%,70%)`, glow: true }),
   minimal: () => ({ x: 56, y: 648, align: 'left', font: 'italic 20px "Helvetica Neue", Arial, sans-serif', color: 'rgba(22,21,26,0.7)' }),
   retro: () => ({ x: 250, y: 482, align: 'center', font: 'italic bold 22px Georgia, serif', color: '#ffe27a', fixed: true }),
+  noir: () => ({ x: 44, y: 640, align: 'left', font: 'italic 22px "Times New Roman", Georgia, serif', color: 'rgba(242,239,233,0.85)' }),
+  pulp: () => ({ x: 250, y: 600, align: 'center', font: 'italic bold 22px Georgia, serif', color: '#1b1b1b', fixed: true }),
+  swiss: () => ({ x: 30, y: 640, align: 'left', font: 'italic 20px "Helvetica Neue", Arial, sans-serif', color: 'rgba(17,17,17,0.75)' }),
+  filmstrip: (h) => ({ x: 250, y: 600, align: 'center', font: 'italic 22px Georgia, serif', color: `hsla(${h},70%,80%,0.9)` }),
+  marquee: () => ({ x: 250, y: 612, align: 'center', font: 'italic bold 22px Arial, sans-serif', color: '#ffe9a8', fixed: true }),
 };
 
 export function makeAutoPoster(title, year, shift = 0, style = 'classic', tagline = '') {

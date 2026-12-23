@@ -66,6 +66,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { tr, trn } from "@/lib/i18n";
 import { isAbsolutePath } from "@/components/DirectoryDropdowns";
+import { MissingFilesCheck } from "@/components/MissingFilesCheck";
 import { saveBackup, listBackups, restoreBackup as restoreFromBackup, backupsAvailable, backupWhen as backupWhenRaw } from "@/lib/backups";
 const backupWhen = (t) => backupWhenRaw(t, tr);
 
@@ -1196,6 +1197,7 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent className="px-4 pb-3">
                 <DuplicateDetector />
+                <MissingFilesCheck />
               </CardContent>
             </Card>
           </motion.div>
@@ -1684,7 +1686,15 @@ export default function SettingsPage() {
                     <Link2 className="w-4 h-4 text-primary" /> {tr("Re-link Moved Files")}
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {tr("Moved or renamed your movie directories? Scan the new locations and re-link files to existing library cards — keeping all metadata, posters, ratings, and cast data intact.")}
+                    {tr("Use this when movie files were moved or renamed outside Obsidian Cinema, and their cards now show as missing or won't play. For example, after copying movies to a new drive or sorting them into new folders.")}
+                  </p>
+                  <ol className="text-xs text-muted-foreground mt-2 space-y-1 list-decimal pl-4" data-testid="relink-steps">
+                    <li>{tr("Click Scan & Re-link Directory and pick the folder where the files are now.")}</li>
+                    <li>{tr("Each file is matched to its old card by file name, or by title and year. The card is pointed at the new location and keeps its poster, rating, favourite and cast.")}</li>
+                    <li>{tr("Files that have no card yet are added as new cards. Repeat for each folder you moved.")}</li>
+                  </ol>
+                  <p className="text-xs text-primary/90 mt-2" data-testid="relink-tip">
+                    {tr("Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open Manage Folders in the Library, click the pencil next to that folder (Update path) and browse to its new location.", { a: "K:\\V", b: "L:\\V" })}
                   </p>
                 </div>
                 {relinkResult && (

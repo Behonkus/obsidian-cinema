@@ -496,6 +496,35 @@ const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
 const TMDB_PROFILE = 'https://image.tmdb.org/t/p/w185';
 const BACKEND_API = process.env.REACT_APP_BACKEND_URL + '/api';
 
+// Shows what a folder move will do and checks a few files really are at the new location
+function DirMovePreview({ movies, oldPath, newPath }) {
+  const [check, setCheck] = useState(null);
+  const inside = useMemo(() => (oldPath ? movies.filter(m => inDir(m.file_path, oldPath)) : []), [movies, oldPath]);
+  useEffect(() => {
+    setCheck(null);
+    if (!newPath || !isAbsolutePath(newPath) || !inside.length || !window.electronAPI?.pathExists) return undefined;
+    let alive = true;
+    const t = setTimeout(async () => {
+      const sample = inside.slice(0, 5).map(m => movePath(m.file_path, oldPath, newPath));
+      const found = (await Promise.all(sample.map(p => window.electronAPI.pathExists(p)))).filter(Boolean).length;
+      if (alive) setCheck({ found, total: sample.length });
+    }, 400);
+    return () => { alive = false; clearTimeout(t); };
+  }, [newPath, oldPath, inside]);
+  if (!inside.length || !newPath) return null;
+  if (!isAbsolutePath(newPath)) return <p className="text-xs text-amber-400" data-testid="dir-move-preview">{tr("Use the full path, starting with the drive letter, e.g. {ex}", { ex: "L:\\Movies" })}</p>;
+  return (
+    <div className="text-xs space-y-1 rounded bg-secondary/40 p-2" data-testid="dir-move-preview">
+      <p className="text-muted-foreground">{tr("For example:")}</p>
+      <p className="font-mono break-all line-through text-muted-foreground/70">{inside[0].file_path}</p>
+      <p className="font-mono break-all">{movePath(inside[0].file_path, oldPath, newPath)}</p>
+      {check && (check.found === check.total
+        ? <p className="text-emerald-400" data-testid="dir-move-check">{tr("Found {a} of {b} sample files at the new location.", { a: check.found, b: check.total })}</p>
+        : <p className="text-amber-400" data-testid="dir-move-check">{tr("Only {a} of {b} sample files are at the new location. Check the path before updating.", { a: check.found, b: check.total })}</p>)}
+    </div>
+  );
+}
+
 export default function LocalLibraryPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -3947,7 +3976,7 @@ export default function LocalLibraryPage() {
                     size="sm"
                     className="h-7 w-7 p-0 shrink-0"
                     onClick={() => { backToDirManager.current = true; setShowDirManager(false); setDirToRename(dir); setDirNewPath(dir); }}
-                    title={tr("Rename")}
+                    title={tr("Update path (folder moved or renamed)")}
                     data-testid={'dir-mgr-rename-' + i}
                   >
                     <Edit2 className="w-3.5 h-3.5" />
@@ -4142,14 +4171,23 @@ export default function LocalLibraryPage() {
             </div>
             <div>
               <p className="text-xs text-muted-foreground mb-1">{tr("New path:")}</p>
-              <Input
-                value={dirNewPath}
-                onChange={(e) => setDirNewPath(e.target.value)}
-                className="font-mono text-sm"
-                placeholder={tr("Enter new directory path...")}
-                data-testid="dir-rename-input"
-              />
+              <div className="flex gap-2">
+                <Input
+                  value={dirNewPath}
+                  onChange={(e) => setDirNewPath(e.target.value)}
+                  className="font-mono text-sm"
+                  placeholder={tr("Enter new directory path...")}
+                  data-testid="dir-rename-input"
+                />
+                {window.electronAPI?.openFolderDialog && (
+                  <Button type="button" variant="outline" className="shrink-0" data-testid="dir-rename-browse-btn"
+                    onClick={async () => { const r = await window.electronAPI.openFolderDialog({ title: tr("Choose the folder's new location") }); if (!r.canceled && r.filePaths?.length) setDirNewPath(r.filePaths[0]); }}>
+                    <FolderOpen className="w-4 h-4 mr-1.5" />{tr("Browse…")}
+                  </Button>
+                )}
+              </div>
             </div>
+            <DirMovePreview movies={movies} oldPath={dirToRename} newPath={dirNewPath.trim()} />
           </div>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => { setDirToRename(null); setDirNewPath(''); }}>{tr("Cancel")}</AlertDialogCancel>
