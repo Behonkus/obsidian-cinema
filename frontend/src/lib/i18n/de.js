@@ -1555,5 +1555,14 @@ const de = {
   "{n} collections": "{n} Sammlungen",
   "Manual": "Manuell",
   "Your library will go back to this backup: {when} ({n}).": "Deine Bibliothek wird auf dieses Backup zurückgesetzt: {when} ({n}).",
+  "Checking files…": "Dateien werden geprüft…",
+  "Enter the full folder path, starting with the drive letter, e.g. {ex}": "Gib den vollständigen Ordnerpfad mit dem Laufwerksbuchstaben an, z. B. {ex}",
+  "No broken entries found. Every duplicate points at a real file or an unplugged drive.": "Keine defekten Einträge gefunden. Jeder doppelte Eintrag verweist auf eine echte Datei oder ein abgezogenes Laufwerk.",
+  "Remove broken entries": "Defekte Einträge entfernen",
+  "Remove {n} entries": "{n} Einträge entfernen",
+  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": "{n} defekte Einträge wurden entfernt. Sie sind 30 Tage lang unter Zuletzt gelöscht, falls du sie zurückholen willst.",
+  "That folder can't be found. Check the drive is connected and the path is spelled right.": "Dieser Ordner wurde nicht gefunden. Prüfe, ob das Laufwerk verbunden ist und der Pfad richtig geschrieben wurde.",
+  "{n} duplicate groups found": "{n} Duplikatgruppen gefunden",
+  "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": "{n} Einträge verweisen auf Dateien, die nicht mehr existieren (z. B. ein Pfad ohne Laufwerksbuchstaben). Für jeden Fall zeigt eine andere Karte zum selben Film auf die echte Datei und bleibt erhalten. Dateien auf deinen Laufwerken werden nicht verändert.",
 };
 export default de;

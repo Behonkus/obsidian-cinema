@@ -1555,5 +1555,14 @@ const uk = {
   "{n} collections": "{n} колекцій",
   "Manual": "Вручну",
   "Your library will go back to this backup: {when} ({n}).": "Твоя бібліотека повернеться до цієї резервної копії: {when} ({n}).",
+  "Checking files…": "Перевіряю файли…",
+  "Enter the full folder path, starting with the drive letter, e.g. {ex}": "Введи повний шлях до папки, починаючи з літери диска, напр. {ex}",
+  "No broken entries found. Every duplicate points at a real file or an unplugged drive.": "Пошкоджених записів не знайдено. Кожен дублікат веде до реального файлу або від'єднаного диска.",
+  "Remove broken entries": "Видалити пошкоджені записи",
+  "Remove {n} entries": "Видалити {n} записів",
+  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": "Видалено {n} пошкоджених записів. Вони зберігаються у Нещодавно видалених протягом 30 днів, якщо треба повернути.",
+  "That folder can't be found. Check the drive is connected and the path is spelled right.": "Папку не знайдено. Перевір, чи диск підключений і шлях вказано правильно.",
+  "{n} duplicate groups found": "Знайдено {n} груп дублікатів",
+  "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": "{n} записів посилаються на файли, яких більше не існує (наприклад, шлях без літери диска). В кожному випадку інша картка для цього фільму веде до реального файлу і залишається. Файли на твоїх дисках не змінюються.",
 };
 export default uk;

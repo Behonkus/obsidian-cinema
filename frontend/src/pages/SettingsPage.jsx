@@ -65,6 +65,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { tr, trn } from "@/lib/i18n";
+import { isAbsolutePath } from "@/components/DirectoryDropdowns";
 import { saveBackup, listBackups, restoreBackup as restoreFromBackup, backupsAvailable, backupWhen as backupWhenRaw } from "@/lib/backups";
 const backupWhen = (t) => backupWhenRaw(t, tr);
 
@@ -207,6 +208,55 @@ function DuplicateDetector() {
     toast.success(tr("Dismissed duplicates reset — they will appear on next scan"));
   };
 
+  // Cards whose file path can't exist (no drive letter) or whose file is gone from a connected drive,
+  // removed only when another card in the same group still points at a real file
+  const [cleaning, setCleaning] = useState(false);
+  const [brokenPlan, setBrokenPlan] = useState(null);
+  const findBroken = async () => {
+    setCleaning(true);
+    try {
+      var api = window.electronAPI;
+      var cache = {};
+      var exists = async function(p) {
+        if (!isAbsolutePath(p)) return false;
+        if (!api || !api.pathExists) return true;
+        if (!(p in cache)) cache[p] = await api.pathExists(p);
+        return cache[p];
+      };
+      var rootOnline = async function(p) {
+        var root = (String(p).match(/^([A-Za-z]:[\\/]|\\\\[^\\]+\\[^\\]+)/) || [])[1];
+        return root ? exists(root) : false;
+      };
+      var ids = [];
+      for (var g of duplicates) {
+        var good = [], bad = [];
+        for (var m of g.movies) {
+          var path = m.file_path || '';
+          if (await exists(path)) good.push(m);
+          else if (!isAbsolutePath(path) || await rootOnline(path)) bad.push(m);
+        }
+        if (good.length) bad.forEach(function(m) { ids.push(m.id); });
+      }
+      setBrokenPlan(ids);
+      if (!ids.length) toast.info(tr("No broken entries found. Every duplicate points at a real file or an unplugged drive."));
+    } finally { setCleaning(false); }
+  };
+  const removeBroken = () => {
+    var ids = new Set(brokenPlan || []);
+    var movies = JSON.parse(localStorage.getItem('obsidian_cinema_local_movies') || '[]');
+    var now = Date.now();
+    var gone = movies.filter(function(m) { return ids.has(m.id); }).map(function(m) { return { ...m, deleted_at: now }; });
+    var trash = JSON.parse(localStorage.getItem('obsidian_cinema_trash') || '[]');
+    localStorage.setItem('obsidian_cinema_trash', JSON.stringify(gone.concat(trash)));
+    localStorage.setItem('obsidian_cinema_local_movies', JSON.stringify(movies.filter(function(m) { return !ids.has(m.id); })));
+    window.dispatchEvent(new Event('oc-library-updated'));
+    setDuplicates(function(prev) {
+      return (prev || []).map(function(g) { return { ...g, movies: g.movies.filter(function(m) { return !ids.has(m.id); }) }; }).filter(function(g) { return g.movies.length > 1; });
+    });
+    setBrokenPlan(null);
+    toast.success(tr("Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.", { n: gone.length }));
+  };
+
   const removeMovie = (movieId) => {
     var saved = localStorage.getItem('obsidian_cinema_local_movies');
     var movies = saved ? JSON.parse(saved) : [];
@@ -245,11 +295,25 @@ function DuplicateDetector() {
       {duplicates !== null && duplicates.length > 0 && (
         <div className="space-y-3 mt-2" data-testid="duplicate-results">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-amber-400 font-medium">{duplicates.length} duplicate group{duplicates.length > 1 ? 's' : ''} found</p>
-            <Button variant="ghost" size="sm" className="text-xs h-7" onClick={dismissAll} data-testid="dismiss-all-btn">
-              {tr("Dismiss All")}
-            </Button>
+            <p className="text-xs text-amber-400 font-medium">{trn(duplicates.length, "duplicate group found", "duplicate groups found")}</p>
+            <div className="flex items-center gap-1">
+              <Button variant="outline" size="sm" className="text-xs h-7" onClick={findBroken} disabled={cleaning} data-testid="clean-broken-btn">
+                <Trash2 className="w-3.5 h-3.5 mr-1.5" />{cleaning ? tr("Checking files…") : tr("Remove broken entries")}
+              </Button>
+              <Button variant="ghost" size="sm" className="text-xs h-7" onClick={dismissAll} data-testid="dismiss-all-btn">
+                {tr("Dismiss All")}
+              </Button>
+            </div>
           </div>
+          {brokenPlan && brokenPlan.length > 0 && (
+            <div className="p-2.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs space-y-2" data-testid="clean-broken-confirm">
+              <p>{tr("{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.", { n: brokenPlan.length })}</p>
+              <div className="flex gap-2">
+                <Button size="sm" className="h-7 text-xs" onClick={removeBroken} data-testid="clean-broken-confirm-btn">{tr("Remove {n} entries", { n: brokenPlan.length })}</Button>
+                <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={function() { setBrokenPlan(null); }} data-testid="clean-broken-cancel-btn">{tr("Cancel")}</Button>
+              </div>
+            </div>
+          )}
           <div className="space-y-2 max-h-80 overflow-y-auto">
             {duplicates.map(function(group, gi) {
               return (

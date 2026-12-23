@@ -1555,5 +1555,14 @@ const es = {
   "{n} collections": "{n} colecciones",
   "Manual": "Manual",
   "Your library will go back to this backup: {when} ({n}).": "Tu biblioteca volverá a esta copia de seguridad: {when} ({n}).",
+  "Checking files…": "Comprobando archivos…",
+  "Enter the full folder path, starting with the drive letter, e.g. {ex}": "Introduce la ruta completa de la carpeta, empezando por la letra de la unidad, por ejemplo {ex}",
+  "No broken entries found. Every duplicate points at a real file or an unplugged drive.": "No se han encontrado entradas rotas. Cada duplicado apunta a un archivo real o a una unidad desconectada.",
+  "Remove broken entries": "Eliminar entradas rotas",
+  "Remove {n} entries": "Eliminar {n} entradas",
+  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": "Se han eliminado {n} entradas rotas. Están en Eliminados recientemente durante 30 días por si las necesitas recuperar.",
+  "That folder can't be found. Check the drive is connected and the path is spelled right.": "No se puede encontrar esa carpeta. Comprueba que la unidad está conectada y que la ruta está bien escrita.",
+  "{n} duplicate groups found": "Se han encontrado {n} grupos duplicados",
+  "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": "{n} entradas apuntan a archivos que ya no existen (por ejemplo, una ruta sin letra de unidad). En cada caso, otra ficha para la misma película apunta al archivo real y se conserva. No se modifica ningún archivo en tus unidades.",
 };
 export default es;

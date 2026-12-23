@@ -1555,5 +1555,14 @@ const fr = {
   "{n} collections": "{n} collections",
   "Manual": "Manuel",
   "Your library will go back to this backup: {when} ({n}).": "Ta bibliothèque reviendra à cette sauvegarde : {when} ({n}).",
+  "Checking files…": "Vérification des fichiers…",
+  "Enter the full folder path, starting with the drive letter, e.g. {ex}": "Saisis le chemin complet du dossier, en commençant par la lettre du lecteur, ex : {ex}",
+  "No broken entries found. Every duplicate points at a real file or an unplugged drive.": "Aucune fiche cassée trouvée. Chaque doublon pointe vers un vrai fichier ou un lecteur débranché.",
+  "Remove broken entries": "Supprimer les fiches cassées",
+  "Remove {n} entries": "Supprimer {n} fiches",
+  "Removed {n} broken entries. They are in Recently Deleted for 30 days if you need them back.": "{n} fiches cassées supprimées. Elles sont dans Supprimés récemment pendant 30 jours si tu veux les récupérer.",
+  "That folder can't be found. Check the drive is connected and the path is spelled right.": "Dossier introuvable. Vérifie que le lecteur est connecté et que le chemin est correct.",
+  "{n} duplicate groups found": "{n} groupes de doublons trouvés",
+  "{n} entries point at files that no longer exist (for example a path with no drive letter). In each case another card for the same movie points at the real file and is kept. No files on your drives are touched.": "{n} fiches pointent vers des fichiers qui n’existent plus (par exemple un chemin sans lettre de lecteur). Pour chaque cas, une autre fiche du même film pointe vers le vrai fichier et est gardée. Aucun fichier sur tes disques n’est modifié.",
 };
 export default fr;

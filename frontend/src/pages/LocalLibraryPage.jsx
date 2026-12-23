@@ -131,7 +131,7 @@ const YEAR_MISMATCH_KEY = 'obsidian_cinema_year_mismatches';
 const RENAME_IGNORED_KEY = 'obsidian_cinema_year_rename_ignored';
 import { findPartGroups, mergeIntoOne, splitParts, isMultiPart, isSeries, mainParts, allLibraryPaths, partsOf, attachEpisodes, setShowRoots, showRootsFrom, applyCardUpdate, partSection as partSectionName, partFolder as partFolderOf, MULTIPART_DISMISSED_KEY } from "@/lib/multiPart";
 import { ImportTypeDialog } from "@/components/ImportTypePicker";
-import { DirectoryDropdowns, DIR_CATEGORIES, DIR_CATEGORIES_KEY, dirCategory, inDir, cardCategory, folderCategory } from "@/components/DirectoryDropdowns";
+import { DirectoryDropdowns, DIR_CATEGORIES, DIR_CATEGORIES_KEY, dirCategory, inDir, cardCategory, folderCategory, isAbsolutePath, movePath } from "@/components/DirectoryDropdowns";
 import { MoreVertical as MoreIcon, CheckSquare as SelectIcon, FolderInput as MoveIcon, CircleCheck as SelectedIcon, Circle as UnselectedIcon, Undo2 as UndoIcon } from "lucide-react";
 import { PartsPlayDialog, PartsList, MultiPartSuggestDialog, MergePickerDialog } from "@/components/MultiPartDialogs";
 import { tr } from "@/lib/i18n";
@@ -1173,14 +1173,19 @@ export default function LocalLibraryPage() {
   };
 
   // Rename a directory — updates directory list and all movie file_paths
-  const renameDirectory = () => {
+  const renameDirectory = async () => {
     if (!dirToRename || !dirNewPath.trim()) return;
     const oldPath = dirToRename;
-    const newPath = dirNewPath.trim();
+    let newPath = dirNewPath.trim();
+    if (!/^[A-Za-z]:[\\/]?$/.test(newPath)) newPath = newPath.replace(/[\\/]+$/, '');
+    if (/^[A-Za-z]:$/.test(newPath)) newPath += '\\';
     if (oldPath === newPath) { setDirToRename(null); return; }
+    // A half path like "V" used to turn K:\V\Venom.mp4 into VV\Venom.mp4, so only full, existing folders are accepted
+    if (!isAbsolutePath(newPath)) { toast.error(tr("Enter the full folder path, starting with the drive letter, e.g. {ex}", { ex: "L:\\Movies" })); return; }
+    if (window.electronAPI?.pathExists && !(await window.electronAPI.pathExists(newPath))) { toast.error(tr("That folder can't be found. Check the drive is connected and the path is spelled right.")); return; }
     if (directories.includes(newPath)) { toast.error(tr("That folder is already in your library")); return; }
     setDirectories(prev => prev.map(d => d === oldPath ? newPath : d));
-    const move = (fp) => (inDir(fp, oldPath) ? newPath + fp.substring(oldPath.length) : fp);
+    const move = (fp) => movePath(fp, oldPath, newPath);
     setMovies(prev => prev.map(m => {
       const movedParts = Array.isArray(m.parts) && m.parts.some(p => inDir(p.file_path, oldPath));
       if (!inDir(m.file_path, oldPath) && !movedParts) return m;

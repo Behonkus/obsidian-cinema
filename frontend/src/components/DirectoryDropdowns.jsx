@@ -40,6 +40,18 @@ export function inDir(filePath, dir) {
   return next === '' || next === '\\' || next === '/';
 }
 
+// A full path with a drive letter (C:\...), a network share (\\server\share) or a Unix root
+export const isAbsolutePath = (p) => /^[A-Za-z]:[\\/]/.test(p || '') || /^\\\\[^\\]+\\[^\\]+/.test(p || '') || String(p || '').startsWith('/');
+
+// Swap a file's folder prefix for another, keeping exactly one separator in between
+export function movePath(filePath, oldDir, newDir) {
+  if (!inDir(filePath, oldDir)) return filePath;
+  const rest = filePath.slice(oldDir.replace(/[\\/]+$/, '').length).replace(/^[\\/]+/, '');
+  const sep = newDir.includes('/') && !newDir.includes('\\') ? '/' : '\\';
+  const base = newDir.replace(/[\\/]+$/, '');
+  return rest ? base + sep + rest : base;
+}
+
 function dirLabel(dir) {
   return dir.split(/[\\/]/).pop() || dir;
 }
