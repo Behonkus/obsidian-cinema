@@ -2160,6 +2160,57 @@ async def create_checkout_session(checkout_request: CheckoutRequest, request: Re
         logging.error(f"Checkout error: {e}")
         raise HTTPException(status_code=500, detail="Failed to create checkout session")
 
+async def _email_license(email: str, name: Optional[str], license_key: str):
+    from html import escape
+    html = (
+        '<table role="presentation" width="100%" style="background:#0b0b0d"><tr><td align="center" style="padding:32px 16px">'
+        '<table role="presentation" width="520" style="max-width:520px;background:#141418;border:1px solid #26262c;border-radius:12px">'
+        '<tr><td style="padding:28px;font-family:Arial,sans-serif;color:#e8e8ec">'
+        '<p style="margin:0 0 4px;font-size:12px;letter-spacing:2px;color:#c0283c">OBSIDIAN CINEMA PRO</p>'
+        f'<p style="margin:0 0 16px;font-size:20px;font-weight:bold">Thank you{", " + escape(name) if name else ""}!</p>'
+        '<p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#b8b8c0">Here is your Pro licence key for the desktop app:</p>'
+        f'<p style="margin:0 0 20px;padding:14px;background:#0b0b0d;border:1px dashed #c0283c;border-radius:8px;font-family:Consolas,monospace;font-size:18px;text-align:center;color:#ffffff">{escape(license_key)}</p>'
+        '<p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#b8b8c0">To activate: open Obsidian Cinema, go to <strong>License</strong>, paste the key and click <strong>Activate</strong>.</p>'
+        '<p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:#b8b8c0">You can also see your key any time by signing in at '
+        '<a href="https://www.obsidiancinema.com" style="color:#e0475a">www.obsidiancinema.com</a>.</p>'
+        '<p style="margin:0;font-size:12px;color:#77777f">Sent by Obsidian Cinema. Keep this key private; it works on one computer at a time.</p>'
+        '</td></tr></table></td></tr></table>'
+    )
+    try:
+        from emailer import send_email
+        await send_email(to=[email], subject="Your Obsidian Cinema Pro licence key", html=html,
+                         idempotency_key=f"license-{license_key}")
+        logging.info(f"License email sent to {email}")
+        return True
+    except Exception as e:
+        logging.error(f"License email to {email} failed: {e}")
+        return False
+
+
+async def ensure_license(user_id: str) -> Optional[dict]:
+    """Create the user's licence once (safe to call from success page, webhook and admin) and email it."""
+    user_doc = await db.users.find_one({"user_id": user_id}, {"_id": 0, "email": 1, "name": 1})
+    if not user_doc:
+        return None
+    new_key = generate_license_key()
+    res = await db.license_keys.update_one(
+        {"user_id": user_id},
+        {"$setOnInsert": {
+            "license_key": new_key, "user_id": user_id, "email": user_doc["email"], "is_active": True,
+            "activated_machine_id": None, "activated_at": None,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }},
+        upsert=True,
+    )
+    lic = await db.license_keys.find_one({"user_id": user_id}, {"_id": 0})
+    if res.upserted_id is not None:
+        logging.info(f"License key generated for user {user_id}: {new_key}")
+        sent = await _email_license(user_doc["email"], user_doc.get("name"), new_key)
+        await db.license_keys.update_one({"user_id": user_id}, {"$set": {"emailed": sent}})
+        lic["emailed"] = sent
+    return lic
+
+
 @api_router.get("/stripe/checkout-status/{session_id}")
 async def get_checkout_status(session_id: str, request: Request, background_tasks: BackgroundTasks, session_token: Optional[str] = Cookie(default=None)):
     """Get checkout session status and update user if paid.
@@ -2204,22 +2255,7 @@ async def get_checkout_status(session_id: str, request: Request, background_task
             
             new_referral_code = generate_referral_code()
             
-            # Generate license key for desktop app
-            new_license_key = generate_license_key()
-            license_doc = {
-                "license_key": new_license_key,
-                "user_id": tx_user_id,
-                "email": tx_user["email"],
-                "is_active": True,
-                "activated_machine_id": None,
-                "activated_at": None,
-                "created_at": datetime.now(timezone.utc).isoformat()
-            }
-            
-            existing_license = await db.license_keys.find_one({"user_id": tx_user_id})
-            if not existing_license:
-                await db.license_keys.insert_one(license_doc)
-                logging.info(f"License key generated for user {tx_user_id}: {new_license_key}")
+            await ensure_license(tx_user_id)
             
             update_data = {
                 "subscription_tier": "pro",
@@ -2302,6 +2338,7 @@ async def stripe_webhook(request: Request):
                         {"user_id": user_id},
                         {"$set": {"subscription_tier": "pro"}}
                     )
+                    await ensure_license(user_id)
                     
                     logging.info(f"Webhook: User {user_id} upgraded to Pro")
         
@@ -2880,7 +2917,29 @@ async def admin_get_licenses(request: Request, session_token: Optional[str] = Co
         for field in ["created_at", "activated_at"]:
             if isinstance(lic.get(field), datetime):
                 lic[field] = lic[field].isoformat()
-    return {"licenses": licenses}
+    have = {lic.get("user_id") for lic in licenses}
+    pro_users = await db.users.find({"subscription_tier": "pro"}, {"_id": 0, "user_id": 1, "email": 1, "name": 1, "created_at": 1}).to_list(5000)
+    missing = [u for u in pro_users if u.get("user_id") not in have]
+    for u in missing:
+        if isinstance(u.get("created_at"), datetime):
+            u["created_at"] = u["created_at"].isoformat()
+    return {"licenses": licenses, "pro_without_license": missing}
+
+
+@api_router.post("/admin/licenses/issue")
+async def admin_issue_license(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    body = await request.json()
+    user_id = body.get("user_id")
+    if not user_id:
+        raise HTTPException(status_code=400, detail="user_id required")
+    user_doc = await db.users.find_one({"user_id": user_id}, {"_id": 0, "subscription_tier": 1})
+    if not user_doc:
+        raise HTTPException(status_code=404, detail="User not found")
+    if user_doc.get("subscription_tier") != "pro":
+        raise HTTPException(status_code=400, detail="User is not Pro")
+    lic = await ensure_license(user_id)
+    return {"license_key": lic["license_key"], "email": lic["email"], "emailed": lic.get("emailed", False)}
 
 @api_router.post("/admin/licenses/revoke")
 async def admin_revoke_license(request: Request, session_token: Optional[str] = Cookie(default=None)):
@@ -3441,12 +3500,15 @@ async def admin_get_usage(request: Request, session_token: Optional[str] = Cooki
     licenses = await db.license_keys.find({}, {"_id": 0, "license_key": 1, "email": 1, "activated_machine_id": 1}).to_list(5000)
     by_key = {lic["license_key"]: lic.get("email") for lic in licenses if lic.get("license_key")}
     by_machine = {lic["activated_machine_id"]: lic.get("email") for lic in licenses if lic.get("activated_machine_id")}
+    bound = {lic["license_key"]: lic.get("activated_machine_id") for lic in licenses if lic.get("license_key")}
     users = await db.users.find({}, {"_id": 0, "email": 1, "name": 1}).to_list(5000)
     names = {u["email"]: u.get("name") for u in users if u.get("email")}
     for r in records:
         email = by_key.get(r.get("license_key")) or by_machine.get(r.get("machine_id"))
         r["email"] = email
         r["name"] = names.get(email) if email else None
+        home = bound.get(r.get("license_key"))
+        r["other_computer"] = bool(home and r.get("machine_id") and home != r["machine_id"])
     
     # Calculate summary stats
     now = datetime.now(timezone.utc)

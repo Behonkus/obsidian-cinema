@@ -13,3 +13,6 @@
 
 ## Free web user (preview)
 - Session token: `test_free_session_token` (user_id user_free_test, free.tester@example.com, tier free). Re-seed: `python3 /app/memory/seed_free_user.py`
+
+## Missing-licence test data
+- Re-seed: `python3 /app/memory/seed_missing_license.py` (Pro user user_paid_nolic / delivered@resend.dev with no licence; usage row test-machine-second using TEST-REVOKE-0001)

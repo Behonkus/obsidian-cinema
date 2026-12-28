@@ -341,3 +341,9 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 
 ## 2026-12-23 Missing Files Alert (v1.8.0, private)
 - MissingFilesNotice.jsx: background check ~8s after library loads (desktop only), amber bar with count, Review -> /settings#missing-files (auto-scroll + auto-scan), dismiss remembered until count grows. Tested iteration_82 (pass, HashRouter hash fix applied).
+
+## 2026-12-28 Missing licence fix (backend, needs republish)
+- ensure_license(user_id) in server.py: idempotent upsert, called from checkout-status, Stripe webhook and POST /api/admin/licenses/issue; emails the key via Emergent managed email (emailer.py, email_guard.py; reply-to billrules@gmail.com).
+- GET /api/admin/licenses now returns pro_without_license; Admin > Licenses shows amber card with Issue licence buttons.
+- /api/admin/usage rows have other_computer flag -> "Key used on another computer" badge.
+- Prod cause: Dawid (user_997cd772e33b) paid 2026-12-28 but never hit the success page; Jelena key OBSIDIAN-490B-... reporting from second machine C568C980...

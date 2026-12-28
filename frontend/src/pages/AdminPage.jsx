@@ -24,6 +24,21 @@ export default function AdminPage() {
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [licenses, setLicenses] = useState([]);
+  const [missingLic, setMissingLic] = useState([]);
+  const [issuing, setIssuing] = useState(null);
+
+  const issueLicense = async (u) => {
+    setIssuing(u.user_id);
+    try {
+      const res = await axios.post(`${API}/admin/licenses/issue`, { user_id: u.user_id }, { withCredentials: true });
+      toast.success(`Key ${res.data.license_key} issued to ${res.data.email}` + (res.data.emailed ? " and emailed" : " (email could not be sent, send it manually)"));
+      fetchAll();
+    } catch (err) {
+      toast.error(err.response?.data?.detail || "Failed to issue licence");
+    } finally {
+      setIssuing(null);
+    }
+  };
   const [loading, setLoading] = useState(true);
   const [usageData, setUsageData] = useState(null);
   const [userSearch, setUserSearch] = useState("");
@@ -46,6 +61,7 @@ export default function AdminPage() {
       setStats(s.data);
       setUsers(u.data.users);
       setLicenses(l.data.licenses);
+      setMissingLic(l.data.pro_without_license || []);
       setUsageData(usage.data);
     } catch (err) {
       toast.error("Failed to load admin data");
@@ -236,6 +252,25 @@ export default function AdminPage() {
 
         {/* ── Licenses Tab ── */}
         <TabsContent value="licenses" className="space-y-4">
+          {missingLic.length > 0 && (
+            <Card className="border-amber-500/40 bg-amber-500/5" data-testid="admin-missing-licenses">
+              <CardContent className="p-4 space-y-2">
+                <p className="text-sm font-medium text-amber-400">{missingLic.length} paid Pro {missingLic.length === 1 ? "user has" : "users have"} no licence key</p>
+                <p className="text-xs text-muted-foreground">They paid but never reached the "payment successful" page. Issuing creates their key and emails it to them.</p>
+                {missingLic.map(u => (
+                  <div key={u.user_id} className="flex items-center justify-between gap-3 p-2 rounded-md bg-background border border-border/50" data-testid={`missing-license-${u.user_id}`}>
+                    <div className="min-w-0 leading-tight">
+                      {u.name && <div className="text-xs font-medium">{u.name}</div>}
+                      <div className="text-xs text-muted-foreground truncate">{u.email}</div>
+                    </div>
+                    <Button size="sm" className="h-7 text-xs" disabled={issuing === u.user_id} onClick={() => issueLicense(u)} data-testid={`issue-license-btn-${u.user_id}`}>
+                      {issuing === u.user_id ? "Issuing…" : "Issue licence"}
+                    </Button>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
@@ -476,6 +511,9 @@ export default function AdminPage() {
                                   <div className="leading-tight">
                                     {r.name && <div className="text-xs font-medium">{r.name}</div>}
                                     <div className="text-xs text-muted-foreground">{r.email}</div>
+                                    {r.other_computer && (
+                                      <Badge className="mt-1 bg-orange-500/15 text-orange-400 border-orange-500/30 text-[10px]" title="This licence key is registered to a different computer. Same person on a new PC, or a shared key." data-testid={`usage-other-computer-${i}`}>Key used on another computer</Badge>
+                                    )}
                                   </div>
                                 ) : (
                                   <span className="text-xs text-muted-foreground/60 italic" title="Free desktop users don't sign in, so there is no email to show">Anonymous (free)</span>
