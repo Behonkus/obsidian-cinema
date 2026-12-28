@@ -11,7 +11,7 @@ import {
 import {
   Users, Key, Gift, DollarSign, RefreshCw, Shield, ShieldOff,
   Monitor, Copy, Search, TrendingUp, UserCheck, UserX, Trash2,
-  Activity, Clock, Film, Smartphone
+  Activity, Clock, Film, Smartphone, Mail
 } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
@@ -26,6 +26,20 @@ export default function AdminPage() {
   const [licenses, setLicenses] = useState([]);
   const [missingLic, setMissingLic] = useState([]);
   const [issuing, setIssuing] = useState(null);
+  const [resending, setResending] = useState(null);
+
+  const resendKey = async (l) => {
+    setResending(l.license_key);
+    try {
+      const res = await axios.post(`${API}/admin/licenses/resend`, { license_key: l.license_key }, { withCredentials: true });
+      toast.success(`Key emailed to ${res.data.email}`);
+      fetchAll();
+    } catch (err) {
+      toast.error(err.response?.data?.detail || "Failed to resend key");
+    } finally {
+      setResending(null);
+    }
+  };
 
   const issueLicense = async (u) => {
     setIssuing(u.user_id);
@@ -331,6 +345,17 @@ export default function AdminPage() {
                         </td>
                         <td className="p-3 text-right">
                           <div className="flex items-center gap-1 justify-end">
+                            {l.email && (
+                              <Button
+                                variant="ghost" size="sm" className="h-7 px-2 text-xs"
+                                disabled={resending === l.license_key}
+                                onClick={() => resendKey(l)}
+                                title={l.last_emailed_at ? `Last emailed ${new Date(l.last_emailed_at).toLocaleString()}` : `Email this key to ${l.email}`}
+                                data-testid={`resend-key-${i}`}
+                              >
+                                <Mail className="w-3 h-3 mr-1" /> {resending === l.license_key ? 'Sending…' : 'Resend Key'}
+                              </Button>
+                            )}
                             {l.is_active ? (
                               <Button
                                 variant="ghost" size="sm" className="h-7 px-2 text-xs text-destructive hover:text-destructive"

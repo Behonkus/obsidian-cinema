@@ -2160,7 +2160,7 @@ async def create_checkout_session(checkout_request: CheckoutRequest, request: Re
         logging.error(f"Checkout error: {e}")
         raise HTTPException(status_code=500, detail="Failed to create checkout session")
 
-async def _email_license(email: str, name: Optional[str], license_key: str):
+async def _email_license(email: str, name: Optional[str], license_key: str, idem: Optional[str] = None):
     from html import escape
     html = (
         '<table role="presentation" width="100%" style="background:#0b0b0d"><tr><td align="center" style="padding:32px 16px">'
@@ -2179,7 +2179,7 @@ async def _email_license(email: str, name: Optional[str], license_key: str):
     try:
         from emailer import send_email
         await send_email(to=[email], subject="Your Obsidian Cinema Pro licence key", html=html,
-                         idempotency_key=f"license-{license_key}")
+                         idempotency_key=idem or f"license-{license_key}")
         logging.info(f"License email sent to {email}")
         return True
     except Exception as e:
@@ -2924,6 +2924,27 @@ async def admin_get_licenses(request: Request, session_token: Optional[str] = Co
         if isinstance(u.get("created_at"), datetime):
             u["created_at"] = u["created_at"].isoformat()
     return {"licenses": licenses, "pro_without_license": missing}
+
+
+@api_router.post("/admin/licenses/resend")
+async def admin_resend_license(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    body = await request.json()
+    lic = await db.license_keys.find_one({"license_key": body.get("license_key")}, {"_id": 0})
+    if not lic:
+        raise HTTPException(status_code=404, detail="License key not found")
+    if not lic.get("email"):
+        raise HTTPException(status_code=400, detail="This licence has no email address")
+    last = lic.get("last_emailed_at")
+    if last and (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() < 60:
+        raise HTTPException(status_code=429, detail="Already sent a minute ago, please wait")
+    user_doc = await db.users.find_one({"user_id": lic.get("user_id")}, {"_id": 0, "name": 1}) if lic.get("user_id") else None
+    now = datetime.now(timezone.utc).isoformat()
+    sent = await _email_license(lic["email"], (user_doc or {}).get("name"), lic["license_key"], idem=f"license-resend-{lic['license_key']}-{now}")
+    if not sent:
+        raise HTTPException(status_code=422, detail=f"Email could not be delivered to {lic['email']}")
+    await db.license_keys.update_one({"license_key": lic["license_key"]}, {"$set": {"emailed": True, "last_emailed_at": now}})
+    return {"email": lic["email"], "sent": True}
 
 
 @api_router.post("/admin/licenses/issue")
