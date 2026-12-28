@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 # `or`, not a default= argument: the platform sets this to "" when it has no value.
 EMAIL_BASE = (os.environ.get("INTEGRATION_PROXY_URL") or "").strip() or "https://integrations.emergentagent.com"
 EMAIL_FROM_NAME = "Obsidian Cinema"
-EMAIL_REPLY_TO = "billrules@gmail.com"
+EMAIL_REPLY_TO = "obsidiancinemaplus@gmail.com"
 BILLING_CODES = ("insufficient_credits", "integration_disabled", "daily_limit_reached")
 
 
