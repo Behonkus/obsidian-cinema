@@ -347,3 +347,6 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - GET /api/admin/licenses now returns pro_without_license; Admin > Licenses shows amber card with Issue licence buttons.
 - /api/admin/usage rows have other_computer flag -> "Key used on another computer" badge.
 - Prod cause: Dawid (user_997cd772e33b) paid 2026-12-28 but never hit the success page; Jelena key OBSIDIAN-490B-... reporting from second machine C568C980...
+
+## 2026-12-28 Licence emails via owner Gmail
+- emailer.send_email sends from Obsidian Cinema <obsidiancinemaplus@gmail.com> via Gmail connector (GMAIL_CONNECTION_ID in backend/.env, token from access-token with EMERGENT_LLM_KEY); falls back to Emergent managed email. Reply-to for managed: obsidiancinemaplus@gmail.com. Verified sending in preview.
