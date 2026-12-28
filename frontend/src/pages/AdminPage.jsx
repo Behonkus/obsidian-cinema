@@ -324,7 +324,14 @@ export default function AdminPage() {
                             {l.gift && <Badge variant="outline" className="text-[10px] h-4 px-1 text-pink-400 border-pink-400/30">Gift</Badge>}
                           </div>
                         </td>
-                        <td className="p-3 text-muted-foreground text-xs">{l.email}</td>
+                        <td className="p-3 text-muted-foreground text-xs">
+                          {l.email}
+                          {l.last_emailed_at ? (
+                            <div className="text-[10px] text-emerald-400/80" data-testid={`license-emailed-${i}`}>Emailed {new Date(l.last_emailed_at).toLocaleString()}</div>
+                          ) : l.emailed === false ? (
+                            <div className="text-[10px] text-red-400" data-testid={`license-email-failed-${i}`}>Email failed, use Resend Key</div>
+                          ) : null}
+                        </td>
                         <td className="p-3">
                           <Badge variant={l.is_active ? 'default' : 'destructive'} className={l.is_active ? "text-[10px] bg-emerald-500/20 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20" : "text-[10px]"} data-testid={`license-status-${i}`}>
                             {l.is_active ? 'Active' : 'Revoked'}

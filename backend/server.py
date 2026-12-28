@@ -2206,8 +2206,11 @@ async def ensure_license(user_id: str) -> Optional[dict]:
     if res.upserted_id is not None:
         logging.info(f"License key generated for user {user_id}: {new_key}")
         sent = await _email_license(user_doc["email"], user_doc.get("name"), new_key)
-        await db.license_keys.update_one({"user_id": user_id}, {"$set": {"emailed": sent}})
-        lic["emailed"] = sent
+        upd = {"emailed": sent}
+        if sent:
+            upd["last_emailed_at"] = datetime.now(timezone.utc).isoformat()
+        await db.license_keys.update_one({"user_id": user_id}, {"$set": upd})
+        lic.update(upd)
     return lic
 
 
@@ -2918,8 +2921,9 @@ async def admin_get_licenses(request: Request, session_token: Optional[str] = Co
             if isinstance(lic.get(field), datetime):
                 lic[field] = lic[field].isoformat()
     have = {lic.get("user_id") for lic in licenses}
+    have_emails = {(lic.get("email") or "").lower() for lic in licenses}
     pro_users = await db.users.find({"subscription_tier": "pro"}, {"_id": 0, "user_id": 1, "email": 1, "name": 1, "created_at": 1}).to_list(5000)
-    missing = [u for u in pro_users if u.get("user_id") not in have]
+    missing = [u for u in pro_users if u.get("user_id") not in have and (u.get("email") or "").lower() not in have_emails]
     for u in missing:
         if isinstance(u.get("created_at"), datetime):
             u["created_at"] = u["created_at"].isoformat()
@@ -2954,11 +2958,14 @@ async def admin_issue_license(request: Request, session_token: Optional[str] = C
     user_id = body.get("user_id")
     if not user_id:
         raise HTTPException(status_code=400, detail="user_id required")
-    user_doc = await db.users.find_one({"user_id": user_id}, {"_id": 0, "subscription_tier": 1})
+    user_doc = await db.users.find_one({"user_id": user_id}, {"_id": 0, "subscription_tier": 1, "email": 1})
     if not user_doc:
         raise HTTPException(status_code=404, detail="User not found")
     if user_doc.get("subscription_tier") != "pro":
         raise HTTPException(status_code=400, detail="User is not Pro")
+    same_email = await db.license_keys.find_one({"email": {"$regex": f"^{re.escape(user_doc.get('email') or '')}$", "$options": "i"}, "user_id": {"$ne": user_id}}, {"_id": 0, "license_key": 1})
+    if same_email:
+        raise HTTPException(status_code=409, detail=f"{user_doc.get('email')} already has licence {same_email['license_key']}")
     lic = await ensure_license(user_id)
     return {"license_key": lic["license_key"], "email": lic["email"], "emailed": lic.get("emailed", False)}
 
