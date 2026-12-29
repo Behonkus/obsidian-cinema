@@ -43,7 +43,7 @@ export default function AccountDashboard() {
       setLoadingLicense(true);
       axios.get(`${API}/license/my-license`, { withCredentials: true })
         .then(res => setLicenseData(res.data))
-        .catch(() => {})
+        .catch(() => setLicenseData({}))
         .finally(() => setLoadingLicense(false));
     }
   }, [isPro]);
@@ -200,8 +200,12 @@ export default function AccountDashboard() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                {loadingLicense ? (
-                  <div className="h-16 animate-pulse bg-secondary rounded" />
+                {loadingLicense || !licenseData ? (
+                  <div className="space-y-3" data-testid="license-loading">
+                    <div className="h-10 animate-pulse bg-secondary rounded-lg" />
+                    <div className="h-3 w-2/3 animate-pulse bg-secondary/70 rounded" />
+                    <div className="h-14 animate-pulse bg-secondary/50 rounded-md" />
+                  </div>
                 ) : licenseData?.license_key ? (
                   <>
                     <div className="flex items-center gap-2">

@@ -20,7 +20,7 @@ export const MyComputers = () => {
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => {
-    axios.get(`${API}/license/my-computers`, { withCredentials: true }).then((r) => setData(r.data)).catch(() => {});
+    axios.get(`${API}/license/my-computers`, { withCredentials: true }).then((r) => setData(r.data)).catch(() => setData({ computers: [] }));
   }, []);
   useEffect(load, [load]);
 
@@ -38,7 +38,8 @@ export const MyComputers = () => {
     }
   };
 
-  if (!data || data.computers.length === 0) return null;
+  if (!data) return <div className="h-14 animate-pulse bg-secondary/50 rounded-md" data-testid="my-computers-loading" />;
+  if (data.computers.length === 0) return null;
   return (
     <div className="space-y-2 pt-2 border-t border-border/50" data-testid="my-computers">
       <p className="text-xs font-medium text-foreground flex items-center gap-1.5"><Monitor className="w-3.5 h-3.5" /> {tr("Your computers")}</p>
