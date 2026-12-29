@@ -1,6 +1,7 @@
 // Desktop only: redirect the movie library key from localStorage (size-limited) to a file on disk.
 // All existing localStorage.getItem/setItem calls for this key keep working unchanged.
 import { toast } from "sonner";
+import { tr } from "@/lib/i18n";
 const LIBRARY_KEY = 'obsidian_cinema_local_movies';
 
 function installLibraryStore() {
@@ -30,7 +31,7 @@ function installLibraryStore() {
     if (this === window.localStorage && key === LIBRARY_KEY) {
       cache = String(value);
       api.libraryWrite(cache).then(function (ok) {
-        if (!ok) toast.error('Could not save your library to disk — please check free disk space');
+        if (!ok) toast.error(tr('Could not save your library to disk — please check free disk space'));
       });
       return;
     }

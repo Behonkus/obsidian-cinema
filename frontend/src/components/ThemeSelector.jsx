@@ -219,7 +219,7 @@ export default function ThemeSelector() {
                 onClick={function() { selectTheme(theme.id); }}
                 className={'w-8 h-8 rounded-full border-2 transition flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                 style={{ background: theme.preview }}
-                title={theme.name}
+                title={tr(theme.name)}
                 data-testid={'theme-' + theme.id}
               >
                 {isActive && <Check className="w-3.5 h-3.5 text-white drop-shadow-md" />}
@@ -239,7 +239,7 @@ export default function ThemeSelector() {
                 onClick={function() { selectTheme(theme.id); }}
                 className={'w-8 h-8 rounded-full border-2 transition flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                 style={{ background: theme.preview }}
-                title={theme.name}
+                title={tr(theme.name)}
                 data-testid={'theme-' + theme.id}
               >
                 {isActive && <Check className="w-3.5 h-3.5 text-white drop-shadow-md" />}
@@ -259,7 +259,7 @@ export default function ThemeSelector() {
                 onClick={function() { selectTheme(theme.id); }}
                 className={'w-8 h-8 rounded-full border-2 transition flex items-center justify-center ' + (isActive ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                 style={{ background: theme.preview }}
-                title={theme.name}
+                title={tr(theme.name)}
                 data-testid={'theme-' + theme.id}
               >
                 {isActive && <Check className="w-3.5 h-3.5 text-white drop-shadow-md" />}
@@ -279,11 +279,11 @@ export default function ThemeSelector() {
                 onClick={function() { selectTheme(theme.id); }}
                 className={'w-full h-8 rounded-full border-2 transition flex items-center justify-center gap-2 text-xs font-medium text-white ' + (isActive ? 'border-foreground' : 'border-transparent hover:scale-[1.02]')}
                 style={{ background: theme.preview }}
-                title={theme.name}
+                title={tr(theme.name)}
                 data-testid={'theme-' + theme.id}
               >
                 {isActive && <Check className="w-3.5 h-3.5 drop-shadow-md" />}
-                {theme.name}
+                {tr(theme.name)}
               </button>
             );
           })}

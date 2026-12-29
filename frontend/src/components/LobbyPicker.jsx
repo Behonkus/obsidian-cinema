@@ -103,7 +103,7 @@ export const LobbyPicker = ({ open, onOpenChange, movies, favorites, collections
             {SPEEDS.map(s => (
               <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s}
                 className={'h-7 px-3 rounded-full text-xs font-medium transition-colors ' + (speed === s ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
-                data-testid={`lobby-picker-speed-${s}`}>{s}s</button>
+                data-testid={`lobby-picker-speed-${s}`}>{tr('{n}s', { n: s })}</button>
             ))}
           </div>
           <div className="flex items-center rounded-full border border-border p-0.5" role="group" aria-label={tr("Poster transitions")} title={tr("How each poster arrives")}>

@@ -236,6 +236,10 @@ const plurals = {
   "~{n} years old": {
    "one": "~{n} year old",
    "other": "~{n} years old"
+  },
+  "{n} actors": {
+   "one": "{n} actor",
+   "other": "{n} actors"
   }
  },
  "de": {
@@ -422,6 +426,10 @@ const plurals = {
   "~{n} years old": {
    "one": "ca. {n} Jahr alt",
    "other": "ca. {n} Jahre alt"
+  },
+  "{n} actors": {
+   "one": "{n} Schauspieler",
+   "other": "{n} Schauspieler"
   }
  },
  "es": {
@@ -677,6 +685,11 @@ const plurals = {
   "~{n} years old": {
    "one": "~{n} año",
    "other": "~{n} años"
+  },
+  "{n} actors": {
+   "one": "{n} actor",
+   "many": "{n} de actores",
+   "other": "{n} actores"
   }
  },
  "fr": {
@@ -916,6 +929,11 @@ const plurals = {
   "~{n} years old": {
    "one": "~{n} an",
    "other": "~{n} ans"
+  },
+  "{n} actors": {
+   "one": "{n} acteur",
+   "many": "{n} d'acteurs",
+   "other": "{n} acteurs"
   }
  },
  "uk": {
@@ -1272,6 +1290,12 @@ const plurals = {
    "few": "{n} години",
    "many": "{n} годин",
    "other": "{n} години"
+  },
+  "{n} actors": {
+   "one": "{n} актор",
+   "few": "{n} актори",
+   "many": "{n} акторів",
+   "other": "{n} актора"
   }
  },
  "pt": {
@@ -1589,6 +1613,11 @@ const plurals = {
    "one": "~{n} ano de idade",
    "many": "~{n} de anos de idade",
    "other": "~{n} anos de idade"
+  },
+  "{n} actors": {
+   "one": "{n} ator",
+   "many": "{n} de atores",
+   "other": "{n} atores"
   }
  },
  "it": {
@@ -1906,6 +1935,11 @@ const plurals = {
    "one": "~{n} anno",
    "many": "~{n} di anni",
    "other": "~{n} anni"
+  },
+  "{n} actors": {
+   "one": "{n} attore",
+   "many": "{n} di attori",
+   "other": "{n} attori"
   }
  },
  "pl": {
@@ -2286,6 +2320,12 @@ const plurals = {
    "few": "ok. {n} lata",
    "many": "ok. {n} lat",
    "other": "ok. {n} roku"
+  },
+  "{n} actors": {
+   "one": "{n} aktor",
+   "few": "{n} aktorzy",
+   "many": "{n} aktorów",
+   "other": "{n} aktora"
   }
  },
  "nl": {
@@ -2540,6 +2580,10 @@ const plurals = {
   "~{n} years old": {
    "one": "~{n} jaar oud",
    "other": "~{n} jaar oud"
+  },
+  "{n} actors": {
+   "one": "{n} acteur",
+   "other": "{n} acteurs"
   }
  },
  "ru": {
@@ -2920,6 +2964,12 @@ const plurals = {
    "few": "Возраст: ~{n} года",
    "many": "Возраст: ~{n} лет",
    "other": "Возраст: ~{n} года"
+  },
+  "{n} actors": {
+   "one": "{n} актер",
+   "few": "{n} актера",
+   "many": "{n} актеров",
+   "other": "{n} актера"
   }
  },
  "zh": {
@@ -3111,6 +3161,9 @@ const plurals = {
   },
   "~{n} years old": {
    "other": "约{n}岁"
+  },
+  "{n} actors": {
+   "other": "{n} 位演员"
   }
  },
  "ja": {
@@ -3302,6 +3355,9 @@ const plurals = {
   },
   "~{n} years old": {
    "other": "約{n}年前"
+  },
+  "{n} actors": {
+   "other": "{n}人の俳優"
   }
  }
 };

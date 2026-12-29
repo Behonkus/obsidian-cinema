@@ -894,7 +894,7 @@ export default function StatsPage() {
             <div className="flex items-center gap-2 pt-2">
               <Users className="w-5 h-5 text-blue-400" />
               <h2 className="text-lg font-semibold">{tr("Cast Insights")}</h2>
-              <span className="text-xs text-muted-foreground">{tr('({a} actors across {b} movies)', { a: stats.uniqueActors, b: stats.moviesWithCast })}</span>
+              <span className="text-xs text-muted-foreground">({tr('{actors} across {movies}', { actors: trn(stats.uniqueActors, 'actor', 'actors'), movies: trn(stats.moviesWithCast, 'movie', 'movies') })})</span>
             </div>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-3">

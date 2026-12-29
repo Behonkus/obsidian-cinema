@@ -32,7 +32,7 @@ async function runCheck() {
   return { count: list.length, mb: raw.length / 1048576, load, search, sort, fps, janky };
 }
 
-const grade = (ms, fast, ok) => (ms <= fast ? ['Fast', 'text-emerald-400'] : ms <= ok ? ['Good', 'text-amber-300'] : ['Slow', 'text-red-400']);
+const grade = (ms, fast, ok) => (ms <= fast ? [tr('Fast'), 'text-emerald-400'] : ms <= ok ? [tr('Good'), 'text-amber-300'] : [tr('Slow'), 'text-red-400']);
 const Stat = ({ label, value, ms, fast, ok, testid }) => {
   const [word, cls] = grade(ms, fast, ok);
   return (
@@ -44,9 +44,9 @@ const Stat = ({ label, value, ms, fast, ok, testid }) => {
 };
 
 const tipFor = (r) => {
-  if (r.fps < 45 || r.janky > 3) return getEffectsPref() === 'lite' ? 'This PC is working hard. Closing other apps or using Small posters will help scrolling.' : 'Scrolling may stutter on this PC: switch Library Visual Effects to Lite for the smoothest feel.';
-  if (r.count > LITE_THRESHOLD && getEffectsPref() === 'full') return `With ${r.count.toLocaleString()} titles, Auto effects would keep scrolling lighter than Full.`;
-  return 'Everything looks quick. Your library loads 100 posters at a time as you scroll, so even huge collections stay smooth.';
+  if (r.fps < 45 || r.janky > 3) return getEffectsPref() === 'lite' ? tr('This PC is working hard. Closing other apps or using Small posters will help scrolling.') : tr('Scrolling may stutter on this PC: switch Library Visual Effects to Lite for the smoothest feel.');
+  if (r.count > LITE_THRESHOLD && getEffectsPref() === 'full') return tr('With {n} titles, Auto effects would keep scrolling lighter than Full.', { n: r.count });
+  return tr('Everything looks quick. Your library loads 100 posters at a time as you scroll, so even huge collections stay smooth.');
 };
 
 export const PerformanceCheck = () => {
@@ -70,7 +70,7 @@ export const PerformanceCheck = () => {
               <Stat label={tr("Sort")} value={fmt(r.sort)} ms={r.sort} fast={50} ok={250} testid="perf-sort" />
               <Stat label={tr("Scroll")} value={`${r.fps} fps`} ms={r.janky > 3 ? 999 : 60 - Math.min(r.fps, 60)} fast={12} ok={25} testid="perf-scroll" />
             </div>
-            <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{r.count.toLocaleString()} titles · {r.mb.toFixed(1)} MB library. {tipFor(r)}</p>
+            <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{tr('{n} titles · {mb} MB library.', { n: r.count, mb: r.mb.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })} {tipFor(r)}</p>
           </>
         )}
         <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={run} disabled={busy} data-testid="perf-run-btn">

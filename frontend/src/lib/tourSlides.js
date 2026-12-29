@@ -3,7 +3,7 @@ import { Sparkles, RectangleVertical, Image, Tags, Projector, CheckCheck, Gauge,
 // Bundled with the app so the tour works offline; keyed by version
 export const TOUR_SLIDES = {
   "1.8.0": [
-    { icon: Sparkles, tint: "from-primary/40", title: "Welcome to 1.8.0", text: "Obsidian Cinema now speaks your language. Here's a quick look at what's new.", points: ["Five languages", "Movie details in your language", "Pro works offline"] },
+    { icon: Sparkles, tint: "from-primary/40", title: "Welcome to 1.8.0", text: "Obsidian Cinema now speaks your language. Here's a quick look at what's new.", points: ["12 languages", "Movie details in your language", "Pro works offline"] },
     { icon: Languages, tint: "from-sky-500/40", title: "Now in 12 languages", text: "Click the flag at the top of the sidebar to switch the whole app. Your choice is remembered.", points: ["English", "Deutsch", "Español", "Français", "Українська", "Português", "Italiano", "Polski", "Nederlands", "Русский", "简体中文", "日本語"] },
     { icon: Film, tint: "from-amber-500/40", title: "Movie details in your language", text: "Titles, synopses and posters come from TMDB in the language you pick, and genres, numbers and dates follow it too.", points: ["Updates quietly in the background", "Your own titles and posters are kept", "PDF catalogues print in your language"] },
     { icon: WifiOff, tint: "from-emerald-500/40", title: "Pro stays unlocked offline", text: "Once activated, Pro keeps working with no internet connection, for as long as you like.", points: ["No periodic check-ins", "Only a cancelled key turns Pro off"] },

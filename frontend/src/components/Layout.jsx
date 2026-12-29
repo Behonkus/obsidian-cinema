@@ -94,14 +94,14 @@ function BackupStatus() {
     var update = function() {
       var diff = Date.now() - new Date(lastBackup).getTime();
       var mins = Math.floor(diff / 60000);
-      if (mins < 1) setAgo('just now');
-      else if (mins < 60) setAgo(mins + 'm ago');
+      if (mins < 1) setAgo(t('just now'));
+      else if (mins < 60) setAgo(t('{m}m ago', { m: mins }));
       else {
         var hrs = Math.floor(mins / 60);
-        if (hrs < 24) setAgo(hrs + 'h ' + (mins % 60) + 'm ago');
+        if (hrs < 24) setAgo(t('{h}h {m}m ago', { h: hrs, m: mins % 60 }));
         else {
           var days = Math.floor(hrs / 24);
-          setAgo(days + 'd ago');
+          setAgo(t('{d}d ago', { d: days }));
         }
       }
     };
@@ -425,7 +425,7 @@ const Sidebar = ({ collapsed, setCollapsed, width, dragging, onResizeStart, onRe
           className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg transition duration-200 text-muted-foreground hover:bg-white/5 hover:text-white ${collapsed ? "justify-center" : ""}`}
           data-testid="nav-user-guide">
           <BookOpen className="w-5 h-5 flex-shrink-0" />
-          {!collapsed && <span className="font-medium text-sm whitespace-nowrap overflow-hidden">{t("User Guide")}</span>}
+          {!collapsed && <span className="font-medium text-sm whitespace-nowrap overflow-hidden text-ellipsis">{t("User Guide")}</span>}
         </button>
 
         {/* Upgrade to Pro button (for free users) */}

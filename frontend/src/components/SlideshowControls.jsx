@@ -21,7 +21,7 @@ export const SlideshowControls = ({ playing, onPlay, shuffle, onShuffle, speed, 
       {SPEEDS.map(s => (
         <button key={s} type="button" onClick={() => onSpeed(s)} aria-pressed={speed === s}
           className={'h-8 px-2.5 rounded-full text-xs font-medium transition-colors ' + (speed === s ? 'bg-white/20 text-white' : 'text-white/60 hover:text-white')} data-testid={`slideshow-speed-${s}`}>
-          {s}s
+          {tr('{n}s', { n: s })}
         </button>
       ))}
     </div>

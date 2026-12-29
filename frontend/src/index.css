@@ -53,6 +53,9 @@ html[lang="ru"] h1, html[lang="ru"] h2, html[lang="ru"] h3, html[lang="ru"] h4, 
     font-family: 'Manrope', 'Outfit', sans-serif;
 }
 html[lang="uk"] .font-\[Outfit\], html[lang="ru"] .font-\[Outfit\] { font-family: 'Manrope', 'Outfit', sans-serif; }
+/* Chinese and Japanese: no forced capitals, and line breaks that respect words and long-vowel marks */
+html[lang="ja"] .uppercase, html[lang="zh"] .uppercase { text-transform: none; }
+html[lang="ja"] body, html[lang="zh"] body { line-break: strict; word-break: auto-phrase; }
 
 code {
     font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;

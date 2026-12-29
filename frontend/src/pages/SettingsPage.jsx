@@ -1641,7 +1641,7 @@ export default function SettingsPage() {
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {posterCount > 0
                       ? tr('{n} posters cached. Clearing removes URLs only — movies and metadata remain.', { n: posterCount })
-                      : 'No poster data cached.'}
+                      : tr('No poster data cached.')}
                   </p>
                 </div>
                 {posterCount > 0 && (

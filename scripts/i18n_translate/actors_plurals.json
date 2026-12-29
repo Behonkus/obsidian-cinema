@@ -1,0 +1,54 @@
+{
+ "de": {
+  "one": "{n} Schauspieler",
+  "other": "{n} Schauspieler"
+ },
+ "es": {
+  "one": "{n} actor",
+  "many": "{n} de actores",
+  "other": "{n} actores"
+ },
+ "fr": {
+  "one": "{n} acteur",
+  "many": "{n} d'acteurs",
+  "other": "{n} acteurs"
+ },
+ "uk": {
+  "one": "{n} актор",
+  "few": "{n} актори",
+  "many": "{n} акторів",
+  "other": "{n} актора"
+ },
+ "pt": {
+  "one": "{n} ator",
+  "many": "{n} de atores",
+  "other": "{n} atores"
+ },
+ "it": {
+  "one": "{n} attore",
+  "many": "{n} di attori",
+  "other": "{n} attori"
+ },
+ "pl": {
+  "one": "{n} aktor",
+  "few": "{n} aktorzy",
+  "many": "{n} aktorów",
+  "other": "{n} aktora"
+ },
+ "nl": {
+  "one": "{n} acteur",
+  "other": "{n} acteurs"
+ },
+ "ru": {
+  "one": "{n} актёр",
+  "few": "{n} актёра",
+  "many": "{n} актёров",
+  "other": "{n} актёра"
+ },
+ "zh": {
+  "other": "{n} 位演员"
+ },
+ "ja": {
+  "other": "{n}人の俳優"
+ }
+}

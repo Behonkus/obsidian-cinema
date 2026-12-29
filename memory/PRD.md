@@ -357,3 +357,8 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Customer profile dialog (CustomerProfile.jsx): purchases, licences, computers, emails sent (email_log collection), admin notes (admin_notes collection via PUT /api/admin/customer/notes).
 - Users and Licenses tabs: filter chips; licences used on another computer flagged. Tested: iteration_83 plus self-check after fixes.
 - 2026-12-29: Purchase alert email to ADMIN_EMAIL on each new paid licence (_alert_purchase in ensure_license). Self-serve licence move on website account page (components/account/MyComputers.jsx; GET /api/license/my-computers, POST /api/license/move-self, 7-day cooldown via last_self_move_at, shared _move_license helper). my-license now also finds gift licences by email. Translations added de/es/fr/uk. Self-tested via curl + screenshot.
+
+## 2026-12-29 Seven new languages (v1.8.0, private)
+- Added pt (Brazil), it, pl, nl, ru, zh (Simplified), ja: dictionaries lib/i18n/{code}.js, plurals, genres EXTRA, LOCALE/TMDB codes, drawn flags, CN/JP/BR labels, CJK PDF font (public/fonts/NotoSansSC-Regular.ttf, ~10 MB), ru heading font, ja/zh line-break CSS.
+- Translation pipeline in /app/scripts/i18n_translate: translate.py (Claude translate + GPT review), qa_pass.py (Gemini QA), judge.py (Claude arbitration), extra.py (later strings for all 11 languages). WARNING: do not re-run build_dicts.js now; extra.py/merge_actors.js appended entries directly to the dict files and plurals.js after it. For new strings, add them via extra.py-style append.
+- Tested iteration_84 (12 languages UI, plurals, locale formats, CJK PDF); fixes applied after it.

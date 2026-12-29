@@ -1,0 +1,45 @@
+{
+  "summary": "I tested the frontend of the v1.8.0 12-language release. The desktop app was simulated through a window.electronAPI Proxy, as in earlier iterations. The website was tested signed out and as the Mia Mover buyer. Core i18n works. The picker lists 12 languages, each with an SVG flag. The trigger labels BR/IT/PL/NL/RU/CN/JP stay on one line (24.5px high). The confirm dialog with switch and menus-only works, the page reloads, and localStorage and <html lang> are set. Switching back to English and to de/es/fr/uk works. The first-launch tip shows 12 flags wrapped 8+4, with a one-click switch for ja/pt/nl and none for zh-TW. Library, sidebar, Tools menu, movie detail, Settings, Stats, Collections, Genre manager, Franchise Vault, Folders, Lobby, PDF dialog and the What's New tour (including 'Now in 12 languages') are translated in pl, ru, zh, ja, nl, pt and it. Plurals are correct: ru 1 фильм / 2 фильма / 5 фильмов and pl 1 film / 2 filmy / 5 filmów, checked in the UI and for 21/22/25 in node. Locale formats are correct: ru 1 200 and 29.12.2026; ja/zh 2026/12/29. Genre names are translated (アクション / 动作 / Боевик) and filtering by them leaves only the matching card. Russian headings use Manrope with Cyrillic support. The ja and zh PDFs load NotoSansSC-Regular.ttf (200) and contain Japanese/Chinese text; the pl PDF uses NotoSans-Regular and Bold. The landing page and dashboard in pt/nl/zh/ja are translated, including 'Your computers' with translated text, and nothing overflows at 1920px or 390px. Some English is left over (listed below), plus a few translation inconsistencies and one sidebar clip.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Sidebar nav (ru)", "issue": "'Руководство пользователя' (User Guide) is cut off ('Руководство пользовате') at the default 256px sidebar width, at both 1920 and 1280 wide. Other languages fit.", "selector": "[data-testid=sidebar]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Settings > Poster Cache (all languages)", "issues": ["Hardcoded English 'No poster data cached.' (SettingsPage.jsx:1644, not wrapped in tr)"]},
+      {"screen": "Settings > Performance check (all languages)", "issues": ["Grade words 'Fast' / 'Good' / 'Slow' are English (PerformanceCheck.jsx:28)", "Summary '{n} titles · {mb} MB library.' and all three tipFor() sentences are English (PerformanceCheck.jsx:46-73), e.g. 'Everything looks quick. Your library loads 100 posters at a time as you scroll, so even huge collections stay smooth.'"]},
+      {"screen": "Settings > Themes (all languages, including the older de/es/fr/uk)", "issues": ["Theme names are English: the visible labels 'Rainbow', 'Disco', 'Ice Cream' and the hover titles 'Pastel Mint', 'Graphite', 'Steel Blue' and so on (ThemeSelector.jsx, theme.name not translated)"]},
+      {"screen": "Movie detail card (all languages)", "issues": ["Runtime uses English unit letters: '20h 0m' in ru/ja/pl (LocalLibraryPage.jsx:3381 builds the text with 'h ' and 'm'). It should be localized, e.g. ru '20 ч 0 мин', ja '20時間0分'."]},
+      {"screen": "Lobby picker (all languages)", "issues": ["Speed buttons show '6s' / '10s' / '15s' with an English 's' (LobbyPicker.jsx:106)"]},
+      {"screen": "What's New tour 1.8.0, slide 1 (all languages)", "issues": ["The welcome slide bullet still says 'Five languages' (Pięć języków / Пять языков / 五种语言 / 5言語対応), while the next slide says 12 languages (tourSlides.js 1.8.0[0].points)", "The eyebrow uses CSS uppercase, so 'v1.8.0の新機能' shows as 'V1.8.0の新機能' in ja/zh"]},
+      {"screen": "Dialogs (all languages)", "issues": ["Screen-reader-only close label 'Close' is hardcoded in components/ui/dialog.jsx:40 (accessibility only)"]},
+      {"screen": "Translation consistency (no proofreader available)", "issues": ["The poster-style help text 'No poster online? Auto-make one in Classic, Neon, Minimal or Retro...' keeps the English style names in it/pl/nl/zh, but the style chips themselves are translated (it Classico, pl Klasyczny/Minimalistyczny, nl Klassiek/Minimaal, zh 经典/极简). pt/ru/ja match their chips.", "The animation help text 'Flip turns the poster over...' keeps 'Flip / Zoom-pop / Slide-up' in pt/it/nl/pl/zh, but the option chips are translated (pt Virar/Deslizar para cima, it Ribaltamento, nl Omdraaien, pl Odwrócenie/Powiększenie/Wsunięcie w górę, zh 翻转/缩放弹出/上滑). In ru the text says «Всплывающее увеличение» but the chip says «Резкое увеличение».", "pl '({a} actors across {b} movies)' has no plural forms, so it renders '(1 aktorów w 1 filmach)'. The English source shows '(1 actors across 1 movies)' too."]},
+      {"screen": "Minor/acceptable", "issues": ["The daily movie quote in the status bar and 'Powered by TMDB' stay English (probably intended)", "Japanese landing paragraph breaks 'ポスタ|ー' with the long-vowel mark at the start of a line; consider word-break: auto-phrase or line-break: strict for ja", "Dashboard lists both test machines as 'Computador MACHINE-' (the ID is cut to 8 characters, so the seeded IDs look the same; real IDs are probably fine)", "libraryStore.js:33 toast 'Could not save your library to disk — please check free disk space' is untranslated"]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_12lang_iter84.py"],
+  "action_items": [
+    "Wrap 'No poster data cached.' in tr() and add it to all 11 dictionaries",
+    "Translate PerformanceCheck: the Fast/Good/Slow grades, the '{n} titles · {mb} MB library.' summary and the three tip sentences",
+    "Localize the movie-detail runtime (h/m) and the Lobby speed labels (6s/10s/15s), e.g. with tr('{h} h {m} min') or Intl.DurationFormat",
+    "Translate the theme names in ThemeSelector (visible: Rainbow, Disco, Ice Cream; plus the hover titles)",
+    "Update the 1.8.0 welcome slide bullet 'Five languages' to 12 languages (then re-translate)",
+    "Fix the ru sidebar clip of 'Руководство пользователя' (shorter 'Руководство' or allow wrapping)",
+    "Make the poster-style and animation help sentences use the same translated names as their chips (it/pl/nl/zh/pt; ru «Резкое» vs «Всплывающее»)",
+    "Optional: add plural forms for '({a} actors across {b} movies)'; translate the sr-only 'Close' in ui/dialog.jsx and the libraryStore save-failure toast"
+  ],
+  "critical_code_review_comments": [
+    "PdfExportDialog.loadFonts fetches './fonts/…' with a relative URL and doesn't check res.ok. A 404 HTML page would be base64-encoded into jsPDF and fail later with an unclear error. Check res.ok and show a translated error.",
+    "CJK PDFs register the same Regular font as 'bold', so bold headings in ja/zh are faux-regular. Fine functionally; just noting it.",
+    "needsCJK only covers zh/ja and CJK titles; Korean titles (Hangul) aren't covered by the CJK regex. Low priority.",
+    "The leftover-English check ran on every visited screen. For pl/nl/pt/it it can only catch strings that are dictionary keys, so hardcoded strings were found through the ru/zh/ja ASCII check and code grep."
+  ],
+  "updated_files": ["/app/tests/i18n_12lang_iter84.py"],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "~90% (all 9 requested features work; remaining items are English leftovers, translation consistency and one clip)"},
+  "seed_data_creation": "None in the DB. The desktop library was injected through localStorage and the electronAPI mock in throwaway browser contexts (TEST_Movie1-5, TEST_One/Two/Five collections). Read-only use of the test_mover_session_token dashboard: nothing clicked, no Move or Resend.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: exec(open('/app/tests/i18n_12lang_iter84.py').read(), globals()). It needs /tmp/dicts.json, generated by node /tmp/dump.mjs, which loads frontend/src/lib/i18n/{pt,it,pl,nl,ru,zh,ja}.js with export default replaced by return. run_screens(page.context.browser, BASE, lang, tour_steps) scans library, sidebar, tools, detail, settings, stats and the tour. open_lang(browser, BASE, lang, n, w, h) opens a simulated Electron page, using a free licence mock (a 'pro' licence mock redirects to #/activate). web_page(browser, BASE, lang, signed_in) opens the website, using the mover cookie when signed in. Desktop URL: BASE+'/settings#/'. To open the tour, dispatch window Event 'obsidian-open-tour'.",
+  "test_credentials": "Used session_token=test_mover_session_token (web buyer) from /app/memory/test_credentials.md"
+}
