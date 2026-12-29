@@ -2181,10 +2181,13 @@ async def _email_license(email: str, name: Optional[str], license_key: str, idem
         await send_email(to=[email], subject="Your Obsidian Cinema Pro licence key", html=html,
                          idempotency_key=idem or f"license-{license_key}")
         logging.info(f"License email sent to {email}")
-        return True
+        ok = True
     except Exception as e:
         logging.error(f"License email to {email} failed: {e}")
-        return False
+        ok = False
+    await db.email_log.insert_one({"email": email.lower(), "license_key": license_key, "subject": "Your Obsidian Cinema Pro licence key",
+                                   "sent": ok, "at": datetime.now(timezone.utc).isoformat()})
+    return ok
 
 
 async def ensure_license(user_id: str) -> Optional[dict]:
@@ -3008,6 +3011,71 @@ async def admin_reset_machine(request: Request, session_token: Optional[str] = C
         raise HTTPException(status_code=404, detail="License key not found")
     return {"success": True, "message": f"Machine lock cleared for {key}"}
 
+
+@api_router.post("/admin/licenses/move")
+async def admin_move_license(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    body = await request.json()
+    key, machine_id = body.get("license_key"), (body.get("machine_id") or "").strip()
+    if not key or not machine_id:
+        raise HTTPException(status_code=400, detail="license_key and machine_id required")
+    lic = await db.license_keys.find_one({"license_key": key}, {"_id": 0, "activated_machine_id": 1})
+    if not lic:
+        raise HTTPException(status_code=404, detail="License key not found")
+    old = lic.get("activated_machine_id")
+    if old == machine_id:
+        raise HTTPException(status_code=400, detail="Licence is already registered to this computer")
+    now = datetime.now(timezone.utc).isoformat()
+    update = {"$set": {"activated_machine_id": machine_id, "activated_at": now},
+              "$pull": {"retired_machines": {"machine_id": machine_id}}}
+    await db.license_keys.update_one({"license_key": key}, update)
+    if old:
+        await db.license_keys.update_one({"license_key": key}, {"$push": {"retired_machines": {"machine_id": old, "retired_at": now}}})
+    return {"success": True, "message": f"Licence {key} moved to the new computer", "retired": old}
+
+
+def _email_ci(email: str) -> dict:
+    return {"$regex": f"^{re.escape(email)}$", "$options": "i"}
+
+
+@api_router.get("/admin/customer")
+async def admin_customer(email: str, request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    email = email.strip()
+    user = await db.users.find_one({"email": _email_ci(email)}, {"_id": 0})
+    if user and isinstance(user.get("created_at"), datetime):
+        user["created_at"] = user["created_at"].isoformat()
+    lic_q = {"$or": [{"email": _email_ci(email)}] + ([{"user_id": user["user_id"]}] if user else [])}
+    licenses = await db.license_keys.find(lic_q, {"_id": 0}).to_list(50)
+    payments = await db.payment_transactions.find({"user_id": user["user_id"]}, {"_id": 0, "metadata": 0}).sort("created_at", -1).to_list(50) if user else []
+    keys = [lic["license_key"] for lic in licenses]
+    home = {lic.get("activated_machine_id") for lic in licenses if lic.get("activated_machine_id")}
+    retired = {m["machine_id"] for lic in licenses for m in lic.get("retired_machines", [])}
+    computers = await db.usage_tracking.find({"$or": [{"license_key": {"$in": keys}}, {"machine_id": {"$in": list(home)}}]}, {"_id": 0}).sort("last_seen", -1).to_list(100)
+    for c in computers:
+        c["registered"] = c.get("machine_id") in home
+        c["retired"] = c.get("machine_id") in retired
+    emails = await db.email_log.find({"email": email.lower()}, {"_id": 0}).sort("at", -1).to_list(50)
+    note = await db.admin_notes.find_one({"email": email.lower()}, {"_id": 0})
+    for c in [user, *licenses, *payments]:
+        for f in ("created_at", "activated_at"):
+            if c and isinstance(c.get(f), datetime):
+                c[f] = c[f].isoformat()
+    return {"email": email, "user": user, "licenses": licenses, "payments": payments, "computers": computers,
+            "emails": emails, "notes": (note or {}).get("notes", ""), "notes_updated_at": (note or {}).get("updated_at")}
+
+
+@api_router.put("/admin/customer/notes")
+async def admin_customer_notes(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    await require_admin(request, session_token)
+    body = await request.json()
+    email = (body.get("email") or "").strip().lower()
+    if not email:
+        raise HTTPException(status_code=400, detail="email required")
+    now = datetime.now(timezone.utc).isoformat()
+    await db.admin_notes.update_one({"email": email}, {"$set": {"email": email, "notes": str(body.get("notes", ""))[:5000], "updated_at": now}}, upsert=True)
+    return {"success": True, "updated_at": now}
+
 @api_router.post("/admin/licenses/delete")
 async def admin_delete_license(request: Request, session_token: Optional[str] = Cookie(default=None)):
     await require_admin(request, session_token)
@@ -3525,10 +3593,12 @@ async def admin_get_usage(request: Request, session_token: Optional[str] = Cooki
     records = await db.usage_tracking.find({}, {"_id": 0}).sort("last_seen", -1).to_list(1000)
 
     # Attach owner email/name via license key or machine binding
-    licenses = await db.license_keys.find({}, {"_id": 0, "license_key": 1, "email": 1, "activated_machine_id": 1}).to_list(5000)
+    licenses = await db.license_keys.find({}, {"_id": 0, "license_key": 1, "email": 1, "activated_machine_id": 1, "retired_machines": 1, "gift": 1}).to_list(5000)
     by_key = {lic["license_key"]: lic.get("email") for lic in licenses if lic.get("license_key")}
     by_machine = {lic["activated_machine_id"]: lic.get("email") for lic in licenses if lic.get("activated_machine_id")}
     bound = {lic["license_key"]: lic.get("activated_machine_id") for lic in licenses if lic.get("license_key")}
+    gift_keys = {lic["license_key"] for lic in licenses if lic.get("gift")}
+    retired = {(lic["license_key"], m["machine_id"]) for lic in licenses for m in lic.get("retired_machines", [])}
     users = await db.users.find({}, {"_id": 0, "email": 1, "name": 1}).to_list(5000)
     names = {u["email"]: u.get("name") for u in users if u.get("email")}
     for r in records:
@@ -3536,7 +3606,10 @@ async def admin_get_usage(request: Request, session_token: Optional[str] = Cooki
         r["email"] = email
         r["name"] = names.get(email) if email else None
         home = bound.get(r.get("license_key"))
-        r["other_computer"] = bool(home and r.get("machine_id") and home != r["machine_id"])
+        r["registered"] = bool(home and home == r.get("machine_id"))
+        r["retired"] = (r.get("license_key"), r.get("machine_id")) in retired
+        r["other_computer"] = bool(home and r.get("machine_id") and home != r["machine_id"] and not r["retired"])
+        r["gift"] = r.get("license_key") in gift_keys
     
     # Calculate summary stats
     now = datetime.now(timezone.utc)

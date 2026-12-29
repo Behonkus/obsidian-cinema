@@ -16,3 +16,6 @@
 
 ## Missing-licence test data
 - Re-seed: `python3 /app/memory/seed_missing_license.py` (Pro user user_paid_nolic / delivered@resend.dev with no licence; usage row test-machine-second using TEST-REVOKE-0001)
+
+## Admin tools test data
+- Re-seed: python3 /app/memory/seed_admin_tools.py (Mia Mover mover@example.com, key TEST-MOVE-0001 registered to MACHINE-OLD-AAAA1111, also used on MACHINE-NEW-BBBB2222; anonymous MACHINE-QUIET-CCCC last seen 120 days ago)

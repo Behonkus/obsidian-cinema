@@ -17,6 +17,9 @@ import { toast } from "sonner";
 import axios from "axios";
 
 import BannersAdmin from "@/components/admin/BannersAdmin";
+import { UsageInstalls } from "@/components/admin/UsageInstalls";
+import { CustomerProfile } from "@/components/admin/CustomerProfile";
+import { FilterChips } from "@/components/admin/FilterChips";
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export default function AdminPage() {
@@ -62,6 +65,9 @@ export default function AdminPage() {
   const [giftLoading, setGiftLoading] = useState(false);
   const [confirmAction, setConfirmAction] = useState(null);
   const [generatedGift, setGeneratedGift] = useState(null);
+  const [profileEmail, setProfileEmail] = useState(null);
+  const [userFilter, setUserFilter] = useState("all");
+  const [licenseFilter, setLicenseFilter] = useState("all");
 
   const fetchAll = useCallback(async () => {
     setLoading(true);
@@ -120,17 +126,28 @@ export default function AdminPage() {
     }
   };
 
-  const filteredUsers = users.filter(u => {
+  const searchedUsers = users.filter(u => {
     if (!userSearch) return true;
     const q = userSearch.toLowerCase();
     return u.email?.toLowerCase().includes(q) || u.name?.toLowerCase().includes(q);
   });
+  const USER_FILTERS = { all: () => true, pro: u => u.subscription_tier === 'pro', free: u => u.subscription_tier !== 'pro' };
+  const filteredUsers = searchedUsers.filter(USER_FILTERS[userFilter]);
 
-  const filteredLicenses = licenses.filter(l => {
+  const flaggedKeys = new Set((usageData?.records || []).filter(r => r.other_computer).map(r => r.license_key));
+  const searchedLicenses = licenses.filter(l => {
     if (!licenseSearch) return true;
     const q = licenseSearch.toLowerCase();
-    return l.license_key?.toLowerCase().includes(q) || l.email?.toLowerCase().includes(q);
+    return l.license_key?.toLowerCase().includes(q) || l.email?.toLowerCase().includes(q) || l.activated_machine_id?.toLowerCase().includes(q);
   });
+  const LICENSE_FILTERS = {
+    all: () => true, paid: l => !l.gift, gift: l => l.gift, revoked: l => !l.is_active,
+    unused: l => !l.activated_machine_id, flagged: l => flaggedKeys.has(l.license_key),
+  };
+  const filteredLicenses = searchedLicenses.filter(LICENSE_FILTERS[licenseFilter]);
+  const countBy = (list, filters) => Object.fromEntries(Object.entries(filters).map(([k, f]) => [k, list.filter(f).length]));
+  const userCounts = countBy(searchedUsers, USER_FILTERS);
+  const licenseCounts = countBy(searchedLicenses, LICENSE_FILTERS);
 
   if (loading) {
     return (
@@ -214,6 +231,8 @@ export default function AdminPage() {
               data-testid="admin-user-search"
             />
           </div>
+          <FilterChips value={userFilter} onChange={setUserFilter} testPrefix="user-filter"
+            options={[["all", "All", userCounts.all], ["pro", "Pro", userCounts.pro], ["free", "Free", userCounts.free]]} />
           <Card>
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -237,10 +256,10 @@ export default function AdminPage() {
                                 {(u.name || u.email || '?')[0].toUpperCase()}
                               </div>
                             )}
-                            <div>
+                            <button className="text-left hover:underline" onClick={() => setProfileEmail(u.email)} data-testid={`admin-user-open-${i}`}>
                               <p className="font-medium">{u.name || 'Unknown'}</p>
                               <p className="text-xs text-muted-foreground">{u.email}</p>
-                            </div>
+                            </button>
                           </div>
                         </td>
                         <td className="p-3">
@@ -288,13 +307,16 @@ export default function AdminPage() {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Search by key or email..."
+              placeholder="Search by key, email or computer..."
               value={licenseSearch}
               onChange={(e) => setLicenseSearch(e.target.value)}
               className="pl-9"
               data-testid="admin-license-search"
             />
           </div>
+          <FilterChips value={licenseFilter} onChange={setLicenseFilter} testPrefix="license-filter"
+            options={[["all", "All", licenseCounts.all], ["paid", "Paid", licenseCounts.paid], ["gift", "Gift", licenseCounts.gift],
+              ["revoked", "Revoked", licenseCounts.revoked], ["unused", "Not activated", licenseCounts.unused], ["flagged", "Flagged", licenseCounts.flagged]]} />
           <Card>
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -325,7 +347,8 @@ export default function AdminPage() {
                           </div>
                         </td>
                         <td className="p-3 text-muted-foreground text-xs">
-                          {l.email}
+                          {l.email && <button className="hover:underline hover:text-foreground" onClick={() => setProfileEmail(l.email)} data-testid={`license-open-customer-${i}`}>{l.email}</button>}
+                          {flaggedKeys.has(l.license_key) && <div className="text-[10px] text-orange-400" data-testid={`license-flagged-${i}`}>Used on another computer</div>}
                           {l.last_emailed_at ? (
                             <div className="text-[10px] text-emerald-400/80" data-testid={`license-emailed-${i}`}>Emailed {new Date(l.last_emailed_at).toLocaleString()}</div>
                           ) : l.emailed === false ? (
@@ -508,81 +531,7 @@ export default function AdminPage() {
                 </Card>
               )}
 
-              {/* Individual User Records */}
-              <Card>
-                <CardHeader className="pb-2 pt-4 px-5">
-                  <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                    <Activity className="w-4 h-4" />
-                    All Desktop Installs ({usageData.records?.length || 0})
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="px-5 pb-4">
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-sm" data-testid="usage-table">
-                      <thead>
-                        <tr className="border-b border-border">
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">User</th>
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">Machine</th>
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">Tier</th>
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">Version</th>
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">Movies</th>
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">Sessions</th>
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">First Seen</th>
-                          <th className="text-left p-2 text-muted-foreground font-medium text-xs">Last Seen</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {(usageData.records || []).map((r, i) => {
-                          var lastSeen = r.last_seen ? new Date(r.last_seen) : null;
-                          var daysAgo = lastSeen ? Math.floor((Date.now() - lastSeen.getTime()) / 86400000) : null;
-                          var isRecent = daysAgo !== null && daysAgo <= 7;
-                          return (
-                            <tr key={i} className="border-b border-border/50 hover:bg-secondary/30">
-                              <td className="p-2" data-testid={`usage-user-${i}`}>
-                                {r.email ? (
-                                  <div className="leading-tight">
-                                    {r.name && <div className="text-xs font-medium">{r.name}</div>}
-                                    <div className="text-xs text-muted-foreground">{r.email}</div>
-                                    {r.other_computer && (
-                                      <Badge className="mt-1 bg-orange-500/15 text-orange-400 border-orange-500/30 text-[10px]" title="This licence key is registered to a different computer. Same person on a new PC, or a shared key." data-testid={`usage-other-computer-${i}`}>Key used on another computer</Badge>
-                                    )}
-                                  </div>
-                                ) : (
-                                  <span className="text-xs text-muted-foreground/60 italic" title="Free desktop users don't sign in, so there is no email to show">Anonymous (free)</span>
-                                )}
-                              </td>
-                              <td className="p-2">
-                                <span className="text-xs text-muted-foreground font-mono">
-                                  {r.machine_id ? r.machine_id.substring(0, 16) + '...' : '—'}
-                                </span>
-                              </td>
-                              <td className="p-2">
-                                <Badge variant={r.is_pro ? "default" : "secondary"} className={r.is_pro ? "bg-amber-500/20 text-amber-400 border-amber-500/30 text-[10px]" : "text-[10px]"}>
-                                  {r.is_pro ? 'Pro' : 'Free'}
-                                </Badge>
-                                {!r.is_pro && (r.movie_count || 0) > 500 && (
-                                  <Badge className="ml-1 bg-red-500/15 text-red-400 border-red-500/30 text-[10px]" title="Free install with more than 500 titles" data-testid={`usage-over-limit-${i}`}>Over limit</Badge>
-                                )}
-                              </td>
-                              <td className="p-2 text-xs text-muted-foreground">v{r.version || '?'}</td>
-                              <td className="p-2 text-xs font-medium">{(r.movie_count || 0).toLocaleString()}</td>
-                              <td className="p-2 text-xs text-muted-foreground">{r.session_count || 1}</td>
-                              <td className="p-2 text-xs text-muted-foreground">
-                                {r.first_seen ? new Date(r.first_seen).toLocaleDateString() : '—'}
-                              </td>
-                              <td className="p-2">
-                                <span className={'text-xs ' + (isRecent ? 'text-green-400 font-medium' : 'text-muted-foreground')}>
-                                  {lastSeen ? (daysAgo === 0 ? 'Today' : daysAgo === 1 ? 'Yesterday' : daysAgo + ' days ago') : '—'}
-                                </span>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                </CardContent>
-              </Card>
+              <UsageInstalls records={usageData.records || []} onOpenCustomer={setProfileEmail} onChanged={fetchAll} />
             </>
           ) : (
             <Card>
@@ -676,6 +625,7 @@ export default function AdminPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <CustomerProfile email={profileEmail} onClose={() => setProfileEmail(null)} onChanged={fetchAll} />
     </div>
   );
 }
