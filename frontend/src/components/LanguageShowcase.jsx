@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Languages } from "lucide-react";
-import { LANGUAGES, tr } from "@/lib/i18n";
+import { LANGUAGES, tr, currentLanguage, setLanguage } from "@/lib/i18n";
 import { Flag } from "@/components/LanguagePicker";
 import { useLatestRelease } from "@/lib/latestRelease";
 
@@ -18,11 +18,13 @@ export const LanguageShowcase = ({ compact }) => {
   const flags = (
     <div className="flex flex-wrap gap-2" data-testid="language-showcase-flags">
       {LANGUAGES.map((l, i) => (
-        <motion.span key={l.code} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/60 border border-border text-xs" data-testid={`language-showcase-${l.code}`}>
+        <motion.button type="button" key={l.code} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}
+          onClick={() => l.code !== currentLanguage && setLanguage(l.code, true)} aria-pressed={l.code === currentLanguage} title={l.name}
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs transition-colors hover:border-primary/60 hover:bg-primary/10 ${l.code === currentLanguage ? "border-primary bg-primary/15 text-foreground" : "bg-secondary/60 border-border"}`}
+          data-testid={`language-showcase-${l.code}`}>
           <Flag code={l.code} className="w-4 h-3 rounded-[2px] overflow-hidden" />
           {l.name}
-        </motion.span>
+        </motion.button>
       ))}
     </div>
   );
