@@ -350,3 +350,9 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 
 ## 2026-12-28 Licence emails via owner Gmail
 - emailer.send_email sends from Obsidian Cinema <obsidiancinemaplus@gmail.com> via Gmail connector (GMAIL_CONNECTION_ID in backend/.env, token from access-token with EMERGENT_LLM_KEY); falls back to Emergent managed email. Reply-to for managed: obsidiancinemaplus@gmail.com. Verified sending in preview.
+
+## 2026-12-29 Admin tools
+- Usage tab grouped per person (UsageInstalls.jsx) with search, filter chips (all/pro/free/gift/flagged), hide computers quiet 90+ days with Show all switch.
+- Move licence to a new computer: POST /api/admin/licenses/move (validates active licence and that the computer checked in with that key); old computer kept in retired_machines and shown as Retired.
+- Customer profile dialog (CustomerProfile.jsx): purchases, licences, computers, emails sent (email_log collection), admin notes (admin_notes collection via PUT /api/admin/customer/notes).
+- Users and Licenses tabs: filter chips; licences used on another computer flagged. Tested: iteration_83 plus self-check after fixes.

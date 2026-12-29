@@ -1,0 +1,39 @@
+{
+  "summary": "Tested the new admin tools on the backend and the UI. Backend: 7/7 pytest pass (auth gating, usage fields registered/retired/other_computer/gift, customer profile with a case-insensitive email, unknown email, notes persist and 400 without email, move validation 400/404/400, move and move back). UI: everything requested works. Usage groups per email (Mia shows as 1 row with 2 computers, the orange badge and Move licence here on MACHINE-NEW), 'quiet 90+ days hidden' text and the Show all switch, search by email/name/key/machine, filter chip counts, and the move dialog, toast and Retired badge. After the move, Mia's flag is gone and the state survives a reload. Customer profile opens from Usage, Users and Licenses. All sections show ($19.99 paid, TEST-MOVE-0001, computers, emails, notes). Notes persist after closing and reopening. Moving from inside the profile updates it live. Licenses chips (all/paid/gift/revoked/unused/flagged), the license-flagged text and search by computer id work. Users chips work. Regression: Resend Key (sent once to mover@example.com) shows its toast and the email_log entry appears under 'Emails sent'. Revoke and Reactivate confirm dialogs work.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/licenses/move", "issue": "Accepts any machine_id string. It does not check that a usage_tracking record exists for that key and machine, and it does not reject revoked licences. A typo by the admin silently moves the licence to a computer that does not exist."},
+      {"endpoint": "GET /api/admin/usage", "issue": "The name lookup is an exact, case-sensitive email match (names[email]), while the customer endpoint matches case-insensitively. A licence email in different case from the user's email shows no name."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminPage fetchAll after move/notes/revoke", "issue": "fetchAll calls setLoading(true), and 'if (loading) return spinner' unmounts the whole tab content. The Usage search text, filter chip and the show-all switch reset after every Move licence. Confirmed: the search box was empty after the move. Better to do a background refresh without the full-page loading state.", "selector": "[data-testid='usage-search']", "priority": "LOW"},
+      {"component": "CustomerProfile notes", "issue": "After Save notes, the 'Last saved …' label does not update; it still reads 'Only you can see these' until you reopen the profile. The PUT response's updated_at is not stored in state.", "selector": "[data-testid='customer-notes-save']", "priority": "LOW"},
+      {"component": "UsageInstalls GroupRows", "issue": "Rows are keyed by machine_id, but the DB has two usage_tracking rows with machine_id 't'. That gives a duplicate React key, and that anonymous user shows as '2 computers'.", "selector": "[data-testid^='usage-computer-']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Customer profile", "issues": ["The 'paid' purchase badge and the 'Active' licence badge use the red primary colour, so they read like errors. The Licenses tab uses green for Active, so these are inconsistent."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_admin_customer_move.py", "/app/test_reports/pytest/pytest_iter83.xml"],
+  "action_items": [
+    "Optional: refresh in the background after a move (no full-page loading spinner) so Usage search and filter state survives",
+    "Optional: update notes_updated_at locally after saving notes",
+    "Optional: validate machine_id in /admin/licenses/move against usage_tracking for that key; consider blocking moves of revoked licences",
+    "Optional: use a case-insensitive email-to-name map in /admin/usage",
+    "Optional: use green for the paid/Active badges in the customer profile"
+  ],
+  "critical_code_review_comments": [
+    "AdminPage.jsx is 737 lines (over 700). Consider splitting the Users and Licenses tabs into components like UsageInstalls.",
+    "The admin move/customer endpoints read raw request.json() without Pydantic models"
+  ],
+  "updated_files": ["/app/backend/tests/test_admin_customer_move.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Used /app/memory/seed_admin_tools.py (re-run after the tests, so Mia is back to MACHINE-OLD registered with no notes). Deleted the one email_log entry for mover@example.com created by the Resend test.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin cookie session_token=test_admin_session_token. Re-run seed_admin_tools.py before move tests. The backend tests move the licence and then move it back, but leave MACHINE-NEW in retired_machines, so reseed afterwards. The Issue licence card (nolic2@example.com) was not clicked, to avoid creating data and sending email."
+}

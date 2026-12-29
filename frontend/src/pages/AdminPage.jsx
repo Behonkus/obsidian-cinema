@@ -70,7 +70,6 @@ export default function AdminPage() {
   const [licenseFilter, setLicenseFilter] = useState("all");
 
   const fetchAll = useCallback(async () => {
-    setLoading(true);
     try {
       const [s, u, l, usage] = await Promise.all([
         axios.get(`${API}/admin/stats`, { withCredentials: true }),

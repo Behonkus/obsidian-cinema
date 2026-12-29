@@ -42,7 +42,8 @@ export const CustomerProfile = ({ email, onClose, onChanged }) => {
   const saveNotes = async () => {
     setSaving(true);
     try {
-      await axios.put(`${API}/admin/customer/notes`, { email, notes }, { withCredentials: true });
+      const res = await axios.put(`${API}/admin/customer/notes`, { email, notes }, { withCredentials: true });
+      setData((d) => ({ ...d, notes_updated_at: res.data.updated_at }));
       toast.success("Notes saved");
     } catch { toast.error("Could not save notes"); } finally { setSaving(false); }
   };
@@ -67,7 +68,7 @@ export const CustomerProfile = ({ email, onClose, onChanged }) => {
               {data.payments.length === 0 ? <Empty>No purchases</Empty> : data.payments.map((p) => (
                 <Row key={p.transaction_id || p.session_id}>
                   <div className="flex justify-between"><span className="font-medium">${((p.amount || 0) / 100).toFixed(2)} {(p.currency || "").toUpperCase()}</span>
-                    <Badge variant={p.payment_status === "paid" ? "default" : "secondary"} className="text-[10px]">{p.payment_status}</Badge></div>
+                    <Badge className={`text-[10px] ${p.payment_status === "paid" ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20" : "bg-secondary text-muted-foreground"}`}>{p.payment_status}</Badge></div>
                   <div className="text-muted-foreground">{fmt(p.created_at)}</div>
                 </Row>
               ))}
@@ -78,7 +79,7 @@ export const CustomerProfile = ({ email, onClose, onChanged }) => {
                   <div className="flex items-center gap-2">
                     <code className="font-mono bg-background px-1.5 py-0.5 rounded">{l.license_key}</code>
                     <button onClick={() => { navigator.clipboard?.writeText(l.license_key); toast.success("Copied"); }} className="text-muted-foreground hover:text-foreground"><Copy className="w-3 h-3" /></button>
-                    <Badge variant={l.is_active ? "default" : "destructive"} className="text-[10px]">{l.is_active ? "Active" : "Revoked"}</Badge>
+                    <Badge variant={l.is_active ? "default" : "destructive"} className={l.is_active ? "text-[10px] bg-emerald-500/20 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20" : "text-[10px]"}>{l.is_active ? "Active" : "Revoked"}</Badge>
                     {l.gift && <Badge variant="outline" className="text-[10px] text-pink-400 border-pink-400/30">Gift</Badge>}
                   </div>
                   <div className="text-muted-foreground">Registered computer: {l.activated_machine_id ? `${l.activated_machine_id.substring(0, 16)}…` : "none yet"} · Created {fmt(l.created_at)}</div>
@@ -88,7 +89,7 @@ export const CustomerProfile = ({ email, onClose, onChanged }) => {
             </Section>
             <Section icon={Monitor} title={`Computers (${data.computers.length})`} testId="customer-computers">
               {data.computers.length === 0 ? <Empty>The desktop app hasn't checked in with this key yet</Empty> : data.computers.map((c, j) => (
-                <Row key={c.machine_id} testId={`customer-computer-${j}`}>
+                <Row key={`${c.machine_id}-${j}`} testId={`customer-computer-${j}`}>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-muted-foreground">{c.machine_id.substring(0, 20)}…</span>
                     <ComputerBadges c={{ ...c, other_computer: !c.registered && !c.retired && !!c.license_key }} idx={`p-${j}`} />

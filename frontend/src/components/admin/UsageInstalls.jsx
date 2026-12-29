@@ -13,7 +13,7 @@ const QUIET_DAYS = 90;
 const groupRecords = (records) => {
   const map = new Map();
   records.forEach((r) => {
-    const key = r.email ? r.email.toLowerCase() : `anon:${r.machine_id}`;
+    const key = r.email ? r.email.toLowerCase() : `anon:${r.machine_id}:${map.size}`;
     if (!map.has(key)) map.set(key, { key, email: r.email, name: r.name, computers: [] });
     map.get(key).computers.push(r);
   });
@@ -50,7 +50,7 @@ export const UsageInstalls = ({ records, onOpenCustomer, onChanged }) => {
     <Card data-testid="usage-installs">
       <CardHeader className="pb-2 pt-4 px-5 space-y-3">
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-          <Activity className="w-4 h-4" /> Desktop users ({shown.length} people, {visibleRecords.length} computers)
+          <Activity className="w-4 h-4" /> Desktop users ({shown.length} {shown.length === 1 ? "person" : "people"}, {shown.reduce((s, g) => s + g.computers.length, 0)} computers)
         </CardTitle>
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px]">
@@ -126,7 +126,7 @@ const GroupRows = ({ g, i, open, toggle, onOpenCustomer, onChanged }) => {
         <td className="p-2"><span className={"text-xs " + (recent ? "text-green-400 font-medium" : "text-muted-foreground")}>{lastSeenLabel(g.latest.last_seen)}</span></td>
       </tr>
       {open && g.computers.map((c, j) => (
-        <tr key={c.machine_id} className="bg-secondary/20 border-b border-border/30" data-testid={`usage-computer-${i}-${j}`}>
+        <tr key={`${c.machine_id}-${j}`} className="bg-secondary/20 border-b border-border/30" data-testid={`usage-computer-${i}-${j}`}>
           <td className="p-2 pl-6" colSpan={2}>
             <div className="text-xs font-mono text-muted-foreground">{c.machine_id?.substring(0, 20)}…</div>
             <div className="mt-1 flex flex-wrap items-center gap-2">

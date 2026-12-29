@@ -3019,9 +3019,13 @@ async def admin_move_license(request: Request, session_token: Optional[str] = Co
     key, machine_id = body.get("license_key"), (body.get("machine_id") or "").strip()
     if not key or not machine_id:
         raise HTTPException(status_code=400, detail="license_key and machine_id required")
-    lic = await db.license_keys.find_one({"license_key": key}, {"_id": 0, "activated_machine_id": 1})
+    lic = await db.license_keys.find_one({"license_key": key}, {"_id": 0, "activated_machine_id": 1, "is_active": 1})
     if not lic:
         raise HTTPException(status_code=404, detail="License key not found")
+    if not lic.get("is_active", True):
+        raise HTTPException(status_code=400, detail="This licence is revoked; reactivate it first")
+    if not await db.usage_tracking.find_one({"machine_id": machine_id, "license_key": key}, {"_id": 1}):
+        raise HTTPException(status_code=400, detail="That computer has never checked in with this key")
     old = lic.get("activated_machine_id")
     if old == machine_id:
         raise HTTPException(status_code=400, detail="Licence is already registered to this computer")
@@ -3600,11 +3604,11 @@ async def admin_get_usage(request: Request, session_token: Optional[str] = Cooki
     gift_keys = {lic["license_key"] for lic in licenses if lic.get("gift")}
     retired = {(lic["license_key"], m["machine_id"]) for lic in licenses for m in lic.get("retired_machines", [])}
     users = await db.users.find({}, {"_id": 0, "email": 1, "name": 1}).to_list(5000)
-    names = {u["email"]: u.get("name") for u in users if u.get("email")}
+    names = {u["email"].lower(): u.get("name") for u in users if u.get("email")}
     for r in records:
         email = by_key.get(r.get("license_key")) or by_machine.get(r.get("machine_id"))
         r["email"] = email
-        r["name"] = names.get(email) if email else None
+        r["name"] = names.get(email.lower()) if email else None
         home = bound.get(r.get("license_key"))
         r["registered"] = bool(home and home == r.get("machine_id"))
         r["retired"] = (r.get("license_key"), r.get("machine_id")) in retired
