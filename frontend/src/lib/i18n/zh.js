@@ -1695,5 +1695,7 @@ const zh = {
   "{actors} {inMovies}": "{actors}，{inMovies}",
   "{n} fps": "{n}帧/秒",
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "菜单、来自TMDB的影片详情、日期以及可打印的目录都会跟随你的语言设置。你可以随时通过顶部栏中的旗帜图标切换语言。",
+  "Removed {f} folders and {n} titles": "已移除{f}个文件夹和{n}个条目",
+  "Removed directory and {n} titles": "已移除文件夹及{n}个条目",
 };
 export default zh;

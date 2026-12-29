@@ -1695,5 +1695,7 @@ const uk = {
   "{actors} {inMovies}": "{actors} {inMovies}",
   "{n} fps": "{n} кадр/с",
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Меню, деталі фільмів із TMDB, дати та друкований каталог — усе відображається вашою мовою. Змінити мову можна будь-коли за допомогою прапорця у верхній панелі.",
+  "Removed {f} folders and {n} titles": "Видалено папок: {f}, назв: {n}",
+  "Removed directory and {n} titles": "Видалено папку, назв: {n}",
 };
 export default uk;

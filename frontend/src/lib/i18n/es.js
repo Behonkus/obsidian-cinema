@@ -1695,5 +1695,7 @@ const es = {
   "{actors} {inMovies}": "{actors} {inMovies}",
   "{n} fps": "{n} fps",
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Los menús, los detalles de las películas de TMDB, las fechas y el catálogo imprimible se adaptan a tu idioma. Cámbialo cuando quieras desde la bandera de la barra superior.",
+  "Removed {f} folders and {n} titles": "Se han eliminado {f} carpetas y {n} títulos",
+  "Removed directory and {n} titles": "Se han eliminado la carpeta y {n} títulos",
 };
 export default es;

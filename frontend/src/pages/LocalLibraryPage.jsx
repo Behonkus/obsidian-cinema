@@ -1200,7 +1200,7 @@ export default function LocalLibraryPage() {
     }
     setDirPicks(prev => prev.filter(d => !paths.includes(d)));
     setDirToRemove(null);
-    toast.success(paths.length > 1 ? `Removed ${paths.length} folders and ${count} titles` : 'Removed directory and ' + count + ' movies');
+    toast.success(paths.length > 1 ? tr('Removed {f} folders and {n} titles', { f: paths.length, n: count }) : tr('Removed directory and {n} titles', { n: count }));
   };
 
   // Rename a directory — updates directory list and all movie file_paths
@@ -1944,7 +1944,11 @@ export default function LocalLibraryPage() {
     const col = collections.find(c => c.id === activeCollection);
     return col ? new Set(col.movie_ids) : null;
   }, [activeCollection, collections]);
-  const typedDirs = useMemo(() => [...new Set([...directories, ...Object.keys(dirCategories)])], [directories, dirCategories]);
+  // Folders with a type but not in Manage Folders (Add Files) only count while they still hold titles; old moved paths drop out
+  const typedDirs = useMemo(() => {
+    const extra = Object.keys(dirCategories).filter(d => !directories.includes(d) && movies.some(m => inDir(m.file_path, d)));
+    return [...directories, ...extra];
+  }, [directories, dirCategories, movies]);
   const categoryOf = useCallback((m) => cardCategory(m, dirCategories, typedDirs), [dirCategories, typedDirs]);
   // Move titles to a type; picking the folder's own type clears the override
   const moveToCategory = useCallback((ids, cat) => {

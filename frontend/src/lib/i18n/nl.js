@@ -1695,5 +1695,7 @@ const nl = {
   "{actors} {inMovies}": "{actors} {inMovies}",
   "{n} fps": "{n} fps",
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Menu's, filmdetails van TMDB, datums en de afdrukbare catalogus worden allemaal in je taal weergegeven. Je kunt op elk moment wisselen via de vlag in de bovenbalk.",
+  "Removed {f} folders and {n} titles": "{f} mappen en {n} titels verwijderd",
+  "Removed directory and {n} titles": "Map en {n} titels verwijderd",
 };
 export default nl;

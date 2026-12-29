@@ -1695,5 +1695,7 @@ const ru = {
   "{actors} {inMovies}": "{actors} {inMovies}",
   "{n} fps": "{n} кадр/с",
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Меню, сведения о фильмах из TMDB, даты и печатный каталог отображаются на выбранном вами языке. Переключить язык можно в любой момент с помощью флага в верхней панели.",
+  "Removed {f} folders and {n} titles": "Удалено папок: {f}, позиций: {n}",
+  "Removed directory and {n} titles": "Папка удалена, удалено позиций: {n}",
 };
 export default ru;
