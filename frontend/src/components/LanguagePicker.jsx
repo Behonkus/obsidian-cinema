@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, X } from "lucide-react";
 import { LANGUAGES, currentLanguage, setLanguage, t, hasChosenLanguage, localizeDetails } from "@/lib/i18n";
+import { useReleased } from "@/lib/latestRelease";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -43,18 +44,27 @@ const systemLang = () => {
   return /^zh-(tw|hk|mo|hant)/.test(full) ? "" : full.slice(0, 2);
 };
 
+// The website keeps the 7 languages added in 1.8.0 hidden until 1.8.0 is the public release
+const FIRST_FIVE = ["en", "de", "es", "fr", "uk"];
+const useOffered = () => {
+  const released = useReleased("1.8.0");
+  const desktop = typeof window !== "undefined" && !!window.electronAPI?.isElectron?.();
+  return desktop || released ? LANGUAGES : LANGUAGES.filter((l) => FIRST_FIVE.includes(l.code) || l.code === currentLanguage);
+};
+
 // First-launch bubble pointing at the flag; offers the system language in one click
-const LanguageTip = ({ onClose, align, onPick }) => {
-  const sys = systemLang() === "ua" ? "uk" : systemLang();
+const LanguageTip = ({ onClose, align, onPick, langs }) => {
+  const sys = (systemLang() === "ua" ? "uk" : systemLang());
+  const all = langs.length === LANGUAGES.length;
   return (
     <div role="dialog" className={"absolute top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] " + (align === "right" ? "right-0" : "left-0") + " rounded-lg border border-primary/40 bg-popover p-3 shadow-xl oc-chip-in"} data-testid="language-tip">
       <span className={"absolute -top-1.5 w-3 " + (align === "right" ? "right-3" : "left-3") + " h-3 rotate-45 bg-popover border-l border-t border-primary/40"} />
       <button type="button" onClick={onClose} className="absolute right-1.5 top-1.5 p-1 text-muted-foreground hover:text-foreground" aria-label={t("Close")} data-testid="language-tip-close"><X className="w-3.5 h-3.5" /></button>
       <p className="text-sm font-semibold pr-5">{t("Choose your language here")}</p>
-      <p className="text-[11px] text-muted-foreground mt-0.5">Sprache · Idioma · Langue · Lingua · Język · Taal · Мова · Язык · 语言 · 言語</p>
-      <div className="flex flex-wrap gap-1.5 mt-2">{LANGUAGES.map((l) => <Flag key={l.code} code={l.code} />)}</div>
+      <p className="text-[11px] text-muted-foreground mt-0.5">{all ? "Sprache · Idioma · Langue · Lingua · Język · Taal · Мова · Язык · 语言 · 言語" : "Sprache · Idioma · Langue · Мова"}</p>
+      <div className="flex flex-wrap gap-1.5 mt-2">{langs.map((l) => <Flag key={l.code} code={l.code} />)}</div>
       <div className="flex items-center gap-2 mt-3">
-        {SWITCH[sys] && (
+        {SWITCH[sys] && langs.some((l) => l.code === sys) && (
           <button type="button" onClick={() => { onClose(); onPick(sys); }} className="flex items-center gap-1.5 text-xs font-medium rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 hover:bg-primary/90 transition-colors" data-testid="language-tip-switch">
             <Flag code={sys} className="w-4 h-3" />{SWITCH[sys]}
           </button>
@@ -88,6 +98,7 @@ const ConfirmLanguage = ({ code, onCancel }) => {
 
 export const LanguagePicker = ({ compact, tipAlign }) => {
   const [pending, setPending] = useState(null);
+  const langs = useOffered();
   const hasLibrary = () => { try { return (localStorage.getItem("obsidian_cinema_local_movies") || "[]").length > 2; } catch { return false; } };
   const pick = (code) => (code === "en" || !hasLibrary() ? setLanguage(code, code === "en" ? localizeDetails : true) : setPending(code));
   const cur = LANGUAGES.find((l) => l.code === currentLanguage);
@@ -106,7 +117,7 @@ export const LanguagePicker = ({ compact, tipAlign }) => {
       <DropdownMenuContent align="start" className="w-56 max-h-[70vh] overflow-y-auto" data-testid="language-picker-menu">
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Language")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {LANGUAGES.map((l) => (
+        {langs.map((l) => (
           <DropdownMenuItem key={l.code} onSelect={() => pick(l.code)} className="gap-2 cursor-pointer" data-testid={`language-option-${l.code}`}>
             <Flag code={l.code} />
             <span className="flex-1 text-sm">{l.name}</span>
@@ -116,7 +127,7 @@ export const LanguagePicker = ({ compact, tipAlign }) => {
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
-    {tip && <LanguageTip onClose={closeTip} align={tipAlign} onPick={pick} />}
+    {tip && <LanguageTip onClose={closeTip} align={tipAlign} onPick={pick} langs={langs} />}
     <ConfirmLanguage code={pending} onCancel={() => setPending(null)} />
     </div>
   );

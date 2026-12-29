@@ -14,6 +14,19 @@ export function useLatestRelease() {
   return rel;
 }
 
+export const isAtLeast = (v, min) => {
+  const a = String(v).split(".").map(Number), b = min.split(".").map(Number);
+  for (let i = 0; i < 3; i++) if ((a[i] || 0) !== b[i]) return (a[i] || 0) > b[i];
+  return true;
+};
+
+// True once the public release is at least `min` (or with ?showcase=1 to preview release-day content)
+export function useReleased(min) {
+  const rel = useLatestRelease();
+  const preview = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("showcase") === "1";
+  return preview || !!(rel && isAtLeast(rel.version, min));
+}
+
 export const formatSize = (bytes) => (bytes ? `${Math.round(bytes / 1048576)} MB` : "");
 
 // "Download v1.7.10 (115 MB)" or the plain label while loading

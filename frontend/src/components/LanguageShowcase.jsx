@@ -2,19 +2,12 @@ import { motion } from "framer-motion";
 import { Languages } from "lucide-react";
 import { LANGUAGES, tr, currentLanguage, setLanguage } from "@/lib/i18n";
 import { Flag } from "@/components/LanguagePicker";
-import { useLatestRelease } from "@/lib/latestRelease";
-
-const newer = (v, min) => {
-  const a = String(v).split(".").map(Number), b = min.split(".").map(Number);
-  for (let i = 0; i < 3; i++) if ((a[i] || 0) !== b[i]) return (a[i] || 0) > b[i];
-  return true;
-};
+import { useReleased } from "@/lib/latestRelease";
 
 // Shows once 1.8.0 is the public release (or with ?showcase=1 to preview it before release day)
 export const LanguageShowcase = ({ compact }) => {
-  const rel = useLatestRelease();
-  const preview = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("showcase") === "1";
-  if (!preview && !(rel && newer(rel.version, "1.8.0"))) return null;
+  const released = useReleased("1.8.0");
+  if (!released) return null;
   const flags = (
     <div className="flex flex-wrap gap-2" data-testid="language-showcase-flags">
       {LANGUAGES.map((l, i) => (

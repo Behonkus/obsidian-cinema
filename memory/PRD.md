@@ -364,3 +364,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Tested iteration_84 (12 languages UI, plurals, locale formats, CJK PDF); fixes applied after it.
 - 2026-12-29 follow-ups: trc(text, ctx) helper in i18n.js for context keys "Text [ctx]" (speed grades, measurement nouns, TV SERIES [one show]); Stats actors line uses "{actors} {inMovies}" + plural "in {n} movies"; theme names translated in Settings + StatusBar; fps/ms units localised. Tested iterations 84-86 (all pass).
 - 2026-12-29: LanguageShowcase.jsx ("Now in 12 languages" + 12 flag chips) on LandingPage (after features) and AccountDashboard download card (compact). Auto-shows only when /api/latest-version >= 1.8.0; preview with ?showcase=1. Self-tested via screenshot.
+- 2026-12-29: Website language picker/tip show only en/de/es/fr/uk until public release >= 1.8.0 (useReleased in lib/latestRelease.js; ?showcase=1 previews). Desktop always shows all 12.
