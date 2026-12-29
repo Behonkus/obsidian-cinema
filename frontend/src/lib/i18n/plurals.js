@@ -240,6 +240,10 @@ const plurals = {
   "{n} actors": {
    "one": "{n} actor",
    "other": "{n} actors"
+  },
+  "in {n} movies": {
+   "one": "across {n} movie",
+   "other": "across {n} movies"
   }
  },
  "de": {
@@ -430,6 +434,10 @@ const plurals = {
   "{n} actors": {
    "one": "{n} Schauspieler",
    "other": "{n} Schauspieler"
+  },
+  "in {n} movies": {
+   "one": "in {n} Film",
+   "other": "in {n} Filmen"
   }
  },
  "es": {
@@ -690,6 +698,11 @@ const plurals = {
    "one": "{n} actor",
    "many": "{n} de actores",
    "other": "{n} actores"
+  },
+  "in {n} movies": {
+   "one": "en {n} película",
+   "many": "en {n} de películas",
+   "other": "en {n} películas"
   }
  },
  "fr": {
@@ -934,6 +947,11 @@ const plurals = {
    "one": "{n} acteur",
    "many": "{n} d'acteurs",
    "other": "{n} acteurs"
+  },
+  "in {n} movies": {
+   "one": "dans {n} film",
+   "many": "dans {n} de films",
+   "other": "dans {n} films"
   }
  },
  "uk": {
@@ -1296,6 +1314,12 @@ const plurals = {
    "few": "{n} актори",
    "many": "{n} акторів",
    "other": "{n} актора"
+  },
+  "in {n} movies": {
+   "one": "у {n} фільмі",
+   "few": "у {n} фільмах",
+   "many": "у {n} фільмах",
+   "other": "у {n} фільму"
   }
  },
  "pt": {
@@ -1618,6 +1642,11 @@ const plurals = {
    "one": "{n} ator",
    "many": "{n} de atores",
    "other": "{n} atores"
+  },
+  "in {n} movies": {
+   "one": "em {n} filme",
+   "many": "em {n} de filmes",
+   "other": "em {n} filmes"
   }
  },
  "it": {
@@ -1940,6 +1969,11 @@ const plurals = {
    "one": "{n} attore",
    "many": "{n} di attori",
    "other": "{n} attori"
+  },
+  "in {n} movies": {
+   "one": "in {n} film",
+   "many": "in {n} film",
+   "other": "in {n} film"
   }
  },
  "pl": {
@@ -2326,6 +2360,12 @@ const plurals = {
    "few": "{n} aktorzy",
    "many": "{n} aktorów",
    "other": "{n} aktora"
+  },
+  "in {n} movies": {
+   "one": "w {n} filmie",
+   "few": "w {n} filmach",
+   "many": "w {n} filmach",
+   "other": "w {n} filmu"
   }
  },
  "nl": {
@@ -2584,6 +2624,10 @@ const plurals = {
   "{n} actors": {
    "one": "{n} acteur",
    "other": "{n} acteurs"
+  },
+  "in {n} movies": {
+   "one": "in {n} film",
+   "other": "in {n} films"
   }
  },
  "ru": {
@@ -2970,6 +3014,12 @@ const plurals = {
    "few": "{n} актера",
    "many": "{n} актеров",
    "other": "{n} актера"
+  },
+  "in {n} movies": {
+   "one": "в {n} фильме",
+   "few": "в {n} фильмах",
+   "many": "в {n} фильмах",
+   "other": "в {n} фильма"
   }
  },
  "zh": {
@@ -3164,6 +3214,9 @@ const plurals = {
   },
   "{n} actors": {
    "other": "{n} 位演员"
+  },
+  "in {n} movies": {
+   "other": "来自{n}部电影"
   }
  },
  "ja": {
@@ -3358,6 +3411,9 @@ const plurals = {
   },
   "{n} actors": {
    "other": "{n}人の俳優"
+  },
+  "in {n} movies": {
+   "other": "{n}本の映画"
   }
  }
 };

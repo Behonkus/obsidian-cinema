@@ -1681,5 +1681,17 @@ const uk = {
   "Rainbow": "Веселковий",
   "Disco": "Диско",
   "Ice Cream": "Морозиво",
+  "Checking…": "Перевірка…",
+  "{mb} MB library.": "{mb} МБ бібліотека.",
+  "Fast [speed grade]": "Швидко",
+  "Good [speed grade]": "Добре",
+  "Slow [speed grade]": "Повільно",
+  "Load [measurement]": "Завантаження",
+  "Search [measurement]": "Пошук",
+  "Sort [measurement]": "Сортування",
+  "Scroll [measurement]": "Гортання",
+  "{n} ms": "{n} мс",
+  "TV SERIES [one show]": "СЕРІАЛ",
+  "{actors} {inMovies}": "{actors} {inMovies}",
 };
 export default uk;

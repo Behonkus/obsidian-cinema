@@ -1681,5 +1681,17 @@ const fr = {
   "Rainbow": "Arc-en-ciel",
   "Disco": "Disco",
   "Ice Cream": "Crème glacée",
+  "Checking…": "Vérification…",
+  "{mb} MB library.": "Bibliothèque de {mb} Mo.",
+  "Fast [speed grade]": "Rapide",
+  "Good [speed grade]": "Bon",
+  "Slow [speed grade]": "Lent",
+  "Load [measurement]": "Chargement",
+  "Search [measurement]": "Recherche",
+  "Sort [measurement]": "Tri",
+  "Scroll [measurement]": "Défilement",
+  "{n} ms": "{n} ms",
+  "TV SERIES [one show]": "SÉRIE TV",
+  "{actors} {inMovies}": "{actors} {inMovies}",
 };
 export default fr;

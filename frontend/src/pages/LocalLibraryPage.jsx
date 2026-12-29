@@ -135,7 +135,7 @@ import { ImportTypeDialog } from "@/components/ImportTypePicker";
 import { DirectoryDropdowns, DIR_CATEGORIES, DIR_CATEGORIES_KEY, dirCategory, inDir, cardCategory, folderCategory, isAbsolutePath, movePath } from "@/components/DirectoryDropdowns";
 import { MoreVertical as MoreIcon, CheckSquare as SelectIcon, FolderInput as MoveIcon, CircleCheck as SelectedIcon, Circle as UnselectedIcon, Undo2 as UndoIcon } from "lucide-react";
 import { PartsPlayDialog, PartsList, MultiPartSuggestDialog, MergePickerDialog } from "@/components/MultiPartDialogs";
-import { tr } from "@/lib/i18n";
+import { tr, trc } from "@/lib/i18n";
 
 // Start-up auto scan runs once per app session, not every time the library page opens
 const autoScanState = { started: false };
@@ -3379,7 +3379,7 @@ export default function LocalLibraryPage() {
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                         {selectedMovie.certification && <span className="px-1.5 py-0.5 border border-border rounded text-[10px] font-semibold" data-testid="movie-certification">{selectedMovie.certification}</span>}
                         {selectedMovie.runtime ? <span className="flex items-center gap-1" data-testid="movie-runtime"><Clock className="w-3 h-3" />{Math.floor(selectedMovie.runtime / 60) > 0 ? tr('{h}h {m}m', { h: Math.floor(selectedMovie.runtime / 60), m: selectedMovie.runtime % 60 }) : tr('{m}m', { m: selectedMovie.runtime % 60 })}</span> : null}
-                        {selectedMovie.media_type === 'tv' && <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary text-[10px] font-semibold" data-testid="movie-series-badge">{tr("TV SERIES")}{selectedMovie.episode_count ? ' · ' + tr('{n} episodes', { n: selectedMovie.episode_count }) : ''}</span>}
+                        {selectedMovie.media_type === 'tv' && <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary text-[10px] font-semibold" data-testid="movie-series-badge">{trc("TV SERIES", "one show")}{selectedMovie.episode_count ? ' · ' + tr('{n} episodes', { n: selectedMovie.episode_count }) : ''}</span>}
                         {filmDirectors(selectedMovie).length > 0 && <span data-testid="movie-director">{selectedMovie.media_type === 'tv' ? tr("Created by") : tr("Directed by")} {filmDirectors(selectedMovie).map((d, i) => (
                           <span key={d.name + i}>{i > 0 && ', '}<button type="button" onClick={() => setPerson({ name: d.name, role: 'director', photo: d.profile_path })} className="text-foreground hover:text-primary hover:underline" data-testid={'movie-director-link-' + i}>{d.name}</button></span>
                         ))}</span>}

@@ -1681,5 +1681,17 @@ const it = {
   "Rainbow": "Arcobaleno",
   "Disco": "Disco",
   "Ice Cream": "Gelato",
+  "Checking…": "Verifica in corso…",
+  "{mb} MB library.": "Libreria da {mb} MB.",
+  "Fast [speed grade]": "Veloce",
+  "Good [speed grade]": "Buono",
+  "Slow [speed grade]": "Lento",
+  "Load [measurement]": "CARICAMENTO",
+  "Search [measurement]": "RICERCA",
+  "Sort [measurement]": "ORDINAMENTO",
+  "Scroll [measurement]": "SCORRIMENTO",
+  "{n} ms": "{n} ms",
+  "TV SERIES [one show]": "SERIE TV",
+  "{actors} {inMovies}": "{actors} {inMovies}",
 };
 export default it;

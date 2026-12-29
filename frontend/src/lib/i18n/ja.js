@@ -1681,5 +1681,17 @@ const ja = {
   "Rainbow": "レインボー",
   "Disco": "ディスコ",
   "Ice Cream": "アイスクリーム",
+  "Checking…": "確認中…",
+  "{mb} MB library.": "{mb} MBのライブラリ。",
+  "Fast [speed grade]": "高速",
+  "Good [speed grade]": "良好",
+  "Slow [speed grade]": "低速",
+  "Load [measurement]": "読み込み",
+  "Search [measurement]": "検索",
+  "Sort [measurement]": "並べ替え",
+  "Scroll [measurement]": "スクロール",
+  "{n} ms": "{n} ms",
+  "TV SERIES [one show]": "TVシリーズ",
+  "{actors} {inMovies}": "{inMovies}に出演する{actors}",
 };
 export default ja;

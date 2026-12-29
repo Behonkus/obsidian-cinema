@@ -1681,5 +1681,17 @@ const nl = {
   "Rainbow": "Regenboog",
   "Disco": "Disco",
   "Ice Cream": "IJsjes",
+  "Checking…": "Controleren…",
+  "{mb} MB library.": "{mb} MB-bibliotheek.",
+  "Fast [speed grade]": "Snel",
+  "Good [speed grade]": "Goed",
+  "Slow [speed grade]": "Langzaam",
+  "Load [measurement]": "Laden",
+  "Search [measurement]": "Zoeken",
+  "Sort [measurement]": "Sorteren",
+  "Scroll [measurement]": "Scrollen",
+  "{n} ms": "{n} ms",
+  "TV SERIES [one show]": "TV-SERIE",
+  "{actors} {inMovies}": "{actors} {inMovies}",
 };
 export default nl;

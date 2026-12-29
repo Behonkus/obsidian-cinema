@@ -70,6 +70,9 @@ export function t(text, vars) {
   return out;
 }
 
+// Same English word with a different meaning ("Slow" as a grade vs a speed): looks up "Slow [grade]" first
+export const trc = (text, ctx, vars) => ((DICTS[currentLanguage] || {})[`${text} [${ctx}]`] ? t(`${text} [${ctx}]`, vars) : t(text, vars));
+
 // "5 titles" with the right plural form for the chosen language
 export function trn(n, one, other) {
   const key = "{n} " + other;

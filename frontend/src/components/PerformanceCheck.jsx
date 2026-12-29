@@ -3,10 +3,10 @@ import { Gauge, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getEffectsPref, LITE_THRESHOLD } from "@/lib/effects";
-import { tr } from "@/lib/i18n";
+import { tr, trc, num1 } from "@/lib/i18n";
 
 const LIB_KEY = 'obsidian_cinema_local_movies';
-const fmt = (ms) => (ms < 10 ? ms.toFixed(1) : ms.toFixed(0)) + ' ms';
+const fmt = (ms) => tr('{n} ms', { n: ms < 10 ? num1(ms) : Math.round(ms).toLocaleString() });
 const time = (fn) => { const t = performance.now(); fn(); return performance.now() - t; };
 const median = (fn) => [time(fn), time(fn), time(fn)].sort((a, b) => a - b)[1];
 
@@ -32,7 +32,7 @@ async function runCheck() {
   return { count: list.length, mb: raw.length / 1048576, load, search, sort, fps, janky };
 }
 
-const grade = (ms, fast, ok) => (ms <= fast ? [tr('Fast'), 'text-emerald-400'] : ms <= ok ? [tr('Good'), 'text-amber-300'] : [tr('Slow'), 'text-red-400']);
+const grade = (ms, fast, ok) => (ms <= fast ? [trc('Fast', 'speed grade'), 'text-emerald-400'] : ms <= ok ? [trc('Good', 'speed grade'), 'text-amber-300'] : [trc('Slow', 'speed grade'), 'text-red-400']);
 const Stat = ({ label, value, ms, fast, ok, testid }) => {
   const [word, cls] = grade(ms, fast, ok);
   return (
@@ -65,17 +65,17 @@ export const PerformanceCheck = () => {
         {r && (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5" data-testid="performance-results">
-              <Stat label={tr("Load")} value={fmt(r.load)} ms={r.load} fast={150} ok={600} testid="perf-load" />
-              <Stat label={tr("Search")} value={fmt(r.search)} ms={r.search} fast={16} ok={60} testid="perf-search" />
-              <Stat label={tr("Sort")} value={fmt(r.sort)} ms={r.sort} fast={50} ok={250} testid="perf-sort" />
-              <Stat label={tr("Scroll")} value={`${r.fps} fps`} ms={r.janky > 3 ? 999 : 60 - Math.min(r.fps, 60)} fast={12} ok={25} testid="perf-scroll" />
+              <Stat label={trc("Load", "measurement")} value={fmt(r.load)} ms={r.load} fast={150} ok={600} testid="perf-load" />
+              <Stat label={trc("Search", "measurement")} value={fmt(r.search)} ms={r.search} fast={16} ok={60} testid="perf-search" />
+              <Stat label={trc("Sort", "measurement")} value={fmt(r.sort)} ms={r.sort} fast={50} ok={250} testid="perf-sort" />
+              <Stat label={trc("Scroll", "measurement")} value={`${r.fps} fps`} ms={r.janky > 3 ? 999 : 60 - Math.min(r.fps, 60)} fast={12} ok={25} testid="perf-scroll" />
             </div>
-            <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{tr('{n} titles · {mb} MB library.', { n: r.count, mb: r.mb.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })} {tipFor(r)}</p>
+            <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{tr('{n} titles', { n: r.count })} · {tr('{mb} MB library.', { mb: num1(r.mb) })} {tipFor(r)}</p>
           </>
         )}
         <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={run} disabled={busy} data-testid="perf-run-btn">
           {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Gauge className="w-3.5 h-3.5" />}
-          {busy ? 'Checking…' : r ? tr("Check again") : tr("Run speed check")}
+          {busy ? tr('Checking…') : r ? tr("Check again") : tr("Run speed check")}
         </Button>
       </CardContent>
     </Card>

@@ -1681,5 +1681,17 @@ const ru = {
   "Rainbow": "Радужный",
   "Disco": "Диско",
   "Ice Cream": "Мороженое",
+  "Checking…": "Проверка…",
+  "{mb} MB library.": "библиотека {mb} МБ.",
+  "Fast [speed grade]": "Быстро",
+  "Good [speed grade]": "Хорошо",
+  "Slow [speed grade]": "Медленно",
+  "Load [measurement]": "ЗАГРУЗКА",
+  "Search [measurement]": "ПОИСК",
+  "Sort [measurement]": "СОРТИРОВКА",
+  "Scroll [measurement]": "ПРОКРУТКА",
+  "{n} ms": "{n} мс",
+  "TV SERIES [one show]": "СЕРИАЛ",
+  "{actors} {inMovies}": "{actors} {inMovies}",
 };
 export default ru;

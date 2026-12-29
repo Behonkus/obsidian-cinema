@@ -1681,5 +1681,17 @@ const pt = {
   "Rainbow": "Arco-íris",
   "Disco": "Disco",
   "Ice Cream": "Sorvete",
+  "Checking…": "Verificando…",
+  "{mb} MB library.": "Biblioteca de {mb} MB.",
+  "Fast [speed grade]": "Rápido",
+  "Good [speed grade]": "Bom",
+  "Slow [speed grade]": "Lento",
+  "Load [measurement]": "Carregamento",
+  "Search [measurement]": "Busca",
+  "Sort [measurement]": "Ordenação",
+  "Scroll [measurement]": "Rolagem",
+  "{n} ms": "{n} ms",
+  "TV SERIES [one show]": "SÉRIE DE TV",
+  "{actors} {inMovies}": "{actors} {inMovies}",
 };
 export default pt;

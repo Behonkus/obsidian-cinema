@@ -1681,5 +1681,17 @@ const zh = {
   "Rainbow": "彩虹",
   "Disco": "迪斯科",
   "Ice Cream": "冰淇淋",
+  "Checking…": "正在检查……",
+  "{mb} MB library.": "{mb}MB媒体库。",
+  "Fast [speed grade]": "快速",
+  "Good [speed grade]": "良好",
+  "Slow [speed grade]": "慢速",
+  "Load [measurement]": "加载",
+  "Search [measurement]": "搜索",
+  "Sort [measurement]": "排序",
+  "Scroll [measurement]": "滚动",
+  "{n} ms": "{n}毫秒",
+  "TV SERIES [one show]": "电视剧",
+  "{actors} {inMovies}": "{actors}，{inMovies}",
 };
 export default zh;

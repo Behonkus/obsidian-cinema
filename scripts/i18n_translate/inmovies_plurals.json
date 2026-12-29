@@ -1,0 +1,58 @@
+{
+ "de": {
+  "one": "in {n} Film",
+  "other": "in {n} Filmen"
+ },
+ "es": {
+  "one": "en {n} película",
+  "many": "en {n} de películas",
+  "other": "en {n} películas"
+ },
+ "fr": {
+  "one": "dans {n} film",
+  "many": "dans {n} de films",
+  "other": "dans {n} films"
+ },
+ "uk": {
+  "one": "у {n} фільмі",
+  "few": "у {n} фільмах",
+  "many": "у {n} фільмах",
+  "other": "у {n} фільму"
+ },
+ "pt": {
+  "one": "em {n} filme",
+  "many": "em {n} de filmes",
+  "other": "em {n} filmes"
+ },
+ "it": {
+  "one": "in {n} film",
+  "many": "in {n} film",
+  "other": "in {n} film"
+ },
+ "pl": {
+  "one": "w {n} filmie",
+  "few": "w {n} filmach",
+  "many": "w {n} filmach",
+  "other": "w {n} filmu"
+ },
+ "nl": {
+  "one": "in {n} film",
+  "other": "in {n} films"
+ },
+ "ru": {
+  "one": "в {n} фильме",
+  "few": "в {n} фильмах",
+  "many": "в {n} фильмах",
+  "other": "в {n} фильма"
+ },
+ "zh": {
+  "other": "来自{n}部电影"
+ },
+ "ja": {
+  "other": "{n}本の映画"
+ },
+ "en": {
+  "one": "across {n} movie",
+  "other": "across {n} movies"
+ }
+}

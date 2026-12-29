@@ -46,7 +46,7 @@ export const WhatsNewTour = ({ open, version, slides, onClose, onOpenGuide }) =>
           <motion.div key={i} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.25 }} data-testid={`tour-slide-${i}`}>
             <SlideArt slide={slide} />
             <div className="px-6 pt-5 pb-2 min-h-[11rem]">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold" data-testid="tour-version">{tr("What's new in v{v}", { v: version })}</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold" data-testid="tour-version">{tr("What's new in v{v}", { v: version }).split("v" + version).map((part, i) => <span key={i}>{i > 0 && <span className="normal-case">v{version}</span>}{part}</span>)}</p>
               <h3 className="text-xl font-bold mt-1" data-testid="tour-slide-title">{tr(slide.title)}</h3>
               <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{tr(slide.text)}</p>
               <div className="flex flex-wrap gap-1.5 mt-3">

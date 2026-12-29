@@ -1244,7 +1244,7 @@ export default function SettingsPage() {
                             }}
                             className={'w-7 h-7 rounded-full border-2 transition flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                             style={{ background: theme.preview }}
-                            title={theme.name}
+                            title={tr(theme.name)}
                             data-testid={'settings-theme-' + theme.id}
                           >
                             {active && <Check className="w-3 h-3 text-white drop-shadow-md" />}
@@ -1268,7 +1268,7 @@ export default function SettingsPage() {
                             }}
                             className={'w-7 h-7 rounded-full border-2 transition flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                             style={{ background: theme.preview }}
-                            title={theme.name}
+                            title={tr(theme.name)}
                             data-testid={'settings-theme-' + theme.id}
                           >
                             {active && <Check className="w-3 h-3 text-white drop-shadow-md" />}
@@ -1292,7 +1292,7 @@ export default function SettingsPage() {
                             }}
                             className={'w-7 h-7 rounded-full border-2 transition flex items-center justify-center ' + (active ? 'border-foreground scale-110' : 'border-transparent hover:scale-105')}
                             style={{ background: theme.preview }}
-                            title={theme.name}
+                            title={tr(theme.name)}
                             data-testid={'settings-theme-' + theme.id}
                           >
                             {active && <Check className="w-3 h-3 text-white drop-shadow-md" />}
@@ -1316,11 +1316,11 @@ export default function SettingsPage() {
                             }}
                             className={'h-7 px-4 rounded-full border-2 transition flex items-center justify-center gap-1.5 text-[11px] font-bold text-black ' + (active ? 'border-foreground' : 'border-transparent hover:scale-[1.02]')}
                             style={{ background: theme.preview }}
-                            title={theme.name}
+                            title={tr(theme.name)}
                             data-testid={'settings-theme-' + theme.id}
                           >
                             {active && <Check className="w-3 h-3 drop-shadow-md" />}
-                            {theme.name}
+                            {tr(theme.name)}
                           </button>
                         );
                       })}

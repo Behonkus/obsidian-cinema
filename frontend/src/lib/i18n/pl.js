@@ -1681,5 +1681,17 @@ const pl = {
   "Rainbow": "Tęcza",
   "Disco": "Disco",
   "Ice Cream": "Lody",
+  "Checking…": "Sprawdzanie…",
+  "{mb} MB library.": "{mb} MB biblioteki.",
+  "Fast [speed grade]": "Szybko",
+  "Good [speed grade]": "Dobrze",
+  "Slow [speed grade]": "Wolno",
+  "Load [measurement]": "Wczytywanie",
+  "Search [measurement]": "Wyszukiwanie",
+  "Sort [measurement]": "Sortowanie",
+  "Scroll [measurement]": "Przewijanie",
+  "{n} ms": "{n} ms",
+  "TV SERIES [one show]": "SERIAL",
+  "{actors} {inMovies}": "{actors} {inMovies}",
 };
 export default pl;
