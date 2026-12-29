@@ -47,11 +47,12 @@ h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', sans-serif;
 }
 
-/* Outfit has no Cyrillic letters; Ukrainian headings use a close match that does */
-html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3, html[lang="uk"] h4, html[lang="uk"] h5, html[lang="uk"] h6 {
+/* Outfit has no Cyrillic letters; Ukrainian and Russian headings use a close match that does */
+html[lang="uk"] h1, html[lang="uk"] h2, html[lang="uk"] h3, html[lang="uk"] h4, html[lang="uk"] h5, html[lang="uk"] h6,
+html[lang="ru"] h1, html[lang="ru"] h2, html[lang="ru"] h3, html[lang="ru"] h4, html[lang="ru"] h5, html[lang="ru"] h6 {
     font-family: 'Manrope', 'Outfit', sans-serif;
 }
-html[lang="uk"] .font-\[Outfit\] { font-family: 'Manrope', 'Outfit', sans-serif; }
+html[lang="uk"] .font-\[Outfit\], html[lang="ru"] .font-\[Outfit\] { font-family: 'Manrope', 'Outfit', sans-serif; }
 
 code {
     font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;

@@ -1,0 +1,97 @@
+{
+ "A poster drawn from the title": {
+  "old": "タイトルから描き起こしたポスター",
+  "new": "タイトルから作成したポスター",
+  "why": "'drawn from' in this context means derived or generated from the text, not manually illustrated ('描き起こした')."
+ },
+ "All duplicate warnings dismissed": {
+  "old": "重複の警告をすべて閉じました",
+  "new": "重複の警告をすべて無視しました",
+  "why": "Inconsistent terminology. 'Dismissed' in the context of duplicates is translated as '無視した' in ID 278."
+ },
+ "All no-match titles": {
+  "old": "一致なしのタイトルをすべて表示",
+  "new": "すべての一致なしタイトル",
+  "why": "The source is a noun phrase, but the translation adds the verb '表示' (show), turning it into an action which is inconsistent with other category labels."
+ },
+ "Auto-filling": {
+  "old": "自動入力中",
+  "new": "自動補完中",
+  "why": "Inconsistent terminology. 'Auto-filling' is translated as '自動補完中' in ID 60, and 'Auto-fill' as '自動補完' in IDs 61 and 62."
+ },
+ "Auto-made posters in Match Helper": {
+  "old": "照合ヘルパーのポスター自動作成",
+  "new": "照合ヘルパーで自動作成されたポスター",
+  "why": "'Auto-made posters' is a plural noun referring to the posters themselves, not the action of auto-creating them ('ポスター自動作成')."
+ },
+ "Could not check for updates.": {
+  "old": "更新を確認できませんでした。",
+  "new": "アップデートを確認できませんでした。",
+  "why": "Inconsistent terminology. Software 'updates' is translated as 'アップデート' in IDs 161, 206, and 211."
+ },
+ "Dismiss": {
+  "old": "閉じる",
+  "new": "無視する",
+  "why": "Inconsistent terminology. In the context of dismissing duplicate warnings, 'dismissed' is translated as '無視した' in ID 278."
+ },
+ "Dismiss All": {
+  "old": "すべて閉じる",
+  "new": "すべて無視する",
+  "why": "Inconsistent terminology. Needs to match the '無視する' translation for 'Dismiss' used for warnings."
+ },
+ "Download Update": {
+  "old": "更新をダウンロード",
+  "new": "アップデートをダウンロード",
+  "why": "Inconsistent terminology. Software 'update' should be 'アップデート' as established in IDs 161, 206, and 211."
+ },
+ "Downloading update...": {
+  "old": "更新をダウンロード中…",
+  "new": "アップデートをダウンロード中…",
+  "why": "Inconsistent terminology. Software 'update' should be 'アップデート' to match other strings."
+ },
+ "No results found on TMDB for \"": {
+  "old": "TMDBに次の検索結果はありません：「",
+  "new": "TMDBに次の検索結果はありません：\"",
+  "why": "The English string ends with a double quote, which is likely concatenated with a title and a closing double quote in the code. Using a Japanese bracket 「 will result in mismatched quotes like 「Title\"."
+ },
+ "Remove \"": {
+  "old": "削除：「",
+  "new": "削除：\"",
+  "why": "The English string ends with a double quote, which is likely concatenated with a title and a closing double quote in the code. Using a Japanese bracket 「 will result in mismatched quotes like 「Title\"."
+ },
+ "• Match Helper, custom entries & Mark as custom entry": {
+  "old": "• 照合ヘルパー、カスタムエントリ＆「カスタムエントリとして設定」",
+  "new": "• 照合ヘルパー、カスタムエントリ＆「カスタムエントリとしてマーク」",
+  "why": "Inconsistent terminology. 'Mark as custom entry' is translated as 'カスタムエントリとしてマーク' in item 2281, so it should be consistent here."
+ },
+ "film": {
+  "old": "本",
+  "new": "映画",
+  "why": "Translated as the counter '本', but as a standalone UI term it should be the noun '映画'."
+ },
+ "films": {
+  "old": "本",
+  "new": "映画",
+  "why": "Translated as the counter '本', but as a standalone UI term it should be the noun '映画'."
+ },
+ "title": {
+  "old": "件",
+  "new": "タイトル",
+  "why": "Translated as the counter '件', but as a standalone UI term it should be the noun 'タイトル'."
+ },
+ "titles": {
+  "old": "件",
+  "new": "タイトル",
+  "why": "Translated as the counter '件', but as a standalone UI term it should be the noun 'タイトル'."
+ },
+ "After logging in, navigate to": {
+  "old": "サインイン後、次の場所に移動してください：",
+  "new": "ログイン後、次の場所に移動してください：",
+  "why": "'logging in' translates to 'ログイン', whereas 'サインイン' means 'sign in'. Using 'ログイン' ensures correct terminology."
+ },
+ "Bold blocks": {
+  "old": "太字ブロック",
+  "new": "ボールドブロック",
+  "why": "This is a poster design style name alongside 'Classic', 'Retro', etc. '太字' specifically means 'bold text/font', which misinterprets the visual design concept. It should be transliterated in Katakana for consistency with the other styles."
+ }
+}

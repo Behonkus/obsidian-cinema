@@ -1,0 +1,24 @@
+{
+ "applied": [
+  "Family, Comedy",
+  "Move down",
+  "• Resizable sidebar",
+  "Documentaries"
+ ],
+ "rejected": [
+  "Auto-made posters in Match Helper",
+  "Free tier organizes up to {v0} of your own files — {v1} new file{v2} not added. Upgrade to Pro to remove the limit!",
+  "Open Obsidian Cinema. On the Activation page (first launch) or go to Settings > License > Enter License Key, paste your key, and hit Activate.",
+  "• Match Helper, custom entries & Mark as custom entry",
+  "Backup Now",
+  "This web portal is for account management, payments, and license keys. To scan and manage your movie library, download and use the desktop app.",
+  "No backup yet. One is made automatically each day, or click \"Backup Now\".",
+  "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.",
+  "Wipe left",
+  "Wipe right",
+  "Wipe up",
+  "Normal",
+  "Quick",
+  "Slow"
+ ]
+}

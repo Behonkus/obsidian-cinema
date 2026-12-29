@@ -1633,5 +1633,7 @@ const es = {
   "That computer becomes your licensed computer and the current one is marked as previous. You can do this once every 7 days.": "Ese ordenador pasa a ser tu ordenador con licencia y el actual queda como anterior. Puedes hacerlo una vez cada 7 días.",
   "Moving…": "Moviendo…",
   "Move licence": "Mover licencia",
+  "Now in 12 languages": "Ahora en 12 idiomas",
+  "12 languages": "12 idiomas",
 };
 export default es;

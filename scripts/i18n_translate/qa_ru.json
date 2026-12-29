@@ -1,0 +1,152 @@
+{
+ "Go to drives": {
+  "old": "К дискам",
+  "new": "Перейти к дискам",
+  "why": "Standard UI translation for 'Go to' is 'Перейти к'."
+ },
+ "Refresh series & episode info": {
+  "old": "Обновить информацию о сериалах и сериях",
+  "new": "Обновить информацию о сериалах и эпизодах",
+  "why": "Consistency: 'episode' is translated as 'эпизод' in other strings (e.g. 3170, 3123), not 'серия'."
+ },
+ "Story tags are gathered for matched titles once a TMDB key is set.": {
+  "old": "Теги сюжета будут собраны для сопоставленных фильмов и сериалов после указания ключа TMDB.",
+  "new": "Теги сюжета собираются для сопоставленных позиций после указания ключа TMDB.",
+  "why": "Consistency: 'titles' is consistently translated as 'позиций' across the app, and present tense ('собираются') accurately reflects 'are gathered'."
+ },
+ "\"{v0}\" is now a custom entry": {
+  "old": "«{v0}» теперь своя запись",
+  "new": "«{v0}» теперь пользовательская запись",
+  "why": "Software terminology: 'custom entry' should be 'пользовательская запись', 'своя запись' sounds too colloquial."
+ },
+ "Cast fetched for {n} movies": {
+  "old": "Данные о ролях загружены для {n} фильмов",
+  "new": "Данные об актерах получены для {n} фильмов",
+  "why": "Consistency: 'Cast' is translated as 'Данные об актерах' in 3152, and 'fetched' as 'получены' in 3091."
+ },
+ "Merged {n} multi-part titles into single cards": {
+  "old": "Объединено многочастных позиций в единые карточки: {n}",
+  "new": "Объединено {n} позиций из нескольких частей в единые карточки",
+  "why": "Grammar: 'Объединено многочастных позиций' is ungrammatical without the number before the noun phrase, and 'из нескольких частей' sounds much more natural."
+ },
+ "{n} file names have": {
+  "old": "Имена файлов ({n})",
+  "new": "Имена {n} файлов содержат",
+  "why": "Missing meaning: The translation completely omitted the verb 'have' (содержат)."
+ },
+ "Add directories using local paths (C:\\Movies) or network shares": {
+  "old": "Добавляйте папки по локальным путям (C:\\Movies) или сетевым ресурсам",
+  "new": "Добавляйте папки, используя локальные пути (C:\\Movies) или сетевые ресурсы",
+  "why": "Grammar/Style: 'добавлять по путям' is unnatural in Russian; 'используя локальные пути' correctly translates 'using local paths'."
+ },
+ "Deactivating will allow you to use your license on another device.": {
+  "old": "После деактивации вы сможете использовать лицензию на другом компьютере.",
+  "new": "Деактивация позволит вам использовать лицензию на другом устройстве.",
+  "why": "Accuracy: 'device' is 'устройство', translating it as 'компьютер' narrows the meaning unnecessarily."
+ },
+ "Progress ring for every series": {
+  "old": "Кольцо прогресса для каждого сериала",
+  "new": "Кольцо прогресса для каждой франшизы",
+  "why": "In the context of the app's 'Franchise Vault' feature with progress rings, 'series' refers to a movie franchise, not a TV show ('сериал')."
+ },
+ "Offline Drives": {
+  "old": "Диски не в сети",
+  "new": "Отключенные диски",
+  "why": "'Offline drives' here means unplugged local drives (e.g. external HDDs), not network status. 'Отключенные диски' is the correct software terminology."
+ },
+ "Only showing {label} ({shown} of {total} titles). Click to show your whole library.": {
+  "old": "Показано только «{label}» ({shown} из {total} названий). Нажмите, чтобы показать всю библиотеку.",
+  "new": "Показано только «{label}» ({shown} из {total} фильмов). Нажмите, чтобы показать всю библиотеку.",
+  "why": "In this context, 'titles' refers to media entities (movies/shows), not literal text names ('названия')."
+ },
+ "Show all titles": {
+  "old": "Показать все названия",
+  "new": "Показать все фильмы",
+  "why": "'Titles' refers to media entities (movies), not literal names ('названия')."
+ },
+ "Titles whose match should be double-checked": {
+  "old": "Названия, совпадение которых стоит перепроверить",
+  "new": "Фильмы, совпадение которых стоит перепроверить",
+  "why": "'Titles' refers to media entities (movies), not literal names."
+ },
+ "Combine multi-part titles": {
+  "old": "Объединить названия из нескольких частей",
+  "new": "Объединить фильмы из нескольких частей",
+  "why": "It's the actual movies (video files) that have multiple parts, not their text names."
+ },
+ "Files that look like parts of one title": {
+  "old": "Файлы, похожие на части одного названия",
+  "new": "Файлы, похожие на части одного фильма",
+  "why": "Files are parts of a movie/video, not parts of a 'name'."
+ },
+ "Create, rename, merge or remove genres, and add one to many titles at once": {
+  "old": "Создавайте, переименовывайте, объединяйте и удаляйте жанры, а также добавляйте жанр сразу многим названиям",
+  "new": "Создавайте, переименовывайте, объединяйте и удаляйте жанры, а также добавляйте жанр сразу ко многим фильмам",
+  "why": "Genres are added to movies/media entries, not to 'names'."
+ },
+ "Finding your franchises… {done} of {total} titles checked": {
+  "old": "Поиск франшиз… Проверено названий: {done} из {total}",
+  "new": "Поиск франшиз… Проверено фильмов: {done} из {total}",
+  "why": "'Titles' refers to movies in the library, not literal names."
+ },
+ "Why titles found no match, likely matches, retry all, or custom entries": {
+  "old": "Почему для названий не нашлось совпадений, вероятные совпадения, повторить для всех или свои записи",
+  "new": "Почему для фильмов не нашлось совпадений, вероятные совпадения, повторить для всех или свои записи",
+  "why": "Metadata matches are found for movies, not for literal 'names'."
+ },
+ "Select titles": {
+  "old": "Выбрать названия",
+  "new": "Выбрать фильмы",
+  "why": "Users select media items (movies), not 'names'."
+ },
+ "Pick several titles to move them to another category": {
+  "old": "Выберите несколько названий, чтобы переместить их в другую категорию",
+  "new": "Выберите несколько фильмов, чтобы переместить их в другую категорию",
+  "why": "You move media items (movies) to a category, not text 'names'."
+ },
+ "Actual screenshots of the app, shown with a sample library of made-up titles. Yours will show your own collection.": {
+  "old": "Настоящие скриншоты приложения с примером библиотеки из вымышленных названий. У вас будет отображаться ваша собственная коллекция.",
+  "new": "Настоящие скриншоты приложения с примером библиотеки из вымышленных фильмов. У вас будет отображаться ваша собственная коллекция.",
+  "why": "'Titles' means movies/entries in the library."
+ },
+ "Add to titles": {
+  "old": "Добавить к названиям",
+  "new": "Добавить к фильмам",
+  "why": "You add data to movies, not to 'names'."
+ },
+ "Added \"{v0}\" — it now appears in every title's genre list": {
+  "old": "Жанр «{v0}» добавлен — теперь он есть в списке жанров каждого названия",
+  "new": "Жанр «{v0}» добавлен — теперь он есть в списке жанров каждого фильма",
+  "why": "'Title' refers to a movie/media item."
+ },
+ "All no-match titles": {
+  "old": "Все названия без совпадения",
+  "new": "Все фильмы без совпадений",
+  "why": "Refers to media items (movies) that have no metadata match."
+ },
+ "Changes apply to every title and are kept when details are refreshed from TMDB. Click a dot to change a genre's colour.": {
+  "old": "Изменения применяются ко всем названиям и сохраняются при обновлении данных из TMDB. Нажмите на точку, чтобы изменить цвет жанра.",
+  "new": "Изменения применяются ко всем фильмам и сохраняются при обновлении данных из TMDB. Нажмите на точку, чтобы изменить цвет жанра.",
+  "why": "Changes apply to the media items (movies), not to 'names'."
+ },
+ "Checks your folders each time the app opens, waiting until you pause clicking for a few seconds, and adds new files the moment you drop them in. Titles on disconnected drives are never removed.": {
+  "old": "Проверяет ваши папки при каждом запуске приложения, дожидаясь, пока вы на несколько секунд перестанете кликать, и добавляет новые файлы сразу, как только вы их перенесете. Названия на отключенных дисках никогда не удаляются.",
+  "new": "Проверяет ваши папки при каждом запуске приложения, дожидаясь, пока вы на несколько секунд перестанете кликать, и добавляет новые файлы сразу, как только вы их перенесете. Фильмы на отключенных дисках никогда не удаляются.",
+  "why": "'Titles' refers to movies. Also ensures consistency with disconnected physical drives."
+ },
+ "Clear No Match titles fast": {
+  "old": "Быстро очистить названия со статусом «Нет совпадения»",
+  "new": "Быстро очистить фильмы со статусом «Нет совпадения»",
+  "why": "You clear the no-match status from movies/media items, not from 'names'."
+ },
+ "Solid": {
+  "old": "Насыщенное",
+  "new": "Сплошной",
+  "why": "'Solid' means an opaque/uniform style, not 'saturated'. 'Насыщенное' incorrectly duplicates the meaning of 'Vivid' (2132) and uses an inconsistent neuter gender."
+ },
+ "Subtle": {
+  "old": "Тонкое",
+  "new": "Тонкий",
+  "why": "Changed to masculine gender to match 'Насыщенный' (2132) and 'Сплошной' (2049) for grammatical consistency across related settings."
+ }
+}

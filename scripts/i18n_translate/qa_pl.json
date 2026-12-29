@@ -1,0 +1,92 @@
+{
+ "Auto-made posters in Match Helper": {
+  "old": "Automatyczne plakaty w Asystencie dopasowania",
+  "new": "Automatyczne plakaty w Pomocniku dopasowania",
+  "why": "Inconsistent terminology: 'Match Helper' was translated as 'Pomocnik dopasowania' in ID 58, but here as 'Asystencie dopasowania'."
+ },
+ "Family, Comedy": {
+  "old": "Familijny, komedia",
+  "new": "Familijny, Komedia",
+  "why": "Inconsistent capitalization. 'Comedy' is capitalized in English, and it should match the capitalization of 'Familijny'."
+ },
+ "Free tier organizes up to {v0} of your own files — {v1} new file{v2} not added. Upgrade to Pro to remove the limit!": {
+  "old": "Wersja darmowa organizuje do {v0} Twoich plików — nie dodano {v1} nowych plików{v2}. Przejdź na Pro, aby zdjąć limit!",
+  "new": "Wersja darmowa organizuje do {v0} Twoich plików — nie dodano {v1} nowych plików (file{v2}). Przejdź na Pro, aby zdjąć limit!",
+  "why": "The {v2} placeholder contains the English plural 's'. Attaching it directly to the Polish word creates a grammatical error ('plikóws'). Isolating it in parentheses keeps the placeholder intact without breaking the sentence."
+ },
+ "Move down": {
+  "old": "Przenieś w dół",
+  "new": "Przesuń w dół",
+  "why": "Inconsistent terminology. 'Move up' is translated as 'Przesuń w górę', so 'Move down' should be 'Przesuń w dół' rather than 'Przenieś w dół'."
+ },
+ "Open Obsidian Cinema. On the Activation page (first launch) or go to Settings > License > Enter License Key, paste your key, and hit Activate.": {
+  "old": "Otwórz Obsidian Cinema. Na stronie aktywacji (przy pierwszym uruchomieniu) albo przejdź kolejno do: Ustawienia > Licencja > Wprowadź klucz licencyjny, wklej swój klucz i kliknij Aktywuj.",
+  "new": "Otwórz Obsidian Cinema. Na stronie aktywacji (przy pierwszym uruchomieniu) lub w sekcji Ustawienia > Licencja > Wprowadź klucz licencyjny wklej swój klucz i kliknij Aktywuj.",
+  "why": "Grammatical inconsistency: mixing a location phrase ('Na stronie aktywacji') with an imperative ('albo przejdź do') breaks the sentence structure before the main verb ('wklej'). Unifying them fixes the flow."
+ },
+ "• Match Helper, custom entries & Mark as custom entry": {
+  "old": "• Pomocnik dopasowania, wpisy niestandardowe i Oznacz jako wpis niestandardowy",
+  "new": "• Asystent dopasowania, wpisy niestandardowe i Oznacz jako wpis niestandardowy",
+  "why": "Inconsistent terminology. 'Match Helper' is translated as 'Asystent dopasowania' in ID 2296."
+ },
+ "• Resizable sidebar": {
+  "old": "Panel boczny z możliwością zmiany rozmiaru",
+  "new": "• Panel boczny z możliwością zmiany rozmiaru",
+  "why": "Missing the bullet point character '• ' at the beginning of the string."
+ },
+ "Backup Now": {
+  "old": "Utwórz kopię teraz",
+  "new": "Utwórz kopię zapasową teraz",
+  "why": "Inconsistent terminology. ID 2094 references this button exactly as 'Utwórz kopię zapasową teraz'."
+ },
+ "Documentaries": {
+  "old": "Dokumenty",
+  "new": "Filmy dokumentalne",
+  "why": "'Dokumenty' usually refers to text documents (like PDFs or Word files). 'Filmy dokumentalne' is the correct term for movies and is consistent with IDs 2065 and 2150."
+ },
+ "This web portal is for account management, payments, and license keys. To scan and manage your movie library, download and use the desktop app.": {
+  "old": "Ten portal internetowy służy do zarządzania kontem, płatnościami i kluczami licencyjnymi. Aby skanować bibliotekę filmów i nią zarządzać, pobierz aplikację na komputer i używaj jej.",
+  "new": "Ten portal internetowy służy do zarządzania kontem, płatnościami i kluczami licencyjnymi. Aby skanować bibliotekę filmów i nią zarządzać, pobierz aplikację na komputer i korzystaj z niej.",
+  "why": "'używaj jej' sounds slightly unnatural in this context; 'korzystaj z niej' is the standard Polish phrasing for using software."
+ },
+ "No backup yet. One is made automatically each day, or click \"Backup Now\".": {
+  "old": "Brak kopii zapasowej. Jedna jest tworzona automatycznie każdego dnia albo kliknij „Utwórz kopię teraz”.",
+  "new": "Brak kopii zapasowej. Kopia jest tworzona automatycznie każdego dnia, możesz też kliknąć „Utwórz kopię teraz”.",
+  "why": "The current translation grammatically mismatches two parts of the sentence ('Jedna jest tworzona... albo kliknij'). Adjusted for a natural flow."
+ },
+ "{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.": {
+  "old": "Karty ({n}) zostaną przeniesione do sekcji Ostatnio usunięte, gdzie możesz je przywrócić w ciągu 30 dni. Żadne pliki na Twoich dyskach nie zostaną ruszone.",
+  "new": "{n} kart zostanie przeniesionych do sekcji Ostatnio usunięte, skąd możesz je przywrócić w ciągu 30 dni. Żadne pliki na Twoich dyskach nie zostaną zmienione.",
+  "why": "Fixed the unnatural variable placement 'Karty ({n})' to a native phrasing, and replaced the informal 'nie zostaną ruszone' with the more professional 'nie zostaną zmienione'."
+ },
+ "Wipe left": {
+  "old": "Wycieranie w lewo",
+  "new": "Przetarcie w lewo",
+  "why": "In UI/video transition terminology, 'wipe' is translated as 'przetarcie'. 'Wycieranie' literally means wiping a physical surface (like a table)."
+ },
+ "Wipe right": {
+  "old": "Wycieranie w prawo",
+  "new": "Przetarcie w prawo",
+  "why": "In UI/video transition terminology, 'wipe' is translated as 'przetarcie'. 'Wycieranie' literally means wiping a physical surface."
+ },
+ "Wipe up": {
+  "old": "Wycieranie w górę",
+  "new": "Przetarcie w górę",
+  "why": "In UI/video transition terminology, 'wipe' is translated as 'przetarcie'. 'Wycieranie' literally means wiping a physical surface."
+ },
+ "Normal": {
+  "old": "Normalnie",
+  "new": "Normalny",
+  "why": "In UI dropdowns or settings, it's standard to use masculine adjectives (Normalny) rather than adverbs (Normalnie) unless completing a specific sentence."
+ },
+ "Quick": {
+  "old": "Szybko",
+  "new": "Szybki",
+  "why": "In UI dropdowns or settings, it's standard to use masculine adjectives (Szybki) rather than adverbs (Szybko) for standalone options."
+ },
+ "Slow": {
+  "old": "Wolno",
+  "new": "Wolny",
+  "why": "In UI dropdowns or settings, it's standard to use masculine adjectives (Wolny) rather than adverbs (Wolno) for standalone options."
+ }
+}

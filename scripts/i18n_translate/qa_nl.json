@@ -1,0 +1,67 @@
+{
+ "Match Helper": {
+  "old": "Hulp bij overeenkomsten",
+  "new": "Match-assistent",
+  "why": "Inconsistent terminology for 'Match Helper'. Item 170 translates it as 'Match-assistent'."
+ },
+ "All duplicate warnings dismissed": {
+  "old": "Alle waarschuwingen voor dubbele bestanden gesloten",
+  "new": "Alle waarschuwingen voor dubbele bestanden genegeerd",
+  "why": "Inconsistent terminology for 'dismissed'. Items 276, 277, and 278 use 'negeren' and 'genegeerde' for 'dismiss' and 'dismissed'."
+ },
+ "Auto-filling": {
+  "old": "Automatisch invullen",
+  "new": "Automatisch aanvullen",
+  "why": "Inconsistent terminology. Items 60, 61, 62, and 64 translate 'Auto-filling'/'Auto-fill' as 'Automatisch aanvullen'."
+ },
+ "Clear all poster data?": {
+  "old": "Alle posterdata wissen?",
+  "new": "Alle postergegevens wissen?",
+  "why": "Inconsistent terminology for 'poster data'. Item 150 translates it as 'postergegevens', so 'posterdata' should be avoided here for consistency."
+ },
+ "Clears the app's internal database only — movie list, collections, poster data, and directories. Start fresh.": {
+  "old": "Wist alleen de interne database van de app: filmlijst, collecties, posterdata en mappen. Begin opnieuw.",
+  "new": "Wist alleen de interne database van de app: filmlijst, collecties, postergegevens en mappen. Begin opnieuw.",
+  "why": "Inconsistent terminology for 'poster data', replacing 'posterdata' with 'postergegevens' to match item 150."
+ },
+ "Opening folder": {
+  "old": "Map openen",
+  "new": "Map wordt geopend",
+  "why": "The current translation 'Map openen' is an imperative command identical to string 1216 ('Open folder'). For the status message 'Opening folder', it should be 'Map wordt geopend' or 'Map aan het openen'."
+ },
+ "Previous screenshot": {
+  "old": "Vorige schermafbeelding",
+  "new": "Vorige screenshot",
+  "why": "Inconsistent terminology. String 1173 translates 'screenshot' as 'screenshot' instead of 'schermafbeelding'."
+ },
+ "Quiet start": {
+  "old": "Rustige start",
+  "new": "Stille start",
+  "why": "Inconsistent terminology. String 1221 translates 'Quiet start' as 'stille start', while this string uses 'rustige start'."
+ },
+ "• Match Helper, custom entries & Mark as custom entry": {
+  "old": "• Hulp bij overeenkomsten, eigen items en Markeren als eigen item",
+  "new": "• Matchhulp, eigen items en Markeren als eigen item",
+  "why": "Inconsistent terminology. 'Match Helper' is translated as 'Matchhulp' in string 2296."
+ },
+ "Backup Now": {
+  "old": "Nu back-uppen",
+  "new": "Nu back-up maken",
+  "why": "Inconsistent terminology for the 'Backup Now' button. String 2094 refers to this button as 'Nu back-up maken'."
+ },
+ "Pause slideshow": {
+  "old": "Diavoorstelling onderbreken",
+  "new": "Diavoorstelling pauzeren",
+  "why": "The UI verb 'Pause' should be translated as 'pauzeren' in a media context (consistent with string 2231), rather than 'onderbreken'."
+ },
+ "Marquee": {
+  "old": "Lichtkrant",
+  "new": "Marquee",
+  "why": "In this context, 'Marquee' refers to a movie poster style inspired by a cinema marquee sign. 'Lichtkrant' refers to a scrolling LED news ticker, which is a mistranslation here."
+ },
+ "Pro Active": {
+  "old": "Pro actief",
+  "new": "Pro geactiveerd",
+  "why": "In Dutch, 'Pro actief' is a homonym for 'proactief' (proactive/taking initiative). Using 'Pro geactiveerd' (Pro activated) or 'Pro is actief' avoids this confusing ambiguity for a license status label."
+ }
+}

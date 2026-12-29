@@ -1,0 +1,182 @@
+{
+ "Move Shelf to Side Drawer": {
+  "old": "将货架移到侧边栏",
+  "new": "将展示架移到侧边栏",
+  "why": "'货架' refers specifically to a store shelf for merchandise. '展示架' (display shelf) or '书架/媒体架' is the correct software UI terminology for media."
+ },
+ "\"New Arrivals\" shelf": {
+  "old": "“新入库”货架",
+  "new": "“新入库”展示架",
+  "why": "'货架' refers specifically to a merchandise shelf. '展示架' is much more natural for a personal movie library UI."
+ },
+ "Auto-filling": {
+  "old": "自动填充",
+  "new": "自动补全",
+  "why": "Inconsistent terminology. 'Auto-fill' is translated as '自动补全' across other items (e.g., 60, 61, 62)."
+ },
+ "Coming Soon": {
+  "old": "即将推出",
+  "new": "即将上映",
+  "why": "Inconsistent terminology. 'Coming Soon' refers to movies here and was correctly translated as '即将上映' in item 98."
+ },
+ "Director Insights": {
+  "old": "导演概览",
+  "new": "导演洞察",
+  "why": "Inconsistent terminology. 'Insights' is translated as '洞察' in item 202 (Cast Insights)."
+ },
+ "Not multi-part": {
+  "old": "非多部分",
+  "new": "非分段",
+  "why": "\"Multi-part\" in the context of movie files refers to a single movie split across multiple files (like CD1, CD2). \"非多部分\" is a literal and unnatural translation. \"非分段\" is the correct terminology and is consistent with the translation of \"parts\" as \"分段\" in ID 1128."
+ },
+ "Solid": {
+  "old": "实心",
+  "new": "纯色",
+  "why": "In UI themes and colors, 'Solid' means solid color (纯色), whereas '实心' means a solid/hollow physical object or shape."
+ },
+ "{v0} {v1} a TMDB match that no longer exists — find {v2} under Tools › Check uncertain matches and use Fix Match": {
+  "old": "{v0}{v1}的 TMDB 匹配已不存在——请在工具 › 检查不确定的匹配中找到{v2}，并使用修正匹配",
+  "new": "{v0} {v1} 的 TMDB 匹配已不存在——请在工具 › 检查不确定的匹配中找到 {v2}，并使用修正匹配",
+  "why": "Missing spaces between placeholders {v0} and {v1}. Without the space, dynamic English strings or numbers might stick together erroneously (e.g. 'DirectoryC:/')."
+ },
+ "{v0} {v1} couldn't be opened — any titles in them were kept.": {
+  "old": "{v0}{v1}无法打开——其中的所有标题均已保留。",
+  "new": "{v0} {v1} 无法打开——其中的所有标题均已保留。",
+  "why": "Missing space between placeholders {v0} and {v1}."
+ },
+ "{v0} {v1} couldn't be reached on TMDB — check your internet connection and TMDB key, then try again": {
+  "old": "无法在 TMDB 上访问{v0}{v1}——请检查你的网络连接和 TMDB 密钥，然后重试",
+  "new": "无法在 TMDB 上访问 {v0} {v1}——请检查你的网络连接和 TMDB 密钥，然后重试",
+  "why": "Missing space between placeholders {v0} and {v1}."
+ },
+ "• Movies, TV shows & multi-part titles": {
+  "old": "•电影、电视剧和多部分影片",
+  "new": "• 电影、电视剧和多部分影片",
+  "why": "Missing space after the bullet point, making it visually inconsistent with the rest of the list."
+ },
+ "• New Arrivals shelf & Pick something for me": {
+  "old": "•新入库栏和为我挑一部",
+  "new": "• 新入库栏和为我挑一部",
+  "why": "Missing space after the bullet point, making it visually inconsistent with the rest of the list."
+ },
+ "can access C:\\, D:\\, S:\\, and USB drives.": {
+  "old": "可以访问 C:\\、D:\\、S:\\ 和 USB 磁盘。",
+  "new": "可以访问 C:\\、D:\\、S:\\ 和 USB 驱动器。",
+  "why": "In Windows terminology, 'drives' should be consistently translated as '驱动器' rather than '磁盘' (which means disk). Other strings correctly use '驱动器'."
+ },
+ "Scan your local drives, fetch movie posters from TMDB, and play movies with your default player. Works with drives like C: and D:, network shares, and USB drives.": {
+  "old": "扫描你的本地磁盘，从 TMDB 获取电影海报，并用默认播放器播放电影。支持 C: 和 D: 等磁盘、网络共享和 USB 磁盘。",
+  "new": "扫描你的本地驱动器，从 TMDB 获取电影海报，并用默认播放器播放电影。支持 C: 和 D: 等驱动器、网络共享和 USB 驱动器。",
+  "why": "In Windows terminology, 'drives' should be consistently translated as '驱动器' rather than '磁盘'. Other strings correctly use '驱动器'."
+ },
+ "Story tags are gathered for matched titles once a TMDB key is set.": {
+  "old": "设置TMDB密钥后，将为已匹配的标题收集剧情标签。",
+  "new": "设置TMDB密钥后，将为已匹配的条目收集剧情标签。",
+  "why": "In this software context, 'titles' refers to media entries/works, not text headings. '条目' is the correct and consistent terminology (as used in other strings like 3090)."
+ },
+ "Auto-matching {n} new titles with TMDB…": {
+  "old": "正在通过TMDB自动匹配{n}个新标题…",
+  "new": "正在通过TMDB自动匹配{n}个新条目…",
+  "why": "'titles' refers to movies/shows (entries), so '条目' should be used instead of '标题' to maintain consistency."
+ },
+ "Finding your franchises… {done} of {total} matched titles checked so far. Series appear here as they're found.": {
+  "old": "正在查找你的系列……已检查{done}/{total}个已匹配的标题。找到的系列会陆续显示在这里。",
+  "new": "正在查找你的系列……已检查{done}/{total}个已匹配的条目。找到的系列会陆续显示在这里。",
+  "why": "Consistent with other strings, 'titles' refers to media entries, not text headings. '条目' should be used."
+ },
+ "{n} file names have": {
+  "old": "{n} 个文件名已",
+  "new": "{n} 个文件名有",
+  "why": "'have' here indicates possession or containing something (e.g., have the same ID/word), not the perfect tense auxiliary verb 'already' (已)."
+ },
+ "{n} files are": {
+  "old": "{n} 个文件已",
+  "new": "{n} 个文件是",
+  "why": "'are' is a linking verb (to be), which translates to '是' or indicates a state, whereas '已' incorrectly implies the perfect tense 'already done'."
+ },
+ "No Directories": {
+  "old": "没有文件夹",
+  "new": "没有目录",
+  "why": "Inconsistent terminology. 'Directory' should be consistently translated as '目录' to distinguish it from 'Folder' (文件夹)."
+ },
+ "Please add a directory first": {
+  "old": "请先添加文件夹",
+  "new": "请先添加目录",
+  "why": "Inconsistent terminology. 'Directory' should be consistently translated as '目录' to distinguish it from 'Folder' (文件夹)."
+ },
+ "Please enter a directory path": {
+  "old": "请输入文件夹路径",
+  "new": "请输入目录路径",
+  "why": "Inconsistent terminology. 'Directory' should be consistently translated as '目录' to distinguish it from 'Folder' (文件夹)."
+ },
+ "• Choose your installation directory": {
+  "old": "• 选择安装文件夹",
+  "new": "• 选择安装目录",
+  "why": "In software terminology, 'installation directory' is conventionally translated as '安装目录', not '安装文件夹'."
+ },
+ "• Click \"Add Directory\"": {
+  "old": "• 点击“添加文件夹”",
+  "new": "• 点击“添加目录”",
+  "why": "Inconsistent terminology. 'Directory' should be consistently translated as '目录' to distinguish it from 'Folder' (文件夹)."
+ },
+ "• Full local drive access": {
+  "old": "• 完整的本地磁盘访问",
+  "new": "• 完整的本地驱动器访问",
+  "why": "Inconsistent terminology. 'Drive' is translated as '驱动器' elsewhere (e.g., 4000, 4133), but '磁盘' here."
+ },
+ "• Go to Directories in the sidebar": {
+  "old": "• 在侧边栏中进入“文件夹”",
+  "new": "• 在侧边栏中进入“目录”",
+  "why": "Inconsistent terminology. 'Directory' should be consistently translated as '目录' to distinguish it from 'Folder' (文件夹)."
+ },
+ "No license key found. Pro subscription required.": {
+  "old": "未找到许可证密钥。需要Pro许可证。",
+  "new": "未找到许可证密钥。需要Pro订阅。",
+  "why": "Mistranslation: 'subscription' means '订阅', not '许可证' (license)."
+ },
+ "plug in \"{d}\" (or wake your NAS) to play them": {
+  "old": "请插入“{d}”（或唤醒你的NAS）即可播放它们",
+  "new": "插入“{d}”（或唤醒你的NAS）以播放它们",
+  "why": "Grammar: '请...即可...' is slightly unnatural. Changed to '插入...以播放它们' for better flow."
+ },
+ "plug in this drive (or wake your NAS) to play them": {
+  "old": "请插入此驱动器（或唤醒你的NAS）即可播放它们",
+  "new": "插入此驱动器（或唤醒你的NAS）以播放它们",
+  "why": "Grammar: '请...即可...' is slightly unnatural. Changed to '插入...以播放它们' for better flow."
+ },
+ "Point it at the movie files you already own — local drives, network shares, USB — and it finds every one automatically.": {
+  "old": "将它指向你已有的电影文件——本地磁盘、网络共享、USB——它会自动找到每一个文件。",
+  "new": "将它指向你已有的电影文件——本地驱动器、网络共享、USB——它会自动找到每一个文件。",
+  "why": "Inconsistent terminology. 'Drive' should consistently be translated as '驱动器'."
+ },
+ "Point to Your Drives": {
+  "old": "选择你的磁盘",
+  "new": "选择你的驱动器",
+  "why": "Inconsistent terminology. 'Drive' should consistently be translated as '驱动器'."
+ },
+ "Right-click the .zip file and select 'Extract All...' then click 'Extract'. This opens a folder with the installer inside.": {
+  "old": "右键单击 .zip 文件，选择“全部提取...”，然后点击“提取”。这会打开一个包含安装程序的文件夹。",
+  "new": "右键单击 .zip 文件，选择“全部解压缩...”，然后点击“提取”。这会打开一个包含安装程序的文件夹。",
+  "why": "Wrong software terminology: In Windows, the context menu option 'Extract All...' is officially localized as '全部解压缩...'."
+ },
+ "Scan Any Drive": {
+  "old": "扫描任意磁盘",
+  "new": "扫描任意驱动器",
+  "why": "Inconsistent terminology. 'Drive' should consistently be translated as '驱动器'."
+ },
+ "Stop scrolling endless walls of files in Windows Explorer. Obsidian Cinema turns the movie files you already own — on your local and network drives — into a beautiful, immersive library with posters, cast and ratings, and plays any of them with one click.": {
+  "old": "不用再在 Windows 资源管理器里翻看无尽的文件列表。Obsidian Cinema 将你本地和网络磁盘上已有的电影文件，变成带有海报、演员和评分的精美沉浸式媒体库，并可一键播放。",
+  "new": "不用再在 Windows 资源管理器里翻看无尽的文件列表。Obsidian Cinema 将你本地和网络驱动器上已有的电影文件，变成带有海报、演员和评分的精美沉浸式媒体库，并可一键播放。",
+  "why": "Inconsistent terminology. 'Drive' should consistently be translated as '驱动器'."
+ },
+ "Yes. Add any folder Windows can open: local drives, USB and external drives, network shares or a NAS. Run Update Library whenever you add new files and they appear automatically.": {
+  "old": "可以。添加Windows能打开的任何文件夹：本地磁盘、USB驱动器、外置磁盘、网络共享或NAS。每次添加新文件后运行“更新媒体库”，它们就会自动出现。",
+  "new": "可以。添加Windows能打开的任何文件夹：本地驱动器、USB和外置驱动器、网络共享或NAS。每次添加新文件后运行“更新媒体库”，它们就会自动出现。",
+  "why": "Inconsistent terminology. 'Drive' should consistently be translated as '驱动器'."
+ },
+ "Yes. The Obsidian Cinema User Guide (PDF) covers installing, adding folders, TV shows, keeping your library up to date, drives, backups, Pro and troubleshooting. Download it from the User Guide link at the top or bottom of this page.": {
+  "old": "有。Obsidian Cinema 用户指南（PDF）涵盖安装、添加文件夹、电视剧、保持媒体库最新、磁盘、备份、Pro 和故障排除。请通过本页顶部或底部的“用户指南”链接下载。",
+  "new": "有。Obsidian Cinema 用户指南（PDF）涵盖安装、添加文件夹、剧集、保持媒体库最新、驱动器、备份、Pro 和故障排除。请通过本页顶部或底部的“用户指南”链接下载。",
+  "why": "Inconsistent terminology. 'Drive' should be '驱动器', and 'TV shows' should be '剧集' to match strings like 4093 and 4287."
+ }
+}

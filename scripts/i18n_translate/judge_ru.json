@@ -1,0 +1,36 @@
+{
+ "applied": [
+  "Cast fetched for {n} movies",
+  "Deactivating will allow you to use your license on another device.",
+  "Solid",
+  "Subtle"
+ ],
+ "rejected": [
+  "Go to drives",
+  "Refresh series & episode info",
+  "Story tags are gathered for matched titles once a TMDB key is set.",
+  "\"{v0}\" is now a custom entry",
+  "Merged {n} multi-part titles into single cards",
+  "{n} file names have",
+  "Add directories using local paths (C:\\Movies) or network shares",
+  "Progress ring for every series",
+  "Offline Drives",
+  "Only showing {label} ({shown} of {total} titles). Click to show your whole library.",
+  "Show all titles",
+  "Titles whose match should be double-checked",
+  "Combine multi-part titles",
+  "Files that look like parts of one title",
+  "Create, rename, merge or remove genres, and add one to many titles at once",
+  "Finding your franchises… {done} of {total} titles checked",
+  "Why titles found no match, likely matches, retry all, or custom entries",
+  "Select titles",
+  "Pick several titles to move them to another category",
+  "Actual screenshots of the app, shown with a sample library of made-up titles. Yours will show your own collection.",
+  "Add to titles",
+  "Added \"{v0}\" — it now appears in every title's genre list",
+  "All no-match titles",
+  "Changes apply to every title and are kept when details are refreshed from TMDB. Click a dot to change a genre's colour.",
+  "Checks your folders each time the app opens, waiting until you pause clicking for a few seconds, and adds new files the moment you drop them in. Titles on disconnected drives are never removed.",
+  "Clear No Match titles fast"
+ ]
+}

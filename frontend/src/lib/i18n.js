@@ -2,6 +2,13 @@ import de from "@/lib/i18n/de";
 import es from "@/lib/i18n/es";
 import fr from "@/lib/i18n/fr";
 import uk from "@/lib/i18n/uk";
+import pt from "@/lib/i18n/pt";
+import it from "@/lib/i18n/it";
+import pl from "@/lib/i18n/pl";
+import nl from "@/lib/i18n/nl";
+import ru from "@/lib/i18n/ru";
+import zh from "@/lib/i18n/zh";
+import ja from "@/lib/i18n/ja";
 import plurals from "@/lib/i18n/plurals";
 import genres from "@/lib/i18n/genres";
 
@@ -12,8 +19,15 @@ export const LANGUAGES = [
   { code: "es", name: "Español" },
   { code: "fr", name: "Français" },
   { code: "uk", name: "Українська" },
+  { code: "pt", name: "Português (Brasil)" },
+  { code: "it", name: "Italiano" },
+  { code: "pl", name: "Polski" },
+  { code: "nl", name: "Nederlands" },
+  { code: "ru", name: "Русский" },
+  { code: "zh", name: "简体中文" },
+  { code: "ja", name: "日本語" },
 ];
-const DICTS = { de, es, fr, uk };
+const DICTS = { de, es, fr, uk, pt, it, pl, nl, ru, zh, ja };
 const KEY = "obsidian_cinema_language";
 
 const saved = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
@@ -21,7 +35,7 @@ export const hasChosenLanguage = LANGUAGES.some((l) => l.code === saved);
 export const currentLanguage = LANGUAGES.some((l) => l.code === saved) ? saved : "en";
 if (typeof document !== "undefined") document.documentElement.lang = currentLanguage;
 
-export const LOCALE = { en: "en-US", de: "de-DE", es: "es-ES", fr: "fr-FR", uk: "uk-UA" }[currentLanguage];
+export const LOCALE = { en: "en-US", de: "de-DE", es: "es-ES", fr: "fr-FR", uk: "uk-UA", pt: "pt-BR", it: "it-IT", pl: "pl-PL", nl: "nl-NL", ru: "ru-RU", zh: "zh-CN", ja: "ja-JP" }[currentLanguage];
 
 // Numbers everywhere follow the chosen language (3,000 in English, 3.000 in German)
 const nativeToLocale = Number.prototype.toLocaleString;
@@ -93,4 +107,4 @@ export function setLanguage(code, details = true) {
 export const tr = t;
 
 // TMDB language codes for movie details in the chosen language
-export const TMDB_LANGUAGE = { en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', uk: 'uk-UA' };
+export const TMDB_LANGUAGE = { en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', uk: 'uk-UA', pt: 'pt-BR', it: 'it-IT', pl: 'pl-PL', nl: 'nl-NL', ru: 'ru-RU', zh: 'zh-CN', ja: 'ja-JP' };

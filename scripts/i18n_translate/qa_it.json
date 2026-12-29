@@ -1,0 +1,82 @@
+{
+ "Auto-made posters in Match Helper": {
+  "old": "Locandine automatiche nell'Assistente per gli abbinamenti",
+  "new": "Locandine automatiche nell'Assistente abbinamenti",
+  "why": "Inconsistent terminology for 'Match Helper' (translated as 'Assistente abbinamenti' in ID 58)."
+ },
+ "See which parts you're missing": {
+  "old": "Scopri quali capitoli ti mancano",
+  "new": "Scopri quali parti ti mancano",
+  "why": "Inconsistent terminology. 'Parts' is translated as 'parti' in string 2203 ('parti mancanti'), not 'capitoli'."
+ },
+ "{v0} {v1} a TMDB match that no longer exists — find {v2} under Tools › Check uncertain matches and use Fix Match": {
+  "old": "La corrispondenza TMDB di {v0} {v1} non esiste più: trova {v2} in Strumenti › Controlla corrispondenze incerte e usa Correggi corrispondenza",
+  "new": "{v0} {v1} una corrispondenza TMDB che non esiste più — trova {v2} in Strumenti › Controlla corrispondenze incerte e usa Correggi corrispondenza",
+  "why": "The previous translation altered the sentence structure in a way that breaks the {v0} {v1} (subject-verb) placeholder sequence."
+ },
+ "Added to watchlist": {
+  "old": "Aggiunto a Da guardare",
+  "new": "Aggiunto alla watchlist",
+  "why": "Standard TMDB and UI terminology for 'watchlist' instead of a literal translation."
+ },
+ "Pick the type, choose any drive or network path, and scan every subfolder.": {
+  "old": "Scegli il tipo, seleziona qualsiasi disco o percorso di rete e analizza tutte le sottocartelle.",
+  "new": "Scegli il tipo, seleziona qualsiasi disco o percorso di rete e scansiona tutte le sottocartelle.",
+  "why": "Maintains consistency with 'scan' translated as 'scansionare' in the rest of the app."
+ },
+ "Removed from watchlist": {
+  "old": "Rimosso dalla lista Da guardare",
+  "new": "Rimosso dalla watchlist",
+  "why": "Standard TMDB and UI terminology for 'watchlist'."
+ },
+ "Split into {n} separate cards": {
+  "old": "Diviso in {n} schede separate",
+  "new": "Dividi in {n} schede separate",
+  "why": "It's an imperative action matching string 3038 ('Dividi in schede separate'), not a past participle."
+ },
+ "Slow": {
+  "old": "Lenta",
+  "new": "Lento",
+  "why": "Isolated adjectives should default to the neutral/masculine form (Lento) rather than feminine (Lenta)."
+ },
+ "Failed to scan directories": {
+  "old": "Impossibile analizzare le cartelle",
+  "new": "Impossibile scansionare le cartelle",
+  "why": "Maintains consistency with 'scan' translated as 'scansionare' in the app."
+ },
+ "Failed to scan directory. Make sure the path is accessible.": {
+  "old": "Impossibile analizzare la cartella. Assicurati che il percorso sia accessibile.",
+  "new": "Impossibile scansionare la cartella. Assicurati che il percorso sia accessibile.",
+  "why": "Maintains consistency with 'scan' translated as 'scansionare' in the app."
+ },
+ "Open Obsidian Cinema. On the Activation page (first launch) or go to Settings > License > Enter License Key, paste your key, and hit Activate.": {
+  "old": "Apri Obsidian Cinema. Nella pagina di attivazione (al primo avvio) oppure vai su Impostazioni > Licenza > Inserisci chiave di licenza, incolla la chiave e clicca su Attiva.",
+  "new": "Apri Obsidian Cinema. Nella pagina di attivazione (al primo avvio) o in Impostazioni > Licenza > Inserisci chiave di licenza, incolla la tua chiave e clicca su Attiva.",
+  "why": "The phrase 'oppure vai su' breaks the grammatical structure and flow of the sentence."
+ },
+ "Remove all {n}": {
+  "old": "Rimuovi tutti ({n})",
+  "new": "Rimuovi tutte ({n})",
+  "why": "Gender agreement: the term refers to 'voci' (entries) or 'schede' (cards) which are feminine in Italian, so it should be 'tutte' instead of 'tutti'."
+ },
+ "Showing the first 300.": {
+  "old": "Vengono mostrati i primi 300.",
+  "new": "Vengono mostrate le prime 300.",
+  "why": "Gender agreement: the implied subject is 'voci' or 'schede' (feminine), so it must be 'mostrate le prime' instead of 'mostrati i primi'."
+ },
+ "Filled ": {
+  "old": "Compilato ",
+  "new": "Riempito ",
+  "why": "Contextually related to 'Filling gaps' (Riempi i vuoti); 'Compilato' means filled out like a form."
+ },
+ "Folders the last Update Library couldn't open": {
+  "old": "Cartelle che l'ultimo aggiornamento della libreria non ha potuto aprire",
+  "new": "Cartelle che l'ultimo Aggiorna libreria non ha potuto aprire",
+  "why": "Inconsistent terminology. 'Update Library' is translated as the proper noun 'Aggiorna libreria' in string 1043."
+ },
+ "Free tier organizes up to {v0} of your own files — {v1} new file{v2} not added. Upgrade to Pro to remove the limit!": {
+  "old": "La versione gratuita organizza fino a {v0} dei tuoi file — {v1} nuovi file{v2} non aggiunti. Passa a Pro per rimuovere il limite!",
+  "new": "La versione gratuita organizza fino a {v0} dei tuoi file — {v1} file{v2} non aggiunti. Passa a Pro per rimuovere il limite!",
+  "why": "Removed 'nuovi' because it forces a plural agreement that breaks if {v1} is 1 (e.g., '1 nuovi files non aggiunti')."
+ }
+}

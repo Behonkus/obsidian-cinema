@@ -16,6 +16,13 @@ const FLAGS = {
   es: <svg viewBox="0 0 750 500"><rect width="750" height="500" fill="#AA151B" /><rect y="125" width="750" height="250" fill="#F1BF00" /></svg>,
   fr: <svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#002395" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#ED2939" /></svg>,
   uk: <svg viewBox="0 0 3 2"><rect width="3" height="1" fill="#0057B7" /><rect y="1" width="3" height="1" fill="#FFD700" /></svg>,
+  pt: <svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#009C3B" /><polygon points="10,1.7 18.3,7 10,12.3 1.7,7" fill="#FFDF00" /><circle cx="10" cy="7" r="3.5" fill="#002776" /></svg>,
+  it: <svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#CE2B37" /></svg>,
+  pl: <svg viewBox="0 0 8 5"><rect width="8" height="2.5" fill="#fff" /><rect y="2.5" width="8" height="2.5" fill="#DC143C" /></svg>,
+  nl: <svg viewBox="0 0 9 6"><rect width="9" height="2" fill="#AE1C28" /><rect y="2" width="9" height="2" fill="#fff" /><rect y="4" width="9" height="2" fill="#21468B" /></svg>,
+  ru: <svg viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff" /><rect y="2" width="9" height="2" fill="#0039A6" /><rect y="4" width="9" height="2" fill="#D52B1E" /></svg>,
+  zh: <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910" /><polygon points="5.00,2.00 5.68,4.07 7.85,4.07 6.09,5.36 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.36 2.15,4.07 4.32,4.07" fill="#FFDE00" /></svg>,
+  ja: <svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff" /><circle cx="1.5" cy="1" r="0.6" fill="#BC002D" /></svg>,
 };
 
 export const Flag = ({ code, className = "w-5 h-3.5" }) => (
@@ -25,8 +32,16 @@ export const Flag = ({ code, className = "w-5 h-3.5" }) => (
 );
 
 const TIP_KEY = "obsidian_cinema_language_tip_seen";
-const SWITCH = { de: "Auf Deutsch wechseln", es: "Cambiar a español", fr: "Passer en français", uk: "Перейти на українську" };
-const systemLang = () => (typeof navigator !== "undefined" ? (navigator.language || "").slice(0, 2).toLowerCase() : "");
+const SWITCH = {
+  de: "Auf Deutsch wechseln", es: "Cambiar a español", fr: "Passer en français", uk: "Перейти на українську",
+  pt: "Mudar para português", it: "Passa all'italiano", pl: "Przełącz na polski", nl: "Overschakelen naar Nederlands",
+  ru: "Переключить на русский", zh: "切换到简体中文", ja: "日本語に切り替える",
+};
+// Traditional Chinese (Taiwan, Hong Kong) isn't offered, so it gets no one-click suggestion
+const systemLang = () => {
+  const full = typeof navigator !== "undefined" ? (navigator.language || "").toLowerCase() : "";
+  return /^zh-(tw|hk|mo|hant)/.test(full) ? "" : full.slice(0, 2);
+};
 
 // First-launch bubble pointing at the flag; offers the system language in one click
 const LanguageTip = ({ onClose, align, onPick }) => {
@@ -36,8 +51,8 @@ const LanguageTip = ({ onClose, align, onPick }) => {
       <span className={"absolute -top-1.5 w-3 " + (align === "right" ? "right-3" : "left-3") + " h-3 rotate-45 bg-popover border-l border-t border-primary/40"} />
       <button type="button" onClick={onClose} className="absolute right-1.5 top-1.5 p-1 text-muted-foreground hover:text-foreground" aria-label={t("Close")} data-testid="language-tip-close"><X className="w-3.5 h-3.5" /></button>
       <p className="text-sm font-semibold pr-5">{t("Choose your language here")}</p>
-      <p className="text-[11px] text-muted-foreground mt-0.5">Sprache · Idioma · Langue · Мова</p>
-      <div className="flex gap-1.5 mt-2">{LANGUAGES.map((l) => <Flag key={l.code} code={l.code} />)}</div>
+      <p className="text-[11px] text-muted-foreground mt-0.5">Sprache · Idioma · Langue · Lingua · Język · Taal · Мова · Язык · 语言 · 言語</p>
+      <div className="flex flex-wrap gap-1.5 mt-2">{LANGUAGES.map((l) => <Flag key={l.code} code={l.code} />)}</div>
       <div className="flex items-center gap-2 mt-3">
         {SWITCH[sys] && (
           <button type="button" onClick={() => { onClose(); onPick(sys); }} className="flex items-center gap-1.5 text-xs font-medium rounded-md bg-primary text-primary-foreground px-2.5 py-1.5 hover:bg-primary/90 transition-colors" data-testid="language-tip-switch">
@@ -85,10 +100,10 @@ export const LanguagePicker = ({ compact, tipAlign }) => {
         <button type="button" title={t("Language") + ": " + cur.name}
           className="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-white/5 transition-colors" data-testid="language-picker-btn">
           <Flag code={cur.code} />
-          {!compact && <span className="text-[11px] font-semibold uppercase text-muted-foreground">{cur.code === "uk" ? "UA" : cur.code}</span>}
+          {!compact && <span className="text-[11px] font-semibold uppercase whitespace-nowrap text-muted-foreground">{{ uk: "UA", pt: "BR", zh: "CN", ja: "JP" }[cur.code] || cur.code}</span>}
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-52" data-testid="language-picker-menu">
+      <DropdownMenuContent align="start" className="w-56 max-h-[70vh] overflow-y-auto" data-testid="language-picker-menu">
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Language")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {LANGUAGES.map((l) => (

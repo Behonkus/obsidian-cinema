@@ -1,0 +1,22 @@
+{
+ "applied": [
+  "{v0} {v1} a TMDB match that no longer exists — find {v2} under Tools › Check uncertain matches and use Fix Match"
+ ],
+ "rejected": [
+  "Auto-made posters in Match Helper",
+  "See which parts you're missing",
+  "Added to watchlist",
+  "Pick the type, choose any drive or network path, and scan every subfolder.",
+  "Removed from watchlist",
+  "Split into {n} separate cards",
+  "Slow",
+  "Failed to scan directories",
+  "Failed to scan directory. Make sure the path is accessible.",
+  "Open Obsidian Cinema. On the Activation page (first launch) or go to Settings > License > Enter License Key, paste your key, and hit Activate.",
+  "Remove all {n}",
+  "Showing the first 300.",
+  "Filled ",
+  "Folders the last Update Library couldn't open",
+  "Free tier organizes up to {v0} of your own files — {v1} new file{v2} not added. Upgrade to Pro to remove the limit!"
+ ]
+}

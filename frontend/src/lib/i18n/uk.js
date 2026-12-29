@@ -1633,5 +1633,7 @@ const uk = {
   "That computer becomes your licensed computer and the current one is marked as previous. You can do this once every 7 days.": "Цей комп'ютер стане ліцензованим, а поточний буде позначено як попередній. Це можна робити раз на 7 днів.",
   "Moving…": "Перенесення…",
   "Move licence": "Перенести ліцензію",
+  "Now in 12 languages": "Тепер 12 мовами",
+  "12 languages": "12 мов",
 };
 export default uk;

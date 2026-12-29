@@ -235,10 +235,10 @@ bullets(["<b>Search</b> by title, year or actor. Click <b>Smart</b> in the searc
          "Short messages appear in the bottom-right corner, stacked neatly above the status bar. They clear after a few seconds, or click \u00d7 to dismiss one."])
 shot("10-smart-search", "Smart Search: typing \u201cocean\u201d finds films by their story, not just their title")
 h2("Language")
-p("Click the flag in the top bar to switch Obsidian Cinema between English, Deutsch, Espa\u00f1ol, Fran\u00e7ais and \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430. English is the default, and your choice is remembered.")
+p("Click the flag in the top bar to switch Obsidian Cinema between 12 languages: English, Deutsch, Espa\u00f1ol, Fran\u00e7ais, \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430, Portugu\u00eas (Brasil), Italiano, Polski, Nederlands, \u0420\u0443\u0441\u0441\u043a\u0438\u0439, Simplified Chinese and Japanese. English is the default, and your choice is remembered.")
 bullets(["The menus, movie cards, Settings, Stats, Lobby Mode, Franchise Vault, dialogs, messages and the What\u2019s New tour all follow the language you pick.",
          "<b>Movie details follow it too</b>: titles, synopses, taglines and posters come from TMDB in that language when TMDB has them. If it doesn\u2019t, the English details stay.",
-         "The Obsidian Cinema website and your online account page offer the same five languages from the flag in their top bar.",
+         "The Obsidian Cinema website and your online account page offer the same 12 languages from the flag in their top bar.",
          "On first launch a small tip under the flag points you to it, and offers your computer\u2019s language in one click.",
          "Before movie details change, the app asks: <b>Switch, with movie details</b>, <b>Menus only</b> (just the app\u2019s text changes) or <b>Cancel</b>.",
          "<b>Your English details are always safe.</b> The first time details change, the app keeps an English copy of every title, synopsis, tagline and poster. Switching back to English puts them back instantly, with no waiting and no internet needed. Anything you edited in the meantime stays as you left it.",
@@ -360,7 +360,7 @@ table([["Tool", "What it does"],
        ["Auto-fill missing info", "Turns background filling on or off."],
        ["Check uncertain matches", "Shows titles the app was unsure about so you can confirm them."],
        ["File names with a different year", "Offers to rename files whose year differs from TMDB. You confirm before anything is renamed."],
-       ["Export list as PDF", "Creates a printable list of the titles currently shown, in your chosen language and number style (Ukrainian and accented titles print correctly)."]], [52, 118])
+       ["Export list as PDF", "Creates a printable list of the titles currently shown, in your chosen language and number style (accented, Cyrillic, Chinese and Japanese titles print correctly)."]], [52, 118])
 
 h1("Drives, network storage and offline drives")
 bullets(["Add folder lists every drive letter, including USB, external and mapped network drives.",

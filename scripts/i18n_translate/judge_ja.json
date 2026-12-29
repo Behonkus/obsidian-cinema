@@ -1,0 +1,25 @@
+{
+ "applied": [
+  "All no-match titles",
+  "No results found on TMDB for \"",
+  "Remove \""
+ ],
+ "rejected": [
+  "A poster drawn from the title",
+  "All duplicate warnings dismissed",
+  "Auto-filling",
+  "Auto-made posters in Match Helper",
+  "Could not check for updates.",
+  "Dismiss",
+  "Dismiss All",
+  "Download Update",
+  "Downloading update...",
+  "• Match Helper, custom entries & Mark as custom entry",
+  "film",
+  "films",
+  "title",
+  "titles",
+  "After logging in, navigate to",
+  "Bold blocks"
+ ]
+}

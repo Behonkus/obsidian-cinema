@@ -1,0 +1,47 @@
+{
+ "No limits on your collection": {
+  "old": "Sem limites para sua biblioteca",
+  "new": "Sem limites para sua coleção",
+  "why": "Inconsistent terminology. 'Collection' should be translated as 'coleção' to match the rest of the text, rather than 'biblioteca' (library)."
+ },
+ "No limits on your collection, forever": {
+  "old": "Sem limites para sua biblioteca, para sempre",
+  "new": "Sem limites para sua coleção, para sempre",
+  "why": "Inconsistent terminology. 'Collection' should be translated as 'coleção' to match the rest of the text, rather than 'biblioteca' (library)."
+ },
+ "Looking to scan local drives?": {
+  "old": "Quer escanear unidades locais?",
+  "new": "Quer verificar unidades locais?",
+  "why": "Inconsistent terminology. The verb 'Scan' is translated as 'Verificar' across the UI (e.g., items 4039, 4040, 4072)."
+ },
+ "Scan Any Drive": {
+  "old": "Escaneie qualquer unidade",
+  "new": "Verifique qualquer unidade",
+  "why": "Inconsistent terminology. The verb 'Scan' is translated as 'Verificar' across the UI (e.g., items 4039, 4040, 4072)."
+ },
+ "Pro Active": {
+  "old": "Pro ativo",
+  "new": "Pro Ativado",
+  "why": "The phrase 'Pro ativo' is visually and phonetically identical to the word 'proativo' (proactive). Changing it to 'Pro Ativado' (or 'Pro Ativo' with a capital A) avoids this confusion and clearly conveys that the license status is active."
+ },
+ "This web portal is for account management, payments, and license keys. To scan and manage your movie library, download and use the desktop app.": {
+  "old": "Este portal web serve para gerenciar conta, pagamentos e chaves de licença. Para escanear e gerenciar sua biblioteca de filmes, baixe e use o aplicativo para desktop.",
+  "new": "Este portal web serve para gerenciamento de conta, pagamentos e chaves de licença. Para escanear e gerenciar sua biblioteca de filmes, baixe e use o aplicativo para desktop.",
+  "why": "'gerenciar conta' lacks an article and breaks the noun parallelism with 'pagamentos' and 'chaves'. 'gerenciamento de conta' (account management) is the correct noun form."
+ },
+ "Your English movie details are kept safe and come back instantly when you switch back to English. Titles you renamed and posters you chose are never changed.": {
+  "old": "Seus detalhes de filmes em inglês ficam guardados com segurança e voltam na hora quando você voltar para o inglês. Títulos que você renomeou e pôsteres que você escolheu nunca são alterados.",
+  "new": "Seus detalhes de filmes em inglês ficam guardados com segurança e voltam na hora quando você volta para o inglês. Títulos que você renomeou e pôsteres que você escolheu nunca são alterados.",
+  "why": "Grammar agreement: 'voltam' (present) should be followed by 'quando você volta' (present), rather than the future subjunctive 'voltar'."
+ },
+ "Scan for duplicate movies by matching exact TMDB IDs or identical file names (including year). Dismissed groups won't reappear on future scans.": {
+  "old": "Procure filmes duplicados por IDs do TMDB idênticos ou nomes de arquivo idênticos (incluindo o ano). Grupos ignorados não reaparecerão em verificações futuras.",
+  "new": "Verificar filmes duplicados correspondendo IDs exatos do TMDB ou nomes de arquivo idênticos (incluindo o ano). Grupos ignorados não reaparecerão em verificações futuras.",
+  "why": "Standardizes 'Scan' as 'Verificar' for consistency with other strings (like 2014, 2016), uses infinitive form as it's an option description, and corrects 'exact' to 'exatos' to avoid repeating 'idênticos'."
+ },
+ "• Scan local, USB & network folders (UNC paths)": {
+  "old": "• Escaneie pastas locais, USB e de rede (caminhos UNC)",
+  "new": "• Verificar pastas locais, USB e de rede (caminhos UNC)",
+  "why": "Uses the infinitive 'Verificar' for consistency with how 'Scan folders' is treated elsewhere (e.g. 2016), and fits better in a bulleted feature list than the imperative 'Escaneie'."
+ }
+}

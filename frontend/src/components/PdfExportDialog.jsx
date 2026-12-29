@@ -7,7 +7,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter
 } from "@/components/ui/dialog";
 import { FileDown, List, LayoutGrid, Loader2 } from "lucide-react";
-import { tr, tg, num1 } from "@/lib/i18n";
+import { tr, tg, num1, currentLanguage } from "@/lib/i18n";
 
 const FIELD_OPTIONS = [
   { id: 'title', label: tr("Title"), default: true },
@@ -20,25 +20,35 @@ const FIELD_OPTIONS = [
   { id: 'overview', label: tr("Synopsis"), default: false },
 ];
 
-// Noto Sans covers Latin and Cyrillic, so umlauts, accents and Ukrainian titles print correctly
-var fontData = null;
-async function loadFonts() {
-  if (fontData) return fontData;
+// Noto Sans covers Latin and Cyrillic; Chinese/Japanese (or CJK titles) switch to Noto Sans SC, which also has kana and Cyrillic
+var fontCache = {};
+var CJK = /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/;
+var needsCJK = function(movies) {
+  return currentLanguage === 'zh' || currentLanguage === 'ja' || (movies || []).some(function(m) { return CJK.test((m.title || '') + (m.overview || '')); });
+};
+async function loadFonts(movies) {
+  var cjk = needsCJK(movies);
+  if (fontCache[cjk]) return fontCache[cjk];
   var toB64 = async function(name) {
     var buf = await (await fetch('./fonts/' + name)).arrayBuffer();
     var bytes = new Uint8Array(buf), bin = '';
     for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     return btoa(bin);
   };
-  fontData = { normal: await toB64('NotoSans-Regular.ttf'), bold: await toB64('NotoSans-Bold.ttf') };
-  return fontData;
+  if (cjk) {
+    var sc = await toB64('NotoSansSC-Regular.ttf');
+    fontCache[cjk] = { normal: sc, bold: sc, names: ['NotoSansSC-Regular.ttf', 'NotoSansSC-Bold.ttf'] };
+  } else {
+    fontCache[cjk] = { normal: await toB64('NotoSans-Regular.ttf'), bold: await toB64('NotoSans-Bold.ttf'), names: ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf'] };
+  }
+  return fontCache[cjk];
 }
 function newDoc(fonts) {
   var doc = new jsPDF('portrait', 'mm', 'a4');
-  doc.addFileToVFS('NotoSans-Regular.ttf', fonts.normal);
-  doc.addFont('NotoSans-Regular.ttf', 'noto', 'normal');
-  doc.addFileToVFS('NotoSans-Bold.ttf', fonts.bold);
-  doc.addFont('NotoSans-Bold.ttf', 'noto', 'bold');
+  doc.addFileToVFS(fonts.names[0], fonts.normal);
+  doc.addFont(fonts.names[0], 'noto', 'normal');
+  doc.addFileToVFS(fonts.names[1], fonts.bold);
+  doc.addFont(fonts.names[1], 'noto', 'bold');
   doc.setFont('noto', 'normal');
   return doc;
 }
@@ -221,10 +231,10 @@ export default function PdfExportDialog({ movies, listTitle, trigger, autoOpen, 
     
     try {
       if (layout === 'grid') {
-        var fonts = await loadFonts();
+        var fonts = await loadFonts(movies);
         doc = await generateGridPDF(movies, fields, title, setProgress, fonts);
       } else {
-        doc = generateListPDF(movies, fields, title, await loadFonts());
+        doc = generateListPDF(movies, fields, title, await loadFonts(movies));
       }
       
       var fileName = title.replace(/[^\p{L}\p{N} ]/gu, '').trim().replace(/\s+/g, '_').toLowerCase() || 'movies';

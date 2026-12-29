@@ -1,0 +1,42 @@
+{
+ "applied": [
+  "Move Shelf to Side Drawer",
+  "\"New Arrivals\" shelf",
+  "• Movies, TV shows & multi-part titles",
+  "• New Arrivals shelf & Pick something for me",
+  "No license key found. Pro subscription required."
+ ],
+ "rejected": [
+  "Auto-filling",
+  "Coming Soon",
+  "Director Insights",
+  "Not multi-part",
+  "Solid",
+  "{v0} {v1} a TMDB match that no longer exists — find {v2} under Tools › Check uncertain matches and use Fix Match",
+  "{v0} {v1} couldn't be opened — any titles in them were kept.",
+  "{v0} {v1} couldn't be reached on TMDB — check your internet connection and TMDB key, then try again",
+  "can access C:\\, D:\\, S:\\, and USB drives.",
+  "Scan your local drives, fetch movie posters from TMDB, and play movies with your default player. Works with drives like C: and D:, network shares, and USB drives.",
+  "Story tags are gathered for matched titles once a TMDB key is set.",
+  "Auto-matching {n} new titles with TMDB…",
+  "Finding your franchises… {done} of {total} matched titles checked so far. Series appear here as they're found.",
+  "{n} file names have",
+  "{n} files are",
+  "No Directories",
+  "Please add a directory first",
+  "Please enter a directory path",
+  "• Choose your installation directory",
+  "• Click \"Add Directory\"",
+  "• Full local drive access",
+  "• Go to Directories in the sidebar",
+  "plug in \"{d}\" (or wake your NAS) to play them",
+  "plug in this drive (or wake your NAS) to play them",
+  "Point it at the movie files you already own — local drives, network shares, USB — and it finds every one automatically.",
+  "Point to Your Drives",
+  "Right-click the .zip file and select 'Extract All...' then click 'Extract'. This opens a folder with the installer inside.",
+  "Scan Any Drive",
+  "Stop scrolling endless walls of files in Windows Explorer. Obsidian Cinema turns the movie files you already own — on your local and network drives — into a beautiful, immersive library with posters, cast and ratings, and plays any of them with one click.",
+  "Yes. Add any folder Windows can open: local drives, USB and external drives, network shares or a NAS. Run Update Library whenever you add new files and they appear automatically.",
+  "Yes. The Obsidian Cinema User Guide (PDF) covers installing, adding folders, TV shows, keeping your library up to date, drives, backups, Pro and troubleshooting. Download it from the User Guide link at the top or bottom of this page."
+ ]
+}
