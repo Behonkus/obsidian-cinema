@@ -2677,6 +2677,8 @@ async def activate_license(data: LicenseActivateRequest):
             "activated_at": datetime.now(timezone.utc).isoformat()
         }}
     )
+    # Show Pro on the admin Usage list right away, not only after the app's next check-in
+    await db.usage_tracking.update_one({"machine_id": machine_id}, {"$set": {"license_key": license_key, "is_pro": True}})
     
     # Get user info for response
     user_doc = await db.users.find_one({"user_id": license_doc["user_id"]}, {"_id": 0, "email": 1, "name": 1})
