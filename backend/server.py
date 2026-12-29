@@ -2214,7 +2214,25 @@ async def ensure_license(user_id: str) -> Optional[dict]:
             upd["last_emailed_at"] = datetime.now(timezone.utc).isoformat()
         await db.license_keys.update_one({"user_id": user_id}, {"$set": upd})
         lic.update(upd)
+        await _alert_purchase(user_id, user_doc, new_key)
     return lic
+
+
+async def _alert_purchase(user_id: str, user_doc: dict, license_key: str):
+    from html import escape
+    txn = await db.payment_transactions.find_one({"user_id": user_id, "payment_status": "paid"}, {"_id": 0, "amount": 1, "currency": 1}, sort=[("created_at", -1)])
+    amount = f"${(txn.get('amount') or 0) / 100:.2f} {(txn.get('currency') or '').upper()}" if txn else "amount unknown"
+    rows = [("Name", user_doc.get("name") or "—"), ("Email", user_doc["email"]), ("Licence key", license_key), ("Paid", amount),
+            ("Time", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))]
+    html = ('<div style="font-family:Arial,sans-serif;color:#222"><p style="font-size:18px;font-weight:bold;margin:0 0 12px">New Pro purchase</p><table style="font-size:14px">'
+            + "".join(f'<tr><td style="padding:4px 16px 4px 0;color:#777">{k}</td><td style="padding:4px 0"><strong>{escape(v)}</strong></td></tr>' for k, v in rows)
+            + '</table><p style="font-size:12px;color:#999;margin-top:16px">The licence key was emailed to the buyer automatically.</p></div>')
+    try:
+        from emailer import send_email
+        await send_email(to=[ADMIN_EMAIL], subject=f"New Pro purchase: {user_doc.get('name') or user_doc['email']}", html=html,
+                         idempotency_key=f"purchase-alert-{license_key}")
+    except Exception as e:
+        logging.error(f"Purchase alert failed: {e}")
 
 
 @api_router.get("/stripe/checkout-status/{session_id}")
@@ -2551,7 +2569,7 @@ async def get_my_license(request: Request, session_token: Optional[str] = Cookie
     """Get the current user's license key (if they have one)."""
     user = await require_user(request, session_token)
     
-    license_doc = await db.license_keys.find_one({"user_id": user.user_id}, {"_id": 0})
+    license_doc = await _user_license(user)
     
     if not license_doc:
         return {
@@ -2569,6 +2587,52 @@ async def get_my_license(request: Request, session_token: Optional[str] = Cookie
         "activated_at": license_doc.get("activated_at"),
         "created_at": license_doc.get("created_at")
     }
+
+
+SELF_MOVE_COOLDOWN_DAYS = 7
+
+
+async def _user_license(user) -> Optional[dict]:
+    return await db.license_keys.find_one({"user_id": user.user_id}, {"_id": 0}) or \
+        await db.license_keys.find_one({"email": {"$regex": f"^{re.escape(user.email)}$", "$options": "i"}}, {"_id": 0})
+
+
+def _next_self_move(lic: dict) -> Optional[str]:
+    last = lic.get("last_self_move_at")
+    if not last:
+        return None
+    nxt = datetime.fromisoformat(last) + timedelta(days=SELF_MOVE_COOLDOWN_DAYS)
+    return nxt.isoformat() if nxt > datetime.now(timezone.utc) else None
+
+
+@api_router.get("/license/my-computers")
+async def my_computers(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    user = await require_user(request, session_token)
+    lic = await _user_license(user)
+    if not lic:
+        return {"computers": [], "next_move_at": None}
+    retired = {m["machine_id"] for m in lic.get("retired_machines", [])}
+    rows = await db.usage_tracking.find({"license_key": lic["license_key"]}, {"_id": 0, "machine_id": 1, "version": 1, "movie_count": 1, "last_seen": 1, "first_seen": 1}).sort("last_seen", -1).to_list(20)
+    for r in rows:
+        r["registered"] = r["machine_id"] == lic.get("activated_machine_id")
+        r["retired"] = r["machine_id"] in retired
+    return {"computers": rows, "next_move_at": _next_self_move(lic), "is_active": lic.get("is_active", True)}
+
+
+@api_router.post("/license/move-self")
+async def move_self(request: Request, session_token: Optional[str] = Cookie(default=None)):
+    user = await require_user(request, session_token)
+    body = await request.json()
+    machine_id = (body.get("machine_id") or "").strip()
+    lic = await _user_license(user)
+    if not lic or not machine_id:
+        raise HTTPException(status_code=400, detail="No licence or computer given")
+    nxt = _next_self_move(lic)
+    if nxt:
+        raise HTTPException(status_code=429, detail=f"You can move your licence again after {nxt[:10]}")
+    await _move_license(lic, machine_id, {"last_self_move_at": datetime.now(timezone.utc).isoformat()})
+    logging.info(f"User {user.email} moved licence {lic['license_key']} to {machine_id}")
+    return {"success": True}
 
 @api_router.post("/license/activate")
 async def activate_license(data: LicenseActivateRequest):
@@ -3022,6 +3086,12 @@ async def admin_move_license(request: Request, session_token: Optional[str] = Co
     lic = await db.license_keys.find_one({"license_key": key}, {"_id": 0, "activated_machine_id": 1, "is_active": 1})
     if not lic:
         raise HTTPException(status_code=404, detail="License key not found")
+    old = await _move_license(lic | {"license_key": key}, machine_id)
+    return {"success": True, "message": f"Licence {key} moved to the new computer", "retired": old}
+
+
+async def _move_license(lic: dict, machine_id: str, extra: Optional[dict] = None) -> Optional[str]:
+    key = lic["license_key"]
     if not lic.get("is_active", True):
         raise HTTPException(status_code=400, detail="This licence is revoked; reactivate it first")
     if not await db.usage_tracking.find_one({"machine_id": machine_id, "license_key": key}, {"_id": 1}):
@@ -3030,12 +3100,11 @@ async def admin_move_license(request: Request, session_token: Optional[str] = Co
     if old == machine_id:
         raise HTTPException(status_code=400, detail="Licence is already registered to this computer")
     now = datetime.now(timezone.utc).isoformat()
-    update = {"$set": {"activated_machine_id": machine_id, "activated_at": now},
-              "$pull": {"retired_machines": {"machine_id": machine_id}}}
-    await db.license_keys.update_one({"license_key": key}, update)
+    await db.license_keys.update_one({"license_key": key}, {"$set": {"activated_machine_id": machine_id, "activated_at": now, **(extra or {})},
+                                                           "$pull": {"retired_machines": {"machine_id": machine_id}}})
     if old:
         await db.license_keys.update_one({"license_key": key}, {"$push": {"retired_machines": {"machine_id": old, "retired_at": now}}})
-    return {"success": True, "message": f"Licence {key} moved to the new computer", "retired": old}
+    return old
 
 
 def _email_ci(email: str) -> dict:

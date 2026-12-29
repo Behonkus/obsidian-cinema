@@ -19,3 +19,4 @@
 
 ## Admin tools test data
 - Re-seed: python3 /app/memory/seed_admin_tools.py (Mia Mover mover@example.com, key TEST-MOVE-0001 registered to MACHINE-OLD-AAAA1111, also used on MACHINE-NEW-BBBB2222; anonymous MACHINE-QUIET-CCCC last seen 120 days ago)
+- Website buyer test session: `test_mover_session_token` (user_mover, mover@example.com, Pro, key TEST-MOVE-0001). Re-seed resets move + 7-day cooldown.

@@ -27,6 +27,7 @@ import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import axios from "axios";
 import { tr, price } from "@/lib/i18n";
+import { MyComputers } from "@/components/account/MyComputers";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -225,6 +226,7 @@ export default function AccountDashboard() {
                         {tr("Activated on a device")}
                       </div>
                     )}
+                    <MyComputers />
                   </>
                 ) : (
                   <p className="text-sm text-muted-foreground">
