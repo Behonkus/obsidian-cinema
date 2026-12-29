@@ -1318,7 +1318,7 @@ const zh = {
   "Priority support": "优先支持",
   "Purple": "紫色",
   "Red": "红色",
-  "Teal": "青色",
+  "Teal": "蓝绿色",
   "This license is already activated on another device. Please deactivate it first or contact support.": "此许可证已在另一台设备上激活。请先停用，或联系支持团队。",
   "This license key has been deactivated. Please contact support.": "此许可证密钥已被停用。请联系支持团队。",
   "This will delete the collection \"{name}\". Movies will not be deleted, only removed from this collection.": "这将删除合集“{name}”。影片不会被删除，只会从此合集中移除。",
@@ -1693,5 +1693,6 @@ const zh = {
   "{n} ms": "{n}毫秒",
   "TV SERIES [one show]": "电视剧",
   "{actors} {inMovies}": "{actors}，{inMovies}",
+  "{n} fps": "{n}帧/秒",
 };
 export default zh;

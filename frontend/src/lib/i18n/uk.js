@@ -1682,7 +1682,7 @@ const uk = {
   "Disco": "Диско",
   "Ice Cream": "Морозиво",
   "Checking…": "Перевірка…",
-  "{mb} MB library.": "{mb} МБ бібліотека.",
+  "{mb} MB library.": "бібліотека {mb} МБ.",
   "Fast [speed grade]": "Швидко",
   "Good [speed grade]": "Добре",
   "Slow [speed grade]": "Повільно",
@@ -1693,5 +1693,6 @@ const uk = {
   "{n} ms": "{n} мс",
   "TV SERIES [one show]": "СЕРІАЛ",
   "{actors} {inMovies}": "{actors} {inMovies}",
+  "{n} fps": "{n} кадр/с",
 };
 export default uk;

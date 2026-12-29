@@ -1693,5 +1693,6 @@ const es = {
   "{n} ms": "{n} ms",
   "TV SERIES [one show]": "SERIE DE TV",
   "{actors} {inMovies}": "{actors} {inMovies}",
+  "{n} fps": "{n} fps",
 };
 export default es;

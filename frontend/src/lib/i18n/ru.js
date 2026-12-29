@@ -1693,5 +1693,6 @@ const ru = {
   "{n} ms": "{n} мс",
   "TV SERIES [one show]": "СЕРИАЛ",
   "{actors} {inMovies}": "{actors} {inMovies}",
+  "{n} fps": "{n} кадр/с",
 };
 export default ru;

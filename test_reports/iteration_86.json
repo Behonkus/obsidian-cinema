@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only retest of the iteration_85 i18n findings, using the same simulated Electron app (window.electronAPI Proxy, free licence, TEST_Movie1-5 in localStorage), across all 12 languages. All 6 requested items pass. (1) Settings > Themes: all 31 swatch titles and the Special labels are translated in all 11 non-English languages (de 'Regenbogen', ru 'Радужный', ja 'レインボー', pl 'Tęcza', zh '彩虹'). The StatusBar quick picker titles are translated too (22 titles per language). (2) Stats > Cast Insights is grammatical: en '(1 actor across 1 movie)' / '(4 actors across 4 movies)'; de '(4 Schauspieler in 4 Filmen)'; ru '(1 актер в 1 фильме)' / '(4 актера в 4 фильмах)'; pl '(1 aktor w 1 filmie)' / '(4 aktorzy w 4 filmach)'; uk '(4 актори у 4 фільмах)'; ja '(4本の映画に出演する4人の俳優)'; zh '(4 位演员，来自4部电影)'. fr, es, it, nl and pt read naturally. (3) Performance check: the busy label is translated in all 12 languages. The summary plurals are right: en '1 title' / '2 titles'; pl '1 tytuł' / '2 tytuły' / '5 tytułów'; ru '1 название' / '2 названия'; fr '1 titre'; it '1 titolo'. Grades: fr 'Rapide', it 'Veloce', ru 'Быстро' (and the 'Slow [speed grade]' key gives Lent, Lento, Медленно). Metric labels are nouns: fr CHARGEMENT/RECHERCHE/TRI/DÉFILEMENT, pl WCZYTYWANIE/WYSZUKIWANIE/SORTOWANIE/PRZEWIJANIE, ru ЗАГРУЗКА/ПОИСК/СОРТИРОВКА/ПРОКРУТКА. Times use the local style: ru/uk '0,0 мс', de/fr/pl '0,0 ms', zh '0.0毫秒'. (4) The TV badge is singular: ru 'СЕРИАЛ · 5 серий', uk 'СЕРІАЛ · 5 серій', pl 'SERIAL · 5 odcinków'. (5) The tour eyebrow keeps the lowercase v: en 'WHAT'S NEW IN v1.8.0', de 'WAS IST NEU IN v1.8.0', ru 'ЧТО НОВОГО В v1.8.0', uk 'ЩО НОВОГО У v1.8.0'; ja/zh are unchanged. (6) Regression: the language picker has 12 options in en, ru and ja. Library, Stats and Settings render in en, ru and ja with no page errors, no error UI and no horizontal overflow. The only console errors are expected 401s from web-auth calls, because there is no web session. A few small wording issues are listed below.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "plurals.js pl '{n} actors'", "issue": "The few form is '{n} aktorzy', so the line reads '(4 aktorzy w 4 filmach)'. The briefing expects '(4 aktorów w 4 filmach)'. For male-person nouns after a digit, the genitive 'aktorów' is the usual count form. Suggest few: '{n} aktorów'. 'one' and 'many' are correct.", "selector": "[data-testid=stats-page] Cast Insights", "priority": "LOW"},
+      {"component": "zh theme names", "issue": "'Cyan' and 'Teal' are both translated as '青色', so the Settings and StatusBar pickers show two swatches with the same hover title. Suggest Teal -> '蓝绿色' (or '水鸭蓝').", "selector": "[data-testid=settings-theme-cyan], [data-testid=settings-theme-teal]", "priority": "LOW"},
+      {"component": "PerformanceCheck summary (zh/uk wording)", "issue": "zh plural '{n}个标题' means 'headings'. The old dictionary used '{n}部影片' / '{n}个条目'; suggest '{n}部影片'. uk '{mb} МБ бібліотека.' is awkward; 'бібліотека {mb} МБ.' matches the ru wording. In zh and ja there is an extra space after '。' before the tip, because JSX joins with a space ('0.0MB媒体库。 一切…').", "selector": "[data-testid=perf-summary]", "priority": "LOW"},
+      {"component": "PerformanceCheck Scroll value", "issue": "'fps' is hardcoded and is not localised (ru/uk would use 'кадр/с' / 'кадр/с', zh '帧/秒'). Optional.", "selector": "[data-testid=perf-scroll]", "priority": "LOW"},
+      {"component": "TV badge pl", "issue": "Shows 'SERIAL'. That is singular and correct. The briefing mentioned 'SERIAL TV'; only change it if you want that exact wording.", "selector": "[data-testid=movie-series-badge]", "priority": "INFO"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Glossary consistency", "issues": ["'Binge Clock' is kept as a brand name in 10 languages, but es translates it as 'Reloj de maratón', and the fr bullet says 'compteur binge'. Choose one approach."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/i18n_fixes_iter86.py", "/app/tests/i18n_fixes_iter85.py"],
+  "action_items": [
+    "Optional: in plurals.js, change pl '{n} actors' few to '{n} aktorów' to match the expected '(4 aktorów w 4 filmach)'.",
+    "Optional: zh 'Teal' -> '蓝绿色' so it is not the same as Cyan '青色'.",
+    "Optional: zh '{n} titles' plural -> '{n}部影片'; uk '{mb} MB library.' -> 'бібліотека {mb} МБ.'; remove the space before tipFor() for zh/ja.",
+    "Optional: localise 'fps' and make 'Binge Clock' consistent in es/fr."
+  ],
+  "critical_code_review_comments": [
+    "The trc() helper works as intended. Context keys ('Slow [speed grade]', 'Load [measurement]', 'TV SERIES [one show]') are picked up, and en falls back to the plain text.",
+    "it.js and ru.js store the measurement labels in uppercase ('CARICAMENTO', 'ЗАГРУЗКА'), while other languages use sentence case. The CSS uppercases them anyway, but the dictionary entries are inconsistent.",
+    "PerformanceCheck fmt() uses Math.round(ms).toLocaleString() for values of 10 ms or more. This follows the app locale through the Number.prototype override, which is fine, but it depends on that global monkey-patch.",
+    "In the plurals 'in {n} movies' and '{n} titles', the pl/ru/uk 'other' forms ('w {n} filmu', 'в {n} фильма', '{n} tytułu') only apply to fractional numbers and are never reached for counts. That is harmless."
+  ],
+  "updated_files": ["/app/tests/i18n_fixes_iter86.py"],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "100% of the requested retest items (6/6); 5 low-priority wording notes"},
+  "seed_data_creation": "None. Library data is TEST_Movie1-5 injected into isolated browser contexts' localStorage. No DB writes, no emails.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: exec(open('/app/tests/i18n_fixes_iter85.py').read(), globals()); exec(open('/app/tests/i18n_fixes_iter86.py').read(), globals()). open85(browser, BASE, lang, n, route='#/settings'|'#/stats'|'#/'). Helpers: themes86(p), sb86(p) (opens [data-testid=statusbar-theme-toggle]), cast86(p), perf86(p), badge86(p) (clicks movie-card-m2), tour86(p) (dispatches the 'obsidian-open-tour' event). Note: at 1920x1080 in uk/zh, the perf-run-btn sits at y≈1048, under the fixed StatusBar, and Playwright's scroll_into_view does not scroll it, so a force click hits the status bar. Use a JS click: document.querySelector('[data-testid=perf-run-btn]').click(). Movie m2 is TV, so the cast line counts n-1 movies. Regenerate the dictionaries with `node /tmp/dump2.mjs <keys>`."
+}

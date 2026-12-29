@@ -1693,5 +1693,6 @@ const ja = {
   "{n} ms": "{n} ms",
   "TV SERIES [one show]": "TVシリーズ",
   "{actors} {inMovies}": "{inMovies}に出演する{actors}",
+  "{n} fps": "{n} fps",
 };
 export default ja;

@@ -2357,7 +2357,7 @@ const plurals = {
   },
   "{n} actors": {
    "one": "{n} aktor",
-   "few": "{n} aktorzy",
+   "few": "{n} aktorów",
    "many": "{n} aktorów",
    "other": "{n} aktora"
   },
@@ -3201,7 +3201,7 @@ const plurals = {
    "other": "已移除{n}项"
   },
   "{n} titles": {
-   "other": "{n}个标题"
+   "other": "{n}部影片"
   },
   "{n} titles · real runtimes": {
    "other": "{n}部影视作品·真实片长"

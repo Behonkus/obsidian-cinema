@@ -1693,5 +1693,6 @@ const pt = {
   "{n} ms": "{n} ms",
   "TV SERIES [one show]": "SÉRIE DE TV",
   "{actors} {inMovies}": "{actors} {inMovies}",
+  "{n} fps": "{n} fps",
 };
 export default pt;

@@ -3,7 +3,7 @@ import { Gauge, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getEffectsPref, LITE_THRESHOLD } from "@/lib/effects";
-import { tr, trc, num1 } from "@/lib/i18n";
+import { tr, trc, num1, currentLanguage } from "@/lib/i18n";
 
 const LIB_KEY = 'obsidian_cinema_local_movies';
 const fmt = (ms) => tr('{n} ms', { n: ms < 10 ? num1(ms) : Math.round(ms).toLocaleString() });
@@ -68,9 +68,9 @@ export const PerformanceCheck = () => {
               <Stat label={trc("Load", "measurement")} value={fmt(r.load)} ms={r.load} fast={150} ok={600} testid="perf-load" />
               <Stat label={trc("Search", "measurement")} value={fmt(r.search)} ms={r.search} fast={16} ok={60} testid="perf-search" />
               <Stat label={trc("Sort", "measurement")} value={fmt(r.sort)} ms={r.sort} fast={50} ok={250} testid="perf-sort" />
-              <Stat label={trc("Scroll", "measurement")} value={`${r.fps} fps`} ms={r.janky > 3 ? 999 : 60 - Math.min(r.fps, 60)} fast={12} ok={25} testid="perf-scroll" />
+              <Stat label={trc("Scroll", "measurement")} value={tr('{n} fps', { n: r.fps })} ms={r.janky > 3 ? 999 : 60 - Math.min(r.fps, 60)} fast={12} ok={25} testid="perf-scroll" />
             </div>
-            <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{tr('{n} titles', { n: r.count })} · {tr('{mb} MB library.', { mb: num1(r.mb) })} {tipFor(r)}</p>
+            <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{tr('{n} titles', { n: r.count })} · {tr('{mb} MB library.', { mb: num1(r.mb) })}{['zh', 'ja'].includes(currentLanguage) ? '' : ' '}{tipFor(r)}</p>
           </>
         )}
         <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={run} disabled={busy} data-testid="perf-run-btn">

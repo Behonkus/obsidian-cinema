@@ -1693,5 +1693,6 @@ const fr = {
   "{n} ms": "{n} ms",
   "TV SERIES [one show]": "SÉRIE TV",
   "{actors} {inMovies}": "{actors} {inMovies}",
+  "{n} fps": "{n} i/s",
 };
 export default fr;

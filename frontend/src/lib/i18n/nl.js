@@ -1693,5 +1693,6 @@ const nl = {
   "{n} ms": "{n} ms",
   "TV SERIES [one show]": "TV-SERIE",
   "{actors} {inMovies}": "{actors} {inMovies}",
+  "{n} fps": "{n} fps",
 };
 export default nl;

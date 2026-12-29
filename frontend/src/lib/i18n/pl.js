@@ -1693,5 +1693,6 @@ const pl = {
   "{n} ms": "{n} ms",
   "TV SERIES [one show]": "SERIAL",
   "{actors} {inMovies}": "{actors} {inMovies}",
+  "{n} fps": "{n} kl./s",
 };
 export default pl;
