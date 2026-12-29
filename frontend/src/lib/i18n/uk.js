@@ -1694,5 +1694,6 @@ const uk = {
   "TV SERIES [one show]": "СЕРІАЛ",
   "{actors} {inMovies}": "{actors} {inMovies}",
   "{n} fps": "{n} кадр/с",
+  "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Меню, деталі фільмів із TMDB, дати та друкований каталог — усе відображається вашою мовою. Змінити мову можна будь-коли за допомогою прапорця у верхній панелі.",
 };
 export default uk;

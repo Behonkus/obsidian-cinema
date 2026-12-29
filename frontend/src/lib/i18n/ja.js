@@ -1694,5 +1694,6 @@ const ja = {
   "TV SERIES [one show]": "TVシリーズ",
   "{actors} {inMovies}": "{inMovies}に出演する{actors}",
   "{n} fps": "{n} fps",
+  "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "メニュー、TMDBの映画詳細情報、日付、印刷用カタログは、すべてお使いの言語で表示されます。言語は上部バーの国旗からいつでも切り替えられます。",
 };
 export default ja;

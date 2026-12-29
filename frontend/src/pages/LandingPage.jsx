@@ -38,6 +38,7 @@ import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { LandingNewFeatures } from "@/components/LandingNewFeatures";
 import { tr, price } from "@/lib/i18n";
 import { LanguagePicker } from "@/components/LanguagePicker";
+import { LanguageShowcase } from "@/components/LanguageShowcase";
 
 const FEATURES = [
   {
@@ -397,6 +398,8 @@ export default function LandingPage() {
       <ScreenshotGallery />
 
       {/* ── How It Works ── */}
+      <LanguageShowcase />
+
       <section className="py-20 md:py-28 px-6 border-t border-border/30">
         <div className="max-w-4xl mx-auto">
           <motion.div

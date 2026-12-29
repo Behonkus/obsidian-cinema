@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import axios from "axios";
 import { tr, price } from "@/lib/i18n";
 import { MyComputers } from "@/components/account/MyComputers";
+import { LanguageShowcase } from "@/components/LanguageShowcase";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -120,6 +121,7 @@ export default function AccountDashboard() {
                 )}
               </div>
             </div>
+            <LanguageShowcase compact />
           </CardContent>
         </Card>
       </motion.div>

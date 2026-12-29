@@ -1694,5 +1694,6 @@ const zh = {
   "TV SERIES [one show]": "电视剧",
   "{actors} {inMovies}": "{actors}，{inMovies}",
   "{n} fps": "{n}帧/秒",
+  "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "菜单、来自TMDB的影片详情、日期以及可打印的目录都会跟随你的语言设置。你可以随时通过顶部栏中的旗帜图标切换语言。",
 };
 export default zh;

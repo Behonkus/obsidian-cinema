@@ -1694,5 +1694,6 @@ const fr = {
   "TV SERIES [one show]": "SÉRIE TV",
   "{actors} {inMovies}": "{actors} {inMovies}",
   "{n} fps": "{n} i/s",
+  "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Les menus, les infos des films issues de TMDB, les dates et le catalogue imprimable suivent votre langue. Changez-la à tout moment depuis le drapeau dans la barre du haut.",
 };
 export default fr;
