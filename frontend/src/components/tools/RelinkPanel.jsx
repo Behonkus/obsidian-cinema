@@ -66,7 +66,12 @@ export function RelinkPanel() {
   const [progress, setProgress] = useState(null);
   const [result, setResult] = useState(null);
   const canRun = !!window.electronAPI?.scanForVideos;
-  const add = (paths) => setTargets((prev) => [...new Set([...prev, ...paths.filter(Boolean)])]);
+  const key = (p) => p.replace(/\//g, "\\").replace(/\\+$/, "").toLowerCase();
+  const add = (paths) => setTargets((prev) => {
+    const out = [...prev];
+    paths.filter(Boolean).forEach((p) => { if (!out.some((o) => key(o) === key(p))) out.push(p); });
+    return out;
+  });
 
   const pickFolders = async () => {
     const r = await window.electronAPI?.openFolderDialog?.({ properties: ["openDirectory", "multiSelections"] });
@@ -81,24 +86,31 @@ export function RelinkPanel() {
 
   const run = async () => {
     setResult(null);
-    const scanned = [], failed = [];
-    for (let i = 0; i < targets.length; i++) {
-      setProgress({ i: i + 1, n: targets.length, folder: targets[i] });
+    // A folder inside another picked folder is already covered by the outer scan
+    const list = targets.filter((t) => !targets.some((o) => o !== t && key(t).startsWith(key(o) + (key(o).endsWith(":") ? "" : "\\")) ));
+    const byPath = new Map(), failed = [];
+    for (let i = 0; i < list.length; i++) {
+      setProgress({ i: i + 1, n: list.length, folder: list[i] });
       try {
-        const found = await window.electronAPI.scanForVideos(targets[i], true);
-        if (found?.length) scanned.push(...found); else failed.push(targets[i]);
-      } catch (e) { failed.push(targets[i]); }
+        const found = await window.electronAPI.scanForVideos(list[i], true);
+        if (found?.length) found.forEach((f) => byPath.set(f.file_path, f)); else failed.push(list[i]);
+      } catch (e) { failed.push(list[i]); }
     }
     setProgress(null);
-    if (!scanned.length) { toast.info(tr("No video files found in that directory.")); return; }
+    const scanned = [...byPath.values()];
+    if (!scanned.length) {
+      setResult({ relinked: 0, newFiles: 0, unchanged: 0, orphaned: 0, files: 0, folders: list.length, failed });
+      toast.info(tr("No video files found in these folders."));
+      return;
+    }
     const existing = JSON.parse(localStorage.getItem(LIB_KEY) || "[]");
     const res = relinkLibrary(existing, scanned);
     const seen = new Set(scanned.map((s) => s.file_path));
-    const orphaned = existing.filter((m) => m.file_path && targets.some((t) => m.file_path.startsWith(t)) && !seen.has(m.file_path) && !res.updatedIds.has(m.id)).length;
+    const orphaned = existing.filter((m) => m.file_path && list.some((t) => m.file_path.startsWith(t)) && !seen.has(m.file_path) && !res.updatedIds.has(m.id)).length;
     localStorage.setItem(LIB_KEY, JSON.stringify(existing));
     window.dispatchEvent(new Event("oc-library-updated"));
     forgetMissing(res.updatedIds);
-    setResult({ ...res, orphaned, files: scanned.length, folders: targets.length, failed });
+    setResult({ ...res, orphaned, files: scanned.length, folders: list.length, failed });
     if (res.relinked > 0) toast.success(tr("{n} titles re-linked, posters and details kept", { n: res.relinked.toLocaleString() }));
     else if (res.newFiles > 0) toast.success(tr("{n} new titles added", { n: res.newFiles.toLocaleString() }));
     else toast.info(tr("All files already matched to existing library entries."));
@@ -143,7 +155,7 @@ export function RelinkPanel() {
 
       {result && (
         <div className="p-2.5 rounded-md bg-secondary border border-border text-xs space-y-1" data-testid="relink-result">
-          <p className="font-medium text-foreground">{tr("Scanned {n} files in {f} folders", { n: result.files.toLocaleString(), f: result.folders })}</p>
+          <p className="font-medium text-foreground">{tr("Files scanned: {n} · Folders: {f}", { n: result.files.toLocaleString(), f: result.folders })}</p>
           {result.relinked > 0 && <p className="text-green-400">{tr("Re-linked:")} {result.relinked.toLocaleString()} {tr("(posters and details kept)")}</p>}
           {result.newFiles > 0 && <p className="text-blue-400">{tr("New files found:")} {result.newFiles.toLocaleString()} {tr("(added to library)")}</p>}
           {result.unchanged > 0 && <p className="text-muted-foreground">{tr("Already correct:")} {result.unchanged.toLocaleString()}</p>}
@@ -152,7 +164,7 @@ export function RelinkPanel() {
         </div>
       )}
       <p className="text-[10px] text-muted-foreground">
-        {tr("Matches by filename or title+year. No files on disk are modified. You can run this for each directory you've moved.")}
+        {tr("Matches by file name or title and year. No files on disk are modified.")}
       </p>
     </div>
   );

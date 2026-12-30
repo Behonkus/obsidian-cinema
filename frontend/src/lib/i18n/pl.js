@@ -1722,5 +1722,7 @@ const pl = {
   "Scan & Re-link": "Skanuj i połącz ponownie",
   "Scanned {n} files in {f} folders": "Przeskanowane pliki: {n}, foldery: {f}",
   "No videos found in:": "Nie znaleziono filmów w:",
+  "Files scanned: {n} · Folders: {f}": "Przeskanowane pliki: {n} · Foldery: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Dopasowuje według nazwy pliku lub tytułu i roku. Żadne pliki na dysku nie są modyfikowane.",
 };
 export default pl;

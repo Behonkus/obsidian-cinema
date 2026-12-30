@@ -1722,5 +1722,7 @@ const de = {
   "Scan & Re-link": "Scannen & neu verknüpfen",
   "Scanned {n} files in {f} folders": "Gescannte Dateien: {n}, Ordner: {f}",
   "No videos found in:": "Keine Videos gefunden in:",
+  "Files scanned: {n} · Folders: {f}": "Gescannte Dateien: {n} · Ordner: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Zuordnung nach Dateinamen oder Titel und Jahr. Es werden keine Dateien auf dem Datenträger verändert.",
 };
 export default de;

@@ -1722,5 +1722,7 @@ const uk = {
   "Scan & Re-link": "Сканувати й повторно зв’язати",
   "Scanned {n} files in {f} folders": "Проскановано файлів: {n}, папок: {f}",
   "No videos found in:": "Відео не знайдено в:",
+  "Files scanned: {n} · Folders: {f}": "Проскановано файлів: {n} · Папок: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Збіги за назвою файлу або за назвою та роком. Файли на диску не змінюються.",
 };
 export default uk;

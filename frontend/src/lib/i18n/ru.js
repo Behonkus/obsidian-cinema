@@ -1722,5 +1722,7 @@ const ru = {
   "Scan & Re-link": "Сканировать и перепривязать",
   "Scanned {n} files in {f} folders": "Просканировано файлов: {n}, папок: {f}",
   "No videos found in:": "Видео не найдены в:",
+  "Files scanned: {n} · Folders: {f}": "Просканировано файлов: {n} · Папок: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Сопоставление выполняется по имени файла или по названию и году. Файлы на диске не изменяются.",
 };
 export default ru;

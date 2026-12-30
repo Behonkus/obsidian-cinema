@@ -1722,5 +1722,7 @@ const ja = {
   "Scan & Re-link": "スキャンして再リンク",
   "Scanned {n} files in {f} folders": "スキャン済みファイル数：{n}、フォルダー数：{f}",
   "No videos found in:": "動画が見つかりませんでした：",
+  "Files scanned: {n} · Folders: {f}": "スキャンしたファイル数：{n}・フォルダー数：{f}",
+  "Matches by file name or title and year. No files on disk are modified.": "ファイル名、またはタイトルと年で照合します。ディスク上のファイルは変更されません。",
 };
 export default ja;

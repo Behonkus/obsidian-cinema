@@ -1722,5 +1722,7 @@ const nl = {
   "Scan & Re-link": "Scannen en opnieuw koppelen",
   "Scanned {n} files in {f} folders": "{n} bestanden gescand in {f} mappen",
   "No videos found in:": "Geen video's gevonden in:",
+  "Files scanned: {n} · Folders: {f}": "Gescande bestanden: {n} · Mappen: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Zoekt overeenkomsten op bestandsnaam of op titel en jaar. Er worden geen bestanden op de schijf gewijzigd.",
 };
 export default nl;

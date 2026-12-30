@@ -1722,5 +1722,7 @@ const es = {
   "Scan & Re-link": "Analizar y revincular",
   "Scanned {n} files in {f} folders": "Archivos analizados: {n}, carpetas: {f}",
   "No videos found in:": "No se han encontrado vídeos en:",
+  "Files scanned: {n} · Folders: {f}": "Archivos analizados: {n} · Carpetas: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Las coincidencias se buscan por nombre de archivo o por título y año. No se modifica ningún archivo del disco.",
 };
 export default es;

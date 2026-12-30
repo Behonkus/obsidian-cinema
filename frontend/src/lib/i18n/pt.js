@@ -1722,5 +1722,7 @@ const pt = {
   "Scan & Re-link": "Verificar e revincular",
   "Scanned {n} files in {f} folders": "Arquivos verificados: {n}, pastas: {f}",
   "No videos found in:": "Nenhum vídeo encontrado em:",
+  "Files scanned: {n} · Folders: {f}": "Arquivos verificados: {n} · Pastas: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Faz a correspondência por nome de arquivo ou por título e ano. Nenhum arquivo em disco é modificado.",
 };
 export default pt;

@@ -1722,5 +1722,7 @@ const zh = {
   "Scan & Re-link": "扫描并重新关联",
   "Scanned {n} files in {f} folders": "已扫描{f}个文件夹中的{n}个文件",
   "No videos found in:": "未在以下位置找到视频：",
+  "Files scanned: {n} · Folders: {f}": "已扫描文件：{n}·文件夹：{f}",
+  "Matches by file name or title and year. No files on disk are modified.": "按文件名或标题和年份匹配。不会修改磁盘上的任何文件。",
 };
 export default zh;

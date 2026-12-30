@@ -1722,5 +1722,7 @@ const it = {
   "Scan & Re-link": "Scansiona e ricollega",
   "Scanned {n} files in {f} folders": "Scansionati {n} file in {f} cartelle",
   "No videos found in:": "Nessun video trovato in:",
+  "Files scanned: {n} · Folders: {f}": "File analizzati: {n} · Cartelle: {f}",
+  "Matches by file name or title and year. No files on disk are modified.": "Le corrispondenze si basano sul nome del file o su titolo e anno. Nessun file sul disco viene modificato.",
 };
 export default it;
