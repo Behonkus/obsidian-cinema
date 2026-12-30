@@ -1729,5 +1729,8 @@ const zh = {
   "Show waiting titles": "显示等待中的条目",
   "at least 10 films": "至少10部影片",
   "at least 20 films": "至少20部影片",
+  "at least {films}": "至少{films}",
+  "Minimum films to be ranked": "上榜所需的最少影片数",
+  "No one has that many films in your library yet. Try a lower number.": "你的媒体库中还没有人的影片数达到这么多。请尝试较小的数字。",
 };
 export default zh;

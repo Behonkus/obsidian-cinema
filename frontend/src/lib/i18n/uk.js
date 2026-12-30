@@ -1729,5 +1729,8 @@ const uk = {
   "Show waiting titles": "Показати назви, що очікують",
   "at least 10 films": "щонайменше 10 фільмів",
   "at least 20 films": "щонайменше 20 фільмів",
+  "at least {films}": "щонайменше {films}",
+  "Minimum films to be ranked": "Мінімальна кількість фільмів для потрапляння до рейтингу",
+  "No one has that many films in your library yet. Try a lower number.": "У вашій бібліотеці ще ніхто не має стільки фільмів. Спробуйте менше число.",
 };
 export default uk;

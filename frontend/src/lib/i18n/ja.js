@@ -1729,5 +1729,8 @@ const ja = {
   "Show waiting titles": "待機中のタイトルを表示",
   "at least 10 films": "10本以上の作品",
   "at least 20 films": "20本以上の作品",
+  "at least {films}": "{films}以上",
+  "Minimum films to be ranked": "ランキングに含める最小作品数",
+  "No one has that many films in your library yet. Try a lower number.": "ライブラリ内にその作品数に達している人物はまだいません。数を減らしてお試しください。",
 };
 export default ja;

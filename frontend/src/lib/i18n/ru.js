@@ -1729,5 +1729,8 @@ const ru = {
   "Show waiting titles": "Показать ожидающие позиции",
   "at least 10 films": "не менее 10 фильмов",
   "at least 20 films": "не менее 20 фильмов",
+  "at least {films}": "минимум {films}",
+  "Minimum films to be ranked": "Минимальное количество фильмов для включения в рейтинг",
+  "No one has that many films in your library yet. Try a lower number.": "В вашей библиотеке пока ни у кого нет столько фильмов. Попробуйте указать меньшее число.",
 };
 export default ru;

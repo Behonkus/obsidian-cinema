@@ -1729,5 +1729,8 @@ const es = {
   "Show waiting titles": "Mostrar títulos en espera",
   "at least 10 films": "al menos 10 películas",
   "at least 20 films": "al menos 20 películas",
+  "at least {films}": "al menos {films}",
+  "Minimum films to be ranked": "Mínimo de películas para entrar en el ranking",
+  "No one has that many films in your library yet. Try a lower number.": "Todavía nadie tiene tantas películas en tu biblioteca. Prueba con un número menor.",
 };
 export default es;

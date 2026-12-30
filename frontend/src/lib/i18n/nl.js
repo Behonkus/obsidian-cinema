@@ -1729,5 +1729,8 @@ const nl = {
   "Show waiting titles": "Wachtende titels tonen",
   "at least 10 films": "minimaal 10 films",
   "at least 20 films": "minimaal 20 films",
+  "at least {films}": "minimaal {films}",
+  "Minimum films to be ranked": "Minimumaantal films om in de ranglijst te komen",
+  "No one has that many films in your library yet. Try a lower number.": "Nog niemand heeft zoveel films in je bibliotheek. Probeer een lager aantal.",
 };
 export default nl;

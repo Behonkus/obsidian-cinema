@@ -3,6 +3,7 @@ import { TypeStats, totalLibraryMinutes } from "@/components/TypeStats";
 import { normalizeLibraryGenres } from "@/lib/tmdbMatcher";
 import { readLibrary } from "@/lib/libraryStore";
 import { DirectorInsights } from "@/components/DirectorInsights";
+import { MinFilmsPicker, useMinFilms } from "@/components/stats/MinFilmsPicker";
 import { InsightsLocked, isOverFreeLimit } from "@/components/InsightsLocked";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
 import { isFilmCard, isActingCredit, computeDirectorStats } from "@/lib/peopleStats";
@@ -378,6 +379,7 @@ function MostAppearingActors({ actors, onPick }) {
           <Users className="w-4 h-4 text-blue-400" />
           <span className="text-sm font-medium">{tr("Most Appearing Actors")}</span>
         </div>
+        {actors.length === 0 && <p className="text-xs text-muted-foreground py-2" data-testid="rated-actors-empty">{tr("No one has that many films in your library yet. Try a lower number.")}</p>}
         <div className="space-y-1.5">
         {actors.map(function(actor, i) {
           return (
@@ -399,15 +401,17 @@ function MostAppearingActors({ actors, onPick }) {
   );
 }
 
-function TopRatedActors({ actors, onPick }) {
-  if (!actors || actors.length === 0) return null;
+function TopRatedActors({ actors: all, onPick }) {
+  const [minFilms, setMinFilms] = useMinFilms('oc_min_actor_films', 20);
+  if (!all || all.length === 0) return null;
+  const actors = all.filter(a => a.movieCount >= minFilms).slice(0, 10);
   return (
     <Card>
       <CardContent className="p-4">
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Star className="w-4 h-4 text-amber-400" />
           <span className="text-sm font-medium">{tr("Top-Rated Actors")}</span>
-          <span className="text-[11px] text-muted-foreground/70 ml-auto" data-testid="rated-actors-min">{tr("at least 20 films")}</span>
+          <MinFilmsPicker value={minFilms} onChange={setMinFilms} testId="rated-actors-min" />
         </div>
         <div className="space-y-1.5">
         {actors.map(function(actor, i) {
@@ -651,16 +655,16 @@ function computeStats(movies, directories, trashedMovies) {
   for (i = 0; i < Math.min(actorKeys.length, 10); i++) {
     topActors.push({ name: actorKeys[i], count: actorAppearances[actorKeys[i]], photo: actorPhotos[actorKeys[i]] || null });
   }
-  // Top-rated actors (in at least 20 films, sorted by avg rating)
+  // Top-rated actors (3+ films, best first; the chosen minimum is applied when shown)
   var ratedActors = [];
   for (i = 0; i < actorKeys.length; i++) {
     var ar = actorRatings[actorKeys[i]];
-    if (ar && actorAppearances[actorKeys[i]] >= 20) {
+    if (ar && actorAppearances[actorKeys[i]] >= 3) {
       ratedActors.push({ name: actorKeys[i], avgRating: ar.sum / ar.count, movieCount: actorAppearances[actorKeys[i]], photo: actorPhotos[actorKeys[i]] || null });
     }
   }
   ratedActors.sort(function(a, b) { return b.avgRating - a.avgRating; });
-  var topRatedActors = ratedActors.slice(0, 10);
+  var topRatedActors = ratedActors;
   // Genre chameleon (most genres, min 2 movies)
   var chameleonActors = [];
   for (i = 0; i < actorKeys.length; i++) {
