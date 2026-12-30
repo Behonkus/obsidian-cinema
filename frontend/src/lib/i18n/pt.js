@@ -1697,5 +1697,18 @@ const pt = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Menus, detalhes dos filmes do TMDB, datas e o catálogo para impressão seguem o seu idioma. Troque quando quiser pela bandeira na barra superior.",
   "Removed {f} folders and {n} titles": "{f} pastas e {n} títulos removidos",
   "Removed directory and {n} titles": "Pasta e {n} títulos removidos",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Encontra títulos que aparecem mais de uma vez, para você mesclar ou remover os extras. Os arquivos no disco nunca são alterados.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Mantenha a biblioteca em sincronia com suas pastas conforme arquivos são adicionados ou removidos, e escolha se a inicialização deve aguardar o app se estabilizar.",
+  "List cards whose file can't be found": "Listar cards cujo arquivo não foi encontrado",
+  "Find titles that appear more than once": "Encontrar títulos que aparecem mais de uma vez",
+  "Keep the library in step with your folders, with Quiet start": "Mantenha a biblioteca em sincronia com suas pastas, com Início silencioso",
+  "Point cards at files you moved or renamed, keeping their posters": "Aponte os cards para arquivos que você moveu ou renomeou, mantendo os pôsteres",
+  "Save your library to a file or restore an automatic backup": "Salve sua biblioteca em um arquivo ou restaure um backup automático",
+  "(posters and details kept)": "(pôsteres e detalhes mantidos)",
+  "(added to library)": "(adicionados à biblioteca)",
+  "Scanned {n} files in {folder}": "Arquivos verificados em {folder}: {n}",
+  "{n} titles re-linked, posters and details kept": "Títulos revinculados, com pôsteres e detalhes mantidos: {n}",
+  "{n} new titles added": "Novos títulos adicionados: {n}",
+  "Unknown error": "Erro desconhecido",
 };
 export default pt;

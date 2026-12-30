@@ -1697,5 +1697,18 @@ const it = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "I menu, i dettagli dei film da TMDB, le date e il catalogo stampabile seguono tutti la tua lingua. Puoi cambiarla in qualsiasi momento dalla bandiera nella barra in alto.",
   "Removed {f} folders and {n} titles": "Rimosse {f} cartelle e {n} titoli",
   "Removed directory and {n} titles": "Rimossa la cartella e {n} titoli",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Trova i titoli che compaiono più di una volta, così puoi unire o rimuovere quelli in più. I file sul disco non vengono mai toccati.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Mantieni la libreria allineata alle tue cartelle quando i file vengono aggiunti o rimossi e scegli se l'avvio deve attendere che l'app si sia stabilizzata.",
+  "List cards whose file can't be found": "Elenca le schede il cui file non è stato trovato",
+  "Find titles that appear more than once": "Trova i titoli che compaiono più di una volta",
+  "Keep the library in step with your folders, with Quiet start": "Mantieni la libreria allineata alle tue cartelle, con Avvio silenzioso",
+  "Point cards at files you moved or renamed, keeping their posters": "Ricollega le schede ai file che hai spostato o rinominato, mantenendo i poster",
+  "Save your library to a file or restore an automatic backup": "Salva la libreria in un file o ripristina un backup automatico",
+  "(posters and details kept)": "(poster e dettagli mantenuti)",
+  "(added to library)": "(aggiunti alla libreria)",
+  "Scanned {n} files in {folder}": "File analizzati in {folder}: {n}",
+  "{n} titles re-linked, posters and details kept": "Titoli ricollegati: {n}. Poster e dettagli mantenuti",
+  "{n} new titles added": "Nuovi titoli aggiunti: {n}",
+  "Unknown error": "Errore sconosciuto",
 };
 export default it;

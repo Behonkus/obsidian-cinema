@@ -1697,5 +1697,18 @@ const ja = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "メニュー、TMDBの映画詳細情報、日付、印刷用カタログは、すべてお使いの言語で表示されます。言語は上部バーの国旗からいつでも切り替えられます。",
   "Removed {f} folders and {n} titles": "{f}件のフォルダーと{n}件のタイトルを削除しました",
   "Removed directory and {n} titles": "フォルダーと{n}件のタイトルを削除しました",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "重複している作品を見つけて、統合または余分な分の削除ができます。ディスク上のファイルには一切変更を加えません。",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "ファイルの追加や削除に合わせて、ライブラリをフォルダーの内容と同期した状態に保ちます。アプリが安定するまで起動を待機するかどうかも選べます。",
+  "List cards whose file can't be found": "ファイルが見つからないカードを一覧表示",
+  "Find titles that appear more than once": "重複している作品を検索",
+  "Keep the library in step with your folders, with Quiet start": "ライブラリをフォルダーと同期（静かな起動に対応）",
+  "Point cards at files you moved or renamed, keeping their posters": "移動・名前変更したファイルにカードを再リンク（ポスターはそのまま保持）",
+  "Save your library to a file or restore an automatic backup": "ライブラリをファイルに保存、または自動バックアップから復元",
+  "(posters and details kept)": "（ポスターと詳細は保持されます）",
+  "(added to library)": "（ライブラリに追加済み）",
+  "Scanned {n} files in {folder}": "{folder}内の{n}個のファイルをスキャンしました",
+  "{n} titles re-linked, posters and details kept": "再リンクした作品：{n}件（ポスターと詳細は保持）",
+  "{n} new titles added": "追加された新規作品：{n}件",
+  "Unknown error": "不明なエラー",
 };
 export default ja;

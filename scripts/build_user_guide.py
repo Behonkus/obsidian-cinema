@@ -336,7 +336,7 @@ h1("Keeping your library up to date")
 box("<b>The easy way:</b> just copy new films or episodes into a folder you\u2019ve already added. Obsidian Cinema checks your "
     "folders each time it opens and picks up new files the moment you drop them in \u2014 no need to add the folder again. "
     "Name files like <b>Movie Title (2019).mkv</b> or <b>Show Name S01E02.mkv</b> for the best matches. "
-    "You can switch this off in <b>Settings \u203a Library Management \u203a Update library automatically</b>.", "tip")
+    "You can switch this off in <b>Tools \u203a Update library automatically</b> in the Library.", "tip")
 p("How automatic updating stays out of your way:")
 bullets(["<b>At start-up</b> the check waits until you stop clicking, typing or scrolling for a few seconds (and runs within 2 minutes regardless). It runs in the background, so the window keeps responding even on very large libraries.",
          "<b>Quiet start</b> (under Update library automatically) waits a full minute after opening before checking, so the app is ready instantly.",
@@ -407,12 +407,15 @@ table([["Section", "What you can change"],
        ["TMDB API Key", "Add or replace your key."],
        ["Appearance", "Accent colour theme (Crimson, Ocean Blue, Emerald and more) and poster size (S / M / L)."],
        ["Library Visual Effects", "Auto (lighter effects above 3,000 titles), Full or Lite; Poster glow and Glow colour; New Arrivals shelf; Movie card size (Compact / Comfortable); Card opening style (Flip, Zoom-pop, Slide-up), when it plays and its speed."],
-       ["Library Management", "Update library automatically and Quiet start, backups, restore, Recently Deleted, poster cache and library maintenance."],
+       ["Library Management", "Backups and restore, Recently Deleted, collections, cast and genre data, poster cache and resetting the library."],
        ["How fast is my library?", "<b>Run speed check</b>: a two-second test of how quickly your library loads, searches, sorts and scrolls on this PC, with a tip if anything could be smoother."],
-       ["Duplicate Detection", "Find files that appear more than once."],
        ["License", "Activate or check your Pro license."],
        ["App Updates", "Check for and install updates."],
        ["About", "Open the User Guide, contact support, and see everything the app can do."]], [52, 118])
+
+box("<b>Maintenance tools now live in the Library's Tools menu</b>, each on its own page: <b>Duplicate Detection</b>, "
+  "<b>Update library automatically</b> (with Quiet start) and <b>Re-link Moved Files</b> under Library, <b>Find cards with missing files</b> "
+  "under Needs your attention, and <b>Backup & Restore</b>, which is also still in Settings. <b>Back to Library</b> at the top of each page returns you.", "tip")
 
 h2("Moved files and missing files")
 p("<b>A whole folder moved (for example K:\\V to L:\\V)</b>")
@@ -420,9 +423,9 @@ steps(["In the Library open <b>Manage Folders</b> and click the pencil next to t
        "Click <b>Browse\u2026</b> and pick the folder's new location, or type the full path including the drive letter.",
        "The window shows an example of the new path and checks a few files really are there. Click <b>Update Path</b>; every card keeps its poster, rating and favourite."])
 p("<b>Files moved around or renamed</b>")
-p("Use <b>Settings \u203a Library Management \u203a Re-link Moved Files</b> when files were moved or renamed outside the app and their cards no longer play. Pick the folder where the files are now; each file is matched to its old card by file name, or by title and year, and keeps all its details. Files without a card are added as new cards.")
+p("Use <b>Tools \u203a Re-link Moved Files</b> in the Library when files were moved or renamed outside the app and their cards no longer play. Pick the folder where the files are now; each file is matched to its old card by file name, or by title and year, and keeps all its details. Files without a card are added as new cards.")
 p("<b>Find cards with missing files</b>")
-p("<b>Settings \u203a Duplicate Detection \u203a Check all files</b> looks at every card and lists those whose file can\u2019t be found, marked <b>File missing</b> or <b>Broken path</b> (a path with no drive letter). Cards on drives that aren\u2019t plugged in are not counted. Remove them one by one or all at once; they go to Recently Deleted for 30 days. If you moved the files instead, re-link them so the cards keep their details.")
+p("<b>Tools \u203a Find cards with missing files \u203a Check all files</b> looks at every card and lists those whose file can\u2019t be found, marked <b>File missing</b> or <b>Broken path</b> (a path with no drive letter). Cards on drives that aren\u2019t plugged in are not counted. Remove them one by one or all at once; they go to Recently Deleted for 30 days. If you moved the files instead, re-link them so the cards keep their details.")
 
 h1("Backups and restoring")
 p("Your library (titles, matches, favourites and collections) is saved on your PC. Make a backup regularly, and always "
@@ -430,10 +433,10 @@ p("Your library (titles, matches, favourites and collections) is saved on your P
 h2("Automatic backups")
 bullets(["Once a day, shortly after the app starts and while you're not busy, Obsidian Cinema saves a copy of your library inside the app. An empty library is never backed up.",
          "The <b>last 5 copies</b> are kept, plus your biggest one, so a few bad days can never push out a good backup.",
-         "<b>Backup Now</b> in <b>Settings \u203a Library Management</b> adds another copy at any time.",
+         "<b>Backup Now</b> in <b>Tools \u203a Backup & Restore</b> (also in <b>Settings \u203a Library Management</b>) adds another copy at any time.",
          "To go back, click <b>Restore</b> next to any copy (shown as Today, Yesterday or a date, with its movie count). Your current library is saved as a backup first, so a restore can be undone."])
 h2("Backup files you keep yourself")
-steps(["Open <b>Settings \u203a Library Management</b> and click <b>Export to File</b>. The backup is saved to your Downloads folder as "
+steps(["Open <b>Tools \u203a Backup & Restore</b> (or <b>Settings \u203a Library Management</b>) and click <b>Export to File</b>. The backup is saved to your Downloads folder as "
        "<font face='Mono'>obsidian-cinema-backup-YYYY-MM-DD.json</font>. Copy it somewhere safe, such as a USB stick or cloud folder.",
        "To restore, click <b>Import from File</b>, pick the backup file, review what it contains and confirm."])
 p("Titles removed from the library go to <b>Recently Deleted</b> and can be restored for 30 days. Your video files on disk are "

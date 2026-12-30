@@ -1697,5 +1697,18 @@ const ru = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Меню, сведения о фильмах из TMDB, даты и печатный каталог отображаются на выбранном вами языке. Переключить язык можно в любой момент с помощью флага в верхней панели.",
   "Removed {f} folders and {n} titles": "Удалено папок: {f}, позиций: {n}",
   "Removed directory and {n} titles": "Папка удалена, удалено позиций: {n}",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Находит позиции, которые встречаются более одного раза, чтобы вы могли объединить или удалить лишние. Файлы на диске не затрагиваются.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Синхронизируйте библиотеку с папками при добавлении и удалении файлов и выберите, ждать ли при запуске, пока приложение завершит фоновые операции.",
+  "List cards whose file can't be found": "Показать карточки, файлы которых не найдены",
+  "Find titles that appear more than once": "Найти позиции, которые встречаются более одного раза",
+  "Keep the library in step with your folders, with Quiet start": "Синхронизация библиотеки с папками с «Тихим запуском»",
+  "Point cards at files you moved or renamed, keeping their posters": "Привязать карточки к перемещенным или переименованным файлам с сохранением постеров",
+  "Save your library to a file or restore an automatic backup": "Сохраните библиотеку в файл или восстановите автоматическую резервную копию",
+  "(posters and details kept)": "(постеры и данные сохранены)",
+  "(added to library)": "(добавлены в библиотеку)",
+  "Scanned {n} files in {folder}": "В папке {folder} просканировано файлов: {n}",
+  "{n} titles re-linked, posters and details kept": "Перепривязано позиций: {n}, постеры и данные сохранены",
+  "{n} new titles added": "Добавлено новых позиций: {n}",
+  "Unknown error": "Неизвестная ошибка",
 };
 export default ru;

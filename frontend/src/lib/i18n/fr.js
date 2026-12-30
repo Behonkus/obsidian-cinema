@@ -1697,5 +1697,18 @@ const fr = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Les menus, les infos des films issues de TMDB, les dates et le catalogue imprimable suivent votre langue. Changez-la à tout moment depuis le drapeau dans la barre du haut.",
   "Removed {f} folders and {n} titles": "{f} dossiers et {n} titres supprimés",
   "Removed directory and {n} titles": "Dossier et {n} titres supprimés",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Trouve les titres présents plusieurs fois, pour que vous puissiez fusionner ou supprimer les doublons. Les fichiers sur le disque ne sont jamais modifiés.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Gardez la bibliothèque synchronisée avec vos dossiers lorsque des fichiers sont ajoutés ou supprimés, et choisissez si le démarrage attend que l'application soit stabilisée.",
+  "List cards whose file can't be found": "Lister les cartes dont le fichier est introuvable",
+  "Find titles that appear more than once": "Trouver les titres présents plusieurs fois",
+  "Keep the library in step with your folders, with Quiet start": "Gardez la bibliothèque synchronisée avec vos dossiers, avec Démarrage silencieux",
+  "Point cards at files you moved or renamed, keeping their posters": "Faites pointer les cartes vers des fichiers déplacés ou renommés, en conservant leurs affiches",
+  "Save your library to a file or restore an automatic backup": "Enregistrez votre bibliothèque dans un fichier ou restaurez une sauvegarde automatique",
+  "(posters and details kept)": "(affiches et détails conservés)",
+  "(added to library)": "(ajoutés à la bibliothèque)",
+  "Scanned {n} files in {folder}": "Fichiers analysés dans {folder} : {n}",
+  "{n} titles re-linked, posters and details kept": "Titres reconnectés : {n}, affiches et détails conservés",
+  "{n} new titles added": "Nouveaux titres ajoutés : {n}",
+  "Unknown error": "Erreur inconnue",
 };
 export default fr;

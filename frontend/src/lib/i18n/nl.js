@@ -1697,5 +1697,18 @@ const nl = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Menu's, filmdetails van TMDB, datums en de afdrukbare catalogus worden allemaal in je taal weergegeven. Je kunt op elk moment wisselen via de vlag in de bovenbalk.",
   "Removed {f} folders and {n} titles": "{f} mappen en {n} titels verwijderd",
   "Removed directory and {n} titles": "Map en {n} titels verwijderd",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Zoekt titels die meer dan eens voorkomen, zodat je de extra exemplaren kunt samenvoegen of verwijderen. Bestanden op je schijf blijven altijd ongemoeid.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Houd de bibliotheek synchroon met je mappen wanneer bestanden worden toegevoegd of verwijderd, en kies of het opstarten wacht tot de app tot rust is gekomen.",
+  "List cards whose file can't be found": "Kaarten tonen waarvan het bestand niet wordt gevonden",
+  "Find titles that appear more than once": "Titels zoeken die meer dan eens voorkomen",
+  "Keep the library in step with your folders, with Quiet start": "Houd de bibliotheek synchroon met je mappen, met Rustige start",
+  "Point cards at files you moved or renamed, keeping their posters": "Koppel kaarten aan verplaatste of hernoemde bestanden en behoud hun posters",
+  "Save your library to a file or restore an automatic backup": "Sla je bibliotheek op in een bestand of herstel een automatische back-up",
+  "(posters and details kept)": "(posters en details behouden)",
+  "(added to library)": "(toegevoegd aan de bibliotheek)",
+  "Scanned {n} files in {folder}": "{n} bestanden gescand in {folder}",
+  "{n} titles re-linked, posters and details kept": "Opnieuw gekoppelde titels: {n} (posters en details behouden)",
+  "{n} new titles added": "Nieuwe titels toegevoegd: {n}",
+  "Unknown error": "Onbekende fout",
 };
 export default nl;

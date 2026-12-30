@@ -1697,5 +1697,18 @@ const uk = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Меню, деталі фільмів із TMDB, дати та друкований каталог — усе відображається вашою мовою. Змінити мову можна будь-коли за допомогою прапорця у верхній панелі.",
   "Removed {f} folders and {n} titles": "Видалено папок: {f}, назв: {n}",
   "Removed directory and {n} titles": "Видалено папку, назв: {n}",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Знаходить назви, що повторюються, щоб ви могли об’єднати їх або видалити зайві. Файли на диску не змінюються.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Синхронізує бібліотеку з вашими папками, коли файли додаються чи видаляються, і дає змогу вибрати, чи чекатиме запуск, доки застосунок не завершить підготовку.",
+  "List cards whose file can't be found": "Показати картки, файли яких не знайдено",
+  "Find titles that appear more than once": "Знайти назви, що повторюються",
+  "Keep the library in step with your folders, with Quiet start": "Синхронізувати бібліотеку з папками, з опцією «Тихий запуск»",
+  "Point cards at files you moved or renamed, keeping their posters": "Прив’язати картки до переміщених чи перейменованих файлів зі збереженням постерів",
+  "Save your library to a file or restore an automatic backup": "Зберегти бібліотеку у файл або відновити автоматичну резервну копію",
+  "(posters and details kept)": "(постери та дані збережено)",
+  "(added to library)": "(додано до бібліотеки)",
+  "Scanned {n} files in {folder}": "У папці {folder} проскановано файлів: {n}",
+  "{n} titles re-linked, posters and details kept": "Повторно прив’язано назв: {n}, постери та дані збережено",
+  "{n} new titles added": "Додано нових назв: {n}",
+  "Unknown error": "Невідома помилка",
 };
 export default uk;

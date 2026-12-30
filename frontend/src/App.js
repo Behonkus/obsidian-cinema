@@ -19,6 +19,7 @@ import HomePage from "@/pages/HomePage";
 const AccountDashboard = lazy(() => import("@/pages/AccountDashboard"));
 const DirectoriesPage = lazy(() => import("@/pages/DirectoriesPage"));
 const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
+const ToolPage = lazy(() => import("@/pages/ToolPage"));
 const CollectionsPage = lazy(() => import("@/pages/CollectionsPage"));
 import LoginPage from "@/pages/LoginPage";
 import AuthCallback from "@/pages/AuthCallback";
@@ -155,6 +156,7 @@ function AppRouter() {
         <Route path="directories" element={desktopMode ? <LocalLibraryPage /> : <AccountDashboard />} />
         <Route path="collections" element={desktopMode ? <CollectionsPage /> : <AccountDashboard />} />
         <Route path="settings" element={<SettingsPage />} />
+        <Route path="tools/:tool" element={desktopMode ? <ToolPage /> : <AccountDashboard />} />
         <Route path="admin" element={<AdminPage />} />
       </Route>
       <Route

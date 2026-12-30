@@ -1697,5 +1697,18 @@ const de = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Menüs, Filmdetails von TMDB, Datumsangaben und der druckbare Katalog richten sich nach deiner Sprache. Du kannst jederzeit über die Flagge in der oberen Leiste wechseln.",
   "Removed {f} folders and {n} titles": "{f} Ordner und {n} Titel entfernt",
   "Removed directory and {n} titles": "Ordner und {n} Titel entfernt",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Findet Titel, die mehrfach vorkommen, damit du die überzähligen zusammenführen oder entfernen kannst. Dateien auf dem Datenträger bleiben unberührt.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Halte die Bibliothek mit deinen Ordnern synchron, wenn Dateien hinzugefügt oder entfernt werden, und lege fest, ob der Start wartet, bis die App vollständig bereit ist.",
+  "List cards whose file can't be found": "Karten auflisten, deren Datei nicht gefunden wird",
+  "Find titles that appear more than once": "Titel finden, die mehrfach vorkommen",
+  "Keep the library in step with your folders, with Quiet start": "Bibliothek mit deinen Ordnern synchron halten, mit „Ruhiger Start“",
+  "Point cards at files you moved or renamed, keeping their posters": "Karten auf verschobene oder umbenannte Dateien verweisen, Poster bleiben erhalten",
+  "Save your library to a file or restore an automatic backup": "Bibliothek in einer Datei sichern oder ein automatisches Backup wiederherstellen",
+  "(posters and details kept)": "(Poster und Details bleiben erhalten)",
+  "(added to library)": "(zur Bibliothek hinzugefügt)",
+  "Scanned {n} files in {folder}": "{n} Dateien in {folder} durchsucht",
+  "{n} titles re-linked, posters and details kept": "Neu verknüpfte Titel: {n} – Poster und Details bleiben erhalten",
+  "{n} new titles added": "Neu hinzugefügte Titel: {n}",
+  "Unknown error": "Unbekannter Fehler",
 };
 export default de;

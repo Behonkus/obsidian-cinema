@@ -1697,5 +1697,18 @@ const zh = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "菜单、来自TMDB的影片详情、日期以及可打印的目录都会跟随你的语言设置。你可以随时通过顶部栏中的旗帜图标切换语言。",
   "Removed {f} folders and {n} titles": "已移除{f}个文件夹和{n}个条目",
   "Removed directory and {n} titles": "已移除文件夹及{n}个条目",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "查找重复出现的条目，方便你合并或移除多余项。磁盘上的文件不会受到任何影响。",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "在文件增删时让媒体库与你的文件夹保持同步，并可选择启动时是否等待应用就绪。",
+  "List cards whose file can't be found": "列出找不到文件的卡片",
+  "Find titles that appear more than once": "查找重复出现的条目",
+  "Keep the library in step with your folders, with Quiet start": "让媒体库与文件夹保持同步，支持静默启动",
+  "Point cards at files you moved or renamed, keeping their posters": "将卡片指向你移动或重命名过的文件，并保留海报",
+  "Save your library to a file or restore an automatic backup": "将媒体库保存到文件，或恢复自动备份",
+  "(posters and details kept)": "（已保留海报和详细信息）",
+  "(added to library)": "（已添加到媒体库）",
+  "Scanned {n} files in {folder}": "已在{folder}中扫描{n}个文件",
+  "{n} titles re-linked, posters and details kept": "已重新关联条目：{n}，海报和详细信息已保留",
+  "{n} new titles added": "已添加新条目：{n}",
+  "Unknown error": "未知错误",
 };
 export default zh;

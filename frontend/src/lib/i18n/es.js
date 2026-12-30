@@ -1697,5 +1697,18 @@ const es = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Los menús, los detalles de las películas de TMDB, las fechas y el catálogo imprimible se adaptan a tu idioma. Cámbialo cuando quieras desde la bandera de la barra superior.",
   "Removed {f} folders and {n} titles": "Se han eliminado {f} carpetas y {n} títulos",
   "Removed directory and {n} titles": "Se han eliminado la carpeta y {n} títulos",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Busca títulos que aparecen más de una vez para que puedas fusionar o eliminar los sobrantes. Los archivos del disco nunca se tocan.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Mantén la biblioteca sincronizada con tus carpetas cuando se añaden o eliminan archivos, y elige si el inicio espera a que la aplicación se estabilice.",
+  "List cards whose file can't be found": "Muestra las tarjetas cuyo archivo no se encuentra",
+  "Find titles that appear more than once": "Busca títulos que aparecen más de una vez",
+  "Keep the library in step with your folders, with Quiet start": "Mantén la biblioteca al día con tus carpetas, con Inicio silencioso",
+  "Point cards at files you moved or renamed, keeping their posters": "Vincula las tarjetas a archivos que has movido o renombrado, conservando sus pósteres",
+  "Save your library to a file or restore an automatic backup": "Guarda tu biblioteca en un archivo o restaura una copia de seguridad automática",
+  "(posters and details kept)": "(pósteres y detalles conservados)",
+  "(added to library)": "(añadidos a la biblioteca)",
+  "Scanned {n} files in {folder}": "Archivos analizados en {folder}: {n}",
+  "{n} titles re-linked, posters and details kept": "Títulos revinculados: {n} (pósteres y detalles conservados)",
+  "{n} new titles added": "Títulos nuevos añadidos: {n}",
+  "Unknown error": "Error desconocido",
 };
 export default es;

@@ -1,8 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import { t } from "@/lib/i18n";
 import {
   Wrench, ChevronDown, CheckSquare, FilePlus2, FileDown, Sparkles, Wand2, Pause,
   AlertTriangle, Layers, FileEdit, Loader2, ScanSearch, FolderPlus,
- Tags, Library,
+ Tags, Library, Copy, FolderSync, Link2, SearchX, FolderArchive,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HelpLink } from "@/components/HelpLink";
@@ -26,6 +27,8 @@ function Item({ icon: Icon, label, hint, count, tone, onSelect, disabled, testid
 // Every occasional library action, grouped in one menu
 export const LibraryTools = (p) => {
   const attention = p.needsReview + p.multipart + p.mismatches;
+  const navigate = useNavigate();
+  const go = (tool) => navigate(`/tools/${tool}`);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -45,15 +48,16 @@ export const LibraryTools = (p) => {
         <Item icon={FolderPlus} tone="text-primary" label={t("Add folder…")} hint={t("Add a folder of movies or shows from any drive or network share")} onSelect={p.onAddFolder} testid="add-folder-btn" />
         <Item icon={FilePlus2} label={t("Add files…")} hint={t("Pick single video files, e.g. one film in Downloads")} onSelect={p.onAddFiles} testid="add-files-btn" />
         <DropdownMenuSeparator />
+        <DropdownMenuLabel className={'text-[11px] uppercase tracking-wider ' + (attention > 0 ? 'text-amber-400' : 'text-muted-foreground')}>{t("Needs your attention")}</DropdownMenuLabel>
         {attention > 0 && (
           <>
-            <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-amber-400">{t("Needs your attention")}</DropdownMenuLabel>
             {p.needsReview > 0 && <Item icon={AlertTriangle} tone="text-amber-400" label={p.reviewActive ? t("Show all titles") : t("Check uncertain matches")} hint={t("Titles whose match should be double-checked")} count={p.needsReview} onSelect={p.onToggleReview} testid="needs-review-filter-btn" />}
             {p.multipart > 0 && <Item icon={Layers} tone="text-amber-400" label={t("Combine multi-part titles")} hint={t("Files that look like parts of one title")} count={p.multipart} onSelect={p.onMultipart} testid="multipart-suggest-btn" />}
             {p.mismatches > 0 && <Item icon={FileEdit} tone="text-amber-400" label={t("File names with a different year")} hint={t("Rename files to match the correct year")} count={p.mismatches} onSelect={p.onMismatches} testid="year-mismatch-chip" />}
-            <DropdownMenuSeparator />
           </>
         )}
+        <Item icon={SearchX} label={t("Find cards with missing files")} hint={t("List cards whose file can't be found")} onSelect={() => go("missing-files")} testid="tools-missing-files-btn" />
+        <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground flex items-center justify-between">{t("Metadata")} <HelpLink chapter="updating" label={t("Metadata tools")} /></DropdownMenuLabel>
         <Item icon={p.filling ? Loader2 : Wand2} spin={p.filling} label={p.fillLabel || (p.missingInfo ? t("Fill in missing info") : t("All info filled in"))}
           hint={`${t('Posters, cast & details, ratings, years and genres in one go')}${p.missingSummary.posters ? ' · ' + p.missingSummary.posters + ' ' + t('posters') : ''}${p.missingSummary.details ? ' · ' + p.missingSummary.details + ' ' + t('details') : ''}`}
@@ -78,6 +82,12 @@ export const LibraryTools = (p) => {
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Library")}</DropdownMenuLabel>
         {p.hasTitles && <Item icon={CheckSquare} label={t("Select titles")} hint={t("Pick several titles to move them to another category")} onSelect={p.onSelect} testid="select-mode-btn" />}
         {p.hasTitles && <Item icon={FileDown} label={t("Export list as PDF")} hint={t("Print or share what's currently shown")} onSelect={p.onPdf} testid="pdf-export-trigger" />}
+        <Item icon={Copy} label={t("Duplicate Detection")} hint={t("Find titles that appear more than once")} onSelect={() => go("duplicates")} testid="tools-duplicates-btn" />
+        <Item icon={FolderSync} label={t("Update library automatically")} hint={t("Keep the library in step with your folders, with Quiet start")} onSelect={() => go("auto-update")} testid="tools-auto-update-btn" />
+        <Item icon={Link2} label={t("Re-link Moved Files")} hint={t("Point cards at files you moved or renamed, keeping their posters")} onSelect={() => go("relink")} testid="tools-relink-btn" />
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground">{t("Backup & Restore")}</DropdownMenuLabel>
+        <Item icon={FolderArchive} label={t("Backup & Restore")} hint={t("Save your library to a file or restore an automatic backup")} onSelect={() => go("backups")} testid="tools-backups-btn" />
       </DropdownMenuContent>
     </DropdownMenu>
   );

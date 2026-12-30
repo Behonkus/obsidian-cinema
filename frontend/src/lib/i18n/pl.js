@@ -1697,5 +1697,18 @@ const pl = {
   "Menus, movie details from TMDB, dates and the printable catalogue all follow your language. Switch any time from the flag in the top bar.": "Menu, szczegóły filmów z TMDB, daty i katalog do druku – wszystko jest w wybranym przez ciebie języku. Zmienisz go w każdej chwili, klikając flagę na pasku u góry.",
   "Removed {f} folders and {n} titles": "Usunięto folderów: {f}, tytułów: {n}",
   "Removed directory and {n} titles": "Usunięto folder, tytułów: {n}",
+  "Finds titles that appear more than once, so you can merge or remove the extras. Files on disk are never touched.": "Wyszukuje tytuły występujące więcej niż raz, aby można było scalić lub usunąć nadmiarowe wpisy. Pliki na dysku nigdy nie są zmieniane.",
+  "Keep the library in step with your folders as files are added or removed, and choose whether startup waits until the app has settled.": "Synchronizuje bibliotekę z folderami po dodaniu lub usunięciu plików. Możesz też wybrać, czy uruchamianie ma czekać, aż aplikacja się ustabilizuje.",
+  "List cards whose file can't be found": "Pokaż karty, których pliku nie można znaleźć",
+  "Find titles that appear more than once": "Znajdź tytuły występujące więcej niż raz",
+  "Keep the library in step with your folders, with Quiet start": "Synchronizuj bibliotekę z folderami, z opcją „Cichy start”",
+  "Point cards at files you moved or renamed, keeping their posters": "Wskaż kartom przeniesione lub przemianowane pliki, zachowując plakaty",
+  "Save your library to a file or restore an automatic backup": "Zapisz bibliotekę do pliku lub przywróć automatyczną kopię zapasową",
+  "(posters and details kept)": "(plakaty i szczegóły zachowane)",
+  "(added to library)": "(dodane do biblioteki)",
+  "Scanned {n} files in {folder}": "Przeskanowano plików: {n} w folderze {folder}",
+  "{n} titles re-linked, posters and details kept": "Ponownie powiązano tytułów: {n}, plakaty i szczegóły zachowane",
+  "{n} new titles added": "Dodano nowych tytułów: {n}",
+  "Unknown error": "Nieznany błąd",
 };
 export default pl;

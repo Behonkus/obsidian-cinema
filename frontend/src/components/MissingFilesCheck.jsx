@@ -37,7 +37,7 @@ export async function checkLibrary(movies, onProgress) {
   return out;
 }
 
-export const MissingFilesCheck = () => {
+export const MissingFilesCheck = ({ autoScan = false }) => {
   const [state, setState] = useState(null);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -45,7 +45,7 @@ export const MissingFilesCheck = () => {
 
   useEffect(() => {
     // HashRouter (desktop) gives "#/settings#missing-files", BrowserRouter gives "#missing-files"
-    if (!window.location.hash.endsWith("#missing-files")) return;
+    if (!autoScan && !window.location.hash.endsWith("#missing-files")) return;
     const t = setTimeout(() => {
       document.getElementById("missing-files")?.scrollIntoView({ behavior: "smooth", block: "center" });
       scan();
@@ -83,9 +83,8 @@ export const MissingFilesCheck = () => {
   const offline = results ? results.length - problems.length : 0;
 
   return (
-    <div className="space-y-2 pt-3 mt-3 border-t border-border/50" id="missing-files" data-testid="missing-files-check">
-      <p className="text-sm font-medium flex items-center gap-2"><SearchX className="w-4 h-4 text-primary" />{tr("Find cards with missing files")}</p>
-      <p className="text-xs text-muted-foreground">
+    <div className="space-y-3" id="missing-files" data-testid="missing-files-check">
+      <p className="text-sm text-muted-foreground">
         {tr("Checks every card in your library and lists the ones whose file can't be found. Cards on drives that are unplugged are not counted as missing.")}
         {!canCheck && " " + tr("In the browser only paths without a drive letter can be checked; the full check runs in the desktop app.")}
       </p>

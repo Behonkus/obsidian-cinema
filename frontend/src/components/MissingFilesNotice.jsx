@@ -46,7 +46,7 @@ export const MissingFilesNotice = ({ ready }) => {
         <span className="font-medium text-amber-300">{trn(n, "card points at a file that no longer exists", "cards point at files that no longer exist")}</span>
         <span className="text-muted-foreground">{" · " + tr("Drives that are unplugged are not counted.")}</span>
       </p>
-      <Button size="sm" variant="outline" className="h-7 text-xs shrink-0" onClick={() => navigate("/settings#missing-files")} data-testid="missing-files-notice-review-btn">
+      <Button size="sm" variant="outline" className="h-7 text-xs shrink-0" onClick={() => navigate("/tools/missing-files?scan=1")} data-testid="missing-files-notice-review-btn">
         {tr("Review")}
       </Button>
       <button onClick={dismiss} className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors" aria-label={tr("Dismiss")} data-testid="missing-files-notice-dismiss-btn">
