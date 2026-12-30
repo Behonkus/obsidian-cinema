@@ -7,7 +7,7 @@ const Avatar = ({ src }) => (src
   ? <img src={src} alt="" className="w-8 h-8 rounded-full object-cover" />
   : <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><Users className="w-3 h-3 text-muted-foreground" /></div>);
 
-const PeopleList = ({ title, icon: Icon, color, rows, testId, render, onPick }) => {
+const PeopleList = ({ title, note, icon: Icon, color, rows, testId, render, onPick }) => {
   if (!rows || rows.length === 0) return null;
   return (
     <Card data-testid={testId}>
@@ -15,6 +15,7 @@ const PeopleList = ({ title, icon: Icon, color, rows, testId, render, onPick }) 
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Icon className={'w-4 h-4 ' + color} />
           <span className="text-sm font-medium">{title}</span>
+          {note && <span className="text-[11px] text-muted-foreground/70 ml-auto" data-testid={testId + '-min'}>{note}</span>}
         </div>
         <div className="space-y-1.5">
           {rows.map((r, i) => (
@@ -45,7 +46,7 @@ export const DirectorInsights = ({ stats, onPick }) => {
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3 items-start">
         <PeopleList title={tr("Most Films Directed")} icon={Clapperboard} color="text-violet-400" rows={stats.mostFilms} testId="director-most" onPick={pickDirector}
           render={r => <><Name>{r.name}</Name><Badge variant="secondary" className="text-violet-400 bg-violet-400/10 text-xs">{r.count}</Badge></>} />
-        <PeopleList title={tr("Top-Rated Directors")} icon={Star} color="text-amber-400" rows={stats.topRated} testId="director-rated" onPick={pickDirector}
+        <PeopleList title={tr("Top-Rated Directors")} note={tr("at least 10 films")} icon={Star} color="text-amber-400" rows={stats.topRated} testId="director-rated" onPick={pickDirector}
           render={r => <><Name>{r.name}</Name><span className="text-xs text-muted-foreground">{trn(r.movieCount, "film", "films")}</span><Badge variant="secondary" className="text-amber-400 bg-amber-400/10 text-xs">{'★ ' + num1(r.avgRating)}</Badge></>} />
         <PeopleList title={tr("Genre Range")} icon={Sparkles} color="text-emerald-400" rows={stats.genreRange} testId="director-range" onPick={pickDirector}
           render={r => <><Name>{r.name}</Name><Badge variant="secondary" className="text-emerald-400 bg-emerald-400/10 text-xs">{trn(r.genreCount, "genre", "genres")}</Badge></>} />

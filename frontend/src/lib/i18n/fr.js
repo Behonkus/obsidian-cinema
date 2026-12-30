@@ -1727,5 +1727,7 @@ const fr = {
   "Drives waiting to be plugged in": "Disques en attente de connexion",
   "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Ces fiches sont conservées en lieu sûr. Connectez le disque (ou réveillez votre NAS) et elles pourront être lues à nouveau.",
   "Show waiting titles": "Afficher les titres en attente",
+  "at least 10 films": "au moins 10 films",
+  "at least 20 films": "au moins 20 films",
 };
 export default fr;

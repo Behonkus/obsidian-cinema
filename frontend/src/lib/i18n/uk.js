@@ -1727,5 +1727,7 @@ const uk = {
   "Drives waiting to be plugged in": "Диски, які чекають на підключення",
   "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Ці картки зберігаються в безпеці. Підключіть диск (або виведіть NAS із режиму сну), і їх знову можна буде відтворювати.",
   "Show waiting titles": "Показати назви, що очікують",
+  "at least 10 films": "щонайменше 10 фільмів",
+  "at least 20 films": "щонайменше 20 фільмів",
 };
 export default uk;

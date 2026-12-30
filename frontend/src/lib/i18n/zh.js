@@ -1727,5 +1727,7 @@ const zh = {
   "Drives waiting to be plugged in": "等待接入的驱动器",
   "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "这些卡片已妥善保存。连接驱动器（或唤醒你的NAS）后，即可再次播放。",
   "Show waiting titles": "显示等待中的条目",
+  "at least 10 films": "至少10部影片",
+  "at least 20 films": "至少20部影片",
 };
 export default zh;

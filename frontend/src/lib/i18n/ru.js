@@ -1727,5 +1727,7 @@ const ru = {
   "Drives waiting to be plugged in": "Диски, которые нужно подключить",
   "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Эти карточки надежно сохранены. Подключите диск (или выведите NAS из спящего режима), и их снова можно будет воспроизвести.",
   "Show waiting titles": "Показать ожидающие позиции",
+  "at least 10 films": "не менее 10 фильмов",
+  "at least 20 films": "не менее 20 фильмов",
 };
 export default ru;

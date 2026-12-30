@@ -1727,5 +1727,7 @@ const ja = {
   "Drives waiting to be plugged in": "接続待ちのドライブ",
   "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "これらのカードは安全に保管されています。ドライブを接続する（またはNASのスリープを解除する）と、再び再生できます。",
   "Show waiting titles": "待機中のタイトルを表示",
+  "at least 10 films": "10本以上の作品",
+  "at least 20 films": "20本以上の作品",
 };
 export default ja;

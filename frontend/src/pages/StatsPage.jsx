@@ -407,6 +407,7 @@ function TopRatedActors({ actors, onPick }) {
         <div className="flex items-center gap-2 text-muted-foreground mb-2">
           <Star className="w-4 h-4 text-amber-400" />
           <span className="text-sm font-medium">{tr("Top-Rated Actors")}</span>
+          <span className="text-[11px] text-muted-foreground/70 ml-auto" data-testid="rated-actors-min">{tr("at least 20 films")}</span>
         </div>
         <div className="space-y-1.5">
         {actors.map(function(actor, i) {
@@ -650,12 +651,12 @@ function computeStats(movies, directories, trashedMovies) {
   for (i = 0; i < Math.min(actorKeys.length, 10); i++) {
     topActors.push({ name: actorKeys[i], count: actorAppearances[actorKeys[i]], photo: actorPhotos[actorKeys[i]] || null });
   }
-  // Top-rated actors (min 12 movies, sorted by avg rating)
+  // Top-rated actors (in at least 20 films, sorted by avg rating)
   var ratedActors = [];
   for (i = 0; i < actorKeys.length; i++) {
     var ar = actorRatings[actorKeys[i]];
-    if (ar && ar.count >= 12) {
-      ratedActors.push({ name: actorKeys[i], avgRating: ar.sum / ar.count, movieCount: ar.count, photo: actorPhotos[actorKeys[i]] || null });
+    if (ar && actorAppearances[actorKeys[i]] >= 20) {
+      ratedActors.push({ name: actorKeys[i], avgRating: ar.sum / ar.count, movieCount: actorAppearances[actorKeys[i]], photo: actorPhotos[actorKeys[i]] || null });
     }
   }
   ratedActors.sort(function(a, b) { return b.avgRating - a.avgRating; });

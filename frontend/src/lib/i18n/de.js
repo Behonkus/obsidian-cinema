@@ -1727,5 +1727,7 @@ const de = {
   "Drives waiting to be plugged in": "Laufwerke, die noch angeschlossen werden müssen",
   "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Diese Karten sind sicher gespeichert. Schließe das Laufwerk an (oder weck dein NAS auf), dann kannst du sie wieder abspielen.",
   "Show waiting titles": "Wartende Titel anzeigen",
+  "at least 10 films": "mindestens 10 Filme",
+  "at least 20 films": "mindestens 20 Filme",
 };
 export default de;

@@ -105,8 +105,8 @@ export function computeDirectorStats(movies) {
     films,
     uniqueDirectors: names.length,
     mostFilms: names.sort((a, b) => count[b] - count[a]).slice(0, 10).map(n => ({ ...person(n), count: count[n] })),
-    topRated: names.filter(n => rating[n] && rating[n].count >= 5)
-      .map(n => ({ ...person(n), avgRating: rating[n].sum / rating[n].count, movieCount: rating[n].count }))
+    topRated: names.filter(n => count[n] >= 10 && rating[n])
+      .map(n => ({ ...person(n), avgRating: rating[n].sum / rating[n].count, movieCount: count[n] }))
       .sort((a, b) => b.avgRating - a.avgRating).slice(0, 10),
     genreRange: names.filter(n => count[n] >= 2)
       .map(n => ({ ...person(n), genreCount: Object.keys(genres[n]).length }))
