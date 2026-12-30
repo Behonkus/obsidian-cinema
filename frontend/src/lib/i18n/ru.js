@@ -1712,5 +1712,15 @@ const ru = {
   "Unknown error": "Неизвестная ошибка",
   "Last exported: {date} at {time}": "Последний экспорт: {date} в {time}",
   "Open Re-link Moved Files": "Открыть «Восстановить связи с перемещенными файлами»",
+  "No library folders yet. Use Add folders… to pick where the files are now.": "Папок библиотеки пока нет. Нажмите «Добавить папки…» и выберите, где сейчас находятся файлы.",
+  "Click {btn} and pick every folder or whole drive where the files are now. Hold Ctrl to pick several at once, or use {drives}.": "Нажмите {btn} и выберите все папки или целые диски, где сейчас находятся файлы. Удерживайте Ctrl, чтобы выбрать сразу несколько, или используйте {drives}.",
+  "Click {btn}. All the folders are scanned in one go; files that have no card yet are added as new cards.": "Нажмите {btn}. Все папки будут просканированы за один раз; файлы, для которых еще нет карточки, добавятся как новые карточки.",
+  "Add folders…": "Добавить папки…",
+  "Add my library drives": "Добавить диски библиотеки",
+  "Scanning {i} of {n}: {folder}": "Сканирование {i} из {n}: {folder}",
+  "Scan & Re-link {n} folders": "Сканировать и перепривязать (папок: {n})",
+  "Scan & Re-link": "Сканировать и перепривязать",
+  "Scanned {n} files in {f} folders": "Просканировано файлов: {n}, папок: {f}",
+  "No videos found in:": "Видео не найдены в:",
 };
 export default ru;

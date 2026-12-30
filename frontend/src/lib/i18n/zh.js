@@ -1712,5 +1712,15 @@ const zh = {
   "Unknown error": "未知错误",
   "Last exported: {date} at {time}": "上次导出：{date} {time}",
   "Open Re-link Moved Files": "打开“重新关联已移动的文件”",
+  "No library folders yet. Use Add folders… to pick where the files are now.": "还没有媒体库文件夹。请使用“添加文件夹…”来选择文件当前所在的位置。",
+  "Click {btn} and pick every folder or whole drive where the files are now. Hold Ctrl to pick several at once, or use {drives}.": "点击{btn}，选择文件当前所在的每个文件夹或整个磁盘。按住Ctrl可一次选择多个，也可以使用{drives}。",
+  "Click {btn}. All the folders are scanned in one go; files that have no card yet are added as new cards.": "点击{btn}。所有文件夹会一次性扫描完成；还没有卡片的文件会作为新卡片添加。",
+  "Add folders…": "添加文件夹…",
+  "Add my library drives": "添加我的媒体库磁盘",
+  "Scanning {i} of {n}: {folder}": "正在扫描第{i}个，共{n}个：{folder}",
+  "Scan & Re-link {n} folders": "扫描并重新关联{n}个文件夹",
+  "Scan & Re-link": "扫描并重新关联",
+  "Scanned {n} files in {f} folders": "已扫描{f}个文件夹中的{n}个文件",
+  "No videos found in:": "未在以下位置找到视频：",
 };
 export default zh;

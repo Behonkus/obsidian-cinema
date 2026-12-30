@@ -1712,5 +1712,15 @@ const ja = {
   "Unknown error": "不明なエラー",
   "Last exported: {date} at {time}": "最終エクスポート：{date} {time}",
   "Open Re-link Moved Files": "「移動したファイルを再リンク」を開く",
+  "No library folders yet. Use Add folders… to pick where the files are now.": "ライブラリフォルダーがまだありません。「フォルダーを追加…」をクリックして、ファイルが現在ある場所を選択してください。",
+  "Click {btn} and pick every folder or whole drive where the files are now. Hold Ctrl to pick several at once, or use {drives}.": "{btn}をクリックして、ファイルが現在あるフォルダーまたはドライブ全体をすべて選択します。Ctrl キーを押しながらクリックすると複数を同時に選択できます。{drives}を使うこともできます。",
+  "Click {btn}. All the folders are scanned in one go; files that have no card yet are added as new cards.": "{btn}をクリックします。すべてのフォルダーが一度にスキャンされ、カードがまだないファイルは新しいカードとして追加されます。",
+  "Add folders…": "フォルダーを追加…",
+  "Add my library drives": "ライブラリのドライブを追加",
+  "Scanning {i} of {n}: {folder}": "スキャン中 {i}/{n}：{folder}",
+  "Scan & Re-link {n} folders": "スキャンして再リンク（フォルダー数：{n}）",
+  "Scan & Re-link": "スキャンして再リンク",
+  "Scanned {n} files in {f} folders": "スキャン済みファイル数：{n}、フォルダー数：{f}",
+  "No videos found in:": "動画が見つかりませんでした：",
 };
 export default ja;

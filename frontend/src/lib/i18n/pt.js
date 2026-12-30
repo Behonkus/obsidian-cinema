@@ -1712,5 +1712,15 @@ const pt = {
   "Unknown error": "Erro desconhecido",
   "Last exported: {date} at {time}": "Última exportação: {date} às {time}",
   "Open Re-link Moved Files": "Abrir “Revincular arquivos movidos”",
+  "No library folders yet. Use Add folders… to pick where the files are now.": "Ainda não há pastas na biblioteca. Use Adicionar pastas… para escolher onde os arquivos estão agora.",
+  "Click {btn} and pick every folder or whole drive where the files are now. Hold Ctrl to pick several at once, or use {drives}.": "Clique em {btn} e escolha todas as pastas ou unidades inteiras onde os arquivos estão agora. Segure Ctrl para escolher várias de uma vez ou use {drives}.",
+  "Click {btn}. All the folders are scanned in one go; files that have no card yet are added as new cards.": "Clique em {btn}. Todas as pastas são verificadas de uma só vez; arquivos que ainda não têm cartão são adicionados como novos cartões.",
+  "Add folders…": "Adicionar pastas…",
+  "Add my library drives": "Adicionar as unidades da minha biblioteca",
+  "Scanning {i} of {n}: {folder}": "Verificando {i} de {n}: {folder}",
+  "Scan & Re-link {n} folders": "Verificar e revincular pastas ({n})",
+  "Scan & Re-link": "Verificar e revincular",
+  "Scanned {n} files in {f} folders": "Arquivos verificados: {n}, pastas: {f}",
+  "No videos found in:": "Nenhum vídeo encontrado em:",
 };
 export default pt;

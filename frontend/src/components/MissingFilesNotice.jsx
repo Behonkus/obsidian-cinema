@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AlertTriangle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { checkLibrary } from "@/components/MissingFilesCheck";
+import { checkLibrary, saveMissing, readMissing } from "@/components/MissingFilesCheck";
 import { tr, trn } from "@/lib/i18n";
 
 const LIB_KEY = "obsidian_cinema_local_movies";
-const SESSION_KEY = "oc_missing_files_ids";
 const DISMISS_KEY = "oc_missing_files_dismissed";
 
 // Quiet background check after startup; shows a small bar when cards point at files that are gone
@@ -18,14 +17,14 @@ export const MissingFilesNotice = ({ ready }) => {
   useEffect(() => {
     if (!ready || !window.electronAPI?.pathExists) return;
     const live = new Set(JSON.parse(localStorage.getItem(LIB_KEY) || "[]").map((m) => m.id));
-    const cached = sessionStorage.getItem(SESSION_KEY);
-    if (cached) { setIds(JSON.parse(cached).filter((id) => live.has(id))); return; }
+    const cached = readMissing();
+    if (cached) { setIds(cached.filter((id) => live.has(id))); return; }
     let cancelled = false;
     const t = setTimeout(async () => {
       const movies = JSON.parse(localStorage.getItem(LIB_KEY) || "[]");
       const res = await checkLibrary(movies, () => {});
       const found = res.filter((r) => r.status !== "offline").map((r) => r.m.id);
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(found));
+      saveMissing(found);
       if (!cancelled) setIds(found);
     }, 8000);
     return () => { cancelled = true; clearTimeout(t); };

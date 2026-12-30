@@ -1712,5 +1712,15 @@ const de = {
   "Unknown error": "Unbekannter Fehler",
   "Last exported: {date} at {time}": "Zuletzt exportiert: {date} um {time}",
   "Open Re-link Moved Files": "„Verschobene Dateien erneut verknüpfen“ öffnen",
+  "No library folders yet. Use Add folders… to pick where the files are now.": "Noch keine Bibliotheksordner. Wähle mit „Ordner hinzufügen…“ aus, wo die Dateien jetzt liegen.",
+  "Click {btn} and pick every folder or whole drive where the files are now. Hold Ctrl to pick several at once, or use {drives}.": "Klicke auf {btn} und wähle jeden Ordner oder ganzen Datenträger aus, in dem bzw. auf dem die Dateien jetzt liegen. Halte Strg gedrückt, um mehrere auf einmal auszuwählen, oder nutze {drives}.",
+  "Click {btn}. All the folders are scanned in one go; files that have no card yet are added as new cards.": "Klicke auf {btn}. Alle Ordner werden in einem Durchgang gescannt; Dateien ohne Karte werden als neue Karten hinzugefügt.",
+  "Add folders…": "Ordner hinzufügen…",
+  "Add my library drives": "Meine Bibliothekslaufwerke hinzufügen",
+  "Scanning {i} of {n}: {folder}": "Scanne {i} von {n}: {folder}",
+  "Scan & Re-link {n} folders": "Scannen & neu verknüpfen (Ordner: {n})",
+  "Scan & Re-link": "Scannen & neu verknüpfen",
+  "Scanned {n} files in {f} folders": "Gescannte Dateien: {n}, Ordner: {f}",
+  "No videos found in:": "Keine Videos gefunden in:",
 };
 export default de;

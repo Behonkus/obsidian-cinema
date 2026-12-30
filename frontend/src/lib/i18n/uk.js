@@ -1712,5 +1712,15 @@ const uk = {
   "Unknown error": "Невідома помилка",
   "Last exported: {date} at {time}": "Останній експорт: {date} о {time}",
   "Open Re-link Moved Files": "Відкрити «Перепідключити переміщені файли»",
+  "No library folders yet. Use Add folders… to pick where the files are now.": "Папок бібліотеки ще немає. Скористайтеся «Додати папки…», щоб вибрати, де зараз лежать файли.",
+  "Click {btn} and pick every folder or whole drive where the files are now. Hold Ctrl to pick several at once, or use {drives}.": "Натисніть {btn} і виберіть кожну папку або весь диск, де зараз лежать файли. Утримуйте Ctrl, щоб вибрати кілька одразу, або скористайтеся {drives}.",
+  "Click {btn}. All the folders are scanned in one go; files that have no card yet are added as new cards.": "Натисніть {btn}. Усі папки буде скановано за один раз; файли, для яких ще немає картки, додаються як нові картки.",
+  "Add folders…": "Додати папки…",
+  "Add my library drives": "Додати диски моєї бібліотеки",
+  "Scanning {i} of {n}: {folder}": "Сканування {i} з {n}: {folder}",
+  "Scan & Re-link {n} folders": "Сканувати й повторно зв’язати (папок: {n})",
+  "Scan & Re-link": "Сканувати й повторно зв’язати",
+  "Scanned {n} files in {f} folders": "Проскановано файлів: {n}, папок: {f}",
+  "No videos found in:": "Відео не знайдено в:",
 };
 export default uk;

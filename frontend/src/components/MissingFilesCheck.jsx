@@ -38,6 +38,12 @@ export async function checkLibrary(movies, onProgress) {
   return out;
 }
 
+const MISSING_KEY = "oc_missing_files_ids";
+// Last known missing-file card ids (this session), shared with the Tools menu count and the Library notice
+export const saveMissing = (ids) => { sessionStorage.setItem(MISSING_KEY, JSON.stringify(ids)); window.dispatchEvent(new Event("oc-missing-files")); };
+export const readMissing = () => { try { return JSON.parse(sessionStorage.getItem(MISSING_KEY) || "null"); } catch (e) { return null; } };
+export const forgetMissing = (ids) => { const cur = readMissing(); if (cur) saveMissing(cur.filter((id) => !ids.has(id))); };
+
 export const MissingFilesCheck = ({ autoScan = false }) => {
   const navigate = useNavigate();
   const [state, setState] = useState(null);
@@ -62,7 +68,7 @@ export const MissingFilesCheck = ({ autoScan = false }) => {
     setState({ done: 0, total: movies.length, results: null });
     const results = await checkLibrary(movies, (done) => setState((s) => ({ ...s, done })));
     setState({ done: movies.length, total: movies.length, results });
-    sessionStorage.setItem("oc_missing_files_ids", JSON.stringify(results.filter((r) => r.status !== "offline").map((r) => r.m.id)));
+    saveMissing(results.filter((r) => r.status !== "offline").map((r) => r.m.id));
     setBusy(false);
   };
 
@@ -75,7 +81,7 @@ export const MissingFilesCheck = ({ autoScan = false }) => {
     localStorage.setItem(LIB_KEY, JSON.stringify(movies.filter((m) => !set.has(m.id))));
     window.dispatchEvent(new Event("oc-library-updated"));
     setState((s) => ({ ...s, results: s.results.filter((r) => !set.has(r.m.id)) }));
-    sessionStorage.removeItem("oc_missing_files_ids");
+    forgetMissing(set);
     setConfirm(false);
     toast.success(tr("Removed {n} cards. You can bring them back from Recently Deleted for 30 days.", { n: gone.length }));
   };

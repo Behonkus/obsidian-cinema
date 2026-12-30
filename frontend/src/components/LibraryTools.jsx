@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { readMissing } from "@/components/MissingFilesCheck";
 import { t } from "@/lib/i18n";
 import {
   Wrench, ChevronDown, CheckSquare, FilePlus2, FileDown, Sparkles, Wand2, Pause,
@@ -26,7 +28,13 @@ function Item({ icon: Icon, label, hint, count, tone, onSelect, disabled, testid
 
 // Every occasional library action, grouped in one menu
 export const LibraryTools = (p) => {
-  const attention = p.needsReview + p.multipart + p.mismatches;
+  const [missing, setMissing] = useState(() => readMissing()?.length || 0);
+  useEffect(() => {
+    const on = () => setMissing(readMissing()?.length || 0);
+    window.addEventListener("oc-missing-files", on);
+    return () => window.removeEventListener("oc-missing-files", on);
+  }, []);
+  const attention = p.needsReview + p.multipart + p.mismatches + missing;
   const navigate = useNavigate();
   const go = (tool) => navigate(`/tools/${tool}`);
   return (
@@ -56,7 +64,7 @@ export const LibraryTools = (p) => {
             {p.mismatches > 0 && <Item icon={FileEdit} tone="text-amber-400" label={t("File names with a different year")} hint={t("Rename files to match the correct year")} count={p.mismatches} onSelect={p.onMismatches} testid="year-mismatch-chip" />}
           </>
         )}
-        <Item icon={SearchX} label={t("Find cards with missing files")} hint={t("List cards whose file can't be found")} onSelect={() => go("missing-files")} testid="tools-missing-files-btn" />
+        <Item icon={SearchX} tone={missing > 0 ? "text-amber-400" : undefined} label={t("Find cards with missing files")} hint={t("List cards whose file can't be found")} count={missing} onSelect={() => go(missing > 0 ? "missing-files?scan=1" : "missing-files")} testid="tools-missing-files-btn" />
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-[11px] uppercase tracking-wider text-muted-foreground flex items-center justify-between">{t("Metadata")} <HelpLink chapter="updating" label={t("Metadata tools")} /></DropdownMenuLabel>
         <Item icon={p.filling ? Loader2 : Wand2} spin={p.filling} label={p.fillLabel || (p.missingInfo ? t("Fill in missing info") : t("All info filled in"))}

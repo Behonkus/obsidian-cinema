@@ -1712,5 +1712,15 @@ const nl = {
   "Unknown error": "Onbekende fout",
   "Last exported: {date} at {time}": "Laatst geëxporteerd: {date} om {time}",
   "Open Re-link Moved Files": "Open 'Verplaatste bestanden opnieuw koppelen'",
+  "No library folders yet. Use Add folders… to pick where the files are now.": "Nog geen bibliotheekmappen. Gebruik Mappen toevoegen… om te kiezen waar de bestanden nu staan.",
+  "Click {btn} and pick every folder or whole drive where the files are now. Hold Ctrl to pick several at once, or use {drives}.": "Klik op {btn} en kies elke map of hele schijf waar de bestanden nu staan. Houd Ctrl ingedrukt om er meerdere tegelijk te kiezen, of gebruik {drives}.",
+  "Click {btn}. All the folders are scanned in one go; files that have no card yet are added as new cards.": "Klik op {btn}. Alle mappen worden in één keer gescand; bestanden die nog geen kaart hebben, worden als nieuwe kaarten toegevoegd.",
+  "Add folders…": "Mappen toevoegen…",
+  "Add my library drives": "Mijn bibliotheekschijven toevoegen",
+  "Scanning {i} of {n}: {folder}": "Bezig met scannen ({i} van {n}): {folder}",
+  "Scan & Re-link {n} folders": "Scannen en opnieuw koppelen ({n} mappen)",
+  "Scan & Re-link": "Scannen en opnieuw koppelen",
+  "Scanned {n} files in {f} folders": "{n} bestanden gescand in {f} mappen",
+  "No videos found in:": "Geen video's gevonden in:",
 };
 export default nl;
