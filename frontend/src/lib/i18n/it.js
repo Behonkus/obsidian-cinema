@@ -1710,5 +1710,7 @@ const it = {
   "{n} titles re-linked, posters and details kept": "Titoli ricollegati: {n}. Poster e dettagli mantenuti",
   "{n} new titles added": "Nuovi titoli aggiunti: {n}",
   "Unknown error": "Errore sconosciuto",
+  "Last exported: {date} at {time}": "Ultima esportazione: {date} alle {time}",
+  "Open Re-link Moved Files": "Apri “Ricollega i file spostati”",
 };
 export default it;

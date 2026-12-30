@@ -1710,5 +1710,7 @@ const es = {
   "{n} titles re-linked, posters and details kept": "Títulos revinculados: {n} (pósteres y detalles conservados)",
   "{n} new titles added": "Títulos nuevos añadidos: {n}",
   "Unknown error": "Error desconocido",
+  "Last exported: {date} at {time}": "Última exportación: {date} a las {time}",
+  "Open Re-link Moved Files": "Abrir «Volver a vincular archivos movidos»",
 };
 export default es;

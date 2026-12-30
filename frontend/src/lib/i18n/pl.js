@@ -1710,5 +1710,7 @@ const pl = {
   "{n} titles re-linked, posters and details kept": "Ponownie powiązano tytułów: {n}, plakaty i szczegóły zachowane",
   "{n} new titles added": "Dodano nowych tytułów: {n}",
   "Unknown error": "Nieznany błąd",
+  "Last exported: {date} at {time}": "Ostatnio wyeksportowano: {date} o {time}",
+  "Open Re-link Moved Files": "Otwórz „Połącz ponownie przeniesione pliki”",
 };
 export default pl;

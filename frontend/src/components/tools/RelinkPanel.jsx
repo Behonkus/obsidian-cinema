@@ -20,7 +20,7 @@ export function RelinkPanel() {
                     <li>{tr("Each file is matched to its old card by file name, or by title and year. The card is pointed at the new location and keeps its poster, rating, favourite and cast.")}</li>
                     <li>{tr("Files that have no card yet are added as new cards. Repeat for each folder you moved.")}</li>
                   </ol>
-                  <p className="text-xs text-primary/90 mt-2" data-testid="relink-tip">
+                  <p className="text-xs text-amber-300/90 mt-2 p-2 rounded-md bg-amber-500/10 border border-amber-500/20" data-testid="relink-tip">
                     {tr("Moved a whole library folder in one piece (for example {a} to {b})? It's quicker to open {mf} in the Library, click the pencil next to that folder and browse to its new location.", { a: "K:\\V", b: "L:\\V", mf: "\u201c" + tr("Manage Folders") + "\u201d" })}
                   </p>
                 </div>

@@ -1710,5 +1710,7 @@ const ja = {
   "{n} titles re-linked, posters and details kept": "再リンクした作品：{n}件（ポスターと詳細は保持）",
   "{n} new titles added": "追加された新規作品：{n}件",
   "Unknown error": "不明なエラー",
+  "Last exported: {date} at {time}": "最終エクスポート：{date} {time}",
+  "Open Re-link Moved Files": "「移動したファイルを再リンク」を開く",
 };
 export default ja;

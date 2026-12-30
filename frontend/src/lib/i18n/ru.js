@@ -1710,5 +1710,7 @@ const ru = {
   "{n} titles re-linked, posters and details kept": "Перепривязано позиций: {n}, постеры и данные сохранены",
   "{n} new titles added": "Добавлено новых позиций: {n}",
   "Unknown error": "Неизвестная ошибка",
+  "Last exported: {date} at {time}": "Последний экспорт: {date} в {time}",
+  "Open Re-link Moved Files": "Открыть «Восстановить связи с перемещенными файлами»",
 };
 export default ru;

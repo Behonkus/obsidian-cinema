@@ -1710,5 +1710,7 @@ const nl = {
   "{n} titles re-linked, posters and details kept": "Opnieuw gekoppelde titels: {n} (posters en details behouden)",
   "{n} new titles added": "Nieuwe titels toegevoegd: {n}",
   "Unknown error": "Onbekende fout",
+  "Last exported: {date} at {time}": "Laatst geëxporteerd: {date} om {time}",
+  "Open Re-link Moved Files": "Open 'Verplaatste bestanden opnieuw koppelen'",
 };
 export default nl;

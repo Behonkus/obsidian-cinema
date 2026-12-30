@@ -1710,5 +1710,7 @@ const de = {
   "{n} titles re-linked, posters and details kept": "Neu verknüpfte Titel: {n} – Poster und Details bleiben erhalten",
   "{n} new titles added": "Neu hinzugefügte Titel: {n}",
   "Unknown error": "Unbekannter Fehler",
+  "Last exported: {date} at {time}": "Zuletzt exportiert: {date} um {time}",
+  "Open Re-link Moved Files": "„Verschobene Dateien erneut verknüpfen“ öffnen",
 };
 export default de;

@@ -1710,5 +1710,7 @@ const uk = {
   "{n} titles re-linked, posters and details kept": "Повторно прив’язано назв: {n}, постери та дані збережено",
   "{n} new titles added": "Додано нових назв: {n}",
   "Unknown error": "Невідома помилка",
+  "Last exported: {date} at {time}": "Останній експорт: {date} о {time}",
+  "Open Re-link Moved Files": "Відкрити «Перепідключити переміщені файли»",
 };
 export default uk;

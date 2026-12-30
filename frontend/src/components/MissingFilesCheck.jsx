@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { SearchX, Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,7 @@ export async function checkLibrary(movies, onProgress) {
 }
 
 export const MissingFilesCheck = ({ autoScan = false }) => {
+  const navigate = useNavigate();
   const [state, setState] = useState(null);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -109,7 +111,9 @@ export const MissingFilesCheck = ({ autoScan = false }) => {
               <Trash2 className="w-3.5 h-3.5 mr-1.5" />{tr("Remove all {n}", { n: problems.length })}
             </Button>
           </div>
-          <p className="text-[11px] text-muted-foreground">{tr("Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.", { s: "\u201c" + tr("Re-link Moved Files") + "\u201d" })}</p>
+          <p className="text-[11px] text-muted-foreground">{tr("Moved these files? Use {s} instead, so the cards keep their posters, ratings and favourites.", { s: "\u201c" + tr("Re-link Moved Files") + "\u201d" })}{" "}
+            <button type="button" className="text-primary hover:underline" onClick={() => navigate("/tools/relink")} data-testid="missing-files-open-relink">{tr("Open Re-link Moved Files")}</button>
+          </p>
           {confirm && (
             <div className="p-2.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs space-y-2" data-testid="missing-files-confirm">
               <p>{tr("{n} cards will be moved to Recently Deleted, where you can bring them back for 30 days. No files on your drives are touched.", { n: problems.length })}</p>

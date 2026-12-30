@@ -54,17 +54,27 @@ export const PerformanceCheck = () => {
   const [r, setR] = useState(null);
   const run = async () => { setBusy(true); try { setR(await runCheck()); } finally { setBusy(false); } };
   return (
-    <Card className="bg-card border-border h-full" data-testid="performance-check-card">
+    <Card className="bg-card border-border h-full flex flex-col" data-testid="performance-check-card">
       <CardHeader className="pb-1 pt-3 px-4">
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
           <Gauge className="w-4 h-4 text-primary" /> {tr("How fast is my library?")}
         </CardTitle>
       </CardHeader>
-      <CardContent className="px-4 pb-3 space-y-2">
+      <CardContent className="px-4 pb-3 space-y-2 flex-1 flex flex-col">
         {!r && <p className="text-xs text-muted-foreground">{tr("A two-second check of how quickly your library loads, searches, sorts and scrolls on this PC.")}</p>}
+        {!r && (
+          <div className="grid grid-cols-2 gap-1.5" data-testid="performance-placeholder">
+            {[trc("Load", "measurement"), trc("Search", "measurement"), trc("Sort", "measurement"), trc("Scroll", "measurement")].map((l) => (
+              <div key={l} className="rounded-md border border-dashed border-border/70 bg-secondary/20 px-2 py-1.5">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{l}</p>
+                <p className="text-sm font-semibold text-muted-foreground/60">—</p>
+              </div>
+            ))}
+          </div>
+        )}
         {r && (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5" data-testid="performance-results">
+            <div className="grid grid-cols-2 gap-1.5" data-testid="performance-results">
               <Stat label={trc("Load", "measurement")} value={fmt(r.load)} ms={r.load} fast={150} ok={600} testid="perf-load" />
               <Stat label={trc("Search", "measurement")} value={fmt(r.search)} ms={r.search} fast={16} ok={60} testid="perf-search" />
               <Stat label={trc("Sort", "measurement")} value={fmt(r.sort)} ms={r.sort} fast={50} ok={250} testid="perf-sort" />
@@ -73,7 +83,7 @@ export const PerformanceCheck = () => {
             <p className="text-[11px] text-muted-foreground" data-testid="perf-summary">{tr('{n} titles', { n: r.count })} · {tr('{mb} MB library.', { mb: num1(r.mb) })}{['zh', 'ja'].includes(currentLanguage) ? '' : ' '}{tipFor(r)}</p>
           </>
         )}
-        <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={run} disabled={busy} data-testid="perf-run-btn">
+        <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5 !mt-auto self-start" onClick={run} disabled={busy} data-testid="perf-run-btn">
           {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Gauge className="w-3.5 h-3.5" />}
           {busy ? tr('Checking…') : r ? tr("Check again") : tr("Run speed check")}
         </Button>

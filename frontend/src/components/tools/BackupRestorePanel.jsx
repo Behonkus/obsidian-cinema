@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import { tr, trn } from "@/lib/i18n";
+import { tr, trn, LOCALE } from "@/lib/i18n";
 import { saveBackup, listBackups, restoreBackup as restoreFromBackup, backupsAvailable, backupWhen as backupWhenRaw } from "@/lib/backups";
 const backupWhen = (t) => backupWhenRaw(t, tr);
 
@@ -168,7 +168,7 @@ export function BackupRestorePanel({ showTitle = true }) {
                   </div>
                   {lastExportDate && (
                     <p className="text-xs text-muted-foreground" data-testid="last-export-info">
-                      Last exported: {new Date(lastExportDate).toLocaleDateString()} at {new Date(lastExportDate).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
+                      {tr('Last exported: {date} at {time}', { date: new Date(lastExportDate).toLocaleDateString(LOCALE), time: new Date(lastExportDate).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }) })}
                       <span className="block mt-0.5">{tr("File saved to your Downloads folder as")} <strong className="text-foreground font-mono text-[11px]">obsidian-cinema-backup-{new Date(lastExportDate).toISOString().slice(0, 10)}.json</strong></span>
                     </p>
                   )}

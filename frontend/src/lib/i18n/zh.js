@@ -1710,5 +1710,7 @@ const zh = {
   "{n} titles re-linked, posters and details kept": "已重新关联条目：{n}，海报和详细信息已保留",
   "{n} new titles added": "已添加新条目：{n}",
   "Unknown error": "未知错误",
+  "Last exported: {date} at {time}": "上次导出：{date} {time}",
+  "Open Re-link Moved Files": "打开“重新关联已移动的文件”",
 };
 export default zh;

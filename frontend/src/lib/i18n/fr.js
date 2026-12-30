@@ -1710,5 +1710,7 @@ const fr = {
   "{n} titles re-linked, posters and details kept": "Titres reconnectés : {n}, affiches et détails conservés",
   "{n} new titles added": "Nouveaux titres ajoutés : {n}",
   "Unknown error": "Erreur inconnue",
+  "Last exported: {date} at {time}": "Dernier export : {date} à {time}",
+  "Open Re-link Moved Files": "Ouvrir « Relier les fichiers déplacés »",
 };
 export default fr;

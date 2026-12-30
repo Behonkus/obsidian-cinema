@@ -1,0 +1,35 @@
+{
+  "summary": "Frontend-only test of the v1.8.0 change that moves tools from Settings into the Library Tools menu, each on its own #/tools/<id> page. I used a simulated Electron app: a window.electronAPI Proxy with pathExists set to false for paths containing MISSING, mocked openFolderDialog and scanForVideos, and mocked backupSave, backupList and backupLoad. The library held TEST_Movie1-7, where m6 duplicates m1 and m7 has a missing file. Every requested item works. (1) Tools menu order: 'Needs your attention' always shows 'Find cards with missing files'. 'Library' lists Select titles, Export list as PDF, Duplicate Detection, Update library automatically, Re-link Moved Files. A new 'Backup & Restore' section holds tools-backups-btn. (2) All 5 items open #/tools/<id> with tool-page-<id> and the right title. tool-page-back-btn returns to #/ (the library). (3) The tools work on their pages. Duplicates scan finds the 'Same TMDB ID' group. The auto-update switch saves obsidian_cinema_auto_update_library=off and survives a reload; Quiet start saves =on. Relink calls openFolderDialog and scanForVideos, shows 'Re-linked: 1 / New files found: 1' and updates m7's path in localStorage. The missing-files scan lists m7, and Remove sends it to Trash. On the backups page: Export downloads a file and shows last-export-info; Backup Now calls backupSave:manual; Restore shows the confirm dialog, and confirming calls backupLoad and then a safety backupSave; the import wizard goes select -> file chooser -> preview -> Back/Cancel closes it; no-backups shows when the list is empty. (4) missing-files-notice appears after about 8s. Review goes to #/tools/missing-files?scan=1 and the scan starts by itself; it does not open Settings. Opening #/tools/missing-files without scan=1 does not start a scan. (5) Settings no longer shows Duplicate Detection, auto-update, Re-link or the missing-files check. Backup & Restore stays in Library Management and the same flows pass there. The two columns are the same height at 1920 (852/852) and 1280 (980/980). The Library Management grid is 3x2 with Backup full width, with no holes. (6) de, pl and ja: menu labels and hints, page intros, the relink summary and result lines are all translated, with one exception below. (7) #/tools/xyz redirects to the library. No page errors were seen.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BackupRestorePanel last-export-info", "issue": "'Last exported: {date} at {time}' is hard-coded English, so it shows untranslated on the new Backup & Restore page and in Settings in every language. Seen in de ('Last exported: 30.12.2026 at 04:46') and pl. Line 171 of components/tools/BackupRestorePanel.jsx is not wrapped in tr().", "selector": "[data-testid=last-export-info]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Settings (desktop) top two columns", "issues": ["The columns now match in height because the last card in each column stretches. In the left column, 'How fast is my library?' grows to 207px at 1920 and 319px at 1280, but its content is only about 60px. That leaves a large empty area inside the card, which looks like a gap. Consider moving one card between columns to balance them, or let the cards keep their natural height and put the spare space at the bottom of a card that has room."]},
+      {"screen": "Tool pages header consistency", "issues": ["Duplicates and auto-update have an intro line under the title. Relink, missing-files and backups do not; their description sits inside the card instead. Minor inconsistency."]},
+      {"screen": "#/tools/relink", "issues": ["relink-tip is in primary colour, which is red in the default theme, so it reads like an error message. A neutral or amber hint style would be clearer."]},
+      {"screen": "#/tools/missing-files", "issues": ["The hint 'Moved these files? Use “Re-link Moved Files” instead' is plain text. Now that relink has its own page, this could link to #/tools/relink."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/tools_pages_iter87.py"],
+  "action_items": [
+    "Wrap the 'Last exported: … at …' line in BackupRestorePanel.jsx in tr() with placeholders ({date}/{time}) and add it to all 11 dictionaries",
+    "Rebalance the Settings top columns so 'How fast is my library?' (left column) no longer stretches into a mostly empty card",
+    "Optional: make the term for Quiet start the same in the menu hint and on the page. de hint says „Ruhiger Start“ but the page says 'Leiser Start'; pl hint says „Cichy start“ but the page says 'Ciche uruchamianie' (key 'Keep the library in step with your folders, with Quiet start' versus 'Quiet start')",
+    "Optional: link the missing-files hint to #/tools/relink, and use a neutral style for relink-tip"
+  ],
+  "critical_code_review_comments": [
+    "SettingsPage.jsx is still about 1450 lines, well above the 700-line guideline. Library Management (cast and genre fetchers) could be extracted the same way as the tools.",
+    "ToolPage reuses one component for every tool id. Going from #/tools/missing-files to #/tools/missing-files?scan=1 would not remount MissingFilesCheck, so autoScan would not fire. No current UI path does this, because the notice lives only on the Library page.",
+    "MissingFilesCheck still contains the old '#missing-files' hash scroll logic. It is now dead code, since Settings no longer renders the component.",
+    "Cast and genre status strings in Settings, such as 'Fetching cast... x of y movies' and 'Done! Cast fetched for …', are still untranslated. These were there before this change."
+  ],
+  "updated_files": ["/app/tests/tools_pages_iter87.py"],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "95% (all 6 requested items pass; 1 untranslated string, 1 layout whitespace issue)"},
+  "seed_data_creation": "None. All data lives only in per-context browser localStorage (TEST_Movie1-7). /tmp/TEST_backup.json was used for the import-wizard file chooser. Import was not confirmed and no real restore was run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Harness: exec(open('/app/tests/tools_pages_iter87.py').read(), globals()); ctx,p = await open87(page.context.browser, BASE, lang, w, h, route='#/tools/<id>'). It loads BASE + '/settings' + route (HashRouter). window.__calls records the mocked electron calls (openFolderDialog, scanForVideos, backupSave:<kind>, backupLoad:<name>). Set window.__BK=[] and dispatch 'oc-backups-updated' to get the empty backup list. m7's file is missing (path contains MISSING). The notice shows about 8s after load; the harness clears oc_missing_files_dismissed on first load. menu87(p) returns the Tools menu children as 'testid|label'."
+}
