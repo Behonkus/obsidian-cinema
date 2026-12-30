@@ -1724,5 +1724,8 @@ const ja = {
   "No videos found in:": "動画が見つかりませんでした：",
   "Files scanned: {n} · Folders: {f}": "スキャンしたファイル数：{n}・フォルダー数：{f}",
   "Matches by file name or title and year. No files on disk are modified.": "ファイル名、またはタイトルと年で照合します。ディスク上のファイルは変更されません。",
+  "Drives waiting to be plugged in": "接続待ちのドライブ",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "これらのカードは安全に保管されています。ドライブを接続する（またはNASのスリープを解除する）と、再び再生できます。",
+  "Show waiting titles": "待機中のタイトルを表示",
 };
 export default ja;

@@ -1724,5 +1724,8 @@ const es = {
   "No videos found in:": "No se han encontrado vídeos en:",
   "Files scanned: {n} · Folders: {f}": "Archivos analizados: {n} · Carpetas: {f}",
   "Matches by file name or title and year. No files on disk are modified.": "Las coincidencias se buscan por nombre de archivo o por título y año. No se modifica ningún archivo del disco.",
+  "Drives waiting to be plugged in": "Unidades pendientes de conectar",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Estas fichas están a salvo. Conecta la unidad (o activa tu NAS) y podrás volver a reproducirlas.",
+  "Show waiting titles": "Mostrar títulos en espera",
 };
 export default es;

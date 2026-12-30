@@ -1724,5 +1724,8 @@ const zh = {
   "No videos found in:": "未在以下位置找到视频：",
   "Files scanned: {n} · Folders: {f}": "已扫描文件：{n}·文件夹：{f}",
   "Matches by file name or title and year. No files on disk are modified.": "按文件名或标题和年份匹配。不会修改磁盘上的任何文件。",
+  "Drives waiting to be plugged in": "等待接入的驱动器",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "这些卡片已妥善保存。连接驱动器（或唤醒你的NAS）后，即可再次播放。",
+  "Show waiting titles": "显示等待中的条目",
 };
 export default zh;

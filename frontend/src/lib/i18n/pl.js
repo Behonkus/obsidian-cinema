@@ -1724,5 +1724,8 @@ const pl = {
   "No videos found in:": "Nie znaleziono filmów w:",
   "Files scanned: {n} · Folders: {f}": "Przeskanowane pliki: {n} · Foldery: {f}",
   "Matches by file name or title and year. No files on disk are modified.": "Dopasowuje według nazwy pliku lub tytułu i roku. Żadne pliki na dysku nie są modyfikowane.",
+  "Drives waiting to be plugged in": "Dyski oczekujące na podłączenie",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Te karty są bezpiecznie przechowywane. Podłącz dysk (lub wybudź swój NAS), a znów będzie można je odtwarzać.",
+  "Show waiting titles": "Pokaż oczekujące tytuły",
 };
 export default pl;

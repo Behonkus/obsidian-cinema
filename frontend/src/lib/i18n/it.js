@@ -1724,5 +1724,8 @@ const it = {
   "No videos found in:": "Nessun video trovato in:",
   "Files scanned: {n} · Folders: {f}": "File analizzati: {n} · Cartelle: {f}",
   "Matches by file name or title and year. No files on disk are modified.": "Le corrispondenze si basano sul nome del file o su titolo e anno. Nessun file sul disco viene modificato.",
+  "Drives waiting to be plugged in": "Unità in attesa di essere collegate",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Queste schede sono conservate al sicuro. Collega l'unità (o riattiva il tuo NAS) e potrai riprodurle di nuovo.",
+  "Show waiting titles": "Mostra i titoli in attesa",
 };
 export default it;

@@ -244,6 +244,14 @@ const plurals = {
   "in {n} movies": {
    "one": "across {n} movie",
    "other": "across {n} movies"
+  },
+  "{n} cards waiting": {
+   "one": "{n} card waiting",
+   "other": "{n} cards waiting"
+  },
+  "{n} drives": {
+   "one": "{n} drive",
+   "other": "{n} drives"
   }
  },
  "de": {
@@ -438,6 +446,14 @@ const plurals = {
   "in {n} movies": {
    "one": "in {n} Film",
    "other": "in {n} Filmen"
+  },
+  "{n} cards waiting": {
+   "one": "{n} Karte wartet",
+   "other": "{n} Karten warten"
+  },
+  "{n} drives": {
+   "one": "{n} Laufwerk",
+   "other": "{n} Laufwerke"
   }
  },
  "es": {
@@ -703,6 +719,16 @@ const plurals = {
    "one": "en {n} película",
    "many": "en {n} de películas",
    "other": "en {n} películas"
+  },
+  "{n} cards waiting": {
+   "one": "{n} tarjeta pendiente",
+   "many": "{n} de tarjetas pendientes",
+   "other": "{n} tarjetas pendientes"
+  },
+  "{n} drives": {
+   "one": "{n} unidad",
+   "many": "{n} de unidades",
+   "other": "{n} unidades"
   }
  },
  "fr": {
@@ -952,6 +978,16 @@ const plurals = {
    "one": "dans {n} film",
    "many": "dans {n} de films",
    "other": "dans {n} films"
+  },
+  "{n} cards waiting": {
+   "one": "{n} carte en attente",
+   "many": "{n} de cartes en attente",
+   "other": "{n} cartes en attente"
+  },
+  "{n} drives": {
+   "one": "{n} disque",
+   "many": "{n} de disques",
+   "other": "{n} disques"
   }
  },
  "uk": {
@@ -1320,6 +1356,18 @@ const plurals = {
    "few": "у {n} фільмах",
    "many": "у {n} фільмах",
    "other": "у {n} фільму"
+  },
+  "{n} cards waiting": {
+   "one": "{n} картка очікує",
+   "few": "{n} картки очікують",
+   "many": "{n} карток очікують",
+   "other": "{n} картки очікують"
+  },
+  "{n} drives": {
+   "one": "{n} диск",
+   "few": "{n} диски",
+   "many": "{n} дисків",
+   "other": "{n} диска"
   }
  },
  "pt": {
@@ -1647,6 +1695,16 @@ const plurals = {
    "one": "em {n} filme",
    "many": "em {n} de filmes",
    "other": "em {n} filmes"
+  },
+  "{n} cards waiting": {
+   "one": "{n} cartão aguardando",
+   "many": "{n} de cartões aguardando",
+   "other": "{n} cartões aguardando"
+  },
+  "{n} drives": {
+   "one": "{n} unidade",
+   "many": "{n} de unidades",
+   "other": "{n} unidades"
   }
  },
  "it": {
@@ -1974,6 +2032,16 @@ const plurals = {
    "one": "in {n} film",
    "many": "in {n} film",
    "other": "in {n} film"
+  },
+  "{n} cards waiting": {
+   "one": "{n} scheda in attesa",
+   "many": "{n} di schede in attesa",
+   "other": "{n} schede in attesa"
+  },
+  "{n} drives": {
+   "one": "{n} unità",
+   "many": "{n} di unità",
+   "other": "{n} unità"
   }
  },
  "pl": {
@@ -2366,6 +2434,18 @@ const plurals = {
    "few": "w {n} filmach",
    "many": "w {n} filmach",
    "other": "w {n} filmu"
+  },
+  "{n} cards waiting": {
+   "one": "{n} karta czeka",
+   "few": "{n} karty czekają",
+   "many": "{n} kart czeka",
+   "other": "{n} karty czeka"
+  },
+  "{n} drives": {
+   "one": "{n} dysk",
+   "few": "{n} dyski",
+   "many": "{n} dysków",
+   "other": "{n} dysku"
   }
  },
  "nl": {
@@ -2628,6 +2708,14 @@ const plurals = {
   "in {n} movies": {
    "one": "in {n} film",
    "other": "in {n} films"
+  },
+  "{n} cards waiting": {
+   "one": "{n} kaart wacht",
+   "other": "{n} kaarten wachten"
+  },
+  "{n} drives": {
+   "one": "{n} schijf",
+   "other": "{n} schijven"
   }
  },
  "ru": {
@@ -3020,6 +3108,18 @@ const plurals = {
    "few": "в {n} фильмах",
    "many": "в {n} фильмах",
    "other": "в {n} фильма"
+  },
+  "{n} cards waiting": {
+   "one": "{n} карточка ожидает",
+   "few": "{n} карточки ожидают",
+   "many": "{n} карточек ожидают",
+   "other": "{n} карточки ожидают"
+  },
+  "{n} drives": {
+   "one": "{n} диск",
+   "few": "{n} диска",
+   "many": "{n} дисков",
+   "other": "{n} диска"
   }
  },
  "zh": {
@@ -3217,6 +3317,12 @@ const plurals = {
   },
   "in {n} movies": {
    "other": "来自{n}部电影"
+  },
+  "{n} cards waiting": {
+   "other": "{n}张卡片等待中"
+  },
+  "{n} drives": {
+   "other": "{n}个驱动器"
   }
  },
  "ja": {
@@ -3414,6 +3520,12 @@ const plurals = {
   },
   "in {n} movies": {
    "other": "{n}本の映画"
+  },
+  "{n} cards waiting": {
+   "other": "{n}枚のカードが待機中"
+  },
+  "{n} drives": {
+   "other": "{n}台のドライブ"
   }
  }
 };

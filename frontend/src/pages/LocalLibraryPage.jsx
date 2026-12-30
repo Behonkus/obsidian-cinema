@@ -92,6 +92,7 @@ import PdfExportDialog from "@/components/PdfExportDialog";
 import { LibraryHeader } from "@/components/LibraryHeader";
 import { WelcomeGuide } from "@/components/WelcomeGuide";
 import { MissingFilesNotice } from "@/components/MissingFilesNotice";
+import { DriveReconnectHint } from "@/components/DriveReconnectHint";
 import { LibraryTools } from "@/components/LibraryTools";
 import { useEffectsLevel, useCardDensity, setCardDensity } from "@/lib/effects";
 import { getPosterColor } from "@/lib/posterColor";
@@ -2725,19 +2726,7 @@ export default function LocalLibraryPage() {
             <AlertTriangle className="w-3 h-3" /> {t('Folders skipped: {n}', { n: scanIssues.length })}
           </button>
         )}
-        {offlineRoots.size > 0 && (
-          <button
-            type="button"
-            onClick={() => setSearchParams(quickFilter === 'offline' ? {} : { qf: 'offline' })}
-            className={'oc-chip-in h-7 px-2.5 rounded-full text-[11px] flex items-center gap-1.5 transition-colors ' + (quickFilter === 'offline' ? 'bg-amber-500 text-black' : 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25')}
-            title={tr('Not connected:') + ' ' + [...offlineRoots].map(r => driveLabel(r, driveNames)).join(', ')}
-            data-testid="offline-drives-chip"
-          >
-            <HardDrive className="w-3 h-3" />
-            {tr("{n} drives offline", { n: offlineRoots.size })} · {offlineTitleCount}
-            {quickFilter === 'offline' && <X className="w-3 h-3 ml-0.5" />}
-          </button>
-        )}
+        <DriveReconnectHint byDrive={offlineByDrive} names={driveNames} active={quickFilter === 'offline'} onShowAll={() => setSearchParams(quickFilter === 'offline' ? {} : { qf: 'offline' })} onCheck={checkDrives} />
         {compactBar && (activeCategory || activeDirectory) && (() => {
           const cat = DIR_CATEGORIES.find(c => c.id === (activeCategory || dirCategory(dirCategories, activeDirectory)));
           const Icon = cat ? cat.icon : FolderOpen;

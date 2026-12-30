@@ -1724,5 +1724,8 @@ const nl = {
   "No videos found in:": "Geen video's gevonden in:",
   "Files scanned: {n} · Folders: {f}": "Gescande bestanden: {n} · Mappen: {f}",
   "Matches by file name or title and year. No files on disk are modified.": "Zoekt overeenkomsten op bestandsnaam of op titel en jaar. Er worden geen bestanden op de schijf gewijzigd.",
+  "Drives waiting to be plugged in": "Schijven die wachten om te worden aangesloten",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Deze kaarten worden veilig bewaard. Sluit de schijf aan (of haal je NAS uit de slaapstand) en ze kunnen weer worden afgespeeld.",
+  "Show waiting titles": "Wachtende titels tonen",
 };
 export default nl;

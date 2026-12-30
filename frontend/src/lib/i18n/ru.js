@@ -1724,5 +1724,8 @@ const ru = {
   "No videos found in:": "Видео не найдены в:",
   "Files scanned: {n} · Folders: {f}": "Просканировано файлов: {n} · Папок: {f}",
   "Matches by file name or title and year. No files on disk are modified.": "Сопоставление выполняется по имени файла или по названию и году. Файлы на диске не изменяются.",
+  "Drives waiting to be plugged in": "Диски, которые нужно подключить",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Эти карточки надежно сохранены. Подключите диск (или выведите NAS из спящего режима), и их снова можно будет воспроизвести.",
+  "Show waiting titles": "Показать ожидающие позиции",
 };
 export default ru;

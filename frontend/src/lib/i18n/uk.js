@@ -1724,5 +1724,8 @@ const uk = {
   "No videos found in:": "Відео не знайдено в:",
   "Files scanned: {n} · Folders: {f}": "Проскановано файлів: {n} · Папок: {f}",
   "Matches by file name or title and year. No files on disk are modified.": "Збіги за назвою файлу або за назвою та роком. Файли на диску не змінюються.",
+  "Drives waiting to be plugged in": "Диски, які чекають на підключення",
+  "These cards are kept safe. Connect the drive (or wake your NAS) and they can play again.": "Ці картки зберігаються в безпеці. Підключіть диск (або виведіть NAS із режиму сну), і їх знову можна буде відтворювати.",
+  "Show waiting titles": "Показати назви, що очікують",
 };
 export default uk;
