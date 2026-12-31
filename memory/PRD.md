@@ -377,3 +377,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 
 - 2026-12-31: v1.8.0 RELEASED publicly (user confirmed). Next version not yet chosen; package.json still 1.8.0. Any further desktop change needs a new version number.
 - 2026-12-31: Development version is now v1.8.1 (fixes and small adjustments), private until user says "release day". frontend/package.json bumped.
+- 2026-12-31 (1.8.1 web): Admin Usage quiet cut-off 60 days; Quarantined filter (free, no licence, 0 movies, and 1 session or quiet 60+ days; Pro/gift never; auto-returns), per-row and bulk Remove via POST /api/admin/usage/remove (deletes only free unlicensed records). Usage list cap raised to 20000. Self-tested.

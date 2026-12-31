@@ -3680,12 +3680,25 @@ async def usage_ping(request: Request):
     return {"ok": True}
 
 
+class UsageRemove(BaseModel):
+    machine_ids: List[str]
+
+
+@api_router.post("/admin/usage/remove")
+async def admin_remove_usage(body: UsageRemove, request: Request, session_token: Optional[str] = Cookie(default=None)):
+    """Delete free, unlicensed usage records (quarantined computers). Pro or licensed records are never removed."""
+    await require_admin(request, session_token)
+    ids = [m for m in body.machine_ids if m][:5000]
+    res = await db.usage_tracking.delete_many({"machine_id": {"$in": ids}, "is_pro": {"$ne": True}, "license_key": {"$in": [None, ""]}})
+    return {"removed": res.deleted_count}
+
+
 @api_router.get("/admin/usage")
 async def admin_get_usage(request: Request, session_token: Optional[str] = Cookie(default=None)):
     """Get usage tracking data for admin panel."""
     await require_admin(request, session_token)
     
-    records = await db.usage_tracking.find({}, {"_id": 0}).sort("last_seen", -1).to_list(1000)
+    records = await db.usage_tracking.find({}, {"_id": 0}).sort("last_seen", -1).to_list(20000)
 
     # Attach owner email/name via license key or machine binding
     licenses = await db.license_keys.find({}, {"_id": 0, "license_key": 1, "email": 1, "activated_machine_id": 1, "retired_machines": 1, "gift": 1}).to_list(5000)

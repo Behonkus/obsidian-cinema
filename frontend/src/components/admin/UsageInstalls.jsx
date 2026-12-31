@@ -1,5 +1,8 @@
 import { Fragment, useMemo, useState } from "react";
-import { Activity, ChevronDown, ChevronRight, Search } from "lucide-react";
+import axios from "axios";
+import { toast } from "sonner";
+import { Activity, ChevronDown, ChevronRight, Search, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -8,7 +11,12 @@ import { FilterChips } from "./FilterChips";
 import { ComputerBadges, daysSince, lastSeenLabel } from "./ComputerBadges";
 import { MoveLicenseButton } from "./MoveLicenseButton";
 
-const QUIET_DAYS = 90;
+const QUIET_DAYS = 60;
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+// Free, unlicensed, no movies, and opened once or quiet for 60+ days: probably tried the app and left
+export const isQuarantined = (r) => !r.is_pro && !r.license_key && !r.gift && !(r.movie_count > 0)
+  && ((r.session_count || 1) <= 1 || (daysSince(r.last_seen) ?? 0) >= QUIET_DAYS);
 
 const groupRecords = (records) => {
   const map = new Map();
@@ -31,20 +39,41 @@ const groupRecords = (records) => {
 const matches = (g, q) => !q || [g.email, g.name, ...g.computers.flatMap((c) => [c.machine_id, c.license_key])]
   .some((v) => v && v.toLowerCase().includes(q));
 
-const FILTERS = { all: () => true, pro: (g) => g.is_pro, free: (g) => !g.is_pro, gift: (g) => g.gift, flagged: (g) => g.flagged };
+const FILTERS = { all: () => true, pro: (g) => g.is_pro, free: (g) => !g.is_pro, gift: (g) => g.gift, flagged: (g) => g.flagged, quarantined: () => true };
 
 export const UsageInstalls = ({ records, onOpenCustomer, onChanged }) => {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
   const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState({});
+  const [confirmAll, setConfirmAll] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const quarantineView = filter === "quarantined";
 
-  const visibleRecords = useMemo(() => records.filter((r) => showAll || (daysSince(r.last_seen) ?? 0) <= QUIET_DAYS), [records, showAll]);
-  const hidden = records.length - visibleRecords.length;
+  const quarantined = useMemo(() => records.filter(isQuarantined), [records]);
+  const active = useMemo(() => records.filter((r) => !isQuarantined(r)), [records]);
+  const visibleRecords = useMemo(() => active.filter((r) => showAll || (daysSince(r.last_seen) ?? 0) <= QUIET_DAYS), [active, showAll]);
+  const hidden = active.length - visibleRecords.length;
   const groups = useMemo(() => groupRecords(visibleRecords), [visibleRecords]);
-  const searched = groups.filter((g) => matches(g, q.trim().toLowerCase()));
-  const shown = searched.filter(FILTERS[filter]);
+  const qGroups = useMemo(() => groupRecords(quarantined), [quarantined]);
+  const needle = q.trim().toLowerCase();
+  const searched = groups.filter((g) => matches(g, needle));
+  const qSearched = qGroups.filter((g) => matches(g, needle));
+  const shown = quarantineView ? qSearched : searched.filter(FILTERS[filter]);
   const counts = Object.fromEntries(Object.entries(FILTERS).map(([k, f]) => [k, searched.filter(f).length]));
+  counts.quarantined = qSearched.length;
+
+  const remove = async (ids) => {
+    setBusy(true);
+    try {
+      const res = await axios.post(`${API}/admin/usage/remove`, { machine_ids: ids }, { withCredentials: true });
+      toast.success(`Removed ${res.data.removed} computer${res.data.removed === 1 ? "" : "s"}`);
+      setConfirmAll(false);
+      onChanged?.();
+    } catch (e) {
+      toast.error(e.response?.data?.detail || "Could not remove");
+    } finally { setBusy(false); }
+  };
 
   return (
     <Card data-testid="usage-installs">
@@ -59,25 +88,40 @@ export const UsageInstalls = ({ records, onOpenCustomer, onChanged }) => {
           </div>
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
             <Switch checked={showAll} onCheckedChange={setShowAll} data-testid="usage-show-all" />
-            Show all{hidden > 0 && !showAll ? ` (${hidden} quiet 90+ days hidden)` : ""}
+            Show all{hidden > 0 && !showAll ? ` (${hidden} quiet ${QUIET_DAYS}+ days hidden)` : ""}
           </label>
         </div>
         <FilterChips value={filter} onChange={setFilter} testPrefix="usage-filter"
-          options={[["all", "All", counts.all], ["pro", "Pro", counts.pro], ["free", "Free", counts.free], ["gift", "Gift", counts.gift], ["flagged", "Flagged", counts.flagged]]} />
+          options={[["all", "All", counts.all], ["pro", "Pro", counts.pro], ["free", "Free", counts.free], ["gift", "Gift", counts.gift], ["flagged", "Flagged", counts.flagged], ["quarantined", "Quarantined", counts.quarantined]]} />
+        {quarantineView && (
+          <div className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-secondary/30 px-3 py-2" data-testid="usage-quarantine-info">
+            <p className="text-xs text-muted-foreground flex-1 min-w-[240px]">
+              Free computers with no movies that opened the app only once, or haven't checked in for {QUIET_DAYS}+ days. They move back to the main list by themselves when they open the app again. Pro and gift computers are never quarantined. Removing deletes the usage record only; if they come back they show as a new computer.
+            </p>
+            {shown.length > 0 && (confirmAll ? (
+              <div className="flex items-center gap-2">
+                <Button size="sm" variant="destructive" className="h-8 text-xs" disabled={busy} onClick={() => remove(shown.flatMap((g) => g.computers.map((c) => c.machine_id)))} data-testid="usage-quarantine-remove-confirm">Remove {shown.reduce((s, g) => s + g.computers.length, 0)} for good</Button>
+                <Button size="sm" variant="ghost" className="h-8 text-xs" onClick={() => setConfirmAll(false)} data-testid="usage-quarantine-remove-cancel">Cancel</Button>
+              </div>
+            ) : (
+              <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={() => setConfirmAll(true)} data-testid="usage-quarantine-remove-all"><Trash2 className="w-3.5 h-3.5" /> Remove all shown</Button>
+            ))}
+          </div>
+        )}
       </CardHeader>
       <CardContent className="px-5 pb-4">
         <div className="overflow-x-auto">
           <table className="w-full text-sm" data-testid="usage-table">
             <thead>
               <tr className="border-b border-border text-xs text-muted-foreground">
-                {["User", "Computers", "Tier", "Version", "Movies", "Sessions", "First Seen", "Last Seen"].map((h) => <th key={h} className="text-left p-2 font-medium">{h}</th>)}
+                {["User", "Computers", "Tier", "Version", "Movies", "Sessions", "First Seen", "Last Seen", ...(quarantineView ? [""] : [])].map((h, k) => <th key={k} className="text-left p-2 font-medium">{h}</th>)}
               </tr>
             </thead>
             <tbody>
               {shown.map((g, i) => (
-                <GroupRows key={g.key} g={g} i={i} open={!!open[g.key]} toggle={() => setOpen((o) => ({ ...o, [g.key]: !o[g.key] }))} onOpenCustomer={onOpenCustomer} onChanged={onChanged} />
+                <GroupRows key={g.key} g={g} i={i} open={!!open[g.key]} toggle={() => setOpen((o) => ({ ...o, [g.key]: !o[g.key] }))} onOpenCustomer={onOpenCustomer} onChanged={onChanged} onRemove={quarantineView ? () => remove(g.computers.map((c) => c.machine_id)) : null} busy={busy} />
               ))}
-              {shown.length === 0 && <tr><td colSpan={8} className="p-6 text-center text-muted-foreground text-xs">No matching users</td></tr>}
+              {shown.length === 0 && <tr><td colSpan={quarantineView ? 9 : 8} className="p-6 text-center text-muted-foreground text-xs">{quarantineView ? "Nobody is quarantined" : "No matching users"}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -86,7 +130,7 @@ export const UsageInstalls = ({ records, onOpenCustomer, onChanged }) => {
   );
 };
 
-const GroupRows = ({ g, i, open, toggle, onOpenCustomer, onChanged }) => {
+const GroupRows = ({ g, i, open, toggle, onOpenCustomer, onChanged, onRemove, busy }) => {
   const multi = g.computers.length > 1;
   const sessions = g.computers.reduce((s, c) => s + (c.session_count || 1), 0);
   const first = g.computers.map((c) => c.first_seen).filter(Boolean).sort()[0];
@@ -124,6 +168,7 @@ const GroupRows = ({ g, i, open, toggle, onOpenCustomer, onChanged }) => {
         <td className="p-2 text-xs text-muted-foreground">{sessions}</td>
         <td className="p-2 text-xs text-muted-foreground">{first ? new Date(first).toLocaleDateString() : "—"}</td>
         <td className="p-2"><span className={"text-xs " + (recent ? "text-green-400 font-medium" : "text-muted-foreground")}>{lastSeenLabel(g.latest.last_seen)}</span></td>
+        {onRemove && <td className="p-2"><Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-muted-foreground hover:text-red-400" disabled={busy} onClick={onRemove} data-testid={`usage-quarantine-remove-${i}`}><Trash2 className="w-3.5 h-3.5" /></Button></td>}
       </tr>
       {open && g.computers.map((c, j) => (
         <tr key={`${c.machine_id}-${j}`} className="bg-secondary/20 border-b border-border/30" data-testid={`usage-computer-${i}-${j}`}>
