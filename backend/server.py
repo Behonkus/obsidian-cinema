@@ -3225,6 +3225,26 @@ async def admin_get_stats(request: Request, session_token: Optional[str] = Cooki
 
 CHANGELOG = [
     {
+        "version": "1.8.0",
+        "date": "2026-12",
+        "spotlight": [
+            {"title": "Now in 12 languages", "text": "Switch the whole app from the flag at the top, and get movie titles, synopses and posters from TMDB in your language too.", "image": "/promo/languages.jpg"},
+            {"title": "Library care, all in Tools", "text": "Find cards with missing files, re-link whole drives in one go, see which drives are unplugged, and restore a daily backup.", "image": "/promo/library-care.jpg"},
+        ],
+        "highlights": [
+            "12 languages: English, German, Spanish, French, Ukrainian, Brazilian Portuguese, Italian, Polish, Dutch, Russian, Simplified Chinese and Japanese, with local numbers, dates, genres and plurals",
+            "Movie details in your language from TMDB; your English details are kept and come back instantly when you switch back, and your own titles and posters are never replaced",
+            "Daily automatic backups when the app opens, the last 5 kept, and any of them can be restored from Tools or Settings",
+            "New Tools pages: Find cards with missing files (with a count in the Tools menu), Re-link Moved Files for several drives at once, Duplicate Detection and Update library automatically",
+            "Unplugged drives are named in the library with how many cards are waiting on each, plus a Check again button",
+            "Manage Folders: point a moved folder at its new drive with a folder picker, and a sample check confirms the files are there",
+            "Five new auto-made poster looks: Noir, Pulp, Bold blocks, Film strip and Marquee",
+            "Stats: choose the minimum number of films for the Top-Rated Directors and Actors lists",
+            "Pro stays unlocked offline indefinitely once activated",
+            "Fixed: the first-run welcome screen could flash before a large library loaded; a short branded loading screen now shows instead",
+        ],
+    },
+    {
         "version": "1.7.10",
         "date": "2026-12",
         "highlights": [

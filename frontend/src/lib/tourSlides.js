@@ -1,11 +1,14 @@
-import { Sparkles, RectangleVertical, Image, Tags, Projector, CheckCheck, Gauge, BookOpen, Library, Search, BarChart3, Languages, Film, WifiOff } from "lucide-react";
+import { Sparkles, RectangleVertical, Image, Tags, Projector, CheckCheck, Gauge, BookOpen, Library, Search, BarChart3, Languages, Film, WifiOff, Wrench, FolderArchive, Palette } from "lucide-react";
 
 // Bundled with the app so the tour works offline; keyed by version
 export const TOUR_SLIDES = {
   "1.8.0": [
-    { icon: Sparkles, tint: "from-primary/40", title: "Welcome to 1.8.0", text: "Obsidian Cinema now speaks your language. Here's a quick look at what's new.", points: ["12 languages", "Movie details in your language", "Pro works offline"] },
+    { icon: Sparkles, tint: "from-primary/40", title: "Welcome to 1.8.0", text: "Obsidian Cinema now speaks your language. Here's a quick look at what's new.", points: ["12 languages", "Movie details in your language", "Safer library tools"] },
     { icon: Languages, tint: "from-sky-500/40", title: "Now in 12 languages", text: "Click the flag at the top of the sidebar to switch the whole app. Your choice is remembered.", points: ["English", "Deutsch", "Español", "Français", "Українська", "Português", "Italiano", "Polski", "Nederlands", "Русский", "简体中文", "日本語"] },
     { icon: Film, tint: "from-amber-500/40", title: "Movie details in your language", text: "Titles, synopses and posters come from TMDB in the language you pick, and genres, numbers and dates follow it too.", points: ["Updates quietly in the background", "Your own titles and posters are kept", "PDF catalogues print in your language"] },
+    { icon: Wrench, tint: "from-orange-500/40", title: "Library care, all in Tools", text: "Moved or reorganised your drives? The Tools menu now has a page for each maintenance job.", points: ["Find cards with missing files", "Re-link several drives in one go", "See which drives are unplugged"] },
+    { icon: FolderArchive, tint: "from-teal-500/40", title: "Backups you can count on", text: "A backup is made automatically each day you open the app, and the last 5 are kept.", points: ["Restore any of them in one click", "Your library is saved first, just in case", "Tools → Backup & Restore"] },
+    { icon: Palette, tint: "from-fuchsia-500/40", title: "Five new poster looks", text: "No poster online? Auto-make one in Noir, Pulp, Bold blocks, Film strip or Marquee.", points: ["Nine looks in total", "Long titles shrink to fit"] },
     { icon: WifiOff, tint: "from-emerald-500/40", title: "Pro stays unlocked offline", text: "Once activated, Pro keeps working with no internet connection, for as long as you like.", points: ["No periodic check-ins", "Only a cancelled key turns Pro off"] },
     { icon: BookOpen, tint: "from-primary/40", title: "That's the tour", text: "Every feature is explained in the updated User Guide. You can replay this tour any time from Settings → About.", points: ["User Guide in Settings → About"], last: true },
   ],

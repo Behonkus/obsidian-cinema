@@ -1298,7 +1298,7 @@ export default function SettingsPage() {
               </div>
               <div className="mb-3 flex flex-wrap items-center gap-1.5" data-testid="settings-new-in-version">
                 <span className="text-xs font-semibold text-primary mr-1">{tr("New in v{v}:", { v: packageJson.version })}</span>
-                {[tr('12 languages'), tr('Movie details in your language'), tr('Local numbers & dates'), tr('Translated PDF catalogue'), tr('Pro works offline')].map(f => (
+                {[tr('12 languages'), tr('Movie details in your language'), tr('Daily backups'), tr('Library care tools'), tr('Five new poster looks'), tr('Pro works offline')].map(f => (
                   <span key={f} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/20">{f}</span>
                 ))}
               </div>

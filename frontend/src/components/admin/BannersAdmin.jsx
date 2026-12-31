@@ -58,6 +58,16 @@ const V179_TEMPLATE = () => ({
   target: "older",
   target_version: "1.7.9",
 });
+const V180_TEMPLATE = () => ({
+  ...EMPTY,
+  title: "1.8.0 is here: Obsidian Cinema now speaks 12 languages",
+  message: "Switch the app and your movie details to your language, plus daily backups and new tools for moved or missing files",
+  tone: "update",
+  button_label: "Get 1.8.0",
+  button_url: RELEASES_URL,
+  target: "older",
+  target_version: "1.8.0",
+});
 const SHELF_TEMPLATE = () => ({
   ...EMPTY,
   title: "Meet the New Arrivals shelf",
@@ -195,6 +205,11 @@ export default function BannersAdmin() {
             {!editId && (
               <Button size="sm" variant="outline" onClick={() => setForm(V179_TEMPLATE())} data-testid="banner-v179-template-btn">
                 Use "1.7.9 launch" template
+              </Button>
+            )}
+            {!editId && (
+              <Button size="sm" variant="outline" onClick={() => setForm(V180_TEMPLATE())} data-testid="banner-v180-template-btn">
+                Use "1.8.0 launch" template
               </Button>
             )}
           </div>

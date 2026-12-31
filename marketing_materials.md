@@ -1,4 +1,52 @@
-# Obsidian Cinema — Marketing Materials (Updated v1.7.9)
+# Obsidian Cinema — Marketing Materials (Updated v1.8.0)
+
+---
+
+## v1.8.0 Launch Kit
+
+**Release notes (GitHub draft body):** paste `docs/release_notes_v1.8.0.md` into the v1.8.0 draft before clicking *Publish release*.
+**Step-by-step:** `docs/RELEASE_DAY_v1.8.0.md`
+**Images:** `frontend/public/promo/languages.jpg`, `frontend/public/promo/library-care.jpg`
+
+**In-app banner (older versions)**
+- Title: 1.8.0 is here: Obsidian Cinema now speaks 12 languages
+- Message: Switch the app and your movie details to your language, plus daily backups and new tools for moved or missing files
+- Button: Get 1.8.0
+
+**Short post (X / Bluesky / Threads, 280 chars)**
+> Obsidian Cinema 1.8.0 is out 🎬 Now in 12 languages, with movie titles, synopses and posters from TMDB in yours. Plus daily backups, re-linking whole drives in one go, a missing-files finder and 5 new poster looks. Free for Windows.
+
+**Facebook / Discord post**
+> Obsidian Cinema 1.8.0 speaks your language.
+> • 12 languages: English, Deutsch, Español, Français, Українська, Português, Italiano, Polski, Nederlands, Русский, 简体中文 and 日本語
+> • Movie titles, synopses and posters in your language, with local numbers, dates and genres; switching back to English keeps your English details
+> • Daily automatic backups, the last 5 kept, restore any in one click
+> • New Tools pages: find cards with missing files, re-link several drives at once, see which drives are unplugged
+> • Five new auto-made poster looks, and Pro stays unlocked offline
+> Update from inside the app, or download free at www.obsidiancinema.com
+
+**Reddit update post (r/software, r/htpc, r/datahoarder, plus language communities such as r/de, r/brasil, r/poland, r/thenetherlands; follow each sub's self-promo rules)**
+> **Title:** Obsidian Cinema 1.8.0: the free Windows movie-library app is now in 12 languages
+>
+> Hi all, I make Obsidian Cinema, a free Windows app that turns the movie files you already own into a poster library (no server, no streaming, plays in your own player). 1.8.0 just landed:
+> - **12 languages**, and movie titles, synopses and posters from TMDB in your language. Switching back to English restores your English details instantly.
+> - **Library care:** a missing-files finder, re-linking whole drives in one pass after you reorganise, and a hint showing which drives are unplugged.
+> - **Daily automatic backups** with one-click restore of any of the last five.
+> - Five new auto-made poster looks (Noir, Pulp, Bold blocks, Film strip, Marquee).
+> Free up to 500 files; Pro is a one-time $25 and works offline. Feedback very welcome, especially on the translations!
+
+**Email / newsletter**
+> Subject: Obsidian Cinema now speaks your language (1.8.0)
+>
+> Hi there,
+> 1.8.0 is here. Click the flag at the top of the sidebar and Obsidian Cinema switches to one of 12 languages, with movie titles, synopses and posters in your language too. Your English details are kept, so you can always switch back.
+> Your library is safer as well: a backup is made every day and the last five are kept, and the Tools menu has new pages to find missing files, re-link drives you've moved and see which drives are unplugged. There are also five new auto-made poster looks.
+> The update installs itself within a few hours (or Settings → Check for updates). A short tour shows you around the first time you open it.
+> Enjoy the show,
+> The Obsidian Cinema team
+
+**Translation feedback reply (if a native speaker suggests a better wording)**
+> Thank you! The translations were made carefully but without a native proofreader, so this really helps. Could you send the exact screen and the wording you'd use? We'll include it in the next update.
 
 ---
 
