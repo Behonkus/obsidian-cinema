@@ -376,3 +376,4 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Translated User Guide: 11 translated PDFs (same 3-model pipeline), app/website open the guide in the chosen language with English fallback; screenshots stay English; reuse NotoSansSC for zh/ja; consider hosting on website only to keep installer small (+10-15 MB otherwise).
 
 - 2026-12-31: v1.8.0 RELEASED publicly (user confirmed). Next version not yet chosen; package.json still 1.8.0. Any further desktop change needs a new version number.
+- 2026-12-31: Development version is now v1.8.1 (fixes and small adjustments), private until user says "release day". frontend/package.json bumped.
