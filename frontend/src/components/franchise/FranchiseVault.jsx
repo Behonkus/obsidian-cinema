@@ -5,6 +5,7 @@ import { groupFranchises, franchiseStatus, useFranchiseInfo } from "@/lib/franch
 import { FranchiseTile } from "./FranchiseTile";
 import { FranchiseDetail } from "./FranchiseDetail";
 import { FranchiseSummary, MissingList } from "./FranchiseSummary";
+import { MissingExport } from "./MissingExport";
 import { tr } from "@/lib/i18n";
 
 const PAGE = 60;
@@ -62,10 +63,10 @@ export const FranchiseVault = ({ scan, open, onOpenChange, movies, apiKey, start
             <div className="flex gap-1" data-testid="franchise-tabs">
               {TABS.map(([id, label]) => (
                 <button key={id} type="button" onClick={() => setTab(id)} data-testid={`franchise-tab-${id}`}
-                  className={`text-xs rounded-full px-3 py-1 transition-colors ${tab === id ? "bg-primary text-primary-foreground" : "bg-secondary/50 text-muted-foreground hover:text-foreground"}`}>{label}</button>
+                  className={`text-xs rounded-full px-3 py-1 transition-colors ${tab === id ? "bg-primary text-primary-foreground" : "bg-secondary/50 text-muted-foreground hover:text-foreground"}`}>{tr(label)}</button>
               ))}
             </div>
-            {tab === "missing" ? <MissingList list={list} onPick={setOpenId} limit={limit} sentinel={sentinel} /> : (
+            {tab === "missing" ? <div className="space-y-3"><MissingExport list={list} /><MissingList list={list} onPick={setOpenId} limit={limit} sentinel={sentinel} /></div> : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                 {shown.slice(0, limit).map((f, i) => <FranchiseTile key={f.id} f={f} index={i} onClick={() => setOpenId(f.id)} />)}
                 {shown.length > limit && <div ref={sentinel} className="col-span-full h-8" data-testid="franchise-more-sentinel" />}

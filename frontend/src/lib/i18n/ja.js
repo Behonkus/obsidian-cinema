@@ -1763,5 +1763,15 @@ const ja = {
   "The Tools menu with Find cards with missing files, Re-link Moved Files and Backup & Restore": "「ファイルが見つからないカードを検索」「移動したファイルの再リンク」「バックアップと復元」が並ぶツールメニュー",
   "New in v1.8.0": "v1.8.0の新機能",
   "Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.": "ライブラリに{n}件のタイトルがありますが、Freeプランでは{max}件までです。Proにアップグレードするまで、新しいタイトルを追加できません。また、ロビーモード、キャスト＆監督インサイト、詳細情報の自動取得も一時停止されます。",
+  "In progress": "進行中",
+  "Missing films": "未所有の作品",
+  "{n} missing": "未所有：{n}",
+  "Copy list": "リストをコピー",
+  "Save as TXT": "TXTで保存",
+  "Save as PDF": "PDFで保存",
+  "Copied {films} to the clipboard": "{films}をクリップボードにコピーしました",
+  "Couldn't copy. Try saving as TXT instead.": "コピーできませんでした。代わりにTXTで保存してください。",
+  "Couldn't create the PDF.": "PDFを作成できませんでした。",
+  "{films} missing in total": "未所有の合計：{films}",
 };
 export default ja;

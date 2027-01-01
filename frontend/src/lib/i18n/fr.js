@@ -1763,5 +1763,15 @@ const fr = {
   "The Tools menu with Find cards with missing files, Re-link Moved Files and Backup & Restore": "Le menu Outils avec Rechercher les cartes aux fichiers manquants, Relier les fichiers déplacés et Sauvegarde et restauration",
   "New in v1.8.0": "Nouveautés de la v1.8.0",
   "Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.": "Votre bibliothèque contient {n} titres, mais l'offre gratuite en autorise {max}. Vous ne pouvez plus ajouter de titres, et le Mode Lobby, les Analyses Casting et Réalisation ainsi que la récupération automatique des détails sont suspendus jusqu'au passage à Pro.",
+  "In progress": "En cours",
+  "Missing films": "Films manquants",
+  "{n} missing": "Manquants : {n}",
+  "Copy list": "Copier la liste",
+  "Save as TXT": "Enregistrer au format TXT",
+  "Save as PDF": "Enregistrer au format PDF",
+  "Copied {films} to the clipboard": "{films} copié(s) dans le presse-papiers",
+  "Couldn't copy. Try saving as TXT instead.": "Impossible de copier. Essayez plutôt d’enregistrer au format TXT.",
+  "Couldn't create the PDF.": "Impossible de créer le PDF.",
+  "{films} missing in total": "{films} manquants au total",
 };
 export default fr;

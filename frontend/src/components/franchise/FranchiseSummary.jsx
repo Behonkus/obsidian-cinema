@@ -37,7 +37,7 @@ export const MissingList = ({ list, onPick, limit = 60, sentinel }) => {
       {rows.slice(0, limit).map((f) => (
         <div key={f.id} className="rounded-lg border border-border bg-secondary/20 p-2">
           <button type="button" className="text-sm font-medium hover:text-primary" onClick={() => onPick(f.id)} data-testid={`franchise-missing-open-${f.id}`}>{f.name}</button>
-          <span className="text-[11px] text-muted-foreground"> · {f.missing.length} missing</span>
+          <span className="text-[11px] text-muted-foreground"> · {tr("{n} missing", { n: f.missing.length })}</span>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {f.missing.map((p) => <span key={p.id} className="text-[11px] rounded-full bg-black/30 border border-border px-2 py-0.5">{p.title} <span className="text-muted-foreground">({(p.release_date || "").slice(0, 4)})</span></span>)}
           </div>

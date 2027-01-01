@@ -26,7 +26,7 @@ var CJK = /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/;
 var needsCJK = function(movies) {
   return currentLanguage === 'zh' || currentLanguage === 'ja' || (movies || []).some(function(m) { return CJK.test((m.title || '') + (m.overview || '')); });
 };
-async function loadFonts(movies) {
+export async function loadFonts(movies) {
   var cjk = needsCJK(movies);
   if (fontCache[cjk]) return fontCache[cjk];
   var toB64 = async function(name) {
@@ -43,7 +43,7 @@ async function loadFonts(movies) {
   }
   return fontCache[cjk];
 }
-function newDoc(fonts) {
+export function newDoc(fonts) {
   var doc = new jsPDF('portrait', 'mm', 'a4');
   doc.addFileToVFS(fonts.names[0], fonts.normal);
   doc.addFont(fonts.names[0], 'noto', 'normal');

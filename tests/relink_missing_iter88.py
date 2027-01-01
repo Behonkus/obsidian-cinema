@@ -1,3 +1,5 @@
+import json as _j
+APPV = _j.load(open('/app/frontend/package.json'))['version']
 # v1.8.0 iter88: Missing-files count in Tools menu + multi-folder Re-link. exec'd inside browser_automation.
 # open88(browser, BASE, lang='en', w=1920, h=1080, route='#/', dirs='["D:/Movies","L:/Films"]') -> (ctx, page)
 # Library: m1..m5 exist (D:/Movies), m6 broken path (relative), m7 + m8 missing (path contains MISSING), m9 on offline drive Z:
@@ -24,8 +26,8 @@ def lib88():
 def init88(lang, dirs):
     lib = lib88()
     return """
-localStorage.setItem('obsidian_cinema_eula_accepted','1.8.0');
-localStorage.setItem('obsidian_cinema_last_seen_version','1.8.0');
+localStorage.setItem('obsidian_cinema_eula_accepted','""" + APPV + """');
+localStorage.setItem('obsidian_cinema_last_seen_version','""" + APPV + """');
 localStorage.setItem('obsidian_cinema_milestone','100000');
 localStorage.setItem('obsidian_cinema_language_tip_seen','1');
 if (!sessionStorage.getItem('TEST_init')) { sessionStorage.setItem('TEST_init','1'); localStorage.setItem('obsidian_cinema_local_dirs', %s); localStorage.removeItem('oc_missing_files_dismissed'); localStorage.setItem('obsidian_cinema_language','%s'); localStorage.setItem('obsidian_cinema_local_movies', JSON.stringify(%s)); }

@@ -1763,5 +1763,15 @@ const nl = {
   "The Tools menu with Find cards with missing files, Re-link Moved Files and Backup & Restore": "Het menu Extra met Kaarten met ontbrekende bestanden zoeken, Verplaatste bestanden opnieuw koppelen en Back-up en herstel",
   "New in v1.8.0": "Nieuw in v1.8.0",
   "Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.": "Je bibliotheek bevat {n} titels, maar het Free-abonnement staat er maximaal {max} toe. Je kunt geen nieuwe titels toevoegen, en Lobbymodus, Cast- en regisseursinzichten en het automatisch ophalen van details zijn gepauzeerd totdat je upgradet naar Pro.",
+  "In progress": "Bezig",
+  "Missing films": "Ontbrekende films",
+  "{n} missing": "Er ontbreken {n}",
+  "Copy list": "Lijst kopiëren",
+  "Save as TXT": "Opslaan als TXT",
+  "Save as PDF": "Opslaan als PDF",
+  "Copied {films} to the clipboard": "{films} naar het klembord gekopieerd",
+  "Couldn't copy. Try saving as TXT instead.": "Kopiëren is mislukt. Probeer de lijst op te slaan als TXT.",
+  "Couldn't create the PDF.": "De PDF kon niet worden gemaakt.",
+  "{films} missing in total": "In totaal ontbreken er {films}",
 };
 export default nl;
