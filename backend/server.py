@@ -2092,7 +2092,7 @@ async def create_checkout_session(checkout_request: CheckoutRequest, request: Re
         raise HTTPException(status_code=500, detail="Stripe not configured")
     
     origin_url = checkout_request.origin_url.rstrip("/")
-    if urlparse(origin_url).netloc != _request_host(request) or urlparse(origin_url).scheme not in ("https", "http"):
+    if not _is_own_origin(origin_url, request) or urlparse(origin_url).scheme not in ("https", "http"):
         raise HTTPException(status_code=400, detail="Invalid return address")
     success_url = f"{origin_url}/upgrade/success?session_id={{CHECKOUT_SESSION_ID}}"
     cancel_url = f"{origin_url}/upgrade"
@@ -2213,6 +2213,13 @@ async def _email_license(email: str, name: Optional[str], license_key: str, idem
 
 def _request_host(request: Request) -> str:
     return (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+
+
+TRUSTED_ORIGINS = {o.strip().rstrip("/") for o in os.environ["SITE_ORIGINS"].split(",") if o.strip()}
+
+
+def _is_own_origin(origin: str, request: Request) -> bool:
+    return origin.rstrip("/") in TRUSTED_ORIGINS or urlparse(origin).netloc == _request_host(request)
 
 
 def _mask_key(key: Optional[str]) -> str:
@@ -2364,6 +2371,8 @@ async def get_checkout_status(session_id: str, request: Request, background_task
             "amount_total": session.amount_total,
             "currency": session.currency
         }
+    except stripe.error.InvalidRequestError:
+        raise HTTPException(status_code=404, detail="Checkout session not found")
     except stripe.error.StripeError as e:
         logging.error(f"Stripe status check error: {e}")
         raise HTTPException(status_code=500, detail=f"Stripe error: {str(e)}")
@@ -3686,11 +3695,14 @@ async def usage_ping(request: Request):
     except Exception:
         return {"ok": True}
     
-    machine_id = body.get("machine_id", "").strip()
-    if not machine_id:
+    if not isinstance(body, dict):
         return {"ok": True}
+    machine_id = body.get("machine_id")
+    if not isinstance(machine_id, str) or not machine_id.strip():
+        return {"ok": True}
+    machine_id = machine_id.strip()
     
-    if not isinstance(machine_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", machine_id):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", machine_id):
         return {"ok": True}
     version = str(body.get("version") or "unknown")[:20]
     try:
@@ -3833,7 +3845,7 @@ async def security_guard(request: Request, call_next):
     if method in _UNSAFE_METHODS:
         origin = request.headers.get("origin")
         # Block forms and scripts on other websites from acting as a signed-in user
-        if origin and origin != "null" and not origin.startswith("file://") and urlparse(origin).netloc != _request_host(request):
+        if origin and origin != "null" and not origin.startswith("file://") and not _is_own_origin(origin, request):
             return JSONResponse({"detail": "Cross-site request blocked"}, status_code=403)
     legacy = path.startswith(_LEGACY_PREFIXES) or (path == "/api/settings" and method != "GET")
     if legacy and method != "OPTIONS":
@@ -3844,11 +3856,11 @@ async def security_guard(request: Request, call_next):
     return await call_next(request)
 
 
-# Own website is same-origin and the desktop app is exempt, so other sites never get signed-in data
+# Only our own website addresses may read signed-in data; the desktop app is exempt from CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=False,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_credentials=True,
+    allow_origins=sorted(TRUSTED_ORIGINS),
     allow_methods=["*"],
     allow_headers=["*"],
 )

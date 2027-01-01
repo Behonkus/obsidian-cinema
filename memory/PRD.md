@@ -383,3 +383,13 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - 2027-01-01 (1.8.1): Found It alert (components/franchise/useFoundIt.js, used in LocalLibraryPage): when a tmdb id newly appears that is a part in a cached franchise, toast "Found it! Title (Year)" + "It was missing from X" / "X is now complete" (4+ at once => one summary toast), delayed 1.5s; auto-unticks from wishlist (event oc-wishlist). tests/auto_match_harness.py now mocks pathExists, checkRoots, rescanFolder. Self-tested with TMDB mock.
 - 2027-01-01 (1.8.1): Library card favourite star hit area enlarged to 48x36 px invisible button (visible star unchanged), move menu raised to z-30 so it stays clickable; aria labels Add/Remove from favorites (12 langs). Self-tested near-miss click.
 - 2027-01-01 (1.8.1): Franchise Vault sort A-Z (default, saved obsidian_cinema_franchise_sort) / Most owned; Back to top button inside vault (after 600px scroll); F key toggles favourite on hovered library card (skipped in inputs/dialogs; star tooltip shows (F)); "Showing {a} of {b} titles" translated. Self-tested.
+
+
+## Security audit fixes (Jan 2027, v1.8.1 private)
+- Only own website origins (SITE_ORIGINS in backend/.env + same host) get credentialed CORS; cross-site POST/PUT/PATCH/DELETE blocked by Origin check (null/file:// allowed for desktop).
+- Poster download restricted to real image files in poster folder (no path traversal).
+- Legacy desktop-only server endpoints (filesystem, directories, collections, scan, movies, stats, settings write/test, posters/cache) admin-only.
+- One purchase licence per buyer (unique partial index purchase_owner); keys masked in logs; Stripe return address must be own site; checkout-status unknown id -> 404; usage ping validates input and only marks Pro when key is bound to that machine.
+- Tamper-proof offline licence: activate/validate return Ed25519 signed token (LICENSE_SIGNING_KEY in backend/.env; public key in electron.js). Electron main verifies; unsigned/edited licence = Free until one online check. Existing 1.8.0 Pro users need internet once after updating to 1.8.1.
+- Tests: backend/tests/test_security_audit.py (63 pass). Report iteration_89.
+- To verify after publish: sign in on www.obsidiancinema.com and open Admin; run Security Audit again.

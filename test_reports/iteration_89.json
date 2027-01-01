@@ -1,0 +1,37 @@
+{
+  "summary": "Security audit regression. Backend: new tests/test_security_audit.py, 63/63 passed after one small fix. Covered: the Origin check on POST/PUT/PATCH/DELETE (a foreign origin and look-alike origins get 403; same-origin, 'null', 'file://' and no Origin are allowed); no Access-Control-Allow-Credentials on responses or preflights for a foreign Origin; 12 legacy endpoints (401 anonymous, 403 free user, 200 admin); public GET /api/settings shows only a masked key; poster path traversal (8 encoded and double-encoded variants all 404); activate and validate return an Ed25519 token and sig that verify with the public key in electron.js, with k and m matching; a tampered token fails; an invalid key or a different machine gets no token; usage/ping stores is_pro true only for the bound machine and false for another machine or a fake key; Stripe checkout rejects an origin_url on another host or with a javascript: scheme (400) and anonymous calls (401). Frontend (Playwright): landing page, free-user account dashboard, and the admin panel all load (all 6 tabs, Usage table, Resend Key on a TEST licence sent to delivered@resend.dev returned 200 sent:true with a success toast, customer profile Save notes PUT 200, then restored). No API errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/usage/ping", "issue": "Returned 500 when the body was a JSON list or machine_id was a number or null (AttributeError on .strip()). Fixed by the testing agent (type checks)."},
+      {"endpoint": "GET /api/stripe/checkout-status/{id}", "issue": "Works without sign-in and returns 500 'Stripe error: No such checkout.session' for an unknown id. This predates the security work. It should return 401 or 404, not 500."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dashboard/Admin", "issues": ["The 'Choose your language here' popover stays open over the sidebar on every page until 'Got it' is clicked. This is existing behaviour; it sits over the Dashboard and Settings nav items."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_security_audit.py", "/app/test_reports/pytest/pytest_security_audit.xml"],
+  "action_items": [
+    "Optional: make /api/stripe/checkout-status/{id} require sign-in and return 404 instead of 500 for unknown sessions.",
+    "Risk to check: the Origin guard compares the Origin host with the request host. If production serves the site on one host (for example obsidiancinema.com) and REACT_APP_BACKEND_URL on another (for example www.obsidiancinema.com), every website POST would get 403. Make sure both use the same host, or add an allow-list from env.",
+    "Dev-only: Electron in dev mode (http://localhost:3000) sends POSTs with Origin localhost:3000, which are now blocked (403). Packaged builds use file:// and are fine.",
+    "Old test files test_auth_stripe.py and test_license_api.py use expired session tokens and old prices, so they fail with 401 and price mismatches. These are stale tests, not regressions; update them or retire them."
+  ],
+  "critical_code_review_comments": [
+    "security_guard and CORS look correct: CORS is the outer layer, preflights are allowed, and there is no credentials header.",
+    "The legacy lock matches prefixes on the decoded path; /api/settings GET is exempt as intended.",
+    "ensure_license upserts on purchase_owner with a unique partial index and handles DuplicateKeyError correctly. I checked the index exists in the DB.",
+    "Licence keys are masked in the logs: no full TEST key appeared in the backend logs after activate, validate and resend.",
+    "_request_host trusts X-Forwarded-Host. That is fine behind this ingress, but if the backend were reachable directly, a client could spoof that header to pass both the Origin and the Stripe host checks."
+  ],
+  "updated_files": ["/app/backend/server.py (usage_ping input type guard)", "/app/backend/tests/test_security_audit.py"],
+  "success_rate": {"backend": "100% (63/63 after fix)", "frontend": "100%"},
+  "seed_data_creation": "Temporary TEST-SEC-* licence and TESTSEC* usage rows (deleted by the fixture). Temporary TEST-SECR-ESND-0001 licence (delivered@resend.dev) plus its email_log row, deleted by id. free.tester notes were saved and then restored to empty. An accidental usage row abcdefgh12 was deleted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_security_audit.py -p no:xdist. It needs REACT_APP_BACKEND_URL (loaded by dotenv in the file). Electron licence verification was not tested (desktop only). Admin session cookie: test_admin_session_token."
+}
