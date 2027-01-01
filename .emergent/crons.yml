@@ -1,0 +1,8 @@
+crons:
+  - name: move-summary
+    description: "Emails the admin a weekly list of buyers who moved their Pro licence more than once"
+    cron: "0 14 * * 1"
+    endpoint: "{{BASE_URL}}/api/cron/move-summary"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true

@@ -2309,6 +2309,53 @@ async def _alert_key_sharing(lic: dict, machine_id: str):
         logging.error(f"Sharing alert failed: {e}")
 
 
+async def _send_move_summary():
+    """Licences moved 2+ times in the last 30 days, emailed to the admin (skipped when there are none)."""
+    from html import escape
+    now = datetime.now(timezone.utc)
+    since = (now - timedelta(days=30)).isoformat()
+    rows = []
+    async for lic in db.license_keys.find({"move_history.at": {"$gte": since}}, {"_id": 0, "license_key": 1, "email": 1, "move_history": 1}):
+        recent = [m for m in lic.get("move_history", []) if (m.get("at") or "") >= since]
+        if len(recent) >= 2:
+            rows.append((lic.get("email") or "—", lic["license_key"], len(recent), max(m["at"] for m in recent)[:10],
+                         ", ".join(sorted({m.get("by", "?") for m in recent}))))
+    if not rows:
+        logging.info("Move summary: no licences moved more than once")
+        return 0
+    rows.sort(key=lambda r: -r[2])
+    th = "".join(f'<th style="text-align:left;padding:4px 12px 4px 0;color:#777;font-weight:normal">{h}</th>' for h in ("Email", "Licence key", "Moves (30 days)", "Last move", "Moved by"))
+    body = "".join("<tr>" + "".join(f'<td style="padding:4px 12px 4px 0">{escape(str(c))}</td>' for c in r) + "</tr>" for r in rows)
+    html = ('<div style="font-family:Arial,sans-serif;color:#222"><p style="font-size:18px;font-weight:bold;margin:0 0 12px">Weekly licence move summary</p>'
+            f'<p style="font-size:14px;margin:0 0 12px">{len(rows)} licence(s) moved more than once in the last 30 days.</p>'
+            f'<table style="font-size:13px;border-collapse:collapse"><tr>{th}</tr>{body}</table>'
+            '<p style="font-size:12px;color:#999;margin-top:16px">Open Admin and click a buyer to see their full move history.</p></div>')
+    from emailer import send_email
+    await send_email(to=[ADMIN_EMAIL], subject=f"Weekly licence moves: {len(rows)} buyer(s) moved more than once", html=html,
+                     idempotency_key=f"move-summary-{now.strftime('%G-W%V')}")
+    return len(rows)
+
+
+@api_router.post("/cron/move-summary")
+async def cron_move_summary(request: Request, background_tasks: BackgroundTasks):
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    import hmac
+    auth = request.headers.get("authorization") or ""
+    if not auth.startswith("Bearer ") or not hmac.compare_digest(auth[7:].encode(), os.environ["WEBHOOK_CRON_SECRET"].encode()):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    try:
+        envelope = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid body")
+    run_id = request.headers.get("x-webhook-id") or (envelope or {}).get("run_id") or str(uuid.uuid4())
+    try:
+        await db.cron_runs.insert_one({"_id": f"move-summary:{run_id}", "at": datetime.now(timezone.utc).isoformat()})
+    except DuplicateKeyError:
+        return {"ok": True, "duplicate": True}
+    background_tasks.add_task(_send_move_summary)
+    return {"ok": True}
+
+
 @api_router.get("/stripe/checkout-status/{session_id}")
 async def get_checkout_status(session_id: str, request: Request, background_tasks: BackgroundTasks, session_token: Optional[str] = Cookie(default=None)):
     """Get checkout session status and update user if paid.

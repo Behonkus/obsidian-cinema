@@ -400,3 +400,5 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Remaining P3 hardening: public /api/settings shows the last 4 characters of the TMDB key and the server folder; Electron openExternal/openPath accept any scheme; /license/generate skips purchase_owner; referral credit race in checkout-status.
 - Public /api/settings and /api/config no longer show the last 4 characters of the TMDB key or the server poster folder.
 - Licence move history: every move is logged in license_keys.move_history {from,to,at,by: admin|website|app|deactivate}; Admin customer profile shows it newest first (MoveHistory.jsx). Older moves appear from retired_machines as "Before move history started".
+- LicenseCheckBanner: amber "needs a check" notice only appears if the check is still pending after 4s (no flash for online users); the green confirmed note still shows.
+- Weekly move summary: .emergent/crons.yml "move-summary" (Mondays 14:00 UTC) -> POST /api/cron/move-summary (Bearer WEBHOOK_CRON_SECRET in backend/.env, idempotent via db.cron_runs). Emails the admin the licences with 2+ moves in the last 30 days; no email when there are none.

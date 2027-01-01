@@ -9,7 +9,15 @@ export const LicenseCheckBanner = () => {
   const { licenseStatus, license, machineId, validateLicenseWithServer } = useLicense();
   const [confirmed, setConfirmed] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [showWaiting, setShowWaiting] = useState(false);
   const wasWaiting = useRef(false);
+
+  // Only show the "needs a check" notice if the check takes a while, so online users don't see a flash
+  useEffect(() => {
+    if (licenseStatus !== "unverified") { setShowWaiting(false); return undefined; }
+    const t = setTimeout(() => setShowWaiting(true), 4000);
+    return () => clearTimeout(t);
+  }, [licenseStatus]);
 
   useEffect(() => {
     if (licenseStatus === "unverified") wasWaiting.current = true;
@@ -32,7 +40,7 @@ export const LicenseCheckBanner = () => {
       </div>
     );
   }
-  if (licenseStatus !== "unverified") return null;
+  if (licenseStatus !== "unverified" || !showWaiting) return null;
   return (
     <div className="mx-4 mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-sm" data-testid="license-check-banner">
       <WifiOff className="w-4 h-4 text-amber-400 shrink-0" />
