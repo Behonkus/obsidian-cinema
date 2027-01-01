@@ -1793,5 +1793,6 @@ const fr = {
   "A–Z": "A–Z",
   "Most owned": "Les plus possédés",
   "Showing {a} of {b} titles": "Affichage de {a} titres sur {b}",
+  "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Connectez-vous une fois à Internet pour confirmer votre licence Pro. Ensuite, Pro fonctionne aussi hors ligne.",
 };
 export default fr;

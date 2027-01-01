@@ -1793,5 +1793,6 @@ const it = {
   "A–Z": "A–Z",
   "Most owned": "Più posseduti",
   "Showing {a} of {b} titles": "Visualizzati {a} titoli su {b}",
+  "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Connettiti a Internet una volta per confermare la tua licenza Pro. Dopo, Pro continua a funzionare anche offline.",
 };
 export default it;

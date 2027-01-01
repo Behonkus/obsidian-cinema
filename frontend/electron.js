@@ -585,8 +585,9 @@ const getLicenseData = () => {
 
 const saveLicenseData = (licenseData) => {
   try {
+    const { verified, ...toSave } = licenseData || {};
     const licensePath = getLicenseFilePath();
-    fs.writeFileSync(licensePath, JSON.stringify(licenseData, null, 2));
+    fs.writeFileSync(licensePath, JSON.stringify(toSave, null, 2));
     return true;
   } catch (err) {
     console.error('Error saving license:', err);
@@ -608,8 +609,25 @@ const clearLicenseData = () => {
 };
 
 // IPC Handlers for license management
+const LICENSE_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAhymN7z5U2Cxd1I3XxjbVFtT6CdGQEHg5NsXu6AbH/kc=
+-----END PUBLIC KEY-----`;
+
+// True only when the server-signed proof matches this key and this computer
+const isLicenseSigned = (data) => {
+  try {
+    if (!data?.token || !data?.sig || !data.license_key) return false;
+    const ok = crypto.verify(null, Buffer.from(data.token), LICENSE_PUBLIC_KEY, Buffer.from(data.sig, 'base64'));
+    const p = JSON.parse(data.token);
+    return ok && p.k === data.license_key && p.m === generateMachineId();
+  } catch (e) {
+    return false;
+  }
+};
+
 ipcMain.handle('license:get', () => {
-  return getLicenseData();
+  const data = getLicenseData();
+  return data ? { ...data, verified: isLicenseSigned(data) } : null;
 });
 
 ipcMain.handle('license:set', (event, licenseData) => {

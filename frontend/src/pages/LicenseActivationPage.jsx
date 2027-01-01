@@ -233,6 +233,13 @@ export default function LicenseActivationPage() {
               </Button>
             </div>
 
+            {licenseStatus === 'unverified' && (
+              <div className="flex items-center gap-2 text-amber-400 text-sm" data-testid="license-unverified-notice">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                {tr("Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.")}
+              </div>
+            )}
+
             {licenseStatus === 'invalid' && (
               <div className="flex items-center gap-2 text-destructive text-sm">
                 <AlertCircle className="w-4 h-4" />

@@ -1793,5 +1793,6 @@ const ja = {
   "A–Z": "A–Z",
   "Most owned": "所持数順",
   "Showing {a} of {b} titles": "{b}件中{a}件を表示中",
+  "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Pro ライセンスを確認するため、一度インターネットに接続してください。その後はオフラインでも Pro を使えます。",
 };
 export default ja;

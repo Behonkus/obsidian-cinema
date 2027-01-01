@@ -33,39 +33,46 @@ export function LicenseProvider({ children }) {
         if (storedLicense) {
           // If it has a license_key, it's a Pro license — regardless of subscription_tier field
           if (storedLicense.license_key) {
-            setLicense(storedLicense);
-            setLicenseStatus('valid'); // Assume valid initially, validate in background
-            localStorage.setItem('obsidian_cinema_is_pro', 'true');
-            window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: true, status: 'valid' } }));
-            
-            // Show app immediately, validate in background
+            const { verified, ...fileData } = storedLicense;
+            setLicense(fileData);
+            const setPro = (isPro, status) => {
+              setLicenseStatus(status);
+              localStorage.setItem('obsidian_cinema_is_pro', isPro ? 'true' : 'false');
+              window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro, status } }));
+            };
+            // Offline Pro only with the server-signed proof for this computer
+            if (verified) setPro(true, 'valid');
+            else setPro(false, 'unverified');
             setLoading(false);
-            
-            // Background validation (non-blocking)
-            axios.post(`${API}/license/validate`, {
-              license_key: storedLicense.license_key,
+
+            const check = () => axios.post(`${API}/license/validate`, {
+              license_key: fileData.license_key,
               machine_id: id
             }, { timeout: 15000 }).then(async (resp) => {
               if (resp.data.valid) {
                 localStorage.setItem('obsidian_cinema_last_validation', Date.now().toString());
+                if (resp.data.token && resp.data.sig) {
+                  await window.electronAPI.setLicense({ ...fileData, token: resp.data.token, sig: resp.data.sig });
+                }
+                setPro(true, 'valid');
               } else {
                 const error = resp.data.error;
                 if (error === 'deactivated' || error === 'invalid_key') {
-                  setLicenseStatus('invalid');
-                  localStorage.setItem('obsidian_cinema_is_pro', 'false');
+                  setPro(false, 'invalid');
                   localStorage.removeItem('obsidian_cinema_last_validation');
-                  window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: false, status: 'invalid' } }));
                   if (isElectron()) await window.electronAPI.clearLicense();
                   setLicense(null);
                 } else {
                   localStorage.setItem('obsidian_cinema_last_validation', Date.now().toString());
+                  setPro(true, 'valid');
                 }
               }
             }).catch((err) => {
               console.error('License background validation error:', err);
-              // Server unreachable: an activated key stays Pro offline indefinitely
-              localStorage.setItem('obsidian_cinema_is_pro', 'true');
+              // Signed licences stay Pro offline; unsigned ones retry once back online
+              if (!verified) window.addEventListener('online', check, { once: true });
             });
+            check();
             
             // Usage ping (fire-and-forget)
             try {
@@ -174,15 +181,7 @@ export function LicenseProvider({ children }) {
       }
     } catch (err) {
       console.error('License validation error:', err);
-      // Server unreachable (offline, or the server is gone): a key that was activated stays Pro indefinitely.
-      // Pro is only removed when the server actually answers that the key was cancelled or doesn't exist.
-      if (licenseKey) {
-        setLicenseStatus('valid');
-        localStorage.setItem('obsidian_cinema_is_pro', 'true');
-        window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: true, status: 'valid' } }));
-        return true;
-      }
-      setLicenseStatus('invalid');
+      // Server unreachable: keep whatever status the signed local licence already gave
       return false;
     }
   }, []);
@@ -204,7 +203,9 @@ export function LicenseProvider({ children }) {
           email: response.data.email,
           user_name: response.data.user_name,
           subscription_tier: 'pro',
-          activated_at: new Date().toISOString()
+          activated_at: new Date().toISOString(),
+          token: response.data.token,
+          sig: response.data.sig,
         };
         
         // Store locally

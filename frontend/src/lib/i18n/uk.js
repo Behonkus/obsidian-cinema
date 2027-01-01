@@ -1793,5 +1793,6 @@ const uk = {
   "A–Z": "А–Я",
   "Most owned": "Найбільше власників",
   "Showing {a} of {b} titles": "Показано {a} з {b} назв",
+  "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Підключіться до інтернету один раз, щоб підтвердити ліцензію Pro. Після цього Pro працюватиме й офлайн.",
 };
 export default uk;

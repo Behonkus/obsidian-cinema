@@ -1793,5 +1793,6 @@ const zh = {
   "A–Z": "A–Z",
   "Most owned": "拥有人数最多",
   "Showing {a} of {b} titles": "显示{a}/{b}个条目",
+  "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "请联网一次以确认您的 Pro 许可证。之后，Pro 可离线继续使用。",
 };
 export default zh;

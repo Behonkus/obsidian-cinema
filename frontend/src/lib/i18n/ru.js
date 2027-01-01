@@ -1793,5 +1793,6 @@ const ru = {
   "A–Z": "А–Я",
   "Most owned": "Больше всего владельцев",
   "Showing {a} of {b} titles": "Показано {a} из {b} позиций",
+  "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Подключитесь к интернету один раз, чтобы подтвердить лицензию Pro. После этого Pro будет работать и офлайн.",
 };
 export default ru;

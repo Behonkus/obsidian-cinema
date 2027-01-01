@@ -16,6 +16,10 @@ from pydantic import BaseModel, Field, ConfigDict, model_validator
 from typing import List, Optional, Dict, AsyncGenerator, Any
 import uuid
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urlparse
+import base64
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from pymongo.errors import DuplicateKeyError
 import stripe
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 
@@ -506,12 +510,27 @@ async def clear_poster_cache():
         POSTER_REPO_DIR.mkdir(parents=True, exist_ok=True)
     return {"deleted": deleted, "message": f"Cleared {deleted} cached poster files"}
 
+_SAFE_SEG = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
+_SAFE_FILE = re.compile(r"^[A-Za-z0-9_.-]{1,120}\.(jpg|jpeg|png|webp)$")
+
+
+def _safe_poster_path(size: str, filename: str) -> Optional[Path]:
+    """Only real poster files inside the poster folder, never anything else on the server."""
+    if not all(_SAFE_SEG.match(s) for s in size.split("/")) or not _SAFE_FILE.match(filename) or ".." in filename:
+        return None
+    root = POSTER_REPO_DIR.resolve()
+    p = (root / size / filename).resolve()
+    if root not in p.parents or not p.is_file():
+        return None
+    return p
+
+
 # Poster serving endpoint
 @api_router.get("/posters/{size}/{filename}")
 async def get_poster(size: str, filename: str):
     """Serve a cached poster file."""
-    poster_path = POSTER_REPO_DIR / size / filename
-    if not poster_path.exists():
+    poster_path = _safe_poster_path(size, filename)
+    if not poster_path:
         raise HTTPException(status_code=404, detail="Poster not found")
     
     return FileResponse(
@@ -523,8 +542,8 @@ async def get_poster(size: str, filename: str):
 @api_router.get("/posters/backdrops/{size}/{filename}")
 async def get_backdrop(size: str, filename: str):
     """Serve a cached backdrop file."""
-    backdrop_path = POSTER_REPO_DIR / "backdrops" / size / filename
-    if not backdrop_path.exists():
+    backdrop_path = _safe_poster_path(f"backdrops/{size}", filename)
+    if not backdrop_path:
         raise HTTPException(status_code=404, detail="Backdrop not found")
     
     return FileResponse(
@@ -1386,8 +1405,8 @@ async def get_movies(
     
     if search:
         query["$or"] = [
-            {"title": {"$regex": search, "$options": "i"}},
-            {"file_name": {"$regex": search, "$options": "i"}}
+            {"title": {"$regex": re.escape(search), "$options": "i"}},
+            {"file_name": {"$regex": re.escape(search), "$options": "i"}}
         ]
     
     if directory_id:
@@ -2072,7 +2091,9 @@ async def create_checkout_session(checkout_request: CheckoutRequest, request: Re
     if not STRIPE_API_KEY:
         raise HTTPException(status_code=500, detail="Stripe not configured")
     
-    origin_url = checkout_request.origin_url
+    origin_url = checkout_request.origin_url.rstrip("/")
+    if urlparse(origin_url).netloc != _request_host(request) or urlparse(origin_url).scheme not in ("https", "http"):
+        raise HTTPException(status_code=400, detail="Invalid return address")
     success_url = f"{origin_url}/upgrade/success?session_id={{CHECKOUT_SESSION_ID}}"
     cancel_url = f"{origin_url}/upgrade"
     
@@ -2190,24 +2211,47 @@ async def _email_license(email: str, name: Optional[str], license_key: str, idem
     return ok
 
 
+def _request_host(request: Request) -> str:
+    return (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+
+
+def _mask_key(key: Optional[str]) -> str:
+    return f"{key[:8]}…" if key else "-"
+
+
+_SIGNER = Ed25519PrivateKey.from_private_bytes(base64.b64decode(os.environ["LICENSE_SIGNING_KEY"]))
+
+
+def _sign_licence(license_key: str, machine_id: str, email: Optional[str]) -> dict:
+    """Signed proof the desktop app can check offline; editing it breaks the signature."""
+    token = json.dumps({"k": license_key, "m": machine_id, "e": email or "", "t": datetime.now(timezone.utc).isoformat()}, separators=(",", ":"))
+    return {"token": token, "sig": base64.b64encode(_SIGNER.sign(token.encode())).decode()}
+
+
 async def ensure_license(user_id: str) -> Optional[dict]:
     """Create the user's licence once (safe to call from success page, webhook and admin) and email it."""
     user_doc = await db.users.find_one({"user_id": user_id}, {"_id": 0, "email": 1, "name": 1})
     if not user_doc:
         return None
+    existing = await db.license_keys.find_one({"user_id": user_id}, {"_id": 0})
+    if existing:
+        return existing
     new_key = generate_license_key()
-    res = await db.license_keys.update_one(
-        {"user_id": user_id},
-        {"$setOnInsert": {
-            "license_key": new_key, "user_id": user_id, "email": user_doc["email"], "is_active": True,
-            "activated_machine_id": None, "activated_at": None,
-            "created_at": datetime.now(timezone.utc).isoformat(),
-        }},
-        upsert=True,
-    )
+    try:
+        res = await db.license_keys.update_one(
+            {"purchase_owner": user_id},
+            {"$setOnInsert": {
+                "license_key": new_key, "user_id": user_id, "purchase_owner": user_id, "email": user_doc["email"],
+                "is_active": True, "activated_machine_id": None, "activated_at": None,
+                "created_at": datetime.now(timezone.utc).isoformat(),
+            }},
+            upsert=True,
+        )
+    except DuplicateKeyError:
+        return await db.license_keys.find_one({"user_id": user_id}, {"_id": 0})
     lic = await db.license_keys.find_one({"user_id": user_id}, {"_id": 0})
     if res.upserted_id is not None:
-        logging.info(f"License key generated for user {user_id}: {new_key}")
+        logging.info(f"License key generated for user {user_id}: {_mask_key(new_key)}")
         sent = await _email_license(user_doc["email"], user_doc.get("name"), new_key)
         upd = {"emailed": sent}
         if sent:
@@ -2631,7 +2675,7 @@ async def move_self(request: Request, session_token: Optional[str] = Cookie(defa
     if nxt:
         raise HTTPException(status_code=429, detail=f"You can move your licence again after {nxt[:10]}")
     await _move_license(lic, machine_id, {"last_self_move_at": datetime.now(timezone.utc).isoformat()})
-    logging.info(f"User {user.email} moved licence {lic['license_key']} to {machine_id}")
+    logging.info(f"User {user.email} moved licence {_mask_key(lic['license_key'])} to {machine_id}")
     return {"success": True}
 
 @api_router.post("/license/activate")
@@ -2688,7 +2732,8 @@ async def activate_license(data: LicenseActivateRequest):
         "message": "License activated successfully! Enjoy Obsidian Cinema Pro.",
         "email": license_doc.get("email"),
         "user_name": user_doc.get("name") if user_doc else None,
-        "subscription_tier": "pro"
+        "subscription_tier": "pro",
+        **_sign_licence(license_key, machine_id, license_doc.get("email")),
     }
 
 @api_router.post("/license/validate")
@@ -2732,7 +2777,8 @@ async def validate_license(data: LicenseActivateRequest):
         "valid": True,
         "email": license_doc.get("email"),
         "subscription_tier": "pro",
-        "is_activated": True
+        "is_activated": True,
+        **_sign_licence(license_key, machine_id, license_doc.get("email")),
     }
 
 @api_router.post("/license/deactivate")
@@ -3644,10 +3690,18 @@ async def usage_ping(request: Request):
     if not machine_id:
         return {"ok": True}
     
-    version = body.get("version", "unknown")
-    movie_count = body.get("movie_count", 0)
-    license_key = body.get("license_key", None)
-    is_pro = body.get("is_pro", False)
+    if not isinstance(machine_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", machine_id):
+        return {"ok": True}
+    version = str(body.get("version") or "unknown")[:20]
+    try:
+        movie_count = max(0, min(int(body.get("movie_count") or 0), 1_000_000))
+    except (TypeError, ValueError):
+        movie_count = 0
+    license_key = body.get("license_key")
+    # Pro only counts when the key really exists and is bound to this computer
+    lic = await db.license_keys.find_one({"license_key": str(license_key).strip().upper()}, {"_id": 0}) if license_key else None
+    license_key = lic["license_key"] if lic else None
+    is_pro = bool(lic and lic.get("is_active", True) and lic.get("activated_machine_id") == machine_id)
     
     now = datetime.now(timezone.utc).isoformat()
     
@@ -3769,9 +3823,31 @@ async def admin_get_usage(request: Request, session_token: Optional[str] = Cooki
 app.include_router(api_router)
 
 
+_LEGACY_PREFIXES = ("/api/filesystem", "/api/directories", "/api/collections", "/api/scan", "/api/movies", "/api/settings/test-tmdb", "/api/posters/cache", "/api/stats")
+_UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
+
+
+@app.middleware("http")
+async def security_guard(request: Request, call_next):
+    path, method = request.url.path, request.method
+    if method in _UNSAFE_METHODS:
+        origin = request.headers.get("origin")
+        # Block forms and scripts on other websites from acting as a signed-in user
+        if origin and origin != "null" and not origin.startswith("file://") and urlparse(origin).netloc != _request_host(request):
+            return JSONResponse({"detail": "Cross-site request blocked"}, status_code=403)
+    legacy = path.startswith(_LEGACY_PREFIXES) or (path == "/api/settings" and method != "GET")
+    if legacy and method != "OPTIONS":
+        try:
+            await require_admin(request, request.cookies.get("session_token"))
+        except HTTPException as e:
+            return JSONResponse({"detail": e.detail}, status_code=e.status_code)
+    return await call_next(request)
+
+
+# Own website is same-origin and the desktop app is exempt, so other sites never get signed-in data
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
     allow_methods=["*"],
     allow_headers=["*"],
@@ -3800,6 +3876,17 @@ async def ensure_indexes():
             await db[coll].create_index(field)
         except Exception as e:
             logger.warning(f"Index {coll}.{field} not created: {e}")
+    # One purchase licence per buyer, even if webhook and success page race
+    seen = set()
+    async for lic in db.license_keys.find({"purchase_owner": {"$exists": False}, "user_id": {"$not": re.compile("^admin")}}, {"_id": 1, "user_id": 1}).sort("created_at", 1):
+        if lic.get("user_id") and lic["user_id"] not in seen:
+            seen.add(lic["user_id"])
+            if not await db.license_keys.find_one({"purchase_owner": lic["user_id"]}, {"_id": 1}):
+                await db.license_keys.update_one({"_id": lic["_id"]}, {"$set": {"purchase_owner": lic["user_id"]}})
+    try:
+        await db.license_keys.create_index("purchase_owner", unique=True, partialFilterExpression={"purchase_owner": {"$exists": True}})
+    except Exception as e:
+        logger.warning(f"Unique purchase_owner index not created: {e}")
 
 
 @app.on_event("shutdown")

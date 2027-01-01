@@ -1793,5 +1793,6 @@ const nl = {
   "A–Z": "A–Z",
   "Most owned": "Meest in bezit",
   "Showing {a} of {b} titles": "{a} van {b} titels weergegeven",
+  "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Maak één keer verbinding met internet om je Pro-licentie te bevestigen. Daarna blijft Pro ook offline werken.",
 };
 export default nl;
