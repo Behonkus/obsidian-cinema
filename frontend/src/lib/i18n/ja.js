@@ -1789,5 +1789,9 @@ const ja = {
   "It was missing from {franchise}.": "{franchise}に不足していた作品です。",
   "Add to favorites": "お気に入りに追加",
   "Remove from favorites": "お気に入りから削除",
+  "Sort:": "並べ替え：",
+  "A–Z": "A–Z",
+  "Most owned": "所持数順",
+  "Showing {a} of {b} titles": "{b}件中{a}件を表示中",
 };
 export default ja;

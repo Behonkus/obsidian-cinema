@@ -1789,5 +1789,9 @@ const uk = {
   "It was missing from {franchise}.": "Цього фільму бракувало у франшизі «{franchise}».",
   "Add to favorites": "Додати до обраного",
   "Remove from favorites": "Видалити з обраного",
+  "Sort:": "Сортувати:",
+  "A–Z": "А–Я",
+  "Most owned": "Найбільше власників",
+  "Showing {a} of {b} titles": "Показано {a} з {b} назв",
 };
 export default uk;

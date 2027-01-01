@@ -374,6 +374,7 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
           {!selectMode && <button
             type="button"
             aria-label={isFavorite ? tr("Remove from favorites") : tr("Add to favorites")}
+            title={(isFavorite ? tr("Remove from favorites") : tr("Add to favorites")) + ' (F)'}
             className="absolute top-0 right-0 z-20 w-12 h-9 flex items-start justify-end p-1.5 group/fav"
             onClick={handleFavorite}
             data-testid={`fav-star-${movie.id}`}
@@ -773,6 +774,19 @@ export default function LocalLibraryPage() {
     });
   }, []);
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
+  // F while hovering a card toggles it as a favourite
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (document.querySelector('[role="dialog"], .fixed.inset-0.z-50')) return;
+      const id = glowRef.current.key;
+      if (id) toggleFavorite(id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [toggleFavorite]);
 
   // Save grid size preference
   useEffect(() => {
@@ -3113,7 +3127,7 @@ export default function LocalLibraryPage() {
       {hasMore && !showTrash && (
         <div ref={loadMoreRef} className="flex items-center justify-center gap-2 py-6 text-xs text-muted-foreground" data-testid="load-more-sentinel">
           <Loader2 className="w-3.5 h-3.5 animate-spin" />
-          Showing {displayedMovies.length} of {filteredMovies.length} titles
+          {tr("Showing {a} of {b} titles", { a: displayedMovies.length.toLocaleString(), b: filteredMovies.length.toLocaleString() })}
         </div>
       )}
 

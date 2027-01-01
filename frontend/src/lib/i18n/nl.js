@@ -1789,5 +1789,9 @@ const nl = {
   "It was missing from {franchise}.": "Deze ontbrak in {franchise}.",
   "Add to favorites": "Toevoegen aan favorieten",
   "Remove from favorites": "Verwijderen uit favorieten",
+  "Sort:": "Sorteren:",
+  "A–Z": "A–Z",
+  "Most owned": "Meest in bezit",
+  "Showing {a} of {b} titles": "{a} van {b} titels weergegeven",
 };
 export default nl;

@@ -1789,5 +1789,9 @@ const pl = {
   "It was missing from {franchise}.": "Tego filmu brakowało w serii {franchise}.",
   "Add to favorites": "Dodaj do ulubionych",
   "Remove from favorites": "Usuń z ulubionych",
+  "Sort:": "Sortuj:",
+  "A–Z": "A–Z",
+  "Most owned": "Najczęściej posiadane",
+  "Showing {a} of {b} titles": "Wyświetlono {a} z {b} tytułów",
 };
 export default pl;

@@ -1789,5 +1789,9 @@ const fr = {
   "It was missing from {franchise}.": "Il manquait à {franchise}.",
   "Add to favorites": "Ajouter aux favoris",
   "Remove from favorites": "Retirer des favoris",
+  "Sort:": "Trier par :",
+  "A–Z": "A–Z",
+  "Most owned": "Les plus possédés",
+  "Showing {a} of {b} titles": "Affichage de {a} titres sur {b}",
 };
 export default fr;

@@ -1789,5 +1789,9 @@ const ru = {
   "It was missing from {franchise}.": "Его не хватало во франшизе «{franchise}».",
   "Add to favorites": "Добавить в избранное",
   "Remove from favorites": "Убрать из избранного",
+  "Sort:": "Сортировка:",
+  "A–Z": "А–Я",
+  "Most owned": "Больше всего владельцев",
+  "Showing {a} of {b} titles": "Показано {a} из {b} позиций",
 };
 export default ru;

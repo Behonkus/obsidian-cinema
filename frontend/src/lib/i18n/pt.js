@@ -1789,5 +1789,9 @@ const pt = {
   "It was missing from {franchise}.": "Ele estava faltando em {franchise}.",
   "Add to favorites": "Adicionar aos favoritos",
   "Remove from favorites": "Remover dos favoritos",
+  "Sort:": "Ordenar:",
+  "A–Z": "A–Z",
+  "Most owned": "Mais presentes nas bibliotecas",
+  "Showing {a} of {b} titles": "Mostrando {a} de {b} títulos",
 };
 export default pt;

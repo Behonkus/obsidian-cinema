@@ -1789,5 +1789,9 @@ const zh = {
   "It was missing from {franchise}.": "它原本是{franchise}中缺失的一部。",
   "Add to favorites": "添加到收藏",
   "Remove from favorites": "从收藏中移除",
+  "Sort:": "排序：",
+  "A–Z": "A–Z",
+  "Most owned": "拥有人数最多",
+  "Showing {a} of {b} titles": "显示{a}/{b}个条目",
 };
 export default zh;
