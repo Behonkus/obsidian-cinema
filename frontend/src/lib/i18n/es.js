@@ -1794,5 +1794,8 @@ const es = {
   "Most owned": "Con más propietarios",
   "Showing {a} of {b} titles": "Mostrando {a} de {b} títulos",
   "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Conéctate a internet una vez para confirmar tu licencia Pro. Después, Pro seguirá funcionando sin conexión.",
+  "Licence confirmed. Pro now keeps working offline on this computer.": "Licencia confirmada. Pro ya funciona sin conexión en este equipo.",
+  "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "Tu licencia Pro necesita una comprobación en línea única tras esta actualización. Conéctate a internet y se confirmará automáticamente. Después, Pro seguirá funcionando sin conexión.",
+  "Check now": "Comprobar ahora",
 };
 export default es;

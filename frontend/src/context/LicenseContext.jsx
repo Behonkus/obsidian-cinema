@@ -147,6 +147,10 @@ export function LicenseProvider({ children }) {
       });
       
       if (response.data.valid) {
+        if (isElectron() && response.data.token && response.data.sig) {
+          const cur = await window.electronAPI.getLicense();
+          if (cur) await window.electronAPI.setLicense({ ...cur, token: response.data.token, sig: response.data.sig });
+        }
         setLicenseStatus('valid');
         localStorage.setItem('obsidian_cinema_is_pro', 'true');
         // Record successful validation timestamp

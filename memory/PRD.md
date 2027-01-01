@@ -393,3 +393,5 @@ Build "Obsidian Cinema"—an installable Windows desktop app (Electron) that sca
 - Tamper-proof offline licence: activate/validate return Ed25519 signed token (LICENSE_SIGNING_KEY in backend/.env; public key in electron.js). Electron main verifies; unsigned/edited licence = Free until one online check. Existing 1.8.0 Pro users need internet once after updating to 1.8.1.
 - Tests: backend/tests/test_security_audit.py (63 pass). Report iteration_89.
 - To verify after publish: sign in on www.obsidiancinema.com and open Admin; run Security Audit again.
+- Licence sharing alert: usage ping from a computer other than the activated one emails the admin (at most once per key per 24h, field last_sharing_alert_at).
+- LicenseCheckBanner (desktop, in Layout): amber banner + "Check now" while the licence is unverified; green "Licence confirmed" note once it passes. Translated into all 12 languages.

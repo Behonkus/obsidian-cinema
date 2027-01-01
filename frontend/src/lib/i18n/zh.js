@@ -1794,5 +1794,8 @@ const zh = {
   "Most owned": "拥有人数最多",
   "Showing {a} of {b} titles": "显示{a}/{b}个条目",
   "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "请联网一次以确认您的 Pro 许可证。之后，Pro 可离线继续使用。",
+  "Licence confirmed. Pro now keeps working offline on this computer.": "许可证已确认。Pro 现在可在此电脑上离线使用。",
+  "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "此次更新后，您的 Pro 许可证需要进行一次联网验证。请连接互联网，系统将自动确认。之后 Pro 可离线继续使用。",
+  "Check now": "立即检查",
 };
 export default zh;

@@ -1794,5 +1794,8 @@ const de = {
   "Most owned": "Am häufigsten vorhanden",
   "Showing {a} of {b} titles": "{a} von {b} Titeln werden angezeigt",
   "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Verbinde dich einmal mit dem Internet, um deine Pro-Lizenz zu bestätigen. Danach funktioniert Pro auch offline.",
+  "Licence confirmed. Pro now keeps working offline on this computer.": "Lizenz bestätigt. Pro funktioniert auf diesem Computer jetzt auch offline.",
+  "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "Deine Pro-Lizenz muss nach diesem Update einmal online geprüft werden. Verbinde dich mit dem Internet, dann wird sie automatisch bestätigt. Danach funktioniert Pro auch offline.",
+  "Check now": "Jetzt prüfen",
 };
 export default de;

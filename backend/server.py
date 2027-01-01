@@ -2286,6 +2286,32 @@ async def _alert_purchase(user_id: str, user_doc: dict, license_key: str):
         logging.error(f"Purchase alert failed: {e}")
 
 
+async def _alert_key_sharing(lic: dict, machine_id: str):
+    """Email the admin when a key reports from a computer it isn't activated on (max once a day per key)."""
+    from html import escape
+    now = datetime.now(timezone.utc)
+    cutoff = (now - timedelta(hours=24)).isoformat()
+    claimed = await db.license_keys.update_one(
+        {"license_key": lic["license_key"], "$or": [{"last_sharing_alert_at": {"$exists": False}}, {"last_sharing_alert_at": {"$lt": cutoff}}]},
+        {"$set": {"last_sharing_alert_at": now.isoformat()}})
+    if not claimed.modified_count:
+        return
+    week = (now - timedelta(days=7)).isoformat()
+    machines = await db.usage_tracking.distinct("machine_id", {"license_key": lic["license_key"], "last_seen": {"$gte": week}})
+    rows = [("Email", lic.get("email") or "—"), ("Licence key", lic["license_key"]),
+            ("Activated on", lic.get("activated_machine_id") or "—"), ("Also seen on", machine_id),
+            ("Computers this week", str(len(set(machines) | {machine_id})))]
+    html = ('<div style="font-family:Arial,sans-serif;color:#222"><p style="font-size:18px;font-weight:bold;margin:0 0 12px">Licence used on another computer</p><table style="font-size:14px">'
+            + "".join(f'<tr><td style="padding:4px 16px 4px 0;color:#777">{k}</td><td style="padding:4px 0"><strong>{escape(v)}</strong></td></tr>' for k, v in rows)
+            + '</table><p style="font-size:12px;color:#999;margin-top:16px">Open Admin › Usage to review this buyer. You get at most one alert per key each day.</p></div>')
+    try:
+        from emailer import send_email
+        await send_email(to=[ADMIN_EMAIL], subject=f"Licence used on another computer: {lic.get('email') or lic['license_key'][:8]}", html=html,
+                         idempotency_key=f"sharing-{lic['license_key']}-{now.strftime('%Y%m%d')}")
+    except Exception as e:
+        logging.error(f"Sharing alert failed: {e}")
+
+
 @api_router.get("/stripe/checkout-status/{session_id}")
 async def get_checkout_status(session_id: str, request: Request, background_tasks: BackgroundTasks, session_token: Optional[str] = Cookie(default=None)):
     """Get checkout session status and update user if paid.
@@ -2924,15 +2950,30 @@ class SuggestionItem(BaseModel):
 class SuggestionResponse(BaseModel):
     suggestions: List[SuggestionItem]
 
+_AI_HITS: Dict[str, list] = {}
+
+
 @api_router.post("/ai/suggestions", response_model=SuggestionResponse)
 async def get_ai_suggestions(request: Request):
     if not EMERGENT_LLM_KEY:
         raise HTTPException(status_code=500, detail="AI service not configured")
 
+    # Per-IP limit and size caps so strangers can't run up the AI bill
+    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
+    now_t = time.time()
+    hits = [t for t in _AI_HITS.get(ip, []) if now_t - t < 60]
+    if len(hits) >= 10:
+        raise HTTPException(status_code=429, detail="Too many suggestion requests, try again in a minute")
+    _AI_HITS[ip] = hits + [now_t]
+    if int(request.headers.get("content-length") or 0) > 3_000_000:
+        raise HTTPException(status_code=413, detail="Request too large")
+
     # Parse body manually to log validation errors
     try:
         body = await request.json()
         req = SuggestionRequest(**body)
+        req.activity_context = (req.activity_context or "")[:2000] or None
+        req.library_movies = req.library_movies[:3000]
     except Exception as e:
         logging.error(f"AI suggestions validation error: {e}")
         logging.error(f"Request body keys: {list(body.keys()) if isinstance(body, dict) else 'not a dict'}")
@@ -3714,6 +3755,8 @@ async def usage_ping(request: Request):
     lic = await db.license_keys.find_one({"license_key": str(license_key).strip().upper()}, {"_id": 0}) if license_key else None
     license_key = lic["license_key"] if lic else None
     is_pro = bool(lic and lic.get("is_active", True) and lic.get("activated_machine_id") == machine_id)
+    if lic and lic.get("activated_machine_id") and lic["activated_machine_id"] != machine_id:
+        asyncio.create_task(_alert_key_sharing(lic, machine_id))
     
     now = datetime.now(timezone.utc).isoformat()
     
@@ -3844,8 +3887,11 @@ async def security_guard(request: Request, call_next):
     path, method = request.url.path, request.method
     if method in _UNSAFE_METHODS:
         origin = request.headers.get("origin")
-        # Block forms and scripts on other websites from acting as a signed-in user
-        if origin and origin != "null" and not origin.startswith("file://") and not _is_own_origin(origin, request):
+        # Blank/file origins are only the desktop app, which never carries a website login cookie
+        desktop_origin = origin == "null" or (origin or "").startswith("file://")
+        if desktop_origin and request.cookies.get("session_token"):
+            return JSONResponse({"detail": "Cross-site request blocked"}, status_code=403)
+        if origin and not desktop_origin and not _is_own_origin(origin, request):
             return JSONResponse({"detail": "Cross-site request blocked"}, status_code=403)
     legacy = path.startswith(_LEGACY_PREFIXES) or (path == "/api/settings" and method != "GET")
     if legacy and method != "OPTIONS":

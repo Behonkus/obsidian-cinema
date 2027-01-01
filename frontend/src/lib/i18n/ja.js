@@ -1794,5 +1794,8 @@ const ja = {
   "Most owned": "所持数順",
   "Showing {a} of {b} titles": "{b}件中{a}件を表示中",
   "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Pro ライセンスを確認するため、一度インターネットに接続してください。その後はオフラインでも Pro を使えます。",
+  "Licence confirmed. Pro now keeps working offline on this computer.": "ライセンスを確認しました。このパソコンでは今後オフラインでも Pro を使えます。",
+  "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "このアップデート後、Pro ライセンスの確認が一度だけオンラインで必要です。インターネットに接続すると自動的に確認されます。その後はオフラインでも Pro を使えます。",
+  "Check now": "今すぐ確認",
 };
 export default ja;

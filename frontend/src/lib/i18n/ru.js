@@ -1794,5 +1794,8 @@ const ru = {
   "Most owned": "Больше всего владельцев",
   "Showing {a} of {b} titles": "Показано {a} из {b} позиций",
   "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Подключитесь к интернету один раз, чтобы подтвердить лицензию Pro. После этого Pro будет работать и офлайн.",
+  "Licence confirmed. Pro now keeps working offline on this computer.": "Лицензия подтверждена. Теперь Pro работает офлайн на этом компьютере.",
+  "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "После этого обновления лицензию Pro нужно один раз проверить онлайн. Подключитесь к интернету, и она будет подтверждена автоматически. После этого Pro будет работать и офлайн.",
+  "Check now": "Проверить сейчас",
 };
 export default ru;

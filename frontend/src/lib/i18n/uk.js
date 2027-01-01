@@ -1794,5 +1794,8 @@ const uk = {
   "Most owned": "Найбільше власників",
   "Showing {a} of {b} titles": "Показано {a} з {b} назв",
   "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Підключіться до інтернету один раз, щоб підтвердити ліцензію Pro. Після цього Pro працюватиме й офлайн.",
+  "Licence confirmed. Pro now keeps working offline on this computer.": "Ліцензію підтверджено. Тепер Pro працює офлайн на цьому комп’ютері.",
+  "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "Після цього оновлення вашу ліцензію Pro потрібно один раз перевірити онлайн. Підключіться до інтернету, і її буде підтверджено автоматично. Після цього Pro працюватиме й офлайн.",
+  "Check now": "Перевірити зараз",
 };
 export default uk;

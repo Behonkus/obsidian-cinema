@@ -1794,5 +1794,8 @@ const nl = {
   "Most owned": "Meest in bezit",
   "Showing {a} of {b} titles": "{a} van {b} titels weergegeven",
   "Connect to the internet once to confirm your Pro licence. After that, Pro keeps working offline.": "Maak één keer verbinding met internet om je Pro-licentie te bevestigen. Daarna blijft Pro ook offline werken.",
+  "Licence confirmed. Pro now keeps working offline on this computer.": "Licentie bevestigd. Pro blijft nu ook offline werken op deze computer.",
+  "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "Na deze update moet je Pro-licentie één keer online worden gecontroleerd. Maak verbinding met internet en hij wordt automatisch bevestigd. Daarna blijft Pro ook offline werken.",
+  "Check now": "Nu controleren",
 };
 export default nl;

@@ -55,6 +55,7 @@ import { useLicense } from "@/context/LicenseContext";
 import { toast } from "sonner";
 import StatusBar from "@/components/StatusBar";
 import { NewsBanner } from "@/components/NewsBanner";
+import { LicenseCheckBanner } from "@/components/LicenseCheckBanner";
 
 function BackupStatus() {
   const [lastBackup, setLastBackup] = useState(null);
@@ -656,6 +657,7 @@ export default function Layout() {
           </div>
         )}
         <NewsBanner />
+        {desktopMode && <LicenseCheckBanner />}
         <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-sm text-muted-foreground" data-testid="page-loading">Loading…</div>}>
           <Outlet context={{ sidebarCollapsed }} />
         </Suspense>
