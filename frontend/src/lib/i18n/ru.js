@@ -1787,5 +1787,7 @@ const ru = {
   "Found it! {title}": "Найдено! {title}",
   "{franchise} is now complete.": "Франшиза «{franchise}» теперь собрана полностью.",
   "It was missing from {franchise}.": "Его не хватало во франшизе «{franchise}».",
+  "Add to favorites": "Добавить в избранное",
+  "Remove from favorites": "Убрать из избранного",
 };
 export default ru;

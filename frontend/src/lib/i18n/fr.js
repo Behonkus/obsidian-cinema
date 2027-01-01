@@ -1787,5 +1787,7 @@ const fr = {
   "Found it! {title}": "Trouvé ! {title}",
   "{franchise} is now complete.": "{franchise} est maintenant complète.",
   "It was missing from {franchise}.": "Il manquait à {franchise}.",
+  "Add to favorites": "Ajouter aux favoris",
+  "Remove from favorites": "Retirer des favoris",
 };
 export default fr;

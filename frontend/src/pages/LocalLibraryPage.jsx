@@ -236,7 +236,7 @@ function CardMoveMenu({ movie, category, onMove }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="absolute top-9 right-1.5 z-20 p-1 rounded-full bg-black/50 hover:bg-black/75 text-white/80 opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 transition-opacity" onClick={stop} title={tr("Move to another category")} data-testid={`card-menu-${movie.id}`}>
+        <button className="absolute top-9 right-1.5 z-30 p-1 rounded-full bg-black/50 hover:bg-black/75 text-white/80 opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 transition-opacity" onClick={stop} title={tr("Move to another category")} data-testid={`card-menu-${movie.id}`}>
           <MoreIcon className="w-4 h-4" />
         </button>
       </DropdownMenuTrigger>
@@ -370,18 +370,23 @@ const MovieCard = memo(function MovieCard({ movie, gridSize, onOpen, onPlayMovie
             </span>
           )}
           {/* Favorite star - top right */}
+          {/* Larger invisible hit area around the small star so near-misses don't open the card */}
           {!selectMode && <button
-            className={'absolute top-1.5 right-1.5 z-10 p-1 rounded-full transition-colors ' + (isFavorite ? 'bg-amber-500/20 oc-fav-glow' : 'bg-black/50 hover:bg-black/70')}
+            type="button"
+            aria-label={isFavorite ? tr("Remove from favorites") : tr("Add to favorites")}
+            className="absolute top-0 right-0 z-20 w-12 h-9 flex items-start justify-end p-1.5 group/fav"
             onClick={handleFavorite}
             data-testid={`fav-star-${movie.id}`}
           >
-            <Star
-              className={`w-4 h-4 transition-[color,transform] duration-300 ${
-                isFavorite 
-                  ? 'text-amber-400 fill-amber-400 scale-110 animate-[favSpin_0.7s_ease-out]' 
-                  : 'text-white/50 hover:text-white/80'
-              }`}
-            />
+            <span className={'p-1 rounded-full transition-colors ' + (isFavorite ? 'bg-amber-500/20 oc-fav-glow' : 'bg-black/50 group-hover/fav:bg-black/80')}>
+              <Star
+                className={`w-4 h-4 transition-[color,transform] duration-300 ${
+                  isFavorite 
+                    ? 'text-amber-400 fill-amber-400 scale-110 animate-[favSpin_0.7s_ease-out]' 
+                    : 'text-white/60 group-hover/fav:text-white group-hover/fav:scale-110'
+                }`}
+              />
+            </span>
           </button>}
           {/* Play button - center */}
           {!selectMode && <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

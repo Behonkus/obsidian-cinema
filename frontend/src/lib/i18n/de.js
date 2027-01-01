@@ -1787,5 +1787,7 @@ const de = {
   "Found it! {title}": "Gefunden! {title}",
   "{franchise} is now complete.": "{franchise} ist jetzt vollständig.",
   "It was missing from {franchise}.": "Der Film hat in {franchise} gefehlt.",
+  "Add to favorites": "Zu Favoriten hinzufügen",
+  "Remove from favorites": "Aus Favoriten entfernen",
 };
 export default de;

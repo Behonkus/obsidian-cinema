@@ -1787,5 +1787,7 @@ const zh = {
   "Found it! {title}": "找到了！{title}",
   "{franchise} is now complete.": "{franchise}现已集齐。",
   "It was missing from {franchise}.": "它原本是{franchise}中缺失的一部。",
+  "Add to favorites": "添加到收藏",
+  "Remove from favorites": "从收藏中移除",
 };
 export default zh;

@@ -1787,5 +1787,7 @@ const nl = {
   "Found it! {title}": "Gevonden! {title}",
   "{franchise} is now complete.": "{franchise} is nu compleet.",
   "It was missing from {franchise}.": "Deze ontbrak in {franchise}.",
+  "Add to favorites": "Toevoegen aan favorieten",
+  "Remove from favorites": "Verwijderen uit favorieten",
 };
 export default nl;

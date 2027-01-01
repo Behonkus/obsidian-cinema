@@ -1787,5 +1787,7 @@ const pt = {
   "Found it! {title}": "Encontrado! {title}",
   "{franchise} is now complete.": "{franchise} agora está completa.",
   "It was missing from {franchise}.": "Ele estava faltando em {franchise}.",
+  "Add to favorites": "Adicionar aos favoritos",
+  "Remove from favorites": "Remover dos favoritos",
 };
 export default pt;

@@ -1787,5 +1787,7 @@ const ja = {
   "Found it! {title}": "見つかりました！{title}",
   "{franchise} is now complete.": "{franchise}がコンプリートされました。",
   "It was missing from {franchise}.": "{franchise}に不足していた作品です。",
+  "Add to favorites": "お気に入りに追加",
+  "Remove from favorites": "お気に入りから削除",
 };
 export default ja;

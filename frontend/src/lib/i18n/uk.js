@@ -1787,5 +1787,7 @@ const uk = {
   "Found it! {title}": "Знайдено! {title}",
   "{franchise} is now complete.": "Франшиза «{franchise}» тепер повна.",
   "It was missing from {franchise}.": "Цього фільму бракувало у франшизі «{franchise}».",
+  "Add to favorites": "Додати до обраного",
+  "Remove from favorites": "Видалити з обраного",
 };
 export default uk;
