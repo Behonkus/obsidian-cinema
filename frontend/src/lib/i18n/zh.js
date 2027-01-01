@@ -1797,5 +1797,9 @@ const zh = {
   "Licence confirmed. Pro now keeps working offline on this computer.": "许可证已确认。Pro 现在可在此电脑上离线使用。",
   "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "此次更新后，您的 Pro 许可证需要进行一次联网验证。请连接互联网，系统将自动确认。之后 Pro 可离线继续使用。",
   "Check now": "立即检查",
+  "Your Pro licence is active on another computer. Pro stays on here until {d}. Move the licence here to keep it.": "您的 Pro 许可证正在另一台电脑上使用。此电脑上的 Pro 将保留至 {d}。将许可证转移到这里即可继续使用。",
+  "Your Pro licence is active on another computer. Move it here to use Pro on this computer.": "您的 Pro 许可证正在另一台电脑上使用。将其转移到这里即可在此电脑上使用 Pro。",
+  "Move my licence here": "将许可证转移到这里",
+  "The other computer switches to Free. A licence can be moved once every 7 days.": "另一台电脑将切换为免费版。许可证每 7 天只能转移一次。",
 };
 export default zh;

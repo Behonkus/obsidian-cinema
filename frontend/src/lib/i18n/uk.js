@@ -1797,5 +1797,9 @@ const uk = {
   "Licence confirmed. Pro now keeps working offline on this computer.": "Ліцензію підтверджено. Тепер Pro працює офлайн на цьому комп’ютері.",
   "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "Після цього оновлення вашу ліцензію Pro потрібно один раз перевірити онлайн. Підключіться до інтернету, і її буде підтверджено автоматично. Після цього Pro працюватиме й офлайн.",
   "Check now": "Перевірити зараз",
+  "Your Pro licence is active on another computer. Pro stays on here until {d}. Move the licence here to keep it.": "Ваша ліцензія Pro активна на іншому комп’ютері. Pro працюватиме тут до {d}. Перенесіть ліцензію сюди, щоб зберегти Pro.",
+  "Your Pro licence is active on another computer. Move it here to use Pro on this computer.": "Ваша ліцензія Pro активна на іншому комп’ютері. Перенесіть її сюди, щоб користуватися Pro на цьому комп’ютері.",
+  "Move my licence here": "Перенести ліцензію сюди",
+  "The other computer switches to Free. A licence can be moved once every 7 days.": "Інший комп’ютер перейде на безкоштовну версію. Ліцензію можна переносити раз на 7 днів.",
 };
 export default uk;

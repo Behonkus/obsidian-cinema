@@ -1797,5 +1797,9 @@ const ja = {
   "Licence confirmed. Pro now keeps working offline on this computer.": "ライセンスを確認しました。このパソコンでは今後オフラインでも Pro を使えます。",
   "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "このアップデート後、Pro ライセンスの確認が一度だけオンラインで必要です。インターネットに接続すると自動的に確認されます。その後はオフラインでも Pro を使えます。",
   "Check now": "今すぐ確認",
+  "Your Pro licence is active on another computer. Pro stays on here until {d}. Move the licence here to keep it.": "Pro ライセンスは別のパソコンで有効になっています。このパソコンでは {d} まで Pro を使えます。引き続き使うにはライセンスをこちらに移してください。",
+  "Your Pro licence is active on another computer. Move it here to use Pro on this computer.": "Pro ライセンスは別のパソコンで有効になっています。このパソコンで Pro を使うには、ライセンスをこちらに移してください。",
+  "Move my licence here": "ライセンスをこちらに移す",
+  "The other computer switches to Free. A licence can be moved once every 7 days.": "もう一方のパソコンは無料版に切り替わります。ライセンスの移動は 7 日に 1 回までです。",
 };
 export default ja;

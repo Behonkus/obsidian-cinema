@@ -1797,5 +1797,9 @@ const de = {
   "Licence confirmed. Pro now keeps working offline on this computer.": "Lizenz bestätigt. Pro funktioniert auf diesem Computer jetzt auch offline.",
   "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "Deine Pro-Lizenz muss nach diesem Update einmal online geprüft werden. Verbinde dich mit dem Internet, dann wird sie automatisch bestätigt. Danach funktioniert Pro auch offline.",
   "Check now": "Jetzt prüfen",
+  "Your Pro licence is active on another computer. Pro stays on here until {d}. Move the licence here to keep it.": "Deine Pro-Lizenz ist auf einem anderen Computer aktiv. Pro bleibt hier bis {d} aktiv. Verschiebe die Lizenz hierher, um Pro zu behalten.",
+  "Your Pro licence is active on another computer. Move it here to use Pro on this computer.": "Deine Pro-Lizenz ist auf einem anderen Computer aktiv. Verschiebe sie hierher, um Pro auf diesem Computer zu nutzen.",
+  "Move my licence here": "Lizenz hierher verschieben",
+  "The other computer switches to Free. A licence can be moved once every 7 days.": "Der andere Computer wechselt zur kostenlosen Version. Eine Lizenz kann alle 7 Tage einmal verschoben werden.",
 };
 export default de;

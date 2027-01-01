@@ -1797,5 +1797,9 @@ const ru = {
   "Licence confirmed. Pro now keeps working offline on this computer.": "Лицензия подтверждена. Теперь Pro работает офлайн на этом компьютере.",
   "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "После этого обновления лицензию Pro нужно один раз проверить онлайн. Подключитесь к интернету, и она будет подтверждена автоматически. После этого Pro будет работать и офлайн.",
   "Check now": "Проверить сейчас",
+  "Your Pro licence is active on another computer. Pro stays on here until {d}. Move the licence here to keep it.": "Ваша лицензия Pro активна на другом компьютере. Pro будет работать здесь до {d}. Перенесите лицензию сюда, чтобы сохранить Pro.",
+  "Your Pro licence is active on another computer. Move it here to use Pro on this computer.": "Ваша лицензия Pro активна на другом компьютере. Перенесите её сюда, чтобы пользоваться Pro на этом компьютере.",
+  "Move my licence here": "Перенести лицензию сюда",
+  "The other computer switches to Free. A licence can be moved once every 7 days.": "Другой компьютер перейдёт на бесплатную версию. Лицензию можно переносить раз в 7 дней.",
 };
 export default ru;

@@ -1797,5 +1797,9 @@ const nl = {
   "Licence confirmed. Pro now keeps working offline on this computer.": "Licentie bevestigd. Pro blijft nu ook offline werken op deze computer.",
   "Your Pro licence needs a one-time online check after this update. Connect to the internet and it will be confirmed automatically. After that, Pro keeps working offline.": "Na deze update moet je Pro-licentie één keer online worden gecontroleerd. Maak verbinding met internet en hij wordt automatisch bevestigd. Daarna blijft Pro ook offline werken.",
   "Check now": "Nu controleren",
+  "Your Pro licence is active on another computer. Pro stays on here until {d}. Move the licence here to keep it.": "Je Pro-licentie is actief op een andere computer. Pro blijft hier actief tot {d}. Verplaats de licentie hierheen om Pro te houden.",
+  "Your Pro licence is active on another computer. Move it here to use Pro on this computer.": "Je Pro-licentie is actief op een andere computer. Verplaats hem hierheen om Pro op deze computer te gebruiken.",
+  "Move my licence here": "Mijn licentie hierheen verplaatsen",
+  "The other computer switches to Free. A licence can be moved once every 7 days.": "De andere computer schakelt over naar de gratis versie. Een licentie kan eens per 7 dagen worden verplaatst.",
 };
 export default nl;

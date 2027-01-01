@@ -2713,6 +2713,22 @@ async def move_self(request: Request, session_token: Optional[str] = Cookie(defa
     logging.info(f"User {user.email} moved licence {_mask_key(lic['license_key'])} to {machine_id}")
     return {"success": True}
 
+
+@api_router.post("/license/move-here")
+async def move_here(data: LicenseActivateRequest):
+    """Desktop app: move the buyer's licence to this computer (same 7-day limit as the website)."""
+    license_key, machine_id = data.license_key.strip().upper(), data.machine_id.strip()
+    lic = await db.license_keys.find_one({"license_key": license_key}, {"_id": 0})
+    if not lic or not machine_id:
+        raise HTTPException(status_code=404, detail="Licence not found")
+    nxt = _next_self_move(lic)
+    if nxt:
+        raise HTTPException(status_code=429, detail=f"You can move your licence again after {nxt[:10]}")
+    await _move_license(lic, machine_id, {"last_self_move_at": datetime.now(timezone.utc).isoformat()})
+    await db.usage_tracking.update_one({"machine_id": machine_id}, {"$set": {"license_key": license_key, "is_pro": True}})
+    logging.info(f"Licence {_mask_key(license_key)} moved from the app to {machine_id}")
+    return {"success": True, **_sign_licence(license_key, machine_id, lic.get("email"))}
+
 @api_router.post("/license/activate")
 async def activate_license(data: LicenseActivateRequest):
     """Activate a license key on a specific machine. Used by the desktop app."""
@@ -2792,10 +2808,19 @@ async def validate_license(data: LicenseActivateRequest):
     # Check machine ID matches
     activated_machine = license_doc.get("activated_machine_id")
     if activated_machine and activated_machine != machine_id:
+        # A new computer gets 7 days of Pro (counted by the server) to move the licence here
+        now = datetime.now(timezone.utc)
+        await db.licence_grace.update_one({"license_key": license_key, "machine_id": machine_id},
+                                          {"$setOnInsert": {"first_seen": now.isoformat()}}, upsert=True)
+        g = await db.licence_grace.find_one({"license_key": license_key, "machine_id": machine_id}, {"_id": 0})
+        grace_until = datetime.fromisoformat(g["first_seen"]) + timedelta(days=7)
         return {
-            "valid": False, 
+            "valid": False,
             "error": "machine_mismatch",
-            "message": "License is activated on a different device"
+            "message": "License is activated on a different device",
+            "in_grace": now < grace_until,
+            "grace_until": grace_until.isoformat(),
+            "next_move": _next_self_move(license_doc),
         }
     
     # If not yet activated on a machine, bind it now (auto-activate on first validate)
@@ -2829,13 +2854,17 @@ async def deactivate_license(request: Request, session_token: Optional[str] = Co
     
     if not license_doc.get("activated_machine_id"):
         return {"message": "License is not currently activated on any device"}
+    nxt = _next_self_move(license_doc)
+    if nxt:
+        raise HTTPException(status_code=429, detail=f"You can move your licence again after {nxt[:10]}")
     
     # Clear the machine activation
     await db.license_keys.update_one(
         {"user_id": user.user_id},
         {"$set": {
             "activated_machine_id": None,
-            "activated_at": None
+            "activated_at": None,
+            "last_self_move_at": datetime.now(timezone.utc).isoformat(),
         }}
     )
     

@@ -17,6 +17,7 @@ export function LicenseProvider({ children }) {
   const [machineId, setMachineId] = useState(null);
   const [licenseStatus, setLicenseStatus] = useState('checking'); // checking, valid, free, invalid, not_activated
   const [isFreeTier, setIsFreeTier] = useState(false);
+  const [mismatch, setMismatch] = useState(null);
 
   useEffect(() => {
     const init = async () => {
@@ -62,6 +63,8 @@ export function LicenseProvider({ children }) {
                   localStorage.removeItem('obsidian_cinema_last_validation');
                   if (isElectron()) await window.electronAPI.clearLicense();
                   setLicense(null);
+                } else if (error === 'machine_mismatch') {
+                  applyMismatch(resp.data);
                 } else {
                   localStorage.setItem('obsidian_cinema_last_validation', Date.now().toString());
                   setPro(true, 'valid');
@@ -173,8 +176,10 @@ export function LicenseProvider({ children }) {
           }
           setLicense(null);
           return false;
+        } else if (error === 'machine_mismatch') {
+          return applyMismatch(response.data);
         } else {
-          // machine_mismatch or other non-critical issue — trust local key, user paid
+          // other non-critical issue — trust local key, user paid
           console.warn('License validation issue (non-critical):', error, response.data.message);
           setLicenseStatus('valid');
           localStorage.setItem('obsidian_cinema_is_pro', 'true');
@@ -271,13 +276,37 @@ export function LicenseProvider({ children }) {
     window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: false, status: 'free' } }));
   }, []);
 
+  // Licence bound to another computer: 7 days of Pro here (server-counted), then Free until moved
+  function applyMismatch(data) {
+    const inGrace = !!data.in_grace;
+    setMismatch({ graceUntil: data.grace_until, nextMove: data.next_move, inGrace });
+    setLicenseStatus(inGrace ? 'grace' : 'moved');
+    localStorage.setItem('obsidian_cinema_is_pro', inGrace ? 'true' : 'false');
+    window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', { detail: { isPro: inGrace, status: inGrace ? 'grace' : 'moved' } }));
+    return inGrace;
+  }
+
+  const moveLicenseHere = useCallback(async () => {
+    try {
+      const res = await axios.post(`${API}/license/move-here`, { license_key: license?.license_key, machine_id: machineId });
+      const cur = await window.electronAPI.getLicense();
+      await window.electronAPI.setLicense({ ...(cur || license), token: res.data.token, sig: res.data.sig });
+      setMismatch(null);
+      setLicenseStatus('valid');
+      localStorage.setItem('obsidian_cinema_is_pro', 'true');
+      return { success: true };
+    } catch (err) {
+      return { success: false, message: err.response?.data?.detail || 'Could not reach the server. Check your internet connection.' };
+    }
+  }, [license, machineId]);
+
   // Sync license status to localStorage so StatusBar can read it directly
   useEffect(() => {
     if (licenseStatus && licenseStatus !== 'checking') {
       localStorage.setItem('obsidian_cinema_license_status', licenseStatus);
       // Dispatch custom event for immediate cross-component notification
       window.dispatchEvent(new CustomEvent('obsidian-pro-status-change', {
-        detail: { isPro: licenseStatus === 'valid', status: licenseStatus }
+        detail: { isPro: licenseStatus === 'valid' || licenseStatus === 'grace', status: licenseStatus }
       }));
       window.dispatchEvent(new Event('storage'));
     }
@@ -290,7 +319,9 @@ export function LicenseProvider({ children }) {
     machineId,
     licenseStatus,
     isFreeTier,
-    isPro: licenseStatus === 'valid',
+    isPro: licenseStatus === 'valid' || licenseStatus === 'grace',
+    mismatch,
+    moveLicenseHere,
     activateLicense,
     deactivateLicense,
     validateLicenseWithServer,
