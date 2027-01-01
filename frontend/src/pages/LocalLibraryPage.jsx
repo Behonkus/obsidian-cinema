@@ -2841,8 +2841,7 @@ export default function LocalLibraryPage() {
             <div className="flex-1">
               <p className="text-sm font-medium text-red-400">{tr("Library exceeds Free Tier limit")}</p>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Your library has {movies.length.toLocaleString()} movies but the free tier allows {FREE_TIER_MOVIE_LIMIT}. 
-                You cannot add new titles, and Lobby Mode, Cast &amp; Director Insights and automatic detail fetching are paused until you upgrade to Pro.
+                {tr("Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.", { n: movies.length.toLocaleString(), max: FREE_TIER_MOVIE_LIMIT.toLocaleString() })}
               </p>
             </div>
             <Button

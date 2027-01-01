@@ -1762,5 +1762,6 @@ const de = {
   "Five new auto-made poster looks": "Fünf neue automatisch erstellte Poster-Looks",
   "The Tools menu with Find cards with missing files, Re-link Moved Files and Backup & Restore": "Das Menü „Werkzeuge“ mit „Karten mit fehlenden Dateien finden“, „Verschobene Dateien neu verknüpfen“ und „Backup & Wiederherstellung“",
   "New in v1.8.0": "Neu in v1.8.0",
+  "Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.": "Deine Bibliothek enthält {n} Titel, der Free-Tarif erlaubt aber nur {max}. Du kannst keine neuen Titel hinzufügen, und Lobby-Modus, Besetzungs- und Regie-Einblicke sowie das automatische Abrufen von Details sind pausiert, bis du auf Pro upgradest.",
 };
 export default de;

@@ -1762,5 +1762,6 @@ const ja = {
   "Five new auto-made poster looks": "自動作成ポスターの新スタイル5種",
   "The Tools menu with Find cards with missing files, Re-link Moved Files and Backup & Restore": "「ファイルが見つからないカードを検索」「移動したファイルの再リンク」「バックアップと復元」が並ぶツールメニュー",
   "New in v1.8.0": "v1.8.0の新機能",
+  "Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.": "ライブラリに{n}件のタイトルがありますが、Freeプランでは{max}件までです。Proにアップグレードするまで、新しいタイトルを追加できません。また、ロビーモード、キャスト＆監督インサイト、詳細情報の自動取得も一時停止されます。",
 };
 export default ja;

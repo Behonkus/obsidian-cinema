@@ -1762,5 +1762,6 @@ const zh = {
   "Five new auto-made poster looks": "五种全新的自动生成海报风格",
   "The Tools menu with Find cards with missing files, Re-link Moved Files and Backup & Restore": "工具菜单，包含查找文件缺失的卡片、重新关联已移动的文件以及备份与恢复",
   "New in v1.8.0": "v1.8.0新功能",
+  "Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.": "你的媒体库有{n}个条目，但免费版最多允许{max}个。你无法添加新条目，并且在升级到Pro之前，大厅模式、演员与导演洞察和自动获取详情功能将暂停使用。",
 };
 export default zh;

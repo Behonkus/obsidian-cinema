@@ -1762,5 +1762,6 @@ const ru = {
   "Five new auto-made poster looks": "Пять новых стилей автоматически создаваемых постеров",
   "The Tools menu with Find cards with missing files, Re-link Moved Files and Backup & Restore": "Меню «Инструменты» с пунктами «Найти карточки с отсутствующими файлами», «Повторная привязка перемещенных файлов» и «Резервное копирование и восстановление»",
   "New in v1.8.0": "Новое в версии 1.8.0",
+  "Your library has {n} titles but the Free plan allows {max}. You can't add new titles, and Lobby Mode, Cast & Director Insights and automatic detail fetching are paused until you upgrade to Pro.": "Позиций в вашей библиотеке: {n}, а бесплатный тариф позволяет не более {max}. Добавление новых позиций недоступно, а режим лобби, аналитика по актерам и режиссерам и автоматическая загрузка сведений приостановлены до перехода на Pro.",
 };
 export default ru;
