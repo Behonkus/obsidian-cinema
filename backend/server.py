@@ -473,7 +473,6 @@ async def get_config():
     return {
         "tmdb_configured": bool(TMDB_API_KEY),
         "video_extensions": list(VIDEO_EXTENSIONS),
-        "poster_repo_dir": str(POSTER_REPO_DIR)
     }
 
 class SettingsUpdate(BaseModel):
@@ -491,8 +490,6 @@ async def get_settings():
     
     return {
         "tmdb_configured": bool(TMDB_API_KEY),
-        "tmdb_key_masked": f"{'*' * 8}...{TMDB_API_KEY[-4:]}" if TMDB_API_KEY and len(TMDB_API_KEY) > 4 else None,
-        "poster_repo_dir": str(POSTER_REPO_DIR),
         "cached_posters": poster_count
     }
 
@@ -2709,7 +2706,7 @@ async def move_self(request: Request, session_token: Optional[str] = Cookie(defa
     nxt = _next_self_move(lic)
     if nxt:
         raise HTTPException(status_code=429, detail=f"You can move your licence again after {nxt[:10]}")
-    await _move_license(lic, machine_id, {"last_self_move_at": datetime.now(timezone.utc).isoformat()})
+    await _move_license(lic, machine_id, {"last_self_move_at": datetime.now(timezone.utc).isoformat()}, by="website")
     logging.info(f"User {user.email} moved licence {_mask_key(lic['license_key'])} to {machine_id}")
     return {"success": True}
 
@@ -2724,7 +2721,7 @@ async def move_here(data: LicenseActivateRequest):
     nxt = _next_self_move(lic)
     if nxt:
         raise HTTPException(status_code=429, detail=f"You can move your licence again after {nxt[:10]}")
-    await _move_license(lic, machine_id, {"last_self_move_at": datetime.now(timezone.utc).isoformat()})
+    await _move_license(lic, machine_id, {"last_self_move_at": datetime.now(timezone.utc).isoformat()}, by="app")
     await db.usage_tracking.update_one({"machine_id": machine_id}, {"$set": {"license_key": license_key, "is_pro": True}})
     logging.info(f"Licence {_mask_key(license_key)} moved from the app to {machine_id}")
     return {"success": True, **_sign_licence(license_key, machine_id, lic.get("email"))}
@@ -2865,7 +2862,8 @@ async def deactivate_license(request: Request, session_token: Optional[str] = Co
             "activated_machine_id": None,
             "activated_at": None,
             "last_self_move_at": datetime.now(timezone.utc).isoformat(),
-        }}
+        },
+         "$push": {"move_history": {"from": license_doc["activated_machine_id"], "to": None, "at": datetime.now(timezone.utc).isoformat(), "by": "deactivate"}}}
     )
     
     return {
@@ -3217,7 +3215,7 @@ async def admin_move_license(request: Request, session_token: Optional[str] = Co
     return {"success": True, "message": f"Licence {key} moved to the new computer", "retired": old}
 
 
-async def _move_license(lic: dict, machine_id: str, extra: Optional[dict] = None) -> Optional[str]:
+async def _move_license(lic: dict, machine_id: str, extra: Optional[dict] = None, by: str = "admin") -> Optional[str]:
     key = lic["license_key"]
     if not lic.get("is_active", True):
         raise HTTPException(status_code=400, detail="This licence is revoked; reactivate it first")
@@ -3229,6 +3227,7 @@ async def _move_license(lic: dict, machine_id: str, extra: Optional[dict] = None
     now = datetime.now(timezone.utc).isoformat()
     await db.license_keys.update_one({"license_key": key}, {"$set": {"activated_machine_id": machine_id, "activated_at": now, **(extra or {})},
                                                            "$pull": {"retired_machines": {"machine_id": machine_id}}})
+    await db.license_keys.update_one({"license_key": key}, {"$push": {"move_history": {"from": old, "to": machine_id, "at": now, "by": by}}})
     if old:
         await db.license_keys.update_one({"license_key": key}, {"$push": {"retired_machines": {"machine_id": old, "retired_at": now}}})
     return old

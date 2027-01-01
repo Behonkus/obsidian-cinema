@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ComputerBadges, lastSeenLabel } from "./ComputerBadges";
 import { MoveLicenseButton } from "./MoveLicenseButton";
+import { MoveHistory } from "./MoveHistory";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const fmt = (iso) => (iso ? new Date(iso).toLocaleString() : "—");
@@ -84,6 +85,7 @@ export const CustomerProfile = ({ email, onClose, onChanged }) => {
                   </div>
                   <div className="text-muted-foreground">Registered computer: {l.activated_machine_id ? `${l.activated_machine_id.substring(0, 16)}…` : "none yet"} · Created {fmt(l.created_at)}</div>
                   {l.gift_note && <div className="text-muted-foreground">Gift note: {l.gift_note}</div>}
+                  <MoveHistory licence={l} />
                 </Row>
               ))}
             </Section>
