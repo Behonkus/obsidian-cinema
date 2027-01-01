@@ -1773,5 +1773,15 @@ const ja = {
   "Couldn't copy. Try saving as TXT instead.": "コピーできませんでした。代わりにTXTで保存してください。",
   "Couldn't create the PDF.": "PDFを作成できませんでした。",
   "{films} missing in total": "未所有の合計：{films}",
+  "Export only ticked ({n})": "チェックした作品のみエクスポート ({n})",
+  "Clear ticks": "チェックをすべて解除",
+  "Tip: click films to tick the ones you're hunting for": "ヒント：探している作品をクリックしてチェックできます",
+  "Copy this series' missing films": "このシリーズの不足している作品をコピー",
+  "Copy": "コピー",
+  "{n} owned": "所有：{n}本",
+  "{n} to go": "残り：{n}本",
+  "You own every released part": "公開済みの作品をすべて所有しています",
+  "{a} of {b} owned": "{b}本中{a}本を所有",
+  "{n} coming": "公開予定：{n}本",
 };
 export default ja;

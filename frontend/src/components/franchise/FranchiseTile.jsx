@@ -39,7 +39,7 @@ export const FranchiseTile = ({ f, onClick, index }) => {
         <ProgressRing owned={f.ownedCount} total={f.total} complete={f.complete} />
         <div className="min-w-0">
           <p className="text-sm font-medium truncate group-hover:text-primary">{f.name}</p>
-          <p className="text-[11px] text-muted-foreground">{f.known ? `${f.ownedCount} of ${f.total} owned` : `${f.owned.length} owned`}{f.upcoming.length ? ` · ${f.upcoming.length} coming` : ""}</p>
+          <p className="text-[11px] text-muted-foreground">{f.known ? tr("{a} of {b} owned", { a: f.ownedCount, b: f.total }) : tr("{n} owned", { n: f.owned.length })}{f.upcoming.length ? ` · ${tr("{n} coming", { n: f.upcoming.length })}` : ""}</p>
         </div>
       </div>
     </button>

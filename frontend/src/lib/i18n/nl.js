@@ -1773,5 +1773,15 @@ const nl = {
   "Couldn't copy. Try saving as TXT instead.": "Kopiëren is mislukt. Probeer de lijst op te slaan als TXT.",
   "Couldn't create the PDF.": "De PDF kon niet worden gemaakt.",
   "{films} missing in total": "In totaal ontbreken er {films}",
+  "Export only ticked ({n})": "Alleen aangevinkte films exporteren ({n})",
+  "Clear ticks": "Vinkjes wissen",
+  "Tip: click films to tick the ones you're hunting for": "Tip: klik op films om de films aan te vinken die je zoekt",
+  "Copy this series' missing films": "Ontbrekende films van deze reeks kopiëren",
+  "Copy": "Kopiëren",
+  "{n} owned": "In bezit: {n}",
+  "{n} to go": "Nog te gaan: {n}",
+  "You own every released part": "Je hebt alle verschenen delen",
+  "{a} of {b} owned": "{a} van {b} in bezit",
+  "{n} coming": "Binnenkort: {n}",
 };
 export default nl;

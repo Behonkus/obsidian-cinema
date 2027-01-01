@@ -5,7 +5,7 @@ import { groupFranchises, franchiseStatus, useFranchiseInfo } from "@/lib/franch
 import { FranchiseTile } from "./FranchiseTile";
 import { FranchiseDetail } from "./FranchiseDetail";
 import { FranchiseSummary, MissingList } from "./FranchiseSummary";
-import { MissingExport } from "./MissingExport";
+import { MissingExport, useWishlist } from "./MissingExport";
 import { tr } from "@/lib/i18n";
 
 const PAGE = 60;
@@ -36,6 +36,7 @@ export const FranchiseVault = ({ scan, open, onOpenChange, movies, apiKey, start
     .sort((a, b) => b.owned.length - a.owned.length || a.name.localeCompare(b.name)), [groups, info]);
   const [tab, setTab] = useState("all");
   const [openId, setOpenId] = useState(null);
+  const wishlist = useWishlist();
   useEffect(() => { if (open) setOpenId(startId || null); }, [open, startId]);
   const current = list.find((f) => f.id === openId);
   const shown = useMemo(() => list.filter((f) => (tab === "complete" ? f.complete : tab === "incomplete" ? !f.complete : true)), [list, tab]);
@@ -66,7 +67,7 @@ export const FranchiseVault = ({ scan, open, onOpenChange, movies, apiKey, start
                   className={`text-xs rounded-full px-3 py-1 transition-colors ${tab === id ? "bg-primary text-primary-foreground" : "bg-secondary/50 text-muted-foreground hover:text-foreground"}`}>{tr(label)}</button>
               ))}
             </div>
-            {tab === "missing" ? <div className="space-y-3"><MissingExport list={list} /><MissingList list={list} onPick={setOpenId} limit={limit} sentinel={sentinel} /></div> : (
+            {tab === "missing" ? <div className="space-y-3"><MissingExport list={list} wishlist={wishlist} /><MissingList list={list} onPick={setOpenId} limit={limit} sentinel={sentinel} wishlist={wishlist} /></div> : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                 {shown.slice(0, limit).map((f, i) => <FranchiseTile key={f.id} f={f} index={i} onClick={() => setOpenId(f.id)} />)}
                 {shown.length > limit && <div ref={sentinel} className="col-span-full h-8" data-testid="franchise-more-sentinel" />}

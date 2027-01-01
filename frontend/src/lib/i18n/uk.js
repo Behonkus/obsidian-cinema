@@ -1773,5 +1773,15 @@ const uk = {
   "Couldn't copy. Try saving as TXT instead.": "Не вдалося скопіювати. Спробуйте натомість зберегти як TXT.",
   "Couldn't create the PDF.": "Не вдалося створити PDF.",
   "{films} missing in total": "Усього бракує: {films}",
+  "Export only ticked ({n})": "Експортувати лише позначені ({n})",
+  "Clear ticks": "Зняти позначки",
+  "Tip: click films to tick the ones you're hunting for": "Порада: натискайте на фільми, щоб позначити ті, які ви шукаєте",
+  "Copy this series' missing films": "Копіювати відсутні фільми цієї серії",
+  "Copy": "Копіювати",
+  "{n} owned": "У наявності: {n}",
+  "{n} to go": "Залишилось: {n}",
+  "You own every released part": "У вас є всі випущені частини",
+  "{a} of {b} owned": "У наявності {a} із {b}",
+  "{n} coming": "Очікується: {n}",
 };
 export default uk;

@@ -17,8 +17,8 @@ export const FranchiseDetail = ({ f, onBack, onOpenMovie, onPlay, onLobby }) => 
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold truncate" data-testid="franchise-detail-name">{f.name}</h3>
           <p className="text-xs text-muted-foreground">
-            {f.complete ? "You own every released part" : f.known ? `${f.ownedCount} of ${f.total} owned · ${f.missing.length} missing` : `${f.owned.length} owned`}
-            {f.upcoming.length ? ` · ${f.upcoming.length} coming` : ""}
+            {f.complete ? tr("You own every released part") : f.known ? `${tr("{a} of {b} owned", { a: f.ownedCount, b: f.total })} · ${tr("{n} missing", { n: f.missing.length })}` : tr("{n} owned", { n: f.owned.length })}
+            {f.upcoming.length ? ` · ${tr("{n} coming", { n: f.upcoming.length })}` : ""}
           </p>
         </div>
         <div className="flex items-center gap-1.5 text-xs rounded-full border border-border px-3 py-1" title={tr("Back-to-back running time of the parts you own")} data-testid="franchise-binge-clock">

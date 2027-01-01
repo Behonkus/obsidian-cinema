@@ -1773,5 +1773,15 @@ const zh = {
   "Couldn't copy. Try saving as TXT instead.": "无法复制。请尝试改为保存为 TXT。",
   "Couldn't create the PDF.": "无法创建 PDF。",
   "{films} missing in total": "缺失总计：{films}",
+  "Export only ticked ({n})": "仅导出已勾选项（{n}）",
+  "Clear ticks": "清除勾选",
+  "Tip: click films to tick the ones you're hunting for": "提示：点击影片即可勾选你想找的片子",
+  "Copy this series' missing films": "复制此系列缺失的影片",
+  "Copy": "复制",
+  "{n} owned": "已拥有：{n}",
+  "{n} to go": "还差：{n}",
+  "You own every released part": "你已拥有所有已发布的作品",
+  "{a} of {b} owned": "已拥有：{a}/{b}",
+  "{n} coming": "即将发布：{n}",
 };
 export default zh;

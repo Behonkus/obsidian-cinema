@@ -1773,5 +1773,15 @@ const ru = {
   "Couldn't copy. Try saving as TXT instead.": "Не удалось скопировать. Попробуйте сохранить как TXT.",
   "Couldn't create the PDF.": "Не удалось создать PDF.",
   "{films} missing in total": "Всего не хватает: {films}",
+  "Export only ticked ({n})": "Экспортировать только отмеченные ({n})",
+  "Clear ticks": "Снять отметки",
+  "Tip: click films to tick the ones you're hunting for": "Подсказка: нажимайте на фильмы, чтобы отметить те, которые вы ищете",
+  "Copy this series' missing films": "Скопировать список недостающих фильмов этой серии",
+  "Copy": "Копировать",
+  "{n} owned": "В наличии: {n}",
+  "{n} to go": "Осталось: {n}",
+  "You own every released part": "У вас есть все вышедшие части",
+  "{a} of {b} owned": "В наличии {a} из {b}",
+  "{n} coming": "Ожидается: {n}",
 };
 export default ru;

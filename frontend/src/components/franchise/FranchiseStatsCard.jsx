@@ -36,7 +36,7 @@ export const FranchiseStatsCard = ({ movies }) => {
         </div>
         <div className="space-y-1.5">
           {h.longest && <Row icon={Ruler} tone="text-sky-400" label={tr("Longest series")}>{h.longest.name} ({h.longest.owned.length})</Row>}
-          {h.closest && <Row icon={Target} tone="text-emerald-400" label={tr("Closest to complete")}>{h.closest.name} · {h.closest.missing.length} to go</Row>}
+          {h.closest && <Row icon={Target} tone="text-emerald-400" label={tr("Closest to complete")}>{h.closest.name} · {tr("{n} to go", { n: h.closest.missing.length })}</Row>}
           {binge && binge.minutes > 0 && <Row icon={Clock} tone="text-primary" label={tr("Biggest franchise binge")}>{binge.name} · {formatBinge(binge.minutes)}</Row>}
           {h.complete > 0 && <Row icon={Crown} tone="text-yellow-400" label={tr("Completed")}>{list.filter((f) => f.complete).map((f) => f.name).slice(0, 3).join(", ")}{h.complete > 3 ? "…" : ""}</Row>}
         </div>

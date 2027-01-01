@@ -1773,5 +1773,15 @@ const de = {
   "Couldn't copy. Try saving as TXT instead.": "Kopieren nicht möglich. Speichere stattdessen als TXT.",
   "Couldn't create the PDF.": "Das PDF konnte nicht erstellt werden.",
   "{films} missing in total": "Insgesamt fehlend: {films}",
+  "Export only ticked ({n})": "Nur markierte exportieren ({n})",
+  "Clear ticks": "Markierungen aufheben",
+  "Tip: click films to tick the ones you're hunting for": "Tipp: Klicke auf Filme, um die zu markieren, die du suchst",
+  "Copy this series' missing films": "Fehlende Filme dieser Reihe kopieren",
+  "Copy": "Kopieren",
+  "{n} owned": "Im Besitz: {n}",
+  "{n} to go": "Fehlend: {n}",
+  "You own every released part": "Du besitzt alle erschienenen Teile",
+  "{a} of {b} owned": "{a} von {b} im Besitz",
+  "{n} coming": "Geplant: {n}",
 };
 export default de;

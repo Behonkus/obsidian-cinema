@@ -1,4 +1,5 @@
-import { Library, Crown, Ruler, Target } from "lucide-react";
+import { Library, Crown, Ruler, Target, Check, Copy } from "lucide-react";
+import { copyLines, missingLines } from "./MissingExport";
 import { tr } from "@/lib/i18n";
 
 const Stat = ({ icon: Icon, tone, label, value, sub, onClick, testid }) => (
@@ -21,15 +22,15 @@ export const FranchiseSummary = ({ list, onPick }) => {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-2" data-testid="franchise-summary">
       <Stat icon={Library} tone="text-amber-400" label={tr("Franchises")} value={h.count} testid="franchise-stat-count" />
-      <Stat icon={Crown} tone="text-yellow-400" label={tr("Complete")} value={`${h.complete} of ${h.count}`} testid="franchise-stat-complete" />
-      <Stat icon={Ruler} tone="text-sky-400" label={tr("Longest series")} value={h.longest ? h.longest.name : "—"} sub={h.longest && `${h.longest.owned.length} owned`} onClick={h.longest && (() => onPick(h.longest.id))} testid="franchise-stat-longest" />
-      <Stat icon={Target} tone="text-emerald-400" label={tr("Closest to complete")} value={h.closest ? h.closest.name : "—"} sub={h.closest && `${h.closest.missing.length} to go`} onClick={h.closest && (() => onPick(h.closest.id))} testid="franchise-stat-closest" />
+      <Stat icon={Crown} tone="text-yellow-400" label={tr("Complete")} value={tr("{a} of {b}", { a: h.complete, b: h.count })} testid="franchise-stat-complete" />
+      <Stat icon={Ruler} tone="text-sky-400" label={tr("Longest series")} value={h.longest ? h.longest.name : "—"} sub={h.longest && tr("{n} owned", { n: h.longest.owned.length })} onClick={h.longest && (() => onPick(h.longest.id))} testid="franchise-stat-longest" />
+      <Stat icon={Target} tone="text-emerald-400" label={tr("Closest to complete")} value={h.closest ? h.closest.name : "—"} sub={h.closest && tr("{n} to go", { n: h.closest.missing.length })} onClick={h.closest && (() => onPick(h.closest.id))} testid="franchise-stat-closest" />
     </div>
   );
 };
 
 // Every released part you don't own yet, across all franchises
-export const MissingList = ({ list, onPick, limit = 60, sentinel }) => {
+export const MissingList = ({ list, onPick, limit = 60, sentinel, wishlist }) => {
   const rows = list.filter((f) => f.missing.length).sort((a, b) => a.missing.length - b.missing.length);
   if (!rows.length) return <p className="text-sm text-muted-foreground py-6 text-center" data-testid="franchise-missing-empty">{tr("Nothing missing. Every franchise checked so far is complete.")}</p>;
   return (
@@ -38,8 +39,17 @@ export const MissingList = ({ list, onPick, limit = 60, sentinel }) => {
         <div key={f.id} className="rounded-lg border border-border bg-secondary/20 p-2">
           <button type="button" className="text-sm font-medium hover:text-primary" onClick={() => onPick(f.id)} data-testid={`franchise-missing-open-${f.id}`}>{f.name}</button>
           <span className="text-[11px] text-muted-foreground"> · {tr("{n} missing", { n: f.missing.length })}</span>
+          <button type="button" className="ml-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-primary align-middle" title={tr("Copy this series' missing films")} onClick={() => copyLines(missingLines([f]))} data-testid={`franchise-missing-copy-${f.id}`}><Copy className="w-3 h-3" />{tr("Copy")}</button>
           <div className="mt-1 flex flex-wrap gap-1.5">
-            {f.missing.map((p) => <span key={p.id} className="text-[11px] rounded-full bg-black/30 border border-border px-2 py-0.5">{p.title} <span className="text-muted-foreground">({(p.release_date || "").slice(0, 4)})</span></span>)}
+            {f.missing.map((p) => {
+              const on = wishlist.wish.has(p.id);
+              return (
+                <button type="button" key={p.id} onClick={() => wishlist.toggle(p.id)} aria-pressed={on} data-testid={`franchise-missing-tick-${p.id}`}
+                  className={`text-[11px] rounded-full border px-2 py-0.5 inline-flex items-center gap-1 transition-colors ${on ? "bg-primary/20 border-primary/60 text-foreground" : "bg-black/30 border-border hover:border-primary/40"}`}>
+                  {on && <Check className="w-3 h-3 text-primary" />}{p.title} <span className="text-muted-foreground">({(p.release_date || "").slice(0, 4)})</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       ))}
