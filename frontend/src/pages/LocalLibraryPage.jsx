@@ -121,6 +121,7 @@ import { smartScores } from "@/lib/smartSearch";
 import { useStoryTags, applyLocalized, englishTitle } from "@/lib/storyTags";
 import { FranchiseVault } from "@/components/franchise/FranchiseVault";
 import { nextInSeries } from "@/lib/franchises";
+import { useFoundItAlerts } from "@/components/franchise/useFoundIt";
 import { fetchFullMetadata, fetchDetails, parseFilename, runPool, thumbUrl, normalizeLibraryGenres, searchWithVariants } from "@/lib/tmdbMatcher";
 import { filmography, pairFilmography, filmDirectors } from "@/lib/peopleStats";
 import { FilmographyDialog } from "@/components/FilmographyDialog";
@@ -2317,6 +2318,7 @@ export default function LocalLibraryPage() {
   }, [autoEnrichOn, tmdbApiKey, fetchingPosters, fetchingCast, bgEnrich, bgPending]);
   useEffect(() => () => { bgStopRef.current = true; }, []);
   const libraryReady = movies.length > 0;
+  useFoundItAlerts(movies);
 
   // Fix missing info: TMDB, then Wikidata, then file/folder clues; year mismatches are offered as renames
   const [fixRun, setFixRun] = useState(null);

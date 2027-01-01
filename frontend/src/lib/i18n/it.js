@@ -1783,5 +1783,9 @@ const it = {
   "You own every released part": "Hai tutte le parti pubblicate",
   "{a} of {b} owned": "{a} di {b} posseduti",
   "{n} coming": "In arrivo: {n}",
+  "Found {n} films from your franchises' missing lists": "Trovati {n} film tra quelli mancanti nelle tue saghe",
+  "Found it! {title}": "Trovato! {title}",
+  "{franchise} is now complete.": "{franchise} ora è completa.",
+  "It was missing from {franchise}.": "Mancava in {franchise}.",
 };
 export default it;

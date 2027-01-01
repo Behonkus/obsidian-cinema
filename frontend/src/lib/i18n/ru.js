@@ -1783,5 +1783,9 @@ const ru = {
   "You own every released part": "У вас есть все вышедшие части",
   "{a} of {b} owned": "В наличии {a} из {b}",
   "{n} coming": "Ожидается: {n}",
+  "Found {n} films from your franchises' missing lists": "Найдено фильмов из списков недостающих фильмов в ваших франшизах: {n}",
+  "Found it! {title}": "Найдено! {title}",
+  "{franchise} is now complete.": "Франшиза «{franchise}» теперь собрана полностью.",
+  "It was missing from {franchise}.": "Его не хватало во франшизе «{franchise}».",
 };
 export default ru;

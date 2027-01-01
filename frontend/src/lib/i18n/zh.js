@@ -1783,5 +1783,9 @@ const zh = {
   "You own every released part": "你已拥有所有已发布的作品",
   "{a} of {b} owned": "已拥有：{a}/{b}",
   "{n} coming": "即将发布：{n}",
+  "Found {n} films from your franchises' missing lists": "在你的系列缺失列表中找到了{n}部影片",
+  "Found it! {title}": "找到了！{title}",
+  "{franchise} is now complete.": "{franchise}现已集齐。",
+  "It was missing from {franchise}.": "它原本是{franchise}中缺失的一部。",
 };
 export default zh;

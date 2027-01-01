@@ -60,6 +60,9 @@ def init_script(lib=None, key=True, auto=None, scan=None, dialog_paths=None, dir
     getDrives: () => Promise.resolve([]),
     getMachineId: () => Promise.resolve('test-machine'),
     openPath: () => Promise.resolve(''),
+    pathExists: () => Promise.resolve(true),
+    rescanFolder: (dir) => { window.__scanCalls++; return Promise.resolve({ videos: SCAN.filter(f => f.file_path.startsWith(dir)), failed: [] }); },
+    checkRoots: (rs) => Promise.resolve(Object.fromEntries((rs || []).map(r => [r, true]))),
     scanForVideos: (dir) => { window.__scanCalls++; return Promise.resolve(SCAN.filter(f => f.file_path.startsWith(dir))); },
     openFileDialog: () => Promise.resolve({canceled: false, filePaths: DIALOG}),
   };

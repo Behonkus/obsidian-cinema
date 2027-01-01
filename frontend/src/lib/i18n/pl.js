@@ -1783,5 +1783,9 @@ const pl = {
   "You own every released part": "Masz wszystkie wydane części",
   "{a} of {b} owned": "Posiadane: {a} z {b}",
   "{n} coming": "Nadchodzące: {n}",
+  "Found {n} films from your franchises' missing lists": "Znaleziono {n} filmów z list brakujących filmów w twoich seriach",
+  "Found it! {title}": "Znaleziono! {title}",
+  "{franchise} is now complete.": "Seria {franchise} jest już kompletna.",
+  "It was missing from {franchise}.": "Tego filmu brakowało w serii {franchise}.",
 };
 export default pl;

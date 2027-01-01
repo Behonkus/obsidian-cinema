@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Copy, FileText, FileDown, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,11 @@ const readWish = () => { try { return new Set(JSON.parse(localStorage.getItem(WI
 // Ticked missing films (TMDB ids), remembered between sessions
 export const useWishlist = () => {
   const [wish, setWish] = useState(readWish);
+  useEffect(() => {
+    const on = () => setWish(readWish());
+    window.addEventListener("oc-wishlist", on);
+    return () => window.removeEventListener("oc-wishlist", on);
+  }, []);
   const save = (next) => { localStorage.setItem(WISH_KEY, JSON.stringify([...next])); setWish(next); };
   const toggle = (id) => { const next = new Set(wish); if (next.has(id)) next.delete(id); else next.add(id); save(next); };
   return { wish, toggle, clear: () => save(new Set()) };

@@ -1783,5 +1783,9 @@ const ja = {
   "You own every released part": "公開済みの作品をすべて所有しています",
   "{a} of {b} owned": "{b}本中{a}本を所有",
   "{n} coming": "公開予定：{n}本",
+  "Found {n} films from your franchises' missing lists": "フランチャイズの不足リストから{n}本の作品が見つかりました",
+  "Found it! {title}": "見つかりました！{title}",
+  "{franchise} is now complete.": "{franchise}がコンプリートされました。",
+  "It was missing from {franchise}.": "{franchise}に不足していた作品です。",
 };
 export default ja;

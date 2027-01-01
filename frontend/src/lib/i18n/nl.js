@@ -1783,5 +1783,9 @@ const nl = {
   "You own every released part": "Je hebt alle verschenen delen",
   "{a} of {b} owned": "{a} van {b} in bezit",
   "{n} coming": "Binnenkort: {n}",
+  "Found {n} films from your franchises' missing lists": "{n} films gevonden uit de lijsten met ontbrekende films van je franchises",
+  "Found it! {title}": "Gevonden! {title}",
+  "{franchise} is now complete.": "{franchise} is nu compleet.",
+  "It was missing from {franchise}.": "Deze ontbrak in {franchise}.",
 };
 export default nl;

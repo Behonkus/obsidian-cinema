@@ -1783,5 +1783,9 @@ const uk = {
   "You own every released part": "У вас є всі випущені частини",
   "{a} of {b} owned": "У наявності {a} із {b}",
   "{n} coming": "Очікується: {n}",
+  "Found {n} films from your franchises' missing lists": "Знайдено {n} фільмів зі списків відсутніх фільмів у ваших франшизах",
+  "Found it! {title}": "Знайдено! {title}",
+  "{franchise} is now complete.": "Франшиза «{franchise}» тепер повна.",
+  "It was missing from {franchise}.": "Цього фільму бракувало у франшизі «{franchise}».",
 };
 export default uk;
